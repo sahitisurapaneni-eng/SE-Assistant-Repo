@@ -60,7 +60,7 @@ All notable changes to the SE Assistant will be documented in this file.
 
 ---
 
-## [8.1.0] - 2025-11-07
+## [7.7.0] - 2025-11-07
 
 ### Added - One-Click Update System
 
@@ -113,7 +113,7 @@ All notable changes to the SE Assistant will be documented in this file.
 - **Existing Users:** Update once to get new system, then one-click updates forever
 - **Merge to Main:** All team members auto-notified when updates available
 
-## [8.0.1] - 2025-11-07
+## [7.6.1] - 2025-11-07
 
 ### Enhanced - Weekend-Aware End of Day Workflow
 
@@ -141,7 +141,7 @@ All notable changes to the SE Assistant will be documented in this file.
 - ✅ Better work-life boundaries (respects weekends)
 - ✅ More relevant next-week planning on Fridays
 
-## [8.0.0] - 2025-11-06
+## [7.6.0] - 2025-11-06
 
 ### Major Architecture Refactor: 4-Agent System
 
