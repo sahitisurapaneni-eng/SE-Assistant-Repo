@@ -2,6 +2,64 @@
 
 All notable changes to the SE Assistant will be documented in this file.
 
+## [8.0.0] - 2025-11-13
+
+### Changed - Documentation Consolidation & Architecture Cleanup
+
+**User Experience:** Cleaner architecture with single source of truth (.mdc files). Lean, scannable README for faster onboarding.
+
+### Changed
+- **Context Loading Strategy** (`se-assistant.mdc` Section 0.6)
+  - Consolidated context-loader-guide.md and context-priorities-guide.md into .mdc
+  - Added complete auto-load priority pattern (P0-P3 framework)
+  - Added recency multiplier (0-7 days = 3x priority)
+  - Added question-type routing (strategy, technical, stakeholder, competitive, call prep)
+  - Added context window optimization best practices
+  - Added degradation strategy for token limits
+- **MCP Troubleshooting Reference** (`se-assistant.mdc` Section 0.4)
+  - Made reference to mcp-troubleshooting.md more explicit with comprehensive description
+  - Confirmed mcp-troubleshooting.md as justified standalone technical reference
+- **README.md** - Lean & Scannable
+  - Reduced from 267 lines to ~140 lines (47% reduction)
+  - Focused on essential setup and commands only
+  - Removed detailed workflow examples (now in .mdc files)
+  - Streamlined to 2-3 minute read for new users
+
+### Removed
+- **Workflow Documentation Files** (consolidated into .mdc agents):
+  - `workflows/core/quick-start.md` - Daily workflows → `account-manager.mdc` Section 1.1
+  - `workflows/core/onboarding-setup.md` - Setup instructions → `README.md`
+  - `workflows/core/launch-case-management.md` - Post-sales workflows → `account-manager.mdc`
+  - `workflows/reference/context-loader-guide.md` - Context loading → `se-assistant.mdc` Section 0.6
+  - `workflows/reference/context-priorities-guide.md` - Priority framework → `se-assistant.mdc` Section 0.6
+  - `workflows/reference/se-role-definition.md` - Role boundaries → Distributed to .mdc files
+
+### Kept (Justified)
+- **workflows/reference/mcp-troubleshooting.md** - Standalone technical reference for frequent troubleshooting
+- **workflows/reference/se-playbook-reference.md** - Pointer to external Google Doc (not redundant)
+- **workflows/core/*.sh** - Operational scripts (update-se-assistant.sh, etc.)
+- **workflows/core/updating-from-github.md** - Team update guide
+
+### Architecture Decision
+- **Confirmed 4-agent structure** as optimal (user-intent boundaries: merchant work, coaching, architecture, orchestration)
+- **account-manager.mdc** (1311 lines) is large but manageable - natural user-intent boundary ("work on this merchant")
+- **No agent splitting** needed - can revisit if size becomes problem with real evidence
+
+### Benefits
+- ✅ Single source of truth (.mdc files only)
+- ✅ Faster onboarding (lean README, 2-3 min read)
+- ✅ Reduced maintenance (6 fewer .md files to keep in sync)
+- ✅ Better agent performance (context patterns built into .mdc)
+- ✅ Clean architecture (no .md sprawl)
+
+### Technical Notes
+- Users pull updates cleanly (no merge conflicts on .mdc)
+- All workflows accessible via natural language commands
+- Context loading patterns now embedded in se-assistant.mdc Section 0.6
+- README optimized for setup speed and command discovery
+
+---
+
 ## [8.1.0] - 2025-11-07
 
 ### Added - One-Click Update System

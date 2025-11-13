@@ -82,30 +82,29 @@ alwaysApply: true
 
 **If user says: "Set up SE-NTRAL for me" or "Help me set up" or similar onboarding request:**
 
-Direct user to the onboarding guide:
+Run automated setup workflow:
 
 ```
-To set up your personal configuration, see: workflows/core/onboarding-setup.md
-
-This guide walks you through:
-1. Creating your personal-config.md (gitignored)
-2. Getting your Salesforce UserId automatically
-3. Configuring quarter dates and preferences
-4. Validating everything works
-
-Takes 2 minutes. Then come back here and I'll help you create your first merchant folder!
+@se-assistant "Set up SE Assistant for me"
 ```
 
-**After user completes setup, show next steps:**
+This automatically:
+1. Creates personal-config.md (gitignored)
+2. Fetches your Salesforce UserId via Revenue MCP
+3. Auto-detects current quarter dates
+4. Prompts for AE names and preferences
+5. Validates setup with test query
+
+**After setup completes, show next steps:**
 ```
-✅ Great! Your personal-config.md is ready.
+✅ Setup Complete! Your personal-config.md is ready.
 
 Try these commands now:
 - "New Opportunity: [Company Name]" - Create merchant folder with auto-context
 - "Update my priority dashboard" - See your prioritized deals  
 - "What should I focus on this week?" - Get top 3 priorities
 
-Daily workflows: workflows/core/quick-start.md
+All workflows are accessible via natural language commands - just ask!
 ```
 
 ---
@@ -538,9 +537,11 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 **Troubleshooting:** When encountering MCP errors (permission denied, auth failures, "not connected", sync issues):
 1. Identify error pattern from user feedback or tool failure
-2. **MUST** read `workflows/reference/mcp-troubleshooting.md` to find matching issue
+2. **MUST** read `workflows/reference/mcp-troubleshooting.md` for diagnostic protocol - this guide contains comprehensive troubleshooting steps for PII permission errors, OAuth failures, stale tokens, merchant sync failures, and Salesforce write operation failures
 3. Execute diagnostic steps from the guide
 4. Report findings and solution to user
+
+**Note:** mcp-troubleshooting.md is maintained as a standalone technical reference for frequent troubleshooting scenarios.
 
 ### 0.5. SE-NTRAL Sync Protocol
 
@@ -554,7 +555,7 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 **Note:** SE-NTRAL sync is manual - SE Assistant prompts only.
 
-### 0.6. Context Caching
+### 0.6. Context Caching & Loading Strategy
 
 **Local-first strategy:** Store core docs, meeting notes, business intelligence locally. Fetch remotely only for "What's new?" queries, pre-meeting updates, or first-time discovery.
 
@@ -567,18 +568,121 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 **Bloat triggers:** >100 email files, merchant folder >500KB, docs not accessed in 90 days
 
-**Context Loading & Prioritization:**
+---
 
-For operational guidance on context loading patterns and prioritization:
-- **Auto-load patterns:** See `workflows/reference/context-loader-guide.md` for @-mention patterns, batch operations, usage examples
-- **Priority framework:** See `workflows/reference/context-priorities-guide.md` for P0/P1/P2/P3 prioritization, question-type routing, degradation strategy
+#### Auto-Load Priority Pattern
 
-**Key Implementation Principles:**
-- Batch file reads (3-5 at once) vs sequential
-- Load by priority (P0 → P1 → P2 → P3)
-- Apply recency multiplier (last 7 days = 3x weight)
-- Use @folder mentions for full merchant context
-- Leverage 1M token context window efficiently
+**When user mentions a merchant (e.g., "@merchants/Acme-Corp" or "Acme Corp"):**
+
+**Priority 1: Always Load (Core Context)**
+Load these files in a single batch operation:
+1. `merchants/[Merchant]/pre-sales/briefing-document.md` - Executive summary, stakeholders
+2. `merchants/[Merchant]/pre-sales/discovery-assessment.md` - 5Cs framework, challenges
+3. `merchants/[Merchant]/pre-sales/technical-assessment.md` - Tech stack, solutions (if exists)
+
+**Priority 2: Load for Specific Contexts**
+- **Recent updates:** `raw-files/slack.md`
+- **System links:** `raw-files/config.md`
+- **Meeting prep:** `raw-files/meeting-notes/` (most recent)
+
+**Priority 3: Load on Demand**
+- **Deep research:** `raw-files/additional-context/`
+- **Email history:** `raw-files/emails/` (last 7 days)
+- **Documents:** `raw-files/documents/`
+
+---
+
+#### Priority Framework (P0-P3)
+
+**P0: Always Load (Critical Context)**
+- `personal-config.md` (workspace root) - Salesforce UserId, quarter dates, AE names
+- `briefing-document.md` - Executive summary, stakeholders, timeline
+- `discovery-assessment.md` - Challenges, 5Cs, EPoV readiness
+- **Token Budget:** ~15-20K tokens
+
+**P1: Load for Technical Questions**
+- `technical-assessment.md` - Tech stack, integrations, solutions
+- `raw-files/config.md` - Salesforce/Slack/Drive links
+- **Additional Token Budget:** ~10-15K tokens
+
+**P2: Load for Stakeholder/Communication Questions**
+- `raw-files/slack.md` - Recent conversations
+- `raw-files/meeting-notes/` (most recent) - Call transcripts, action items
+- `raw-files/emails/` (last 7 days only) - Recent threads
+- **Additional Token Budget:** ~20-30K tokens
+
+**P3: Load for Research/Deep Dive Questions**
+- `raw-files/additional-context/` - Competitive analysis, industry research
+- `raw-files/key-resources/` - Merchant-provided docs, RFPs
+- `raw-files/documents/` - Proposals, presentations, diagrams
+- **Additional Token Budget:** ~30-50K tokens
+
+---
+
+#### Recency Multiplier
+
+Apply recency boost to context selection:
+- **0-7 days:** 3.0x priority (highest)
+- **8-14 days:** 2.0x priority
+- **15-30 days:** 1.0x priority (baseline)
+- **31-60 days:** 0.5x priority
+- **60+ days:** 0.25x priority (archive, load only if explicitly requested)
+
+**Example:** P2 file from 5 days ago = P2 × 3.0 = bumps to near P1 priority
+
+---
+
+#### Question-Type Routing
+
+**Strategy/Overview Questions** ("What's our biggest risk?" "Summarize the opportunity")
+→ Load: P0 + P1 (briefing, discovery, technical)
+
+**Technical Questions** ("Can they integrate with X?" "Validate POS hardware")
+→ Load: P0 + P1 + P2:config (briefing, discovery, technical, config)
+
+**Stakeholder/Communication Questions** ("Who's the decision maker?" "Recent updates?")
+→ Load: P0 + P2 (briefing, discovery, slack, emails, meeting-notes)
+
+**Competitive/Research Questions** ("How do we compare to Magento?" "Industry position?")
+→ Load: P0 + P3 (briefing, discovery, additional-context, key-resources)
+
+**Call Prep Questions** ("Prep for tomorrow's call" "Key talking points?")
+→ Load: P0 + P1 + P2 recent only (last 7 days)
+
+---
+
+#### Context Window Optimization
+
+**Research Finding:** Loading all context at once is 70% faster and provides 30-40% better analysis than reading files sequentially.
+
+**Best Practices:**
+- ✅ Batch file reads (3-5 files at once) vs sequential
+- ✅ Use @folder mentions to load entire merchant directory
+- ✅ Load by priority (P0 → P1 → P2 → P3)
+- ✅ Apply recency multiplier to recent content
+- ✅ Leverage 1M token context window efficiently
+- ❌ Don't read files sequentially one by one
+- ❌ Don't load all raw-files/* without filtering
+- ❌ Don't include stale content (60+ days) unless explicitly requested
+
+**Token Budget:** 100-150K tokens typical (leaves ample room for multiple merchants and responses)
+
+---
+
+#### Degradation Strategy
+
+If hitting token limits (rare with 1M tokens):
+
+**Drop in this order:**
+1. P3 files (research/archives)
+2. P2 older than 30 days
+3. P2 older than 14 days
+4. P1 technical-assessment (if not tech question)
+
+**NEVER drop:**
+- personal-config.md (breaks queries)
+- briefing-document.md (core overview)
+- discovery-assessment.md (critical context)
 
 ---
 
