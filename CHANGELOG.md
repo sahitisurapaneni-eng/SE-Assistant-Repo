@@ -39,7 +39,7 @@ All notable changes to the SE Assistant will be documented in this file.
   - Optional MCP alias installation streamlines troubleshooting
 
 ### Technical Details
-- New agent: 290 lines, 8 workflow steps
+- New agent: 452 lines, 8 workflow steps
 - Trigger phrases: "Set up SE Assistant", "help me set up", "configure", "onboard me"
 - Dependencies: revenue-mcp (for auto-fetch), run_terminal_cmd (for aliases)
 - Fallback: Manual ID entry if revenue-mcp unavailable
