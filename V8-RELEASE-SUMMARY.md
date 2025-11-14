@@ -212,6 +212,6 @@
 ---
 
 **Version:** 8.1.0  
-**Architecture:** 4-agent system (orchestrator + 3 specialists)  
+**Architecture:** 5-agent system (orchestrator + 4 specialists)  
 **Focus:** Performance, simplicity, scalability
 
