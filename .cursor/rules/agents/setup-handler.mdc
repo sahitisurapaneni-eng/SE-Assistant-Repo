@@ -234,7 +234,7 @@ folder_id: "[Will be fetched on first sync, or 'N/A']"
 **Setup completed via interactive workflow on [date]**
 ```
 
-**Save to:** `/Users/williambedard/Documents/GitHub Repos/SE-ASSISTANT/personal-config.md`
+**Save to:** `personal-config.md` (in your project root)
 
 **Confirm to user:**
 ```
