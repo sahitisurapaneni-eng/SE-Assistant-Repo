@@ -1,0 +1,38 @@
+name: Sync will-se-sandbox to staging
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Sync will-se-sandbox to staging
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # Fetch all branches
+          git fetch origin staging
+          git fetch origin will-se-sandbox
+          
+          # Reset will-se-sandbox to match staging exactly
+          git checkout will-se-sandbox
+          git reset --hard origin/staging
+          
+          # Force push to will-se-sandbox
+          git push origin will-se-sandbox --force
+      
+      - name: Summary
+        run: |
+          echo "✅ will-se-sandbox synced to staging"
+          echo "Latest commit: $(git log -1 --oneline)"
+
