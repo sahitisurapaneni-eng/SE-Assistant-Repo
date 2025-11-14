@@ -38,7 +38,7 @@
 ```
 
 **Technical Implementation:**
-- New agent: `setup-handler.mdc` (290 lines)
+- New agent: `setup-handler.mdc` (452 lines)
 - Integrated into orchestrator routing
 - Standalone (no cross-agent dependencies)
 - Graceful fallback if MCPs unavailable
