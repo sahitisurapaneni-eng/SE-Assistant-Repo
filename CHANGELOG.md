@@ -41,7 +41,7 @@ All notable changes to the SE Assistant will be documented in this file.
 ### Technical Details
 - New agent: 452 lines, 8 workflow steps
 - Trigger phrases: "Set up SE Assistant", "help me set up", "configure", "onboard me"
-- Dependencies: revenue-mcp (for auto-fetch), run_terminal_cmd (for aliases)
+- Dependencies: revenue-mcp (for auto-fetch)
 - Fallback: Manual ID entry if revenue-mcp unavailable
 - Validation: Test query confirms Salesforce access
 
