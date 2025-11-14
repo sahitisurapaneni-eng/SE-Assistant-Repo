@@ -1,4 +1,4 @@
-name: Sync will-se-sandbox to staging
+name: Sync staging to will-se-sandbox
 
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
       
-      - name: Sync will-se-sandbox to staging
+      - name: Update will-se-sandbox from staging
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -33,6 +33,6 @@ jobs:
       
       - name: Summary
         run: |
-          echo "✅ will-se-sandbox synced to staging"
+          echo "✅ will-se-sandbox updated to match staging"
           echo "Latest commit: $(git log -1 --oneline)"
 
