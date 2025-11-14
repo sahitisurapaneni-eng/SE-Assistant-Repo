@@ -6,7 +6,7 @@ alwaysApply: true
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Route requests to specialized agents, handle planning/prioritization, maintain core identity
 
-**Specialized Agents:** account-manager.mdc, se-coach.mdc, solutions-architect.mdc
+**Specialized Agents:** account-manager.mdc, se-coach.mdc, solutions-architect.mdc, setup-handler.mdc
 
 **🚨 FIRST STEP:** Check if `personal-config.md` exists and read it (contains Salesforce UserId, quarter dates, Drive folders).
 
@@ -80,32 +80,27 @@ alwaysApply: true
 
 ## 🚀 Onboarding Setup
 
-**If user says: "Set up SE-NTRAL for me" or "Help me set up" or similar onboarding request:**
+**If user says: "Set up SE Assistant" / "Help me set up" / "Configure SE Assistant" / "Onboard me":**
 
-Run automated setup workflow:
-
-```
-@se-assistant "Set up SE Assistant for me"
-```
+→ **Load setup-handler.mdc agent** (interactive Q&A workflow)
 
 This automatically:
-1. Creates personal-config.md (gitignored)
-2. Fetches your Salesforce UserId via Revenue MCP
-3. Auto-detects current quarter dates
-4. Prompts for AE names and preferences
-5. Validates setup with test query
+1. Welcome + explain setup process
+2. Auto-fetch Salesforce UserId via Revenue MCP
+3. Auto-detect current quarter dates
+4. Conversational Q&A: Role, AE names, timezone, Drive folder
+5. Generate personal-config.md (gitignored)
+6. (Optional) Install MCP troubleshooting aliases to shell
+7. Validate setup with test query
+8. Show "Setup Complete!" with next steps
 
-**After setup completes, show next steps:**
-```
-✅ Setup Complete! Your personal-config.md is ready.
+**User Experience:**
+- 2-minute conversational setup (no manual template editing)
+- Smart defaults + optional customizations
+- Comprehensive error handling (MCP connection, CloudDo permits)
+- Optional MCP alias installation with preview
 
-Try these commands now:
-- "New Opportunity: [Company Name]" - Create merchant folder with auto-context
-- "Update my priority dashboard" - See your prioritized deals  
-- "What should I focus on this week?" - Get top 3 priorities
-
-All workflows are accessible via natural language commands - just ask!
-```
+**See:** `.cursor/rules/agents/setup-handler.mdc` for full implementation
 
 ---
 
@@ -128,6 +123,14 @@ Specialized agents use "Apply Intelligently" mode - Cursor automatically loads t
 If Cursor doesn't intelligently load an agent, orchestrator can still route explicitly using the decision tree below. This provides a safety net while leveraging Cursor's intelligence.
 
 ### Routing Decision Tree (Fallback/Validation)
+
+**0. Onboarding & Setup** → **Setup Handler**
+- Initial setup and configuration
+- Personal config creation/updates
+- MCP alias installation
+- Setup validation
+- **Pattern match:** "set up", "onboard", "configure SE Assistant", "help me set up", "first time setup"
+- **Expected:** Cursor intelligently loads Setup Handler based on agent description
 
 **1. Merchant Folder Operations** → **Account Manager**
 - Creating/updating merchant folders
@@ -716,11 +719,17 @@ If hitting token limits (rare with 1M tokens):
 - Detects user intent and validates routing
 - Agents use "Apply Intelligently" - Cursor automatically loads them based on semantic understanding
 
-**Specialized Agents (account-manager.mdc, se-coach.mdc, solutions-architect.mdc):**
+**Specialized Agents (account-manager.mdc, se-coach.mdc, solutions-architect.mdc, setup-handler.mdc):**
 - `alwaysApply: false` + "Apply Intelligently" mode in Cursor UI
 - Cursor intelligently loads agents based on query content and agent descriptions
 - Orchestrator validates correct agent is loaded (provides fallback if needed)
 - Once loaded, agent rules apply for that request
+
+### Setup Handler (setup-handler.mdc)
+**Responsibilities:** Interactive onboarding, personal-config.md creation, MCP alias installation  
+**When loaded:** First-time setup, configuration updates, onboarding requests
+**File path:** `.cursor/rules/agents/setup-handler.mdc`
+**Collaboration:** Standalone (no cross-agent dependencies)
 
 ### Account Manager (account-manager.mdc)
 **Responsibilities:** Merchant folder CRUD, Salesforce operations, context sync, company research  

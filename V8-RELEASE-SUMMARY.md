@@ -1,11 +1,51 @@
-# SE Assistant v8.0 Release Summary
+# SE Assistant v8.x Release Summary
 
-**Release Date:** November 13, 2025  
+**Release Date:** November 14, 2025  
 **Previous Version:** v7.x  
 
 ---
 
 ## 🚀 Major Updates
+
+### v8.1.0: Interactive Setup Workflow ⭐ NEW
+
+**What Changed:**
+- Conversational Q&A setup replaces manual template editing
+- Auto-fetch Salesforce User ID via Revenue MCP
+- Auto-detect current quarter dates
+- Optional MCP alias installation with preview
+- Role selection (Large/Mid-Market/SMB/Other)
+- Comprehensive error handling and validation
+
+**User Experience:**
+- 2-minute setup (vs 10-15 minutes manual editing)
+- Smart defaults with optional customizations
+- Shell detection (zsh/bash) for alias installation
+- Test query validates setup immediately
+
+**How It Works:**
+```
+@se-assistant "Set up SE Assistant for me"
+
+→ Welcome message + explanation
+→ Auto-fetch Salesforce ID (or manual fallback)
+→ Auto-detect quarter dates
+→ Q&A: Role, AE names, timezone, Drive folder
+→ Generate personal-config.md
+→ (Optional) Install MCP aliases to ~/.zshrc
+→ Validate with test query
+→ Show "Setup Complete!" + next steps
+```
+
+**Technical Implementation:**
+- New agent: `setup-handler.mdc` (290 lines)
+- Integrated into orchestrator routing
+- Standalone (no cross-agent dependencies)
+- Graceful fallback if MCPs unavailable
+
+---
+
+## v8.0 Updates (Already Released)
 
 ### 1. **4-Agent Architecture Split** (v8.0.0)
 **What Changed:**

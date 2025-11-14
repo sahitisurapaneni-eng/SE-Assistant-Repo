@@ -42,6 +42,12 @@ __pycache__/
 *.pyo
 .pytest_cache/
 
+# Node.js dependencies (should never be committed)
+node_modules/
+**/node_modules/
+package-lock.json
+yarn.lock
+
 # Environment files
 .env
 .env.local
