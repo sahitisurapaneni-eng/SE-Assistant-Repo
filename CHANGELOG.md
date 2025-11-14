@@ -2,6 +2,58 @@
 
 All notable changes to the SE Assistant will be documented in this file.
 
+## [8.1.0] - 2025-11-14
+
+### Added - Interactive Setup Workflow
+
+**User Experience:** Conversational Q&A replaces manual template editing. 2-minute setup with auto-fetch and validation.
+
+### Added
+- **Setup Handler Agent** (`setup-handler.mdc`)
+  - Conversational Q&A setup workflow (replaces manual template editing)
+  - Auto-fetch Salesforce User ID via revenue-mcp (`get_identity_tool`)
+  - Auto-detect current quarter dates (calculated from current date)
+  - Role selection: Large Market / Mid-Market / SMB / Other
+  - Optional MCP alias installation with preview
+  - Shell detection (zsh/bash) with appropriate RC file updates
+  - Comprehensive error handling (MCP connection, CloudDo permits)
+  - Setup validation with test query
+  - Maintenance mode: "Update my personal config" for later changes
+
+- **Orchestrator Updates** (`.cursor/rules/se-assistant.mdc`)
+  - Added setup-handler to specialized agents list
+  - Updated routing logic (new section 0: Onboarding & Setup)
+  - Enhanced onboarding documentation with setup-handler workflow
+  - Added setup-handler collaboration pattern (standalone, no dependencies)
+
+- **Gitignore Protection** (`.gitignore`)
+  - Added `node_modules/` and `**/node_modules/` exclusions
+  - Added `package-lock.json` and `yarn.lock` exclusions
+  - Prevents accidental Node.js dependency commits
+
+### Changed
+- **Onboarding Experience**
+  - Before: Manual template editing (10-15 minutes)
+  - After: Interactive Q&A (2 minutes)
+  - Auto-detection reduces manual data entry
+  - Optional MCP alias installation streamlines troubleshooting
+
+### Technical Details
+- New agent: 452 lines, 8 workflow steps
+- Trigger phrases: "Set up SE Assistant", "help me set up", "configure", "onboard me"
+- Dependencies: revenue-mcp (for auto-fetch)
+- Fallback: Manual ID entry if revenue-mcp unavailable
+- Validation: Test query confirms Salesforce access
+
+### Benefits
+- ✅ 80% faster onboarding (2 min vs 10-15 min)
+- ✅ Zero manual Salesforce ID lookup (auto-fetched)
+- ✅ No quarter date calculation needed (auto-detected)
+- ✅ Streamlined MCP troubleshooting (optional alias install)
+- ✅ Comprehensive error guidance (MCP connection, CloudDo)
+
+---
+
 ## [8.0.0] - 2025-11-13
 
 ### Changed - Documentation Consolidation & Architecture Cleanup

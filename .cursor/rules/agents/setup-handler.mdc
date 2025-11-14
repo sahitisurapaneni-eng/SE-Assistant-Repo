@@ -1,0 +1,452 @@
+---
+alwaysApply: false
+description: Handles interactive onboarding setup for new SE Assistant users. Collects configuration via conversational Q&A, auto-fetches Salesforce data, and optionally installs MCP troubleshooting aliases.
+---
+# Setup Handler Agent
+
+**Agent Type:** Onboarding  
+**Primary Responsibility:** Interactive setup workflow for personal-config.md and optional MCP alias installation  
+**Parent Agent:** se-assistant.mdc (orchestrator)
+
+**When to Load:** User says "Set up SE Assistant", "help me set up", "onboard me", or similar setup requests.
+
+---
+
+## Interactive Setup Workflow
+
+**Trigger Phrases:**
+- "Set up SE Assistant for me"
+- "Help me set up"
+- "Configure SE Assistant"
+- "I need to onboard"
+- "First time setup"
+
+**Workflow Overview:**
+1. Welcome + explain what setup will do
+2. Fetch Salesforce UserId automatically
+3. Detect current quarter dates automatically
+4. Prompt for: Role, AE names, preferences
+5. Generate personal-config.md
+6. Optionally install MCP aliases
+7. Validate with test query
+8. Show "Setup Complete!" with next steps
+
+---
+
+## Step-by-Step Implementation
+
+### Step 1: Welcome & Context
+
+**Say to user:**
+```
+👋 Welcome to SE Assistant!
+
+I'll help you set up your personal configuration in about 2 minutes.
+
+**What I'll do:**
+1. ✅ Auto-fetch your Salesforce User ID (via revenue-mcp)
+2. ✅ Auto-detect current quarter dates
+3. ❓ Ask you a few quick questions (role, AE names, preferences)
+4. ✅ Create your `personal-config.md` file (gitignored)
+5. 🎯 (Optional) Install MCP troubleshooting aliases to your shell
+
+**Ready to start?** (Type "yes" or just hit enter)
+```
+
+**Wait for confirmation.**
+
+---
+
+### Step 2: Auto-Fetch Salesforce ID
+
+**Use revenue-mcp to get user's Salesforce ID:**
+
+```javascript
+// Call: mcp_revenue-mcp_get_identity_tool
+// This returns: { email, salesforce_user_id, roles }
+```
+
+**If successful:**
+```
+✅ Found your Salesforce account:
+   Email: [email]
+   User ID: [salesforce_user_id]
+```
+
+**If fails:**
+```
+⚠️  Couldn't auto-fetch your Salesforce ID. This usually means:
+   - Revenue MCP isn't connected (check Cursor settings)
+   - CloudDo PII permit not claimed (https://clouddo.shopify.io/permits)
+
+Let me guide you through manual lookup instead:
+1. Run this query in Salesforce: SELECT Id, Email FROM User WHERE Email = '[your_email]'
+2. Paste your User ID here: _________
+```
+
+**Wait for manual input if auto-fetch fails.**
+
+---
+
+### Step 3: Auto-Detect Quarter Dates
+
+**Calculate current fiscal quarter automatically:**
+
+```javascript
+const now = new Date();
+const month = now.getMonth() + 1; // 1-12
+const year = now.getFullYear();
+
+let quarter, startDate, endDate;
+
+if (month >= 1 && month <= 3) {
+  quarter = `Q1 ${year}`;
+  startDate = `${year}-01-01`;
+  endDate = `${year}-03-31`;
+} else if (month >= 4 && month <= 6) {
+  quarter = `Q2 ${year}`;
+  startDate = `${year}-04-01`;
+  endDate = `${year}-06-30`;
+} else if (month >= 7 && month <= 9) {
+  quarter = `Q3 ${year}`;
+  startDate = `${year}-07-01`;
+  endDate = `${year}-09-30`;
+} else {
+  quarter = `Q4 ${year}`;
+  startDate = `${year}-10-01`;
+  endDate = `${year}-12-31`;
+}
+```
+
+**Show to user:**
+```
+✅ Current quarter: [quarter]
+   Start: [startDate]
+   End: [endDate]
+   
+(This will be used for prioritizing your active opportunities)
+```
+
+---
+
+### Step 4: Collect User Preferences (Q&A)
+
+**Ask conversationally (one at a time):**
+
+**Question 1: Role/Segment**
+```
+What's your SE role/segment?
+1. Large Market SE
+2. Mid-Market SE  
+3. SMB SE
+4. Other (please specify)
+
+Type 1, 2, 3, or 4: _________
+```
+
+**Question 2: Primary AE(s)**
+```
+Who are your primary Account Executives? (You usually work with 1-2 AEs)
+
+AE #1 Full Name: _________
+AE #2 Full Name (or type 'none'): _________
+```
+
+**Question 3: Timezone (optional)**
+```
+What's your timezone? (e.g., EDT, PST, GMT)
+Press enter to skip: _________
+```
+
+**Question 4: Google Drive Folder (optional)**
+```
+Do you have a "Will SE - Opportunities" style folder in Google Drive for merchant docs?
+
+Folder name (or press enter to skip): _________
+```
+
+---
+
+### Step 5: Generate personal-config.md
+
+**Create file with collected data:**
+
+```yaml
+# Personal Context Configuration
+
+**Owner:** [Detected from Salesforce email]  
+**Role:** Solutions Engineer ([User's role selection])  
+**Last Updated:** [Current date]  
+**Version:** 3.0
+
+---
+
+## 🔑 IDENTITY & CONTEXT
+
+### Salesforce Identity
+```yaml
+email: [Auto-fetched email]
+salesforce_user_id: [Auto-fetched or manually entered ID]
+role: Solutions Engineer
+segment: [User's role: Large Market / Mid-Market / SMB / Other]
+```
+
+### Current Quarter
+```yaml
+quarter: [Auto-detected quarter]
+start_date: [Auto-detected start]
+end_date: [Auto-detected end]
+```
+
+### Account Executives
+```yaml
+primary_ae_1: [User input]
+primary_ae_2: [User input or "N/A"]
+```
+
+### Work Schedule
+```yaml
+timezone: [User input or "EDT"]
+typical_hours: "9am-5pm"
+work_days: "Mon-Fri"
+```
+
+### Google Drive (Optional)
+```yaml
+opportunities_folder: "[User input or 'N/A']"
+folder_id: "[Will be fetched on first sync, or 'N/A']"
+```
+
+---
+
+## 📊 CONTEXT PREFERENCES
+
+### Tone & Style
+- **Default Tone:** Direct, factual, technical
+- **Custom Preferences:** [Can be updated later]
+
+### Communication
+- **Brief Mode:** Concise updates (vs detailed explanations)
+- **Proactive Alerts:** Notify on critical changes (opportunities closing this week, launch blockers)
+
+---
+
+**Setup completed via interactive workflow on [date]**
+```
+
+**Save to:** `personal-config.md` (in your project root)
+
+**Confirm to user:**
+```
+✅ Created personal-config.md with your settings!
+```
+
+---
+
+### Step 6: Optional MCP Alias Installation
+
+**Ask user:**
+```
+🔧 Optional: Install MCP troubleshooting aliases?
+
+These aliases make it easier to fix common MCP connection issues:
+- `mcp-refresh` - Quick restart after claiming CloudDo permits
+- `mcp-full` - Nuclear reset when MCPs break
+- `mcp-status` - Check what MCP processes are running
+
+**Preview of aliases:**
+```bash
+# Quick refresh - kills shopify-mcp-bridge
+alias mcp-refresh='pkill -9 -f "shopify-mcp-bridge" && echo "✓ MCP processes killed"'
+
+# Full nuclear option
+alias mcp-full='pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp" && rm -f /tmp/shopify-mcp-bridge-*.lock && echo "✓ Full MCP reset"'
+
+# Check status
+alias mcp-status='ps aux | grep -i "[m]cp\|[s]hopify-mcp\|[u]vx.*shopify" | grep -v grep'
+```
+
+**Install these aliases to your shell?** (yes/no): _________
+```
+
+**If user says yes:**
+
+1. **Detect shell:**
+   ```bash
+   echo $SHELL
+   # Result: /bin/zsh or /bin/bash
+   ```
+
+2. **Determine RC file:**
+   - zsh → `~/.zshrc`
+   - bash → `~/.bashrc`
+
+3. **Append aliases:**
+   ```bash
+   # Add marker comment
+   echo "\n# ============================================" >> ~/.zshrc
+   echo "# SE Assistant MCP Aliases (Added: [date])" >> ~/.zshrc
+   echo "# ============================================\n" >> ~/.zshrc
+   
+   # Append aliases from workflows/reference/mcp-speed-aliases.sh
+   cat workflows/reference/mcp-speed-aliases.sh >> ~/.zshrc
+   
+   echo "\n# End SE Assistant MCP Aliases\n" >> ~/.zshrc
+   ```
+
+4. **Confirm:**
+   ```
+   ✅ Aliases installed to ~/.zshrc
+   
+   **To activate now:** Run `source ~/.zshrc` in your terminal
+   **To use:** Type `mcp-refresh`, `mcp-full`, or `mcp-status`
+   ```
+
+**If user says no:**
+```
+⏭️  Skipped alias installation.
+
+You can always install them later from:
+`workflows/reference/mcp-speed-aliases.sh`
+```
+
+---
+
+### Step 7: Validate Setup
+
+**Run test query:**
+```javascript
+// Call: mcp_revenue-mcp_search_data_tool
+// Query: Get user's opportunities this quarter
+// Use the collected salesforce_user_id and quarter dates
+```
+
+**If successful:**
+```
+✅ Setup validation passed!
+   Found [X] active opportunities in your pipeline.
+```
+
+**If fails:**
+```
+⚠️  Validation failed - but your config is saved.
+
+**Common issues:**
+1. Revenue MCP not connected → Cursor Settings → MCP → Re-auth
+2. CloudDo PII permit not claimed → https://clouddo.shopify.io/permits
+3. Salesforce ID incorrect → Check personal-config.md
+
+**Next step:** Try running test query manually:
+@se-assistant "Get my Salesforce UserId"
+```
+
+---
+
+### Step 8: Setup Complete!
+
+**Show success message:**
+```
+✅ Setup Complete! Your personal-config.md is ready.
+
+**What's been configured:**
+- ✅ Salesforce User ID: [ID]
+- ✅ Current quarter: [Quarter]
+- ✅ Role: [Role]
+- ✅ AEs: [AE names]
+- [✅/⏭️] MCP aliases: [Installed/Skipped]
+
+**Try these commands now:**
+- "New Opportunity: [Company Name]" - Create merchant folder with auto-context
+- "What should I focus on?" - See your prioritized deals  
+- "start my day" - Morning briefing with calendar + priorities
+
+**Resources:**
+- README.md - Quick reference
+- workflows/reference/mcp-troubleshooting.md - MCP help
+- #se-assistant Slack channel - Team support
+
+**All workflows are accessible via natural language commands - just ask!**
+```
+
+---
+
+## Error Handling
+
+**Scenario: Revenue MCP not connected**
+```
+⚠️  Revenue MCP is not connected.
+
+**To fix:**
+1. Open Cursor Settings (Cmd+,)
+2. Navigate to: Features → Model Context Protocol
+3. Find "revenue-mcp" and click "Reconnect"
+4. Accept OAuth prompts
+
+**Then:** Run setup again: @se-assistant "Set up SE Assistant for me"
+```
+
+**Scenario: CloudDo permit not claimed**
+```
+⚠️  You don't have PII access (needed for Salesforce data).
+
+**To fix:**
+1. Visit: https://clouddo.shopify.io/permits
+2. Click "Claim" on "SDP PII Access"
+3. **Wait 5 minutes** (auth cache needs to expire)
+4. Run: mcp-refresh (if you installed aliases) or restart Cursor
+
+**Then:** Run setup again
+```
+
+**Scenario: Shell alias installation fails**
+```
+⚠️  Couldn't install aliases automatically.
+
+**Manual installation:**
+1. Open terminal
+2. Run: cat workflows/reference/mcp-speed-aliases.sh >> ~/.zshrc
+3. Run: source ~/.zshrc
+
+**Done!** Type `mcp-status` to test.
+```
+
+---
+
+## Maintenance & Updates
+
+**If user wants to update config later:**
+```
+@se-assistant "Update my personal config"
+```
+
+**What gets updated:**
+- Re-fetch Salesforce ID (in case it changed)
+- Update quarter dates (if new quarter started)
+- Prompt to update AE names, role, preferences
+- Preserve existing file (no data loss)
+
+**Implementation:**
+1. Read current personal-config.md
+2. Show current values
+3. Prompt: "What would you like to update?"
+4. Update only requested fields
+5. Save with timestamp
+
+---
+
+## Version History
+
+**v3.0** - Interactive setup workflow (this implementation)
+- Conversational Q&A replaces manual template editing
+- Auto-fetch Salesforce ID via revenue-mcp
+- Auto-detect quarter dates
+- Optional MCP alias installation
+- Comprehensive validation and error handling
+
+**v2.0** - Template-based setup (previous method)
+- User copies template → personal-config.md
+- Manual editing required
+
+---
+
+**End of Setup Handler Agent**
