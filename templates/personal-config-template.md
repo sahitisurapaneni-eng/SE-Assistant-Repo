@@ -1,7 +1,7 @@
 # Personal Context Configuration (LLM-Optimized) - TEMPLATE
 
 **Owner:** [Your Name]  
-**Role:** Solutions Engineer (Mid-Market)  
+**Role:** [Your Role]  
 **Last Updated:** [Date]  
 **Version:** 2.0 (Optimized for LLM parsing)
 
