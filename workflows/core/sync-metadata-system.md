@@ -567,7 +567,7 @@ FOR EACH merchant that was synced:
 
 **Option 1: Automatic Migration (Recommended)**
 
-When user runs first sync after pulling v8.2.0:
+When user runs first sync after pulling v8.3.0:
 
 ```
 1. Detect merchants without sync metadata
