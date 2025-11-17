@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# SE Assistant - Personal Assistant Orchestrator v8.2.0
+# SE Assistant - Personal Assistant Orchestrator v8.3.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Route requests to specialized agents, handle planning/prioritization, maintain core identity
@@ -860,4 +860,4 @@ If hitting token limits (rare with 1M tokens):
 
 ---
 
-**End of SE Assistant Orchestrator v8.2.0**
+**End of SE Assistant Orchestrator v8.3.0**

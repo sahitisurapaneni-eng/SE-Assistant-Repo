@@ -126,7 +126,8 @@ When orchestrator routes ambiguous "Update [merchant]" query (no file specified,
   - Web research and company intelligence (Revenue MCP Company Enrichment + web search)
   - Create `raw-files/additional-context/business-intelligence.md`
 5. **Update Merchant Account Files:** CRITICAL: `pre-sales/briefing-document.md` MUST include both Salesforce Opportunity Name and Record ID. Pull all technical assessments from Drive and save to `raw-files/documents/`.
-6. **Prompt SE-NTRAL Sync**
+6. **Record Initial Sync Metadata:** Update `raw-files/config.md` with sync timestamp (prevents duplication on next "run the sync")
+7. **Prompt SE-NTRAL Sync**
 
 **New Launch Case Trigger:** "New Launch Case: [Name]" or when Launch Case assigned
 1. **Check if merchant account directory exists** (if not, create full structure; if yes, add `post-sales/` subfolder)
@@ -314,7 +315,39 @@ Only 3 subfolders exist at merchant root: `pre-sales/`, `post-sales/`, and `raw-
 5. Create file with actual information
 6. Cross-reference and update related files
 7. Record internal tooling locations in config.md
-8. Prompt SE-NTRAL sync
+8. **Record sync metadata in config.md** (see Step 6 details below)
+9. Prompt SE-NTRAL sync
+
+**STEP 6 DETAILS - Record Sync Metadata (After Merchant Creation):**
+
+After completing 12-month comprehensive context scrape during new merchant creation:
+
+1. Open `merchants/{name}/raw-files/config.md`
+2. Add or update "## Sync History" section at bottom:
+
+```markdown
+## Sync History
+
+**Last Sync:** {CURRENT_TIMESTAMP} GMT  
+**Sync Type:** Initial (12-month comprehensive scrape)  
+**Created:** {CURRENT_DATE}  
+**Context Scraped:** 12 months (to {START_DATE})
+
+**Sources (Initial Scrape):**
+- Gmail: {email_count} emails
+- Slack: {slack_count} messages
+- Drive: {drive_count} documents
+
+**Next sync will look for activity after {CURRENT_DATE}**
+```
+
+3. Save config.md
+
+**Why This Matters:**
+- Prevents duplication if user runs "sync merchants" immediately after creation
+- Provides accurate timestamp for first incremental sync
+- Records initial scrape statistics for reference
+- Future syncs use this date for "after:" parameter
 
 
 **Notification:** Inform SE of all file updates with change summary.
@@ -499,9 +532,14 @@ Only 3 subfolders exist at merchant root: `pre-sales/`, `post-sales/`, and `raw-
 
 ## 11. Merchant Context Sync Protocol
 
+**🚨 PRIMARY REFERENCE:** `/workflows/core/merchant-sync-protocol.md`
+
+**This section provides overview - for complete execution protocol, see merchant-sync-protocol.md**
+
 ### 11.1. Sync System Overview
-**Purpose:** Manual merchant context synchronization across Gmail, Slack, and Google Drive using direct MCP tool execution
+**Purpose:** Automated merchant context synchronization across Gmail, Slack, and Google Drive
 **Apply:** Core Principles 4, 5
+**Execution:** Follow merchant-sync-protocol.md step-by-step workflow
 
 **Core Capabilities:**
 - Multi-source context gathering (Gmail, Slack, Google Drive)
@@ -510,15 +548,32 @@ Only 3 subfolders exist at merchant root: `pre-sales/`, `post-sales/`, and `raw-
 - Cross-file update integration with existing merchant documents
 - Comprehensive sync summaries
 
+**🚨 CRITICAL - Trigger Detection:**
+When user says ANY of these phrases, execute sync IMMEDIATELY (no clarification questions):
+- "run the sync" / "run sync" / "sync merchants"
+- "sync merchant context" / "merchant sync"
+- "update merchant context" / "get latest merchant updates"
+- "check for new merchant activity" / "refresh merchant data"
+- "sync all merchants"
+
+**Action:** Load this agent → Execute merchant-sync-protocol.md workflow → Report results
+
+**CRITICAL - Correct MCP Tool Names:**
+- Gmail: `mcp_gworkspace_read_mail` (NOT mcp_gworkspace-mcp_read_mail)
+- Slack: `mcp_slack-mcp_slack_search` (NOT mcp_playground-slack-mcp_slack_search)
+- Drive: `mcp_gworkspace_search_drive`
+
 **CRITICAL - Sync History Check:**
 Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
-1. Check merchant `raw-files/` folders for existing emails, documents, meeting notes
-2. Check briefing documents for "Last Updated" timestamps and recent context
-3. Look for sync artifacts: Files dated within last 30 days
-4. NEVER assume first-time sync just because scripted infrastructure doesn't exist
+1. Scan merchant `raw-files/` folders for most recent file timestamp
+2. Calculate days since last sync automatically
+3. Determine lookback period based on calculation (NOT hardcoded)
+4. Use last file date for "after:" parameter in queries
 
 ### 11.2. Sync Trigger Phrases & Detection
 **User Intent Recognition:** Automatically detect sync requests from natural language
+
+**🚨 EXECUTE IMMEDIATELY - No Clarification Questions:**
 
 **Primary Triggers:**
 - "sync merchants" / "sync merchant context" / "run sync" / "run the sync"
@@ -526,17 +581,33 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 - "check for new merchant activity" / "refresh merchant data"
 - "sync all merchants" / "merchant sync"
 
+**Action When Triggered:**
+1. DO NOT ask "what would you like to sync?"
+2. DO NOT request clarification
+3. IMMEDIATELY execute merchant-sync-protocol.md workflow
+4. Report results when complete
+
 **Contextual Triggers:**
 - "What's new with [merchant]?" → Suggest sync before responding
 - "Any updates from merchants?" → Trigger sync execution
 - Before merchant meetings → Proactive sync suggestion
 
-### 11.3. Manual Sync Execution Workflow
+**See:** `/workflows/core/merchant-sync-protocol.md` for complete execution steps
+
+### 11.3. Sync Execution Workflow
+
+**🚨 FOLLOW THIS EXACT WORKFLOW:** `/workflows/core/merchant-sync-protocol.md`
+
+**Quick Reference (See Protocol for Full Details):**
+
 **Pre-Sync Check (MANDATORY):**
-1. **Scan merchant folders** for existing sync artifacts
-2. **Determine sync type**: NEW OPPORTUNITY CREATION vs INCREMENTAL SYNC
-3. **Determine sync period** based on sync type and most recent file timestamps
-4. **Confirm sync scope** with user if ambiguous (all merchants vs specific merchants)
+1. **Check sync metadata in config.md** (PRIMARY METHOD - accurate timestamps)
+2. **Fallback to file scan** if no metadata exists (legacy merchants)
+3. **Calculate lookback period** automatically (days since last sync)
+4. **Skip merchants** created or synced today (prevents duplication)
+5. **Determine sync type**: NEW vs INCREMENTAL vs STALE
+6. **Set result limits** based on sync type (50/100 for incremental)
+7. **NO user confirmation needed** for standard incremental sync (<14 days)
 
 **Sync Type Determination:**
 - **NEW OPPORTUNITY CREATION** (no existing merchant folder):
@@ -578,7 +649,9 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 
 2. **Update briefing documents** with new context (post-sync integration)
 
-3. **Apply SE-NTRAL prompt** (Core Principle 5)
+3. **Update sync metadata in config.md** (record completion timestamp for next sync)
+
+4. **Apply SE-NTRAL prompt** (Core Principle 5)
 
 ### 11.4. Sync Preparation Protocol
 **Automatic Query Generation:**
@@ -671,7 +744,39 @@ For each merchant:
   - **raw-files/config.md:** Add references to new Google Drive folders, Slack channels, or internal tool locations
   - **raw-files/documents/{product}-technical-assessment.md:** Update if multiple opportunities/product lines (if applicable)
 
-4. **Update Notification:**
+4. **Update Sync Metadata (MANDATORY - Even if No Results):**
+  
+  For ALL merchants in sync queue (even those with 0 results):
+  
+  a. Open `merchants/{name}/raw-files/config.md`
+  b. Update "## Sync History" section:
+  
+  ```markdown
+  ## Sync History
+  
+  **Last Sync:** {CURRENT_TIMESTAMP} GMT  
+  **Sync Type:** Incremental  
+  **Created:** {PRESERVE_ORIGINAL_DATE}  
+  **Context Scraped:** {PRESERVE_ORIGINAL_PERIOD}
+  
+  **Sources (Last Sync):**
+  - Gmail: {email_count} emails found
+  - Slack: {slack_count} messages found
+  - Drive: {drive_count} documents found
+  
+  **Lookback Period:** {start_date} to {end_date}  
+  **Next sync will look for activity after {CURRENT_DATE}**
+  ```
+  
+  c. Save config.md
+  
+  **Why Update Even With No Results:**
+  - Records sync completion timestamp
+  - Prevents re-checking same period
+  - Next sync knows accurate starting point
+  - Maintains clean sync timeline
+
+5. **Update Notification:**
    ```
    📊 Sync Complete - Updates Applied:
    

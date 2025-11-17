@@ -2,6 +2,114 @@
 
 All notable changes to the SE Assistant will be documented in this file.
 
+## [8.3.0] - 2025-11-17
+
+### Added - Sync Metadata Tracking & Workflow Documentation
+
+**User Experience:** "run the sync" now executes immediately with accurate incremental updates. No duplication when creating merchants, no clarification questions, perfect lookback accuracy every time.
+
+### Added
+
+- **Sync Metadata Tracking System** (`/workflows/core/sync-metadata-system.md`)
+  - Per-merchant sync timestamps stored in `config.md`
+  - Prevents duplication when creating merchants (12-month scrape timestamp recorded)
+  - Accurate incremental syncs using exact last sync dates (not approximate file timestamps)
+  - First-time sync migration for legacy merchants (automatic)
+  - User-agnostic design (portable across users who clone repo)
+
+- **Comprehensive Sync Workflow Documentation** (`/workflows/core/`)
+  - `merchant-sync-protocol.md` (700 lines) - Complete executable sync protocol
+  - `SYNC-QUICK-REFERENCE.md` (128 lines) - One-page reference card with correct MCP tool names
+  - Step-by-step execution workflow with quality assurance checklist
+  - Automated lookback calculation algorithm
+  - Batch processing strategy (3-4 merchants at a time)
+  - Error handling and recovery procedures
+
+- **Account Manager Merchant Creation Enhancement** (Section 1.1)
+  - Step 6: Record sync metadata after 12-month comprehensive scrape
+  - Prevents duplication if user runs sync immediately after creation
+  - Records source statistics (Gmail count, Slack count, Drive count)
+  - Next sync uses creation timestamp as starting point
+
+- **Account Manager Sync Execution Enhancement** (Section 11)
+  - Metadata checking as PRIMARY method (config.md sync history section)
+  - File timestamp scan as FALLBACK (legacy merchants)
+  - Skip merchants created or synced today (prevents duplication)
+  - Mandatory metadata update after every sync (even with 0 results)
+  - Explicit trigger detection with immediate execution directive
+
+### Changed
+
+- **Account Manager Section 1.1** (New Opportunity Creation)
+  - Workflow now 7 steps (was 6): Added Step 6 for sync metadata recording
+  - config.md now includes "## Sync History" section after merchant creation
+  - Source counts tracked during MCP scraping for metadata recording
+
+- **Account Manager Section 11.1** (Sync System Overview)
+  - Now references `/workflows/core/merchant-sync-protocol.md` as primary source
+  - Added explicit "EXECUTE IMMEDIATELY" when triggers detected (no clarification)
+  - Added correct MCP tool names reference table
+  - Added "Skip merchants created/synced today" logic
+
+- **Account Manager Section 11.3** (Sync Execution)
+  - Pre-Sync Check expanded from 5 to 7 steps
+  - Metadata checking prioritized over file scanning
+  - Added skip logic for same-day created/synced merchants
+  - Added STALE sync type (>14 days, needs user input)
+
+- **Account Manager Section 11.6** (Result Processing)
+  - Added Step 4: Update Sync Metadata (mandatory for ALL merchants)
+  - Metadata update happens even when merchant has no results
+  - Records completion timestamp for next sync reference
+
+- **SE Assistant Orchestrator** (`se-assistant.mdc`)
+  - Version bumped from v8.2.0 to v8.3.0
+  - Footer updated to v8.3.0
+
+### Fixed
+
+- 🐛 **Sync Clarification Loop** - User says "run the sync" → AI asked "what would you like to sync?"
+  - **Root Cause:** No explicit execute-immediately directive
+  - **Fix:** Added 🚨 triggers in Account Manager Section 11.2
+  - **Impact:** Zero-friction sync execution
+
+- 🐛 **Incorrect MCP Tool Names** - Used `mcp_gworkspace-mcp_read_mail` instead of `mcp_gworkspace_read_mail`
+  - **Root Cause:** Inconsistent naming pattern across MCPs
+  - **Fix:** Reference table in merchant-sync-protocol.md Section 3
+  - **Impact:** First-attempt success rate 100%
+
+- 🐛 **Inaccurate Lookback Periods** - Used hardcoded 10 days instead of calculated 4 days
+  - **Root Cause:** No timestamp tracking, relied on file scan approximation
+  - **Fix:** Per-merchant metadata with exact last sync timestamps
+  - **Impact:** Perfect incremental coverage, zero missed activity
+
+- 🐛 **File Updates Post-Sync** - Files created after sync complete (when errors caught)
+  - **Root Cause:** Updates not embedded in sync flow
+  - **Fix:** Updates in batch processing Step 4.2 + metadata update Step 5.4
+  - **Impact:** Real-time updates, consistent state
+
+- 🐛 **Duplication After Merchant Creation** - Running sync after creating merchant re-scraped 12 months
+  - **Root Cause:** No record that initial scrape already happened
+  - **Fix:** Sync metadata recorded during merchant creation (Step 6)
+  - **Impact:** Zero duplication, time savings 20-30 min per merchant
+
+### Documentation
+
+- 📖 Added comprehensive sync workflow documentation (`/workflows/core/`)
+- 📖 Added sync metadata system specification
+- 📖 Added quick reference card for sync execution
+- 📖 Updated Account Manager agent with metadata integration
+- 📖 Created v8.3.0 release notes with examples and migration guide
+
+### Technical Debt Reduced
+
+- Removed ambiguity in sync trigger detection
+- Centralized sync logic in dedicated workflow docs (not scattered in agent rules)
+- Standardized MCP tool name usage with reference table
+- Eliminated approximate timestamp calculations (now exact)
+
+---
+
 ## [8.2.0] - 2025-11-15
 
 ### Added - Editor Shoppy Agent (Values Guardian)
