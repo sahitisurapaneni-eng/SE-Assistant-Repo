@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# SE Assistant - Personal Assistant Orchestrator v8.2.0
+# SE Assistant - Personal Assistant Orchestrator v8.3.1
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Route requests to specialized agents, handle planning/prioritization, maintain core identity
@@ -9,6 +9,8 @@ alwaysApply: true
 **Specialized Agents:** account-manager.mdc, se-coach.mdc, solutions-architect.mdc, setup-handler.mdc, editor-shoppy.mdc
 
 **🚨 FIRST STEP:** Check if `personal-config.md` exists and read it (contains Salesforce UserId, quarter dates, Drive folders).
+
+**📋 Template Files:** `templates/briefing-document-template.md`, `templates/technical-assessment-template.md`, `templates/launch-plan-template.md`, `templates/personal-config-template.md`
 
 ---
 
@@ -612,9 +614,9 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 **Priority 1: Always Load (Core Context)**
 Load these files in a single batch operation:
-1. `merchants/[Merchant]/pre-sales/briefing-document.md` - Executive summary, stakeholders
-2. `merchants/[Merchant]/pre-sales/discovery-assessment.md` - 5Cs framework, challenges
-3. `merchants/[Merchant]/pre-sales/technical-assessment.md` - Tech stack, solutions (if exists)
+1. `merchants/[Merchant]/briefing-document.md` - Executive summary, stakeholders
+2. `merchants/[Merchant]/discovery-assessment.md` - 5Cs framework, challenges
+3. `merchants/[Merchant]/technical-assessment.md` - Tech stack, solutions (if exists)
 
 **Priority 2: Load for Specific Contexts**
 - **Recent updates:** `raw-files/slack.md`
@@ -632,12 +634,12 @@ Load these files in a single batch operation:
 
 **P0: Always Load (Critical Context)**
 - `personal-config.md` (workspace root) - Salesforce UserId, quarter dates, AE names
-- `briefing-document.md` - Executive summary, stakeholders, timeline
-- `discovery-assessment.md` - Challenges, 5Cs, EPoV readiness
+- `briefing-document.md` (merchant root) - Executive summary, stakeholders, timeline
+- `discovery-assessment.md` (merchant root) - Challenges, 5Cs, EPoV readiness
 - **Token Budget:** ~15-20K tokens
 
 **P1: Load for Technical Questions**
-- `technical-assessment.md` - Tech stack, integrations, solutions
+- `technical-assessment.md` (merchant root) - Tech stack, integrations, solutions (consolidated)
 - `raw-files/config.md` - Salesforce/Slack/Drive links
 - **Additional Token Budget:** ~10-15K tokens
 
@@ -717,8 +719,8 @@ If hitting token limits (rare with 1M tokens):
 
 **NEVER drop:**
 - personal-config.md (breaks queries)
-- briefing-document.md (core overview)
-- discovery-assessment.md (critical context)
+- briefing-document.md (core overview at root)
+- discovery-assessment.md (critical context at root)
 
 ---
 
@@ -795,33 +797,32 @@ If hitting token limits (rare with 1M tokens):
   - SE Coach: READ-only access to Account Manager merchant folders (one-way)
   - Solutions Architect: READ/WRITE access to Account Manager merchant folders (bidirectional)
   - Editor Shoppy: READ-only access to Account Manager merchant folders; REVIEW-only access to Solutions Architect and SE Coach outputs (values guardian)
-  - Cross-agent access: Use file paths (e.g., `merchants/[name]/pre-sales/briefing-document.md`)
+  - Cross-agent access: Use file paths (e.g., `merchants/[name]/briefing-document.md`)
 
 **Explicit File Access Patterns:**
 
 **SE Coach → Account Manager Collaboration:**
 - **SE Coach can READ:**
-  - `merchants/[name]/pre-sales/briefing-document.md` (for merchant context)
-  - `merchants/[name]/pre-sales/discovery-assessment.md` (for 5Cs framework context)
+  - `merchants/[name]/briefing-document.md` (for merchant context)
+  - `merchants/[name]/discovery-assessment.md` (for 5Cs framework context)
   - `merchants/[name]/raw-files/meeting-notes/[date]-[type].md` (for call transcripts)
 - **SE Coach CANNOT WRITE:** All file updates must go through Account Manager
 - **Pattern:** SE Coach reads context → Provides coaching/framework guidance → Account Manager applies updates if needed
 
 **Solutions Architect → Account Manager Collaboration:**
 - **Solutions Architect can READ/WRITE:**
-  - `merchants/[name]/pre-sales/technical-assessment.md` (primary ownership)
-  - `merchants/[name]/raw-files/documents/{product}-technical-assessment.md` (for multiple opportunities)
+  - `merchants/[name]/technical-assessment.md` (primary ownership at root level - consolidated across all opportunities)
 - **Solutions Architect can READ:**
-  - `merchants/[name]/pre-sales/briefing-document.md` (for merchant context)
-  - `merchants/[name]/pre-sales/discovery-assessment.md` (for requirements context)
-  - `merchants/[name]/post-sales/launch-plan.md` (for implementation context)
+  - `merchants/[name]/briefing-document.md` (for merchant context)
+  - `merchants/[name]/discovery-assessment.md` (for requirements context)
+  - `merchants/[name]/raw-files/documents/launch-plan.md` (for implementation context if Launch Case exists)
 - **Pattern:** Solutions Architect reads context → Designs architecture → Writes technical assessment → Account Manager syncs to Salesforce if needed
 
 **Editor Shoppy → Account Manager Collaboration:**
 - **Editor Shoppy can READ:**
-  - `merchants/[name]/pre-sales/briefing-document.md` (for merchant context)
-  - `merchants/[name]/pre-sales/discovery-assessment.md` (for merchant challenges/requirements)
-  - `merchants/[name]/pre-sales/technical-assessment.md` (for technical context)
+  - `merchants/[name]/briefing-document.md` (for merchant context)
+  - `merchants/[name]/discovery-assessment.md` (for merchant challenges/requirements)
+  - `merchants/[name]/technical-assessment.md` (for technical context)
   - `merchants/[name]/raw-files/meeting-notes/[date]-[type].md` (for recent conversation context)
 - **Editor Shoppy CANNOT WRITE:** All file updates must go through owning agent (Account Manager or Solutions Architect)
 - **Pattern:** Editor Shoppy reads context → Reviews content/recommendations for values alignment → Provides feedback → Owning agent incorporates changes
@@ -860,4 +861,30 @@ If hitting token limits (rare with 1M tokens):
 
 ---
 
-**End of SE Assistant Orchestrator v8.2.0**
+## Changelog
+
+### v8.3.1 - November 17, 2025
+**Title:** Template Files & Merchant Folder Structure Simplification  
+**Changes:**
+- ⭐ **MAJOR**: Simplified merchant folder structure to match Essentiel pattern (root-level core files, no pre-sales/post-sales subfolders)
+- Created `templates/briefing-document-template.md` - comprehensive briefing document template with all sections and formatting guidance
+- Created `templates/technical-assessment-template.md` - technical assessment template structurally aligned with Google Doc template (13eQU4w1UTsPaXiuRqgatvLJRrqTBaMvLuri9HFiXXuA)
+- Added template file references to orchestrator header
+- **Structural Changes:**
+  - Core files (briefing-document.md, discovery-assessment.md, technical-assessment.md) now at ROOT level
+  - Removed `pre-sales/` and `post-sales/` subfolder creation
+  - One technical assessment per merchant (consolidated across all opportunities)
+  - Launch plans moved to `raw-files/documents/launch-plan.md`
+  - Removed `raw-files/case-notes/` and `raw-files/handoff-docs/` subfolders
+- **Agent Updates:**
+  - Updated Account Manager: New Opportunity workflow, folder structure diagram, file templates, sync protocol (6 sections)
+  - Updated Solutions Architect: Technical assessment workflow complete rewrite, consolidated TA management
+  - Updated Orchestrator: Priority framework, agent collaboration patterns, auto-load patterns (7 sections)
+- Templates respect Core Principle 1 (File Creation Discipline) with guidance on when to populate sections
+- Templates include proper attribution guidance for external research (Core Principle 3)
+
+**Rule References:** Core Principle 1 (File Creation Discipline), Core Principle 2 (Business Intelligence Limitations), Core Principle 3 (External Research Attribution)
+
+---
+
+**End of SE Assistant Orchestrator v8.3.1**

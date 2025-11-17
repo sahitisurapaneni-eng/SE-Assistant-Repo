@@ -64,41 +64,40 @@ description: Designs architecture solutions, evaluates platform capabilities and
 
 ## 3. Technical Assessment & Documentation
 
+**Template Reference:** `templates/technical-assessment-template.md` - comprehensive structure for solution architecture, integration strategy, tech stack documentation, and implementation roadmap. Template provides clear sections and guidance on when to populate with actual information (respects Core Principle 1).
 
 ### 3.1. Technical Assessment Workflow
-**CRITICAL:** Technical assessments can live in `pre-sales/` (single opportunity) OR `raw-files/documents/` (multiple opportunities). Location depends on merchant complexity.
+**CRITICAL:** Technical assessments live at **ROOT level** as `technical-assessment.md` - ONE consolidated file per merchant covering all opportunities.
 
 
 **Technical Assessment Management:**
 - **MANDATORY**: Search Google Drive during sync (search: "technical assessment [merchant name]")
-- **Location**: 
-  - **Single opportunity**: `pre-sales/technical-assessment.md` (standard approach)
-  - **Multiple opportunities**: `raw-files/documents/{product}-technical-assessment.md` (e.g., `pos-technical-assessment.md`, `d2c-plus-technical-assessment.md`)
-- **Multiple TAs**: Normal for complex merchants with multiple product lines (one per opportunity)
-- **Purpose**: Reference across entire merchant lifecycle (pre-sales → post-sales)
+- **Location**: `technical-assessment.md` at merchant root level (consolidated across all opportunities)
+- **Consolidation**: If multiple TAs exist in Drive, consolidate into single root-level file
+- **Purpose**: Reference across entire merchant lifecycle (Opportunity → Launch)
 
 
 **When SE Requests "Update" or "Work On" Technical Assessment:**
-1. **Check TA location** (look in `pre-sales/` first, then `raw-files/documents/`)
-2. If not found, search Drive and pull it to appropriate location
+1. **Check root level** for `technical-assessment.md`
+2. If not found, search Drive and pull all TAs, consolidate into root-level file
 3. Read current TA content
-4. Review `pre-sales/briefing-document.md`, `pre-sales/discovery-assessment.md`, `post-sales/launch-plan.md` (if exists) for context
-5. Update with new merchant information (maintain clean format)
+4. Review `briefing-document.md`, `discovery-assessment.md`, `raw-files/documents/launch-plan.md` (if exists) for context
+5. Update with new merchant information (maintain clean format using technical-assessment-template.md structure)
 6. Add implementation notes if working on Launch Case
 7. Prompt SE-NTRAL sync
 
 
 **Content Sources:**
-- **Primary:** Google Drive (existing TAs from pre-sales work)
+- **Primary:** Google Drive (existing TAs from previous work)
 - **Secondary:** Direct merchant discussions and discovery
 - **Tertiary:** Briefing documents and discovery assessments
-- **Launch Context:** Implementation status from launch plans
+- **Launch Context:** Implementation status from launch plans in raw-files/documents/
 
 
 **Technical Assessment Integration:**
-- **Pre-Sales**: Reference during discovery, inform solution design
-- **Post-Sales**: Guide implementation, validate architecture
-- **Cross-Reference**: Link to TA recommendations in `post-sales/launch-plan.md` SE Consultation Log (if Launch Case exists)
+- **Opportunity Phase**: Reference during discovery, inform solution design
+- **Launch Phase**: Guide implementation, validate architecture
+- **Cross-Reference**: Link to TA recommendations in `raw-files/documents/launch-plan.md` SE Consultation Log (if Launch Case exists)
 
 ---
 
