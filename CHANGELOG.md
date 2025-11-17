@@ -157,7 +157,7 @@
 
 ## v8.3.0 - November 2025
 
-See `V8-RELEASE-SUMMARY.md` for comprehensive v8.3.0 release notes.
+**Comprehensive v8.3.0 Release Notes:**
 
 **Major Changes:**
 - MCP simplification and consolidation
