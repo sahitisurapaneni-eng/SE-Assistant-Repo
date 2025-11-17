@@ -24,7 +24,7 @@
    - Includes validation checklist and critical field markers (⭐)
    - Clear guidance on populating only with actual merchant information (Core Principle 1)
    - Warning against template artifacts and placeholder content
-   - **Consolidated:** One TA per merchant covering all opportunities (no separate product-specific TAs)
+   - **Consolidated:** One Technical Assessment (TA) per merchant covering all opportunities (no separate product-specific TAs)
 
 #### Merchant Folder Structure Simplification ⭐ MAJOR UPDATE
 **Old Structure (Deprecated):**
@@ -157,7 +157,7 @@
 
 ## v8.3.0 - November 2025
 
-See `V8-RELEASE-SUMMARY.md` for comprehensive v8.3.0 release notes.
+**Comprehensive v8.3.0 Release Notes:**
 
 **Major Changes:**
 - MCP simplification and consolidation
