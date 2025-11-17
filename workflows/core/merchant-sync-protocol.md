@@ -43,7 +43,7 @@
 
 **Command:**
 ```bash
-cd /Users/benhomer/.cursor/Merchants/merchants
+cd "$HOME/.cursor/Merchants/merchants"
 find . -type f \( -name "slack.md" -o -path "*/emails/*" \) -exec ls -lt {} + | head -5
 ```
 
