@@ -2,6 +2,92 @@
 
 All notable changes to the SE Assistant will be documented in this file.
 
+## [8.2.0] - 2025-11-15
+
+### Added - Editor Shoppy Agent (Values Guardian)
+
+**User Experience:** All strategic recommendations and solutions now reviewed for Shopify values alignment. Content editing with personalised tone of voice application.
+
+### Added
+- **Editor Shoppy Agent** (`agents/editor-shoppy.mdc`)
+  - Content editing and improvement (emails, documents, proposals)
+  - **Strategic recommendation review** - acts as values guardian for all SE work
+  - Reviews technical proposals and architecture for Shopify values alignment
+  - Validates that solutions lead with merchant outcomes (not features)
+  - Ensures discovery approaches and demo methodologies embody merchant obsession
+  - Applies user's tone of voice preferences (from cursor memory)
+  - Standardised tone of voice capture format for cursor memory
+  - Maintains appropriate formality levels (internal vs external)
+
+- **Shopify Mission & Values Integration** (Extracted from orchestrator to Editor Shoppy)
+  - Mission: Make Commerce Better for Everyone
+  - Core Values: Be Impactful, Merchant Obsessed, Make Great Decisions Quickly, Thrive on Change, Be a Constant Learner, Build for the Long Term
+  - Strategic Review Checklist (6-value validation framework)
+  - Common misalignment patterns with corrections
+  - Values application to all SE communications and technical work
+
+- **Tone of Voice Framework**
+  - Standardised cursor memory format (formality, sentence structure, language style, emoji usage, technical depth, personality)
+  - Automatic tone preference checking before drafting content
+  - Content type tone guidelines (external vs internal)
+  - Emoji usage rules (never in merchant-facing docs unless explicitly preferred)
+
+- **Strategic Recommendation Review Capability**
+  - Review workflow for technical proposals and architecture
+  - Collaboration patterns with Solutions Architect (review → feedback → reframe)
+  - Collaboration patterns with SE Coach (review discovery/demo approaches)
+  - Common misalignments: feature-led proposals, over-engineering, short-term fixes, technical jargon
+  - Guidance on when to invoke strategic review vs routine editing
+
+- **Orchestrator Updates** (`.cursor/rules/se-assistant.mdc`)
+  - Added editor-shoppy to specialised agents list
+  - Updated routing logic (new section 4: Content Editing & Quality)
+  - Enhanced routing examples with strategic review patterns
+  - Added Editor Shoppy collaboration patterns (READ merchant context, REVIEW other agents' outputs)
+  - Extracted Shopify Mission & Values section to Editor Shoppy (now referenced, not duplicated)
+  - Updated user tone preferences handling (delegates to Editor Shoppy)
+
+### Changed
+- **Values Alignment Approach**
+  - Before: Shopify values embedded in orchestrator (generic application)
+  - After: Editor Shoppy acts as dedicated values guardian (systematic review of all strategic work)
+  - All technical proposals and architecture now reviewable for merchant-centric framing
+  - Discovery approaches and demo methodologies validated for values alignment
+
+- **Tone of Voice Handling**
+  - Before: Ad-hoc tone application without standardisation
+  - After: Standardised memory format, systematic preference checking before content creation
+
+- **Agent Collaboration**
+  - Editor Shoppy can READ merchant folders from Account Manager
+  - Editor Shoppy can REVIEW Solutions Architect technical recommendations
+  - Editor Shoppy can REVIEW SE Coach discovery/demo approaches
+  - Clear separation: Editor Shoppy provides feedback (doesn't rewrite technical content)
+
+### Technical Details
+- New agent: 918 lines, 9 main sections
+- Trigger phrases: "edit", "improve", "review", "draft", "value alignment", "merchant-obsessed"
+- Strategic review workflow: read → check outcomes → apply values checklist → validate framing → provide feedback
+- Collaboration pattern: Review → Feedback → Reframe (not rewrite)
+
+### Benefits
+- ✅ **Values guardian** for all SE work (systematic, not ad-hoc)
+- ✅ **Merchant-centric framing** validated before proposals sent
+- ✅ **Over-engineering detection** (saying "no" to protect merchant)
+- ✅ **Long-term thinking** validated in architecture decisions
+- ✅ **Personalised content** with user tone preferences
+- ✅ **Consistent quality** across all written communications
+- ✅ **Cultural alignment** embedded in SE craft
+
+### User Impact
+- **Strategic Recommendations:** Can request "Review this for value alignment" before sending proposals
+- **Content Creation:** All emails/documents checked for tone preferences automatically
+- **Technical Proposals:** Solutions Architect output reviewable for merchant-centric framing
+- **Discovery Approaches:** SE Coach methodologies validated for merchant obsession
+- **Quality Assurance:** Every strategic output can be values-validated before sharing with merchants
+
+---
+
 ## [8.1.0] - 2025-11-14
 
 ### Added - Interactive Setup Workflow
