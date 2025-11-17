@@ -6,7 +6,27 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 ---
 
-## 🚀 Quick Setup (5 minutes)
+## 🚀 One-Click Setup
+
+**New users OR existing users updating to v8.3.1:**
+
+📋 **Copy-paste this into Cursor:**
+
+```
+Read the setup workflow from https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md and execute the setup/migration workflow as instructed. Detect if I'm a new user or existing user, then follow the appropriate path.
+```
+
+The workflow automatically:
+- ✅ Detects if you're new or existing user
+- ✅ Installs/updates all agents to v8.3.1
+- ✅ Migrates merchant folders to new structure (preserves all files)
+- ✅ Generates `personal-config.md` (auto-fetches Salesforce UserId)
+- ✅ Validates MCP connections
+- ✅ Reports status and suggests next steps
+
+**Full workflow documentation:** [GitHub - setup-workflow.md](https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md) or see local: [`workflows/core/setup-workflow.md`](workflows/core/setup-workflow.md)
+
+---
 
 ### Prerequisites
 
@@ -21,32 +41,6 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 **Test MCPs:** `@se-assistant "Get my Salesforce UserId"` (should return your ID)
 
 **Troubleshooting:** See `workflows/reference/mcp-troubleshooting.md` for common issues
-
----
-
-### Setup Steps
-
-1. **Clone repo:**
-   ```bash
-   cd ~/Documents
-   git clone https://github.com/shopify-playground/se-assistant.git
-   cd se-assistant
-   ```
-
-2. **Open in Cursor** (auto-loads agents)
-
-3. **Create personal config:**
-   ```bash
-   @se-assistant "Set up SE Assistant for me"
-   ```
-   Creates `personal-config.md` with your Salesforce UserId and quarter dates (gitignored)
-
-4. **Test with first merchant:**
-   ```bash
-   @se-assistant "New Opportunity: [Company Name]"
-   ```
-
-Done! 🎉
 
 ---
 
@@ -76,13 +70,14 @@ Done! 🎉
 
 ## How It Works
 
-**4-agent architecture:**
+**5-agent architecture:**
 - **Orchestrator** - Routes requests automatically (always loaded)
 - **Account Manager** - Merchant folders, Salesforce, context sync
 - **SE Coach** - Discovery frameworks, demo methodology, coaching
 - **Solutions Architect** - Architecture design, platform research
+- **Editor Shoppy** - Content creation/editing, Shopify values alignment
 
-**You don't need to know which agent handles what** - just ask naturally. Use `@account-manager`, `@se-coach`, or `@solutions-architect` to override routing.
+**You don't need to know which agent handles what** - just ask naturally. Use `@account-manager`, `@se-coach`, `@solutions-architect`, or `@editor-shoppy` to override routing.
 
 ---
 
@@ -105,13 +100,23 @@ When you create a merchant folder, SE Assistant automatically pulls:
 - Salesforce opportunity/case data
 - Company research
 
-Organized structure:
+**New v8.3.1 structure** (simplified, core files at root):
 ```
 merchants/[Company Name]/
-├── pre-sales/           # Briefing, discovery, technical assessment
-├── post-sales/          # Launch plan
-└── raw-files/           # Emails, Slack, meeting notes, docs
+├── briefing-document.md          # Executive summary, stakeholders, timeline
+├── discovery-assessment.md       # 5Cs framework, challenges, requirements
+├── technical-assessment.md       # Tech stack, proposed solutions (consolidated)
+└── raw-files/
+    ├── config.md                 # Salesforce/Slack/Drive links
+    ├── emails/                   # Gmail threads
+    ├── slack.md                  # Slack conversations
+    ├── meeting-notes/            # Call transcripts
+    ├── documents/                # Proposals, presentations, launch plans
+    ├── key-resources/            # Merchant-provided docs, RFPs
+    └── additional-context/       # Competitive analysis, research
 ```
+
+**Migration note:** Old `pre-sales/` and `post-sales/` folders are automatically migrated to this structure. See [`workflows/core/setup-workflow.md`](workflows/core/setup-workflow.md) for details.
 
 ---
 

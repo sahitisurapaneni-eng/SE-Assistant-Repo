@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# SE Assistant - Personal Assistant Orchestrator v8.3.1
+# SE Assistant - Personal Assistant Orchestrator v8.3.2
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Route requests to specialized agents, handle planning/prioritization, maintain core identity
@@ -863,6 +863,26 @@ If hitting token limits (rare with 1M tokens):
 
 ## Changelog
 
+### v8.3.2 - November 17, 2025
+**Title:** Automated Setup & Migration Workflow  
+**Changes:**
+- Created `workflows/core/setup-workflow.md` - comprehensive automated setup and migration workflow
+- Handles both new installations and upgrades from any previous version
+- Four-phase workflow: Detection, Installation/Update, Migration, Validation
+- Zero data loss migration strategy (moves old files to archives, never deletes)
+- Automatic structure detection (old vs v8.3.1)
+- MCP connection validation with detailed reporting
+- One-line setup prompt using GitHub URL (works before local files exist)
+- Updated `README.md` with GitHub URL setup prompt and v8.3.1 folder structure
+- Updated `workflows/core/SYNC-QUICK-REFERENCE.md` with setup-workflow.md reference
+- Smart routing: Detects user type (new/existing) and follows appropriate path
+- Comprehensive validation: Tests MCPs, verifies structure, reports status
+- Setup completion report with next steps guidance
+
+**Rule References:** Core Principle 1 (File Creation Discipline)
+
+---
+
 ### v8.3.1 - November 17, 2025
 **Title:** Template Files & Merchant Folder Structure Simplification  
 **Changes:**
@@ -887,4 +907,4 @@ If hitting token limits (rare with 1M tokens):
 
 ---
 
-**End of SE Assistant Orchestrator v8.3.1**
+**End of SE Assistant Orchestrator v8.3.2**

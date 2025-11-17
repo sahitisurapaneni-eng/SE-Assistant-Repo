@@ -1,5 +1,119 @@
 # SE Assistant - Changelog
 
+## v8.3.2 - November 17, 2025
+
+### Automated Setup & Migration Workflow
+
+**Summary:** Created unified setup and migration workflow that handles both new installations and upgrades from any previous version. Provides one-click setup experience with zero data loss migration.
+
+**Changes:**
+
+#### New Setup Workflow
+1. **`workflows/core/setup-workflow.md`**
+   - Comprehensive automated setup and migration workflow
+   - Handles new users (fresh installation) and existing users (version upgrades)
+   - Four-phase workflow: Detection, Installation/Update, Migration, Validation
+   - Zero data loss migration strategy (moves old files to archives, never deletes)
+   - Automatic structure detection (old vs v8.3.1)
+   - MCP connection validation with detailed reporting
+   - Setup completion report with next steps
+   
+**Key Features:**
+
+**Phase 1: Detection & Assessment**
+- Checks for existing `se-assistant.mdc` installation
+- Assesses current merchant folder structure (old vs new)
+- Determines user type (new/existing) and version
+
+**Phase 2: Installation/Update Path**
+- **New users:** Install repository structure, create folders, run setup-handler for personal-config.md
+- **Existing users:** Update all agent files to latest, backup and restore personal-config.md, move merchants folder to workspace root if needed
+
+**Phase 3: Merchant Folder Migration**
+- Detects old structure (`pre-sales/briefing-document.md`) vs new (`briefing-document.md` at root)
+- **Zero data loss:** Moves old files to `raw-files/documents/[filename]-old.md` and archives folders
+- Triggers full merchant sync to create NEW v8.3.1 structure files with fresh MCP data
+- Cleans up empty folders only (never deletes data)
+- Reports migration status per merchant
+
+**Phase 4: Validation & Completion**
+- Verifies all agent files present
+- Validates personal-config.md structure
+- Tests MCP connections (revenue-mcp, gworkspace-mcp, playground-slack-mcp)
+- Generates comprehensive setup report
+- Suggests next actions for user
+
+**User Experience:**
+- **One-line prompt:** Copy-paste single prompt referencing GitHub URL (works before local files exist)
+- **Smart routing:** Automatically detects user type and follows appropriate path
+- **Progress reporting:** Clear status updates throughout process
+- **Comprehensive validation:** Tests everything, reports status, catches issues early
+- **Next steps guidance:** Suggests specific commands to try after setup
+
+**Setup Prompt:**
+```
+Read the setup workflow from https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md and execute the setup/migration workflow as instructed. Detect if I'm a new user or existing user, then follow the appropriate path.
+```
+
+**Documentation Updates:**
+1. **`README.md`**
+   - Updated "Quick Setup" section with GitHub URL prompt
+   - Added setup benefits list (detection, migration, validation)
+   - Updated folder structure diagram with v8.3.1 pattern
+   - Added migration note referencing setup-workflow.md
+   - Updated agent architecture count (5 agents including Editor Shoppy)
+
+2. **`workflows/core/SYNC-QUICK-REFERENCE.md`**
+   - Added setup-workflow.md reference to "Full Documentation" section
+
+**Troubleshooting Coverage:**
+- MCP connection failures → Reference mcp-troubleshooting.md
+- Merchant migration errors → Recovery steps (all data preserved in archives)
+- Missing personal-config.md → Run setup-handler workflow
+- Version detection failures → Safe fallback to full update
+
+**Technical Implementation:**
+- Uses GitHub URL for prompt (works for new users without local files)
+- Integrates with existing setup-handler.mdc for personal-config.md generation
+- Leverages merchant-sync-protocol.md for full context refresh
+- Respects Core Principle 1 (File Creation Discipline) throughout
+- Batch file operations for efficiency
+- Comprehensive error handling with recovery instructions
+
+**Benefits:**
+- ✅ **One-click experience**: Single prompt works for everyone (new or existing)
+- ✅ **Zero data loss**: All files preserved during migration (moved to archives, never deleted)
+- ✅ **Smart detection**: Automatically routes to correct workflow based on current state
+- ✅ **Safe migration**: Old structure → new v8.3.1 structure with validation
+- ✅ **Comprehensive validation**: Tests MCPs, verifies structure, reports status
+- ✅ **Clear documentation**: Single source of truth in workflows/core/
+- ✅ **GitHub integration**: Prompt uses GitHub URL (works before local clone)
+- ✅ **Minimal user input**: Setup-handler auto-fetches Salesforce UserId, quarter dates
+
+**Migration Path:**
+```
+Old Structure:                    New v8.3.1 Structure:
+merchants/[name]/                 merchants/[name]/
+├── pre-sales/                    ├── briefing-document.md      ← ROOT
+│   └── briefing-document.md      ├── discovery-assessment.md   ← ROOT
+└── raw-files/                    ├── technical-assessment.md   ← ROOT
+                                  └── raw-files/
+                                      └── documents/
+                                          └── briefing-document-old.md  ← PRESERVED
+```
+
+**Files Modified:**
+- `README.md` - Updated setup section with GitHub URL prompt
+- `workflows/core/SYNC-QUICK-REFERENCE.md` - Added setup-workflow.md reference
+
+**Files Created:**
+- `workflows/core/setup-workflow.md` - Complete automated setup and migration workflow (624 lines)
+
+**Files Removed:**
+- No files removed (consolidated documentation approach)
+
+---
+
 ## v8.3.1 - November 17, 2025
 
 ### Template Files & Merchant Folder Structure Simplification
