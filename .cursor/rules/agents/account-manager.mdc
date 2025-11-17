@@ -68,14 +68,14 @@ description: Manages merchant account folders, Salesforce operations, context sy
 - **Context Confirmation:** State: _"Operating within `[merchant-name]` Account context using `[files]`"_
 
 **Update Scope Interpretation:**
-- **"Update all opps"** / **"Update opportunities"**: Pre-sales only → Query and update merchant accounts with `pre-sales/` directories (active Opportunities)
-- **"Update all merchant data"** / **"Update all merchants"** / **"Update all accounts"**: Both pre-sales AND post-sales → Update merchant accounts with `pre-sales/` AND/OR `post-sales/` directories (active Opportunities and Launch Cases)
-- **"Update launch cases"** / **"Update post-sales"**: Post-sales only → Query and update merchant accounts with `post-sales/` directories (active Launch Cases)
+- **"Update all opps"** / **"Update opportunities"**: Query and update merchant accounts with active Opportunities (root-level briefing-document.md contains Opp data)
+- **"Update all merchant data"** / **"Update all merchants"** / **"Update all accounts"**: Update all merchant accounts (both active Opportunities and Launch Cases)
+- **"Update launch cases"**: Query and update merchant accounts with active Launch Cases (launch-plan.md in raw-files/documents/)
 
 **Ambiguous "Update [merchant]" Query Handling:**
 When orchestrator routes ambiguous "Update [merchant]" query (no file specified, e.g., "Update Mixbook" vs "Update Mixbook briefing"):
 1. **Scan local merchant folder** for latest activity:
-   - Check last modified dates for: `briefing-document.md`, `technical-assessment.md`, `discovery-assessment.md`
+   - Check last modified dates for root-level files: `briefing-document.md`, `technical-assessment.md`, `discovery-assessment.md`
    - Count recent files in `raw-files/meeting-notes/` (last 7 days)
    - Check `raw-files/config.md` for opportunity/case status (if available)
 2. **Show short summary** to user:
@@ -107,17 +107,15 @@ When orchestrator routes ambiguous "Update [merchant]" query (no file specified,
 - Prompt SE-NTRAL sync at end (Core Principle 5)
 
 **Workflow:**
-1. **Check merchant account directory exists** (if not, create full structure; if yes, add `pre-sales/` subfolder)
+1. **Check merchant account directory exists** (if not, create full structure)
 2. **Create Merchant Account Folder & Structure:**
   - Root folder: `[MERCHANT-NAME]/`
-  - Pre-sales subfolder: `pre-sales/` (for Opportunity-specific files)
   - Subfolders: `raw-files/` → `meeting-notes/`, `emails/`, `key-resources/`, `additional-context/`, `documents/`
 3. **Execute MCP Context Scraping** (discover AND READ):
   - **Slack MCP**: Search merchant conversations
   - **Google Workspace MCP**: Search and read documents (CRITICAL: use `mcp_gworkspace-mcp_read_file`)
     - **MANDATORY**: Search for technical assessments (search: "technical assessment [merchant name]")
-    - Save each TA to `raw-files/documents/{product}-technical-assessment.md` (e.g., `pos-technical-assessment.md`, `d2c-technical-assessment.md`)
-    - Multiple TAs per account is normal (one per opportunity)
+    - Consolidate all TAs into single `technical-assessment.md` at root level
   - **Gmail MCP**: Search emails (enhanced strategy: company name, stakeholder addresses, domains, cross-team comms)
   - **Revenue MCP**: Query Salesforce account/opportunity data
   - **Vault MCP**: Search internal knowledge base
@@ -125,102 +123,111 @@ When orchestrator routes ambiguous "Update [merchant]" query (no file specified,
 4. **Complete External Research:**
   - Web research and company intelligence (Revenue MCP Company Enrichment + web search)
   - Create `raw-files/additional-context/business-intelligence.md`
-5. **Update Merchant Account Files:** CRITICAL: `pre-sales/briefing-document.md` MUST include both Salesforce Opportunity Name and Record ID. Pull all technical assessments from Drive and save to `raw-files/documents/`.
+5. **Create Core Merchant Files (Root Level):**
+  - **CRITICAL**: `briefing-document.md` MUST include Salesforce Opportunity Name AND Record ID
+  - Create `discovery-assessment.md` using discovery-assessment template
+  - Create `technical-assessment.md` using technical-assessment-template.md (consolidate across all opportunities)
 6. **Record Initial Sync Metadata:** Update `raw-files/config.md` with sync timestamp (prevents duplication on next "run the sync")
 7. **Prompt SE-NTRAL Sync**
 
 **New Launch Case Trigger:** "New Launch Case: [Name]" or when Launch Case assigned
-1. **Check if merchant account directory exists** (if not, create full structure; if yes, add `post-sales/` subfolder)
-2. **Create/Update Merchant Account Structure for Post-Sales:**
-  - Post-sales subfolder: `post-sales/` (for Launch Case-specific files)
-  - Case notes subfolder: `raw-files/case-notes/`
-  - Handoff docs subfolder: `raw-files/handoff-docs/`
-3. **Query Salesforce Launch Case:**
+1. **Check if merchant account directory exists** (if not, create full structure)
+2. **Query Salesforce Launch Case:**
   - Pull Case details (CaseNumber, Subject, Status, Type, Account)
-  - Check for related Opportunity (link pre-sales context if exists)
+  - Check for related Opportunity (link opportunity context if exists)
   - Update `raw-files/config.md` with Case ID and Link
-4. **Create Launch Plan:**
-  - Create `post-sales/launch-plan.md` from template
+3. **Create Launch Plan:**
+  - Create `raw-files/documents/launch-plan.md` from template
   - Populate with Case details and SE role clarity
-5. **Link Pre-Sales Context (if exists):**
-  - Reference `pre-sales/` folder for historical Opportunity context
-  - Note: raw-files/ is shared across pre-sales and post-sales, providing continuity
-6. **Prompt SE-NTRAL Sync**
+4. **Launch Case Documentation:**
+  - Case notes go in `raw-files/documents/`
+  - CSM handoff materials go in `raw-files/documents/`
+  - Reference existing core files (briefing-document.md, technical-assessment.md) for context
+5. **Prompt SE-NTRAL Sync**
 
 ### 1.1.1. Account Folder Structure & File Organization
 
 **CRITICAL RULE - Folder Structure:**
-Only 3 subfolders exist at merchant root: `pre-sales/`, `post-sales/`, and `raw-files/`. No other subfolders allowed.
+Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subfolders.
 
 **Core File Structure (Created Only When Information Available):**
 
+**Template Files Reference:**
+- **Briefing Document Template:** `templates/briefing-document-template.md` - comprehensive structure with all sections, formatting guidance, and attribution rules
+- **Technical Assessment Template:** `templates/technical-assessment-template.md` - solution architecture, integration strategy, tech stack documentation (managed by Solutions Architect agent)
+- **Launch Plan Template:** `templates/launch-plan-template.md` - launch case tracking and SE consultation log
+- **Personal Config Template:** `templates/personal-config-template.md` - user configuration template
+
+**Template Usage:**
+- Reference templates when creating new merchant files
+- Templates provide structure but should be populated ONLY with actual information (Core Principle 1)
+- Templates include guidance on external research attribution (Core Principle 3) and business intelligence boundaries (Core Principle 2)
 
 **CRITICAL - File Placement:**
-- Core merchant files (`briefing-document.md`, `discovery-assessment.md`) MUST be placed in `pre-sales/` subfolder when Opportunity exists
-- **Technical assessments**: 
-  - Single opportunity: `pre-sales/technical-assessment.md` (standard single TA)
-  - Multiple opportunities: `raw-files/documents/{product}-technical-assessment.md` (e.g., `pos-technical-assessment.md`, `d2c-plus-technical-assessment.md`)
-- Other merchant documents (workshop agendas, demo guides, handover content, etc.) in `raw-files/documents/`
-- **DO NOT** create `1-overview/`, `2-meeting-notes/`, or `3-research/` subfolders - these are dashboard UI categories only, not actual directories
+- Core merchant files (`briefing-document.md`, `discovery-assessment.md`, `technical-assessment.md`) at **ROOT level**
+- **Technical assessment**: ONE consolidated file at root (covers all opportunities for merchant)
+- Launch plans, case notes, handoff docs in `raw-files/documents/`
+- Workshop agendas, demo guides, other deliverables in `raw-files/documents/`
+- **DO NOT** create `pre-sales/`, `post-sales/`, `1-overview/`, `2-meeting-notes/`, or `3-research/` subfolders
 
 
-**Correct Structure (Pre-Sales + Post-Sales):**
+**Correct Structure:**
 ```
 [merchant-name]/
-├── pre-sales/                        ← PRE-SALES WORK (Opportunities)
-│   ├── briefing-document.md
-│   └── discovery-assessment.md
-├── post-sales/                       ← POST-SALES WORK (Launch Cases)
-│   ├── launch-plan.md
-│   └── launch-readiness-checklist.md (if needed)
-└── raw-files/                        ← SHARED CONTEXT (continuity)
-   ├── config.md                      ← Contains BOTH Opp AND Case details
-   ├── slack.md
-   ├── meeting-notes/
-   ├── emails/
-   ├── key-resources/
-   ├── case-notes/                    ← Launch Case specific notes
-   ├── handoff-docs/                  ← CSM handoff materials
-   ├── documents/                     ← MERCHANT-SPECIFIC DOCUMENTS
-   │   ├── pos-technical-assessment.md    ← Technical assessments (one per opportunity)
-   │   ├── d2c-technical-assessment.md
-   │   ├── workshop-agenda.md
-   │   ├── demo-user-journeys.md
-   │   └── [other merchant documents]
-   └── additional-context/
+├── briefing-document.md              ← ROOT: Executive summary, merchant overview
+├── discovery-assessment.md           ← ROOT: 5Cs, discovery framework
+├── technical-assessment.md           ← ROOT: Consolidated TA (all opportunities)
+└── raw-files/                        ← CONTEXT & DOCUMENTS
+    ├── config.md                     ← Salesforce links, internal tooling
+    ├── slack.md                      ← Slack conversation summaries
+    ├── meeting-notes/                ← Meeting transcripts
+    │   └── [YYYY-MM-DD-type].md
+    ├── emails/                       ← Email threads
+    │   └── [YYYY-MM-DD-subject].md
+    ├── key-resources/                ← Received docs (PDFs, images)
+    ├── documents/                    ← MERCHANT DELIVERABLES
+    │   ├── launch-plan.md            ← Launch case tracking (if applicable)
+    │   ├── workshop-agenda.md        ← Workshop planning
+    │   ├── demo-user-journeys.md     ← Demo preparation
+    │   ├── [case-notes].md           ← Launch case notes
+    │   ├── [handoff-docs].md         ← CSM handoff materials
+    │   └── [other-docs].md           ← Other merchant documents
+    └── additional-context/           ← ANALYSIS & RESEARCH
+        ├── business-intelligence.md  ← External research
+        ├── functional-fit-assessment.md
+        ├── investigation.md          ← Technical deep-dives
+        └── [topic].md                ← Other analysis
 ```
 
 **Key Principles:**
-- `pre-sales/` directory created ONLY when there is an Opportunity assigned to SE
-- `post-sales/` directory created ONLY when there is a Launch Case assigned to SE
-- `raw-files/` is ALWAYS at merchant root, shared by both pre-sales and post-sales
-- Context continuity: raw-files/ provides seamless context from pre-sales → post-sales
+- Core files (briefing, discovery, technical) always at root level
+- One technical assessment per merchant (consolidated across opportunities)
+- `raw-files/` contains all supporting context and documents
+- Launch plans and case materials go in `raw-files/documents/`
+- Clean, flat structure for easy navigation
 
 
 **File Descriptions:**
 
-**Pre-Sales Files (`pre-sales/` directory):**
+**Root Level Files:**
 1. **briefing-document.md**: Executive Summary (includes Salesforce Opp Name AND Record ID), Merchant Overview, Challenges, Stakeholders, Timelines & Next Steps, Outstanding Actions
 2. **discovery-assessment.md**: 5Cs framework, 6-Box Value Framework, Discovery gaps, EPoV readiness
+3. **technical-assessment.md**: Consolidated technical assessment covering all opportunities, solution architecture, tech stack, integration strategy
 
-**Post-Sales Files (`post-sales/` directory):**
-1. **launch-plan.md**: Launch Case tracking, SE consultation log, go-live information, CSM handoff planning (minimal, SE consultative focus)
-2. **launch-readiness-checklist.md**: (Optional) Simple checklist if SE needs to track specific platform validations
-
-**Shared Context (`raw-files/` directory):**
+**raw-files/ Structure:**
 1. **config.md**: Tracks Shopify internal tooling (Slack channels, Drive folders, Salesforce Opportunity ID/Link, Launch Case ID/Link, Account ID/Link)
 2. **slack.md**: Slack conversation summaries [INTERNAL-ONLY]
 3. **Subfolders:**
    - `meeting-notes/[YYYY-MM-DD-type].md`: Structured meeting summaries with TLDR, sentiment, transcript
-   - `emails/[subject-line].md`: Individual email threads split by subject
+   - `emails/[YYYY-MM-DD-subject].md`: Individual email threads
    - `key-resources/[filename]`: Received documentation (PDFs, images, documents)
-   - `documents/[filename].md`: Merchant deliverables AND technical assessments
-     - Technical assessments: `{product}-technical-assessment.md` (e.g., `pos-technical-assessment.md`, `d2c-technical-assessment.md`)
-     - Multiple TAs per account is normal (one per opportunity)
-     - Other docs: workshop agendas, demo guides, handover documents, competitive analyses
-   - `case-notes/[filename].md`: Launch Case specific notes and updates
-   - `handoff-docs/[filename].md`: CSM handoff materials and transition documents
-   - `additional-context/[topic].md`: Business intelligence, functional fit analysis, technical deep-dives
+   - `documents/[filename].md`: ALL merchant deliverables and documents
+     - Launch plans (if Launch Case exists)
+     - Workshop agendas, demo guides
+     - Case notes and handoff materials
+     - Functional assessments, proposals
+     - Any other merchant-specific documents
+   - `additional-context/[topic].md`: Business intelligence, functional fit analysis, technical deep-dives, competitive research
 
 ---
 
@@ -240,8 +247,7 @@ Only 3 subfolders exist at merchant root: `pre-sales/`, `post-sales/`, and `raw-
 
 **Core File Templates:**
 
-
-**pre-sales/briefing-document.md** (when Opportunity exists): Comprehensive merchant briefing with sections:
+**briefing-document.md** (Root level): Comprehensive merchant briefing with sections:
 - **Executive Summary:** High-level executive overview covering all areas of best practice (MUST include Salesforce Opportunity Name AND Record ID)
 - **Merchant Overview:** Scale (GMV, retail locations, international markets, business entities), products of interest
 - **Challenges:** Business and technical challenges merchant is facing
@@ -249,12 +255,11 @@ Only 3 subfolders exist at merchant root: `pre-sales/`, `post-sales/`, and `raw-
 - **Timelines & Next Steps:** Engagement history, commercial timeline, planned next steps
 - **Outstanding Actions:** Specific agreed action items for individual stakeholders
 
+**discovery-assessment.md** (Root level): 5Cs framework (Circumstance/Challenge/Consequence/Change Positive/Closing), 6-Box Value Framework, Discovery gaps, EPoV readiness, Challenger approach
 
-**pre-sales/discovery-assessment.md** (when Opportunity exists): 5Cs framework (Circumstance/Challenge/Consequence/Change Positive/Closing), 6-Box Value Framework, Discovery gaps, EPoV readiness, Challenger approach
+**technical-assessment.md** (Root level): Consolidated technical solution documentation covering all opportunities for merchant. Clean documentation with actual merchant data only. **NEVER contain template artifacts** - no placeholders, separators, or instructional text.
 
-**pre-sales/technical-assessment.md** OR **raw-files/documents/{product}-technical-assessment.md**: Clean technical solution documentation with actual merchant data only. Use `pre-sales/` for single opportunity, use `raw-files/documents/` with product-specific naming for multiple opportunities. **NEVER contain template artifacts** - no placeholders, separators, or instructional text.
-
-**post-sales/launch-plan.md** (when Launch Case exists): Launch Case tracking, SE consultation log, go-live information, CSM handoff planning (minimal, SE consultative focus)
+**raw-files/documents/launch-plan.md** (when Launch Case exists): Launch Case tracking, SE consultation log, go-live information, CSM handoff planning (minimal, SE consultative focus)
 
 **Meeting Notes Template (CRITICAL):**
 ```markdown
@@ -292,12 +297,12 @@ Only 3 subfolders exist at merchant root: `pre-sales/`, `post-sales/`, and `raw-
 
 
 **Core Files to Update (When They Exist):**
-- **pre-sales/briefing-document.md**: Executive Summary, Merchant Overview, Challenges, Stakeholders (when Opportunity exists)
-- **pre-sales/discovery-assessment.md**: 5Cs framework updates, discovery gaps (when Opportunity exists)
-- **pre-sales/technical-assessment.md**: All content sections (see Section 2.1) (when Opportunity exists)
-- **post-sales/launch-plan.md**: Launch Case tracking, SE consultation log (when Launch Case exists)
-- **raw-files/slack.md**: Slack conversation summaries (shared across pre-sales and post-sales)
-- **raw-files/config.md**: Internal tool links (shared across pre-sales and post-sales)
+- **briefing-document.md** (Root): Executive Summary, Merchant Overview, Challenges, Stakeholders, Timelines, Outstanding Actions
+- **discovery-assessment.md** (Root): 5Cs framework updates, discovery gaps, EPoV readiness
+- **technical-assessment.md** (Root): All content sections (see Section 2.1) - consolidated across opportunities
+- **raw-files/documents/launch-plan.md**: Launch Case tracking, SE consultation log (when Launch Case exists)
+- **raw-files/slack.md**: Slack conversation summaries
+- **raw-files/config.md**: Internal tool links, Salesforce references
 
 **MCP Context Integration:**
 - Execute direct MCP searches across multiple data sources (Slack, Google Workspace, Gmail, Revenue, Vault)
@@ -425,11 +430,11 @@ After completing 12-month comprehensive context scrape during new merchant creat
    ```
 
 4. **Structured Documentation** (Auto-update files with external research attribution)
-   - `pre-sales/briefing-document.md`: Complete company profile (Merchant Overview section) with external research marked (if Opportunity exists)
-   - `pre-sales/briefing-document.md`: Leadership and key contacts (Stakeholders section) with external research marked (if Opportunity exists)
-   - `raw-files/additional-context/business-intelligence.md`: Comprehensive research findings with clear source attribution (shared across pre-sales and post-sales)
-   - `pre-sales/discovery-assessment.md`: Update Circumstance section with market context, marking external research (if Opportunity exists)
-   - `raw-files/config.md`: Update with any Shopify internal tools used for research (shared across pre-sales and post-sales, not external sources)
+   - `briefing-document.md`: Complete company profile (Merchant Overview section) with external research marked
+   - `briefing-document.md`: Leadership and key contacts (Stakeholders section) with external research marked
+   - `raw-files/additional-context/business-intelligence.md`: Comprehensive research findings with clear source attribution
+   - `discovery-assessment.md`: Update Circumstance section with market context, marking external research
+   - `raw-files/config.md`: Update with any Shopify internal tools used for research (not external sources)
 
 ### 10.5. Intelligence Integration & File Updates
 **Apply:** Core Principles 1, 2, 3 (File Creation Discipline, Business Intelligence Limitations, External Research Attribution)
@@ -522,11 +527,11 @@ After completing 12-month comprehensive context scrape during new merchant creat
 5. **Competitive Mentions**: Triggered competitive intelligence
 
 **File System Integration:**
-- Auto-create `raw-files/additional-context/business-intelligence.md` when information available (shared across pre-sales and post-sales)
-- Update `pre-sales/briefing-document.md` Merchant Overview and Stakeholders sections (if Opportunity exists)
-- Prepare `pre-sales/discovery-assessment.md` with market context (if Opportunity exists)
-- Cross-reference with `raw-files/additional-context/competitive-analysis.md` when relevant (shared across pre-sales and post-sales)
-- Update `raw-files/config.md` with Shopify internal tools used (shared across pre-sales and post-sales, not external sources)
+- Auto-create `raw-files/additional-context/business-intelligence.md` when information available
+- Update `briefing-document.md` Merchant Overview and Stakeholders sections
+- Prepare `discovery-assessment.md` with market context
+- Cross-reference with `raw-files/additional-context/competitive-analysis.md` when relevant
+- Update `raw-files/config.md` with Shopify internal tools used (not external sources)
 
 ---
 
@@ -724,25 +729,21 @@ For each merchant:
   - Examine Drive documents for presentations, requirements, technical specs
 
 2. **Cross-Reference Existing Files:**
-  - Compare new information against current merchant files (check both pre-sales/ and post-sales/ as applicable)
+  - Compare new information against current merchant files (root level + raw-files)
   - Check for updates to stakeholder list, timelines, outstanding actions
   - Identify new technical requirements or product interests
 
 3. **Selective File Updates (Apply to Relevant Files):**
   
-  **Pre-Sales Files** (if Opportunity exists):
-  - **pre-sales/briefing-document.md:** Update Stakeholders (new contacts), Timelines (meeting notes), Outstanding Actions (action items from emails)
-  - **pre-sales/discovery-assessment.md:** Update with new merchant challenges, circumstance changes
-  - **pre-sales/technical-assessment.md:** Add new technical requirements or solution updates (if single TA in pre-sales/)
+  **Root Level Files:**
+  - **briefing-document.md:** Update Stakeholders (new contacts), Timelines (meeting notes), Outstanding Actions (action items from emails)
+  - **discovery-assessment.md:** Update with new merchant challenges, circumstance changes
+  - **technical-assessment.md:** Add new technical requirements or solution updates (consolidated across opportunities)
   
-  **Post-Sales Files** (if Launch Case exists):
-  - **post-sales/launch-plan.md:** Update SE Consultation Log with new implementation notes, go-live timeline updates, CSM handoff planning
-  - Reference technical assessments (in `pre-sales/` or `raw-files/documents/`) for implementation guidance
-  
-  **Shared Context Files** (always present):
+  **raw-files/ Files:**
   - **raw-files/slack.md:** Append new Slack conversation summaries
   - **raw-files/config.md:** Add references to new Google Drive folders, Slack channels, or internal tool locations
-  - **raw-files/documents/{product}-technical-assessment.md:** Update if multiple opportunities/product lines (if applicable)
+  - **raw-files/documents/launch-plan.md:** Update SE Consultation Log with new implementation notes, go-live timeline updates, CSM handoff planning (if Launch Case exists)
 
 4. **Update Sync Metadata (MANDATORY - Even if No Results):**
   
@@ -810,20 +811,21 @@ For each merchant:
 - Execute sync → Update merchant account files → Ready for meeting
 
 **Merchant Account Updates:**
-- Sync triggers automatic file updates (`pre-sales/briefing-document.md` if Opportunity exists, `post-sales/launch-plan.md` if Launch Case exists)
-- New stakeholder emails → Stakeholders section (pre-sales) or SE Consultation Log (post-sales)
-- Meeting notes → Timelines & Next Steps section (pre-sales) or Launch Timeline (post-sales)
-- Action items from emails → Outstanding Actions section (pre-sales) or Next Steps (post-sales)
+- Sync triggers automatic file updates (root-level files + raw-files/documents)
+- New stakeholder emails → Stakeholders section in `briefing-document.md`
+- Meeting notes → Timelines & Next Steps section in `briefing-document.md`
+- Action items from emails → Outstanding Actions section in `briefing-document.md`
+- Launch Case notes → Update `raw-files/documents/launch-plan.md` (if Launch Case exists)
 
-**Discovery Assessment Enhancement (Pre-Sales):**
-- New Slack discussions → Update Challenges or Circumstance in `pre-sales/discovery-assessment.md`
+**Discovery Assessment Enhancement:**
+- New Slack discussions → Update Challenges or Circumstance in `discovery-assessment.md`
 - Drive documents → Add to `raw-files/key-resources/` or `raw-files/documents/` folder
 - Email threads → Extract discovery insights
 
 **Integration with Section 2.2:**
 - Sync results trigger standard file update workflow
 - MCP-discovered information marked as internal sources
-- Cross-reference updates across pre-sales and post-sales files as applicable
+- Cross-reference updates across root-level and raw-files as needed
 
 ### 11.9. Sync Best Practices & Timing
 **Frequency:** Before calls/meetings, weekly (3-5 days), after key milestones, on-demand
@@ -1203,9 +1205,9 @@ FROM Opportunity
 WHERE Id = '[Opportunity ID]'
 ```
 
-**Storage in pre-sales/briefing-document.md (READ-ONLY local copy):**
+**Storage in briefing-document.md (READ-ONLY local copy):**
 - Salesforce field content is source of truth
-- Local copy in `pre-sales/briefing-document.md` Outstanding Actions is synced FROM Salesforce
+- Local copy in `briefing-document.md` Outstanding Actions is synced FROM Salesforce
 - When updating: ADD new entries to existing Salesforce content (never replace historical log)
 - If local differs from Salesforce: Salesforce wins, update local immediately
 
@@ -1393,7 +1395,7 @@ Validated: [Timestamp]
 
 
 **Workflow Integration:**
-- **New Opportunity (Section 1.1):** Pull SE_Next_Steps__c during initial scraping, store in `pre-sales/briefing-document.md`
+- **New Opportunity (Section 1.1):** Pull SE_Next_Steps__c during initial scraping, store in `briefing-document.md`
 - **Context Sync (Section 11):** Refresh SE Next Steps from Salesforce, flag discrepancies
 - **Post-Meeting (Section 2.1):** Auto-draft SE Next Steps entry from meeting summary for user approval
 
