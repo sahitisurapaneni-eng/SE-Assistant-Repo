@@ -117,6 +117,7 @@ Batch 3: Pentland, Indeks, Moda
 
 ## 📖 FULL DOCUMENTATION
 
+**Setup/Migration:** `/workflows/core/setup-workflow.md`  
 **Complete Protocol:** `/workflows/core/merchant-sync-protocol.md`  
 **Troubleshooting:** `/workflows/reference/mcp-troubleshooting.md`  
 **Agent Rules:** `.cursor/rules/agents/account-manager.mdc` Section 11
