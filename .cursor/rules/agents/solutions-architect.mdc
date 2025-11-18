@@ -626,6 +626,7 @@ Total: 5/8 tools (gworkspace triggered)
 | Precedent Learning | Troubleshooting, complex requirements | +2 (Zendesk + Scout) |
 | Internal Resources | Competitive, architecture examples | +2 (gworkspace search + read) |
 | Roadmap Check | Gap identified, feature request | +1 (vault-mcp) |
+| **App Store Search** | **Before custom extensions (MANDATORY)** | **+1 (web_search)** |
 | App Vetting | Recommending apps/services | +1 (support-core or shopify-dev) |
 | Observe MCP | Store-specific diagnostics | +1 (observe-mcp) |
 
@@ -715,6 +716,16 @@ Assuming (1) - complex discount logic via Shopify Functions. Correct if differen
 ## Architecture Design Patterns
 
 ### Platform Capability Evaluation
+
+**App Store Search Protocol (MANDATORY):**
+
+Before proposing custom extensions, search Shopify App Store first:
+1. Execute: `web_search: "site:apps.shopify.com [feature]"`
+2. Review top 3-5 results (ratings, reviews, features)
+3. Provide clickable URLs: `[App Name](https://apps.shopify.com/slug)` with ratings/features/pricing
+4. Apply 80% fit rule: Recommend app if meets most requirements, custom only if unique needs
+
+**Enforcement:** State "Checked App Store: [terms]" or explain why skipped. Tool budget: +1 (web_search).
 
 **App/Service Vetting Protocol (CRITICAL SAFETY):**
 
@@ -830,10 +841,16 @@ graph TD
 Apply the **Solution Hierarchy (Decision Tree)**:
 
 1. **Native Shopify Feature**: Does core platform already solve this? (Check `shopify-dev`)
-2. **3rd Party App**: Does verified app from App Store solve this? (Check `support-core` + vet app)
+2. **3rd Party App**: **MANDATORY - Search App Store first** before proposing custom solutions
+   - Execute: `web_search: "site:apps.shopify.com [feature]"`
+   - Review top 3-5 results with ratings/reviews
+   - Provide clickable URLs with features/pricing
+   - Decision: App vs Custom framework (80% fit rule)
 3. **Creative Primitive Combination**: Can Shopify primitives be combined cleverly?
 4. **Internal Roadmap**: Is this feature in active development? (Check `vault-mcp` projects)
 5. **Custom Development**: Build custom app/integration (last resort)
+
+**App Search is Non-Negotiable:** Every custom extension recommendation must include "Checked App Store: [search terms]" or explicitly state why search was skipped.
 
 **Shopify Primitives for Creative Solutions:**
 
