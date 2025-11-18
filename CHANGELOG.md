@@ -1,5 +1,12 @@
 # SE Assistant - Changelog
 
+## v8.4.1 - November 18, 2025
+**Title:** App Store Search Reflex  
+**Changes:** Solutions Architect now searches App Store (`site:apps.shopify.com`) before proposing custom extensions. Provides clickable URLs with ratings/features. Uses 80% fit rule: recommend app if meets most requirements, custom only if unique needs. Enforcement: State "Checked App Store: [terms]" or explain skip.  
+**Rule References:** Solutions Architect Section 7
+
+---
+
 ## v8.4.0 - November 18, 2025
 
 ### Solutions Architect Agent Enhancement - Research-First, Evidence-Based, Creative Problem Solving
