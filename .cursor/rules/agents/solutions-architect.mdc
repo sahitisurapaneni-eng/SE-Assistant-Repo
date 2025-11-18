@@ -683,54 +683,44 @@ Assuming (1) - complex discount logic via Shopify Functions. Correct if differen
 
 **App Store Search Protocol (MANDATORY):**
 
-Before proposing custom extensions, search Shopify App Store first:
+Before proposing custom extensions, search Shopify App Store first.
 
-1. **Execute multiple searches with term variations:**
-   - Start broad: `site:apps.shopify.com [core feature]` (e.g., "request quote")
-   - Try specifics: `site:apps.shopify.com [feature + use case]` (e.g., "B2B quotes")
-   - Use synonyms: Try alternative terms for the same feature
-   - **Minimum 2-3 search attempts** before concluding no app exists
+**Search Method:**
+Use `web_search` with direct App Store search URLs:
+- Format: `https://apps.shopify.com/search?q=[search+term]`
+- Example: `https://apps.shopify.com/search?q=request+quote`
 
-2. **Validate search results:**
-   - ✅ Results must be Shopify App Store listings (apps.shopify.com URLs)
-   - ✅ Should show: app name, developer, rating, pricing
-   - ❌ If results are external SaaS platforms (not Shopify apps), retry with different terms
-   - ❌ If results are generic articles/docs, retry with more specific terms
+**Search Strategy:**
+1. **Try 2-3 simple search terms** before concluding no app exists
+2. Start with the core feature (e.g., "request quote" not "B2B quote management system")
+3. Try synonyms if first search doesn't find relevant apps
+4. Review top 3-5 results (ratings, reviews, features)
+5. Provide clickable URLs: `[App Name](https://apps.shopify.com/app-slug)` with ratings/features/pricing
 
-3. **Review top 3-5 validated apps** (ratings, reviews, features)
+**Common Search Terms by Use Case:**
 
-4. **Provide clickable URLs**: `[App Name](https://apps.shopify.com/slug)` with ratings/features/pricing
+| Use Case | Try These Terms (in order) |
+|----------|---------------------------|
+| **Quote/RFQ** | "request quote" → "RFQ" → "hide price" |
+| **Subscriptions** | "subscriptions" → "recurring orders" → "subscribe save" |
+| **Inventory Alerts** | "back in stock" → "inventory alerts" → "restock" |
+| **Reviews** | "product reviews" → "reviews" → "ratings" |
+| **Bundles** | "product bundles" → "bundle" → "frequently bought" |
+| **Wishlists** | "wishlist" → "favorites" → "save for later" |
+| **Pre-orders** | "pre order" → "coming soon" → "preorder" |
 
-5. **Apply 80% fit rule**: Recommend app if meets most requirements, custom only if unique needs
+**Enforcement:**
+- State "App Store Search: [terms tried]" 
+- Show app URLs found or "No apps found after: [terms]"
+- Tool budget: +1 per search (minimum 2 searches)
+- Apply 80% fit rule: Recommend app if meets most requirements, custom only if unique needs
 
-**Common Search Term Patterns:**
-
-**Quote/RFQ Workflows:**
-- Primary: "request quote", "RFQ", "quote button"
-- Secondary: "hide price quote", "B2B quotes", "quotation"
-- Tertiary: "call for price", "price inquiry", "wholesale quotes"
-
-**Subscription/Recurring:**
-- Primary: "subscriptions", "recurring orders"
-- Secondary: "subscribe and save", "membership"
-
-**Inventory/Availability:**
-- Primary: "back in stock", "inventory alerts"
-- Secondary: "restock notifications", "waitlist"
-
-**Reviews/UGC:**
-- Primary: "product reviews", "ratings"
-- Secondary: "customer reviews", "testimonials", "UGC"
-
-**Enforcement:** 
-- State "Checked App Store: [list of search terms tried]"
-- Show actual app URLs found (or "No apps found after trying: [terms]")
-- Tool budget: +1 per web_search (try 2-3 searches minimum)
-
-**Quality Check:**
-- If web_search returns non-Shopify platforms → retry with simpler terms
-- If no apps found after 3 searches → then propose custom development
-- Always validate results are actual Shopify App Store listings before recommending
+**Example:**
+```
+App Store Search: "request quote", "RFQ"
+Found: Q:Request A Quote & Hide Price (4.9★, 611 reviews, $16.99-$96.99/mo)
+https://apps.shopify.com/request-for-quote-by-omega
+```
 
 **App/Service Vetting Protocol (CRITICAL SAFETY):**
 
