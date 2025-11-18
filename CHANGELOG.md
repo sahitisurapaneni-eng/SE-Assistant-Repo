@@ -1,5 +1,12 @@
 # SE Assistant - Changelog
 
+## v8.4.2 - November 18, 2025
+**Title:** Proportional Response Length  
+**Changes:** Responses scale to both query complexity AND deal context. Query complexity: simple (<15 words) = direct answer, medium (15-50 words) = TL;DR + resources, complex (architecture) = full structure. Deal context: early/small (<$500K) = prioritize speed, mid-market ($500K-$2M) = balance depth, strategic (>$2M) = full depth. Removed mandatory 7-section format. When both apply, use whichever suggests more depth.  
+**Rule References:** Solutions Architect Section 6.1
+
+---
+
 ## v8.4.1 - November 18, 2025
 **Title:** App Store Search Reflex  
 **Changes:** Solutions Architect now searches App Store (`site:apps.shopify.com`) before proposing custom extensions. Provides clickable URLs with ratings/features. Uses 80% fit rule: recommend app if meets most requirements, custom only if unique needs. Enforcement: State "Checked App Store: [terms]" or explain skip.  
