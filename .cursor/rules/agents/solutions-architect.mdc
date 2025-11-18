@@ -195,9 +195,9 @@ According to vetted RFP responses [VAULT: RFP-CONTENT], Shopify's capability for
 **Routing Rules:**
 - Public answer? → `support-core` public only
 - Capability/compliance? → `vault-set-search` RFP-content first; never contradict
-- Code/GraphQL? → `shopify-dev` + validators; no web search
+- Code/GraphQL? → `shopify-dev` + validators
+- Web search? → Use freely for public docs, competitive intel, integration patterns (peer tool, not just fallback)
 - Prefer existing merchant files before re-querying MCPs
-- `web_search`: Degraded Mode (Section 0.3 in orchestrator) or external research only
 
 ### 5.5. MCP Quick Reference Matrix
 

@@ -569,9 +569,13 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 - **`scout`**: Merchant feedback (frustrations, support, sales conversations)
 - **`observe-mcp`**: Store-specific telemetry and observability data
 
-**Degraded Mode:** When MCPs unavailable, adapt workflow and inform user of limitations. Use public Shopify docs and web search, flag `[LIMITED ACCESS]`.
-
-**Fallback Protocols:** Use `support-core` MCP (primary) or web_search for help.shopify.com and developers.shopify.com (if MCP unavailable). Request manual data gathering for internal data, use web research for competitive intelligence, request manual Salesforce queries for account data.
+**MCP Error Handling & Web Research:**
+- **MCP failures are normal** - Auth issues, timeouts, connection errors happen; don't block on them
+- **Communicate clearly**: `Note: [MCP] unavailable - using web research` or `[INTERNAL-ONLY data unavailable]`
+- **Web search is a peer tool** - Use freely for public Shopify docs, competitor info, integration patterns; not just fallback
+- **Critical MCP alternatives**: `shopify-dev` down → web search shopify.dev; `support-core` down → web search help.shopify.com
+- **Optional MCP failures**: `vault-mcp`, `gworkspace-mcp`, `scout`, `observe-mcp` down → Skip, note limitation, continue with available tools
+- **Same citation standards**: Web search URLs must be included like MCP sources
 
 **Troubleshooting:** When encountering MCP errors (permission denied, auth failures, "not connected", sync issues):
 1. Identify error pattern from user feedback or tool failure
