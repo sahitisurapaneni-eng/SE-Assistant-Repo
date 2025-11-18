@@ -1,0 +1,128 @@
+# Merchant Sync - Quick Reference Card
+
+**Version:** 1.0  
+**Last Updated:** November 17, 2025
+
+---
+
+## 🎯 ONE-LINE SUMMARY
+
+User says "run the sync" → Scan timestamps → Calculate lookback → Execute batch sync → Update files → Report summary
+
+---
+
+## ⚡ TRIGGER PHRASES (Execute Immediately)
+
+```
+"run the sync"
+"run sync"
+"sync merchants"
+"update merchant context"
+```
+
+**Action:** NO questions, execute immediately
+
+---
+
+## 🔧 CORRECT MCP TOOL NAMES
+
+```javascript
+// Gmail
+mcp_gworkspace_read_mail
+
+// Slack  
+mcp_slack-mcp_slack_search
+
+// Drive
+mcp_gworkspace_search_drive
+```
+
+**Common Mistakes:**
+- ❌ `mcp_gworkspace-mcp_read_mail`
+- ❌ `mcp_playground-slack-mcp_slack_search`
+
+---
+
+## 📅 LOOKBACK CALCULATION
+
+```bash
+# Get most recent file timestamp
+cd merchants/
+find . -type f \( -name "slack.md" -o -path "*/emails/*" \) -exec ls -lt {} + | head -1
+
+# Extract date → Calculate days since last sync → Use as lookback
+# Example: Last file = Nov 14 → Today = Nov 17 → Use after:2025-11-14
+```
+
+**Rules:**
+- 0-3 days: Use exact last file date
+- 4-7 days: Use exact last file date
+- 8-14 days: Use exact last file date
+- 14+ days: ASK user for lookback period
+
+---
+
+## 🚀 EXECUTION STEPS (5-Minute Flow)
+
+**Step 1:** Scan folders → Calculate lookback (30 sec)  
+**Step 2:** Execute batch Gmail/Slack queries (2-3 min)  
+**Step 3:** Filter & save email files (30 sec)  
+**Step 4:** Update briefing documents (1-2 min)  
+**Step 5:** Generate summary (30 sec)
+
+**Total:** 5 minutes for 27 merchants
+
+---
+
+## 📊 BATCH PROCESSING
+
+```javascript
+// Process 3-4 merchants at a time (6-8 parallel tool calls)
+Batch 1: Arsenal, Riverford, Fred Perry
+Batch 2: Essentiel, Vivobarefoot, Wourth
+Batch 3: Pentland, Indeks, Moda
+... continue ...
+```
+
+---
+
+## ✅ AUTO-UPDATE CHECKLIST
+
+**For Each Merchant with Activity:**
+- [ ] Save key emails to `raw-files/emails/`
+- [ ] Update `raw-files/slack.md` (prepend new content)
+- [ ] Update briefing "Last Updated" date
+- [ ] Add timeline entries
+- [ ] Add new stakeholders
+- [ ] Mark completed action items
+- [ ] Add upcoming meetings
+
+---
+
+## 🐛 ERROR RECOVERY
+
+**Wrong Tool Name Error:**
+→ Check merchant-sync-protocol.md Section 3 for correct names
+
+**No Results:**
+→ Normal, log as "No activity", continue to next merchant
+
+**Auth Error:**
+→ Read `/workflows/reference/mcp-troubleshooting.md`
+
+**Rate Limit:**
+→ Reduce batch size, add 5-second delays
+
+---
+
+## 📖 FULL DOCUMENTATION
+
+**Setup/Migration:** `/workflows/core/setup-workflow.md`  
+**Complete Protocol:** `/workflows/core/merchant-sync-protocol.md`  
+**Troubleshooting:** `/workflows/reference/mcp-troubleshooting.md`  
+**Agent Rules:** `.cursor/rules/agents/account-manager.mdc` Section 11
+
+---
+
+**Print This:** Keep as reference when executing syncs
+

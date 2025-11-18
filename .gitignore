@@ -1,30 +1,26 @@
-# macOS
+# Personal configuration files (contain Salesforce User IDs, Drive folder IDs, AE names, etc.)
+personal-config.md
+
+# Presentation materials
+presentation/
+
+# Auto-generated priority dashboard (contains personal opportunities, revenue, meeting schedules)
+# Generated via: @se-assistant "Update my priority dashboard"
+current-q-priorities.md
+current-w-priorities.md
+
+# Personal merchant work
+merchants/
+daily-logs
+
+# OS files
 .DS_Store
-.AppleDouble
-.LSOverride
+Thumbs.db
 
-# Thumbnails
-._*
-
-# Files that might appear in the root of a volume
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
-.com.apple.timemachine.donotpresent
-
-# Directories potentially created on remote AFP share
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
-
-# Editor directories and files
-.idea
-.vscode
+# Cursor workspace files (keep shared tasks and settings)
+.cursor/workspace/*
+!.cursor/workspace/tasks.json
+!.cursor/workspace/settings.json
 *.swp
 *.swo
 *~
@@ -32,4 +28,32 @@ Temporary Items
 # Temporary files
 *.tmp
 *.bak
+*.log
+/tmp/
+
+# Personal notes (if you create these)
+PERSONAL_NOTES.md
+scratch.md
+temp/
+
+# Release summaries (use CHANGELOG.md instead)
+V8-RELEASE-SUMMARY.md
+*-RELEASE-SUMMARY.md
+*-UPDATE-SUMMARY.md
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node.js dependencies (should never be committed)
+node_modules/
+**/node_modules/
+package-lock.json
+yarn.lock
+
+# Environment files
+.env
+.env.local
 
