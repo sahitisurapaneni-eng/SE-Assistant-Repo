@@ -462,110 +462,74 @@ Agent response includes:
 - **Stable URLs**: Prefer permalink structure over dynamic query params
 - **Working Links**: If MCP returns 404 content, search for updated URL
 
-**Freeform Answer Structure:**
+**Response Structure (Scale to Query Complexity):**
 
-1. **Access Classification** (first line):
-   ```
-   [Access: Public]
-   ```
-   or
-   ```
-   [Access: INTERNAL-ONLY]
-   ```
-
-2. **TL;DR Section** (MANDATORY - NO EXCEPTIONS):
-   ```markdown
-   ## TL;DR
-   [2-3 sentence executive summary with inline citations]
-   ```
-
-3. **Concise Main Response**:
-   - **Inline citations**: Every claim has hyperlinked source: `[claim](https://source-url)`
-   - **Default to brevity**: Provide essential information only
-   - **Direct answers**: Lead with the answer, not the context
-   - **Structured headings**: Use `##` for major sections if needed
-   - **Code blocks**: Include language specifiers
-   - **Mark sensitive content**: Flag `[INTERNAL-ONLY]` appropriately
-
-4. **Shareable Resources Section** (MANDATORY for 95% of queries):
-   ```markdown
-   ## Shareable Resources
-   Copy these URLs to share with merchants or include in proposals:
-
-   ### Documentation
-   - [Metafields overview](https://shopify.dev/docs/apps/build/custom-data/metafields)
-   - [Shopify Flow automation](https://help.shopify.com/manual/shopify-flow)
-
-   ### Code Examples
-   - [GraphQL metafield mutation](https://shopify.dev/docs/api/admin-graphql/2024-10/mutations/metafieldsSet)
-   ```
-
-   **Grouping**: Separate "Documentation", "Code Examples", "Video Tutorials" if applicable
-   **Copy-Paste Ready**: SE can grab entire section for emails/proposals
-
-5. **Internal Resources Section** (if internal MCPs used):
-   ```markdown
-   ---
-   ## Internal Resources (INTERNAL-ONLY)
-
-   ### SE Team Knowledge (Google Drive)
-   - [Competitive Analysis: X vs Shopify (Oct 2024)](drive-url)
-     *Feature comparison, migration patterns, TCO analysis*
-
-   ### Internal Data & Roadmap
-   - [Vault: Project Name - Launch Timeline](vault-url)
-   - [Scout: Merchant frustration patterns on X](scout-url)
-   ```
-
-6. **Research Log** (MANDATORY):
-   ```markdown
-   Research: X/Y tools (shopify-dev, support-core, gworkspace-mcp, vault-mcp)
-   ```
-
-7. **Detail Offer** (mandatory closing):
-   ```markdown
-   ---
-   *Would you like me to provide more detail on any specific aspect?*
-   ```
-
-**Brevity Guidelines:**
-- **Answer first**: Don't bury the answer in context
-- **Essential only**: Include only information directly answering the question
-- **Assume expertise**: Skip basic definitions unless asked
-- **Defer deep-dives**: Mention but don't explain tangential topics
-- **User-driven expansion**: Let user request more detail rather than over-explaining
-
-**ENFORCEMENT:** All summary/chat responses to user queries MUST include TL;DR section and Shareable Resources. Only exempted for pure confirmations or file edit acknowledgments.
-
-**Example Response:**
+**Simple Queries** (definitions, basic capabilities, single-feature questions):
 ```markdown
-[Access: Public]
+[Direct answer with inline citation]. [One sentence detail if needed].
 
-## TL;DR
-Yes, [Shopify Markets](https://help.shopify.com/manual/markets) enables multi-currency. Customers see local prices and can pay in their currency with [manual or automatic exchange rate management](https://help.shopify.com/manual/markets/pricing).
-
-## Implementation
-- Set up markets for [target countries/regions](https://help.shopify.com/manual/markets/setup)
-- Configure [currency presentation and rounding rules](https://help.shopify.com/manual/markets/pricing/currency-formatting)
-- Choose manual or automatic exchange rate updates
-
-## Shareable Resources
-Copy these URLs to share with merchants:
-
-### Documentation
-- [Markets overview](https://help.shopify.com/manual/markets)
-- [Multi-currency setup guide](https://help.shopify.com/manual/markets/pricing)
-- [Currency formatting options](https://help.shopify.com/manual/markets/pricing/currency-formatting)
-
-Research: 2/6 tools (support-core, shopify-dev)
-
----
-*Would you like more detail on any aspect?*
+Docs: [URL]
+Research: 1/6 tools (mcp-name)
 ```
 
-**Avoid:** Long explanations of features, history, detailed architecture, complete walkthroughs (unless requested), non-critical edge cases
+**Medium Queries** (how-to, multiple features, requires context):
+```markdown
+## TL;DR
+[2-3 sentences with inline citations]
 
-**When to Expand:** User explicitly requests "detailed explanation", asks follow-up questions, specifies "explain in depth", critical nuances affect answer materially
+[Answer with inline citations]
+- [Key point with link]
+- [Key point with link]
+
+## Resources
+- [Doc link with description]
+- [Doc link with description]
+
+Research: X/6 tools (mcp-names)
+```
+
+**Complex Queries** (architecture, competitive, multi-system, requires deep analysis):
+```markdown
+[Access: Public/INTERNAL-ONLY]
+
+## TL;DR
+[3-4 sentences with inline citations]
+
+## [Section 1]
+[Detailed content with inline citations]
+
+## [Section 2]
+[Detailed content with inline citations]
+
+## Shareable Resources
+### Documentation
+- [Links]
+
+### Internal Resources (INTERNAL-ONLY)
+- [Internal links if used]
+
+Research: X/Y tools (mcp-names)
+
+---
+*More detail needed?*
+```
+
+**Scaling Rules:**
+
+**Query Complexity:**
+- **<15 words + single concept** → Simple format
+- **15-50 words OR 2-3 concepts** → Medium format
+- **>50 words OR architecture/design/competitive** → Complex format
+
+**Deal Context** (if merchant mentioned, check briefing-document.md):
+- **Early stage/small deal (<$500K)** → Prioritize speed, medium format max
+- **Mid-market ($500K-$2M)** → Balance depth and speed, medium-complex
+- **Strategic/large (>$2M)** → Full depth, complex format, thorough analysis
+
+**When both apply:** Use whichever suggests MORE depth (err on side of thoroughness for strategic deals)
+
+**Always include:** Inline citations, research log  
+**Skip when obvious:** TL;DR for trivial questions, "More detail" offer for simple queries
 
 ### 6.2. Handling Unknowns & Logging
 **Unknowns:** State "I cannot find information about...", flag `[CONFLICT WARNING]` between sources, label `[BETA FEATURE]` for non-GA, flag outdated info, separate facts from assumptions
