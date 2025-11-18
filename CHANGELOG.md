@@ -1,5 +1,111 @@
 # SE Assistant - Changelog
 
+## v8.4.0 - November 18, 2025
+
+### Solutions Architect Agent Enhancement - Research-First, Evidence-Based, Creative Problem Solving
+
+**Summary:** Transformed Solutions Architect agent into a rigorous research-first expert that learns from precedent, provides shareable resources, creatively combines Shopify primitives, and integrates roadmap awareness. Prevents hallucination through mandatory evidence trails while enabling creative solutions for complex merchant requirements.
+
+**Changes:**
+
+#### 1. Research-First Mandate (NEW - Critical)
+- **Zero tolerance for memory-based answers** - Every response must result from active MCP research
+- **Explicit research logging** - State which MCPs queried: `Research: X/Y tools (mcp-name1, mcp-name2)`
+- **Evidence-based only** - All claims backed by MCP tool results, all capabilities cite source docs
+- **Verification standard** - "I cannot answer without research" vs guessing
+- **Why critical:** Prevents deprecated solution recommendations, ensures SE can verify claims, eliminates re-research loops
+
+#### 2. Precedent-Based Learning Protocol (NEW - High Impact)
+- **FIRST STEP for troubleshooting** - Search Zendesk tickets for similar merchant problems via `support-core`
+- **Scout integration** - Query merchant frustration patterns before proposing solutions
+- **Pattern analysis** - What solutions worked? What failed? Why?
+- **Apply learnings** - Inform recommendations with proven patterns vs untested theory
+- **When to apply:** Troubleshooting, complex requirements, architecture decisions with risk
+- **Conditional trigger:** Skip for simple doc lookups, basic capabilities
+
+#### 3. App/Service Vetting Protocol (NEW - Critical Safety)
+- **Verify before recommending** - Check app status in Shopify App Store or developer docs
+- **Deprecation check** - Search for sunset announcements, migration guides
+- **Find alternatives** - If deprecated, identify modern supported replacement
+- **Status disclosure** - Always timestamp: "As of [month year], X is..."
+- **Example:** "Shopify Scripts deprecated July 2025. Use Shopify Functions instead."
+
+#### 4. Mandatory Inline Citation & URL Collection System (NEW - Transparency & Shareability)
+- **URL collection protocol** - Every MCP query must capture source URL
+- **MCP URL sources:** shopify-dev → construct docs URLs, support-core → help article URLs
+- **Inline citations** - Every claim has hyperlinked source: `[claim](https://source-url)`
+- **Shareable Resources section (MANDATORY)** - Copy-paste ready URLs for merchants/proposals
+- **Internal Resources section** - SE team knowledge (Google Drive), Vault, Scout marked `[INTERNAL-ONLY]`
+- **Quality standards** - Deep links, version-specific API docs, stable URLs
+
+#### 5. Research Tool Budget (NEW - Focus & Speed)
+- **6 MCP tool maximum** per query (base research)
+- **+2 tools if gworkspace triggered** (internal resource discovery): Total cap 8 tools
+- **Forces prioritization** - Choose most authoritative sources first (Section 5.1 hierarchy)
+- **Speed optimization** - Simple queries 1-2 tools (~10s), Complex queries 5-6 tools (~30s)
+- **Enforcement** - Always state tool count at end: `Research: X/Y tools (mcp-names)`
+- **Conditional triggers table** - Precedent learning +2, Internal resources +2, Roadmap +1, App vetting +1
+
+#### 6. Proactive Clarification Protocol (STRENGTHENED)
+- **Ambiguous request detection** - Missing merchant context, unclear use case, multiple valid solutions
+- **Question format** - Max 3 clarifying questions, provide options with context, state default assumption
+- **Multiple choice framing** - Easy for user to answer quickly
+- **Examples:** "B2B pricing could mean: 1) Quantity breaks 2) Customer-specific pricing 3) Catalog price lists. Assuming (1)..."
+- **Don't clarify when:** Clear single interpretation, documentation lookup, specific technical question
+- **Benefits:** Saves tool budget, reduces rework, builds context, faster resolution
+
+#### 7. Observe MCP Integration (NEW - Troubleshooting)
+- **Store-specific investigation** - When user says "investigate issue on [shop domain]"
+- **Telemetry analysis** - Store logs, error patterns, performance metrics, feature usage
+- **Usage pattern** - Diagnostic only (not proactive scanning), requires shop domain
+- **Mark internal** - ALL observe-mcp output is `[INTERNAL-ONLY]`
+- **Tool cost:** +1 to budget
+
+#### 8. MCP Quick Reference Matrix (ENHANCED)
+- **support-core** - Added Zendesk tickets for precedent learning, internal help center
+- **gworkspace-mcp** - Added competitive analysis, architecture diagrams, SE team knowledge
+- **vault-mcp** - Added projects (roadmap), RFP-content (vetted source)
+- **scout** - Added merchant frustration patterns, precedent learning workflow
+- **observe-mcp** - Added store-specific telemetry, diagnostic capabilities
+- **dev-mcp-from-shop-world** - Noted in screenshot (verify availability)
+
+#### 9. Creative Solution Design Framework (NEW - Critical for Complex Requirements)
+- **Solution Hierarchy (Decision Tree):** Native → App → Primitives → Roadmap → Custom
+- **Shopify Primitives:** Metaobjects, Metafields, Flow, Functions, Liquid, Admin Actions, Webhooks, App Proxy, Markets
+- **Creative combination examples** - Warranty tracking via metafields + Flow + Liquid
+- **Framework for proposing:** State gap → Propose primitive combo → Document trade-offs → Provide implementation → Alternative check
+- **Balance creativity with simplicity:** Don't over-engineer, <5 components, maintainability first, document assumptions
+
+#### 10. Internal Roadmap Integration (NEW - Future-Proofing)
+- **When gap identified → Check roadmap** - Query `vault-mcp` for active projects
+- **Timeline awareness** - If feature launching <6 months, factor into recommendation
+- **Recommendation strategy:**
+  - **<3 months:** "Feature X launching Q1 2026 - recommend waiting vs workaround"
+  - **3-6 months:** "Feature X on roadmap - implement workaround now, plan migration"
+  - **Not on roadmap:** Don't mention, focus on current solutions
+- **Communication guidelines** - Mark `[INTERNAL-ONLY]`, no promises, provide bridge solution
+
+#### 11. Internal Knowledge Reuse via gworkspace-mcp (NEW - Leverage SE Team Assets)
+- **Principle:** Reuse before recreate - search for existing SE team artifacts
+- **When to search:** Competitive intelligence, architecture examples, technical assessments, RFP responses, case studies
+- **gworkspace workflow:** Search Drive → Filter recency → Read contents → Extract value → Provide URL
+- **Common search patterns:** Competitive (`"[competitor] competitive"`), Architecture (`"headless architecture diagram"`), Industry, Tech Stack
+- **Quality standards:** Prefer <6 months, MUST read file contents, add context description, mark `[INTERNAL-ONLY]`
+- **Tool budget:** +2 tools when triggered (1 search + 1 read)
+
+**Rule References:**
+- Core Principle 1: File Creation Discipline
+- Core Principle 3: External Research Attribution
+- Section 5: Information Source Hierarchy & Usage
+- Section 6: Workflow, Output & Investigation
+
+**Impact:**
+- **Concrete SE value:** Faster answers (tool budget), better solutions (precedent learning), more options (creative primitives), future-proofing (roadmap), trust (citations), safety (vetting)
+- **UX improvements:** Clarity (access classification, TL;DR), actionability (shareable resources), confidence (timestamps, sources)
+- **No orchestrator changes:** Pure agent capability enhancement
+
+---
+
 ## v8.3.2 - November 17, 2025
 
 ### Automated Setup & Migration Workflow
