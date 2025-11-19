@@ -415,8 +415,8 @@ This prevents unintended data modifications and ensures data integrity.
 - Confirmed why multiple Cursor restarts appear to work (time + lucky process refresh)
 
 **v1.1 (Nov 3, 2025)**
-- Added Issue 5: Merchant Sync Troubleshooting (moved from se-assistant.mdc Section 11.10)
-- Added Issue 6: Salesforce Write Operations troubleshooting (moved from se-assistant.mdc Section 12)
+- Added Issue 5: Merchant Sync Troubleshooting (moved from orchestrator.mdc Section 11.10)
+- Added Issue 6: Salesforce Write Operations troubleshooting (moved from orchestrator.mdc Section 12)
 - Updated Quick Reference table with all issue categories
 - Consolidated all troubleshooting content into single reference doc
 

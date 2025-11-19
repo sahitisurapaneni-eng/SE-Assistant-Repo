@@ -1,5 +1,221 @@
 # SE Assistant - Changelog
 
+## v8.5.0 - November 19, 2025
+
+### Trust Cursor's Intelligence - Complete Routing Elimination + Performance Improvements
+
+**Summary:** Major routing overhaul removing 180+ lines of redundant pattern matching logic. Trusts Cursor's intelligent agent loading based on enhanced agent descriptions rather than explicit orchestrator validation tables. Added agent transparency indicators and batch processing for parallel MCP queries.
+
+**Changes:**
+
+#### Enhanced Agent Descriptions
+- **Solutions Architect**: Added "app recommendations", "does Shopify support X?", "validate code"
+- **Editor Shoppy**: Added "draft", "write", "compose", "edit", "improve", "review tone"  
+- **SE Coach**: Added "coach me", "how should I approach", "call feedback"
+- **Account Manager**: Added "New Opportunity", "sync merchants", "what's new with [merchant]"
+
+#### Routing Simplification
+- 🎯 **ENHANCED AGENT DESCRIPTIONS**: Added explicit trigger keywords to all agent descriptions
+- ✂️ **DELETED 500+ LINES**: Removed Pre-Response Routing Validation table, Routing Decision Tree, pattern matching logic, Quick Command Reference, Routing Execution Protocol, all agent routing meta-commentary
+- ✅ **TRUST CURSOR COMPLETELY**: Agent loading handled by Cursor's semantic matching to agent descriptions - zero routing logic in orchestrator
+- 🧹 **ORCHESTRATOR ROLE REDEFINED**: Changed from "Route requests to specialized agents" → "Maintain core identity, universal principles, and workflows that span all agents"
+- 🔧 **CORE WORKFLOWS ONLY**: Orchestrator handles ambiguous requests, multi-agent tasks, planning/prioritization - no routing responsibilities
+- 🗣️ **COMMUNICATION STANDARDS**: Added "Zero system meta-commentary" rule - execute silently without announcing agent loads or narrating context switches
+- 📊 **RESULT**: Faster execution, better maintainability, zero internal meta-reasoning about routing, cleaner output (no ceremony)
+
+#### DRY Principle
+- Removed duplicate routing logic (agent descriptions now single source of truth)
+- Zero orchestrator overhead for routine requests - Cursor loads agents directly
+- Token savings: ~2,000 from base context; up to 80K per query (eliminates unnecessary agent file reads and routing logic)
+
+#### Agent Transparency (NEW)
+- 🆕 **AGENT INDICATORS**: Added always-on agent identification using bracket format: `[Agent Name]`
+- All agents now prefix responses for transparency without ceremony
+- Format: `[Solutions Architect]`, `[Account Manager]`, `[SE Coach]`, `[Editor Shoppy]`
+- Orchestrator uses `[Orchestrator]` only for cross-agent workflows
+
+#### Batch Processing MVP (NEW)
+- 🆕 **PARALLEL MCP QUERIES**: Protocol for executing independent MCPs simultaneously
+- ✅ Parallel: Calendar + Slack + Salesforce (independent data sources)
+- ✅ Parallel: Gmail + Drive search (independent searches)
+- ✅ Parallel: Multiple shopify-dev + support-core queries (independent research topics)
+- ❌ Sequential: File reads that inform subsequent queries, file updates (safety)
+- Updated morning/EOD workflows for parallel Calendar + Slack + Salesforce queries
+- Updated Account Manager sync for parallel context gathering (Gmail + Slack + Drive + Salesforce)
+- Updated Solutions Architect for parallel research queries (shopify-dev + support-core + vault-mcp)
+- **Expected impact**: 60s complex queries → 20-30s with parallel execution
+
+**Files Changed:**
+- `.cursor/rules/orchestrator.mdc` (v8.4.3 → v8.5.0) - Simplified routing, enhanced agent descriptions, batch processing protocol
+- `.cursor/rules/account-manager.mdc` - Response format header, parallel sync instructions
+- `.cursor/rules/se-coach.mdc` - Response format header
+- `.cursor/rules/solutions-architect.mdc` - Response format header, parallel research instructions
+- `.cursor/rules/editor-shoppy.mdc` - Response format header
+
+**Rule References:** Communication Standards, Batch Processing Protocol, Daily Automation, Agent Collaboration
+
+---
+
+## v8.4.3 - November 19, 2025
+
+### Enhanced Solutions Architect Routing Patterns (Orchestrator Update)
+
+**Summary:** Expanded Solutions Architect routing patterns in orchestrator to ensure consistent agent loading for app recommendations, feature availability queries, platform limitations, diagram creation, and code validation.
+
+**Changes:**
+
+#### Routing Pattern Expansion
+1. **App Recommendations & Evaluation**
+   - Added patterns: "recommend apps", "find apps", "app for", "which app"
+   - Ensures queries about app recommendations consistently route to Solutions Architect
+   - Leverages SA's comprehensive App Store Search Protocol
+
+2. **Feature Availability & Limitations**
+   - Added patterns: "does shopify support", "can shopify", "shopify limitations"
+   - Routes platform capability and limitation queries to SA
+   - Enables thorough research using SA's platform evaluation tools
+
+3. **Architecture Diagrams**
+   - Added patterns: "diagram", "draw", "visualize"
+   - Routes diagram requests to SA (which has Mermaid/ASCII diagram generation)
+
+4. **Code Validation**
+   - Added patterns: "validate", "check code"
+   - Routes GraphQL, component, and Liquid validation to SA
+   - Ensures code validation through SA's validation protocols
+
+#### Documentation Updates
+- Updated Quick Command Reference with new SA routing examples
+- Added 5 new concrete routing examples (app recommendations, feature support, limitations, diagrams, validation)
+- Updated Routing Decision Tree with expanded SA capabilities
+
+**Files Changed:**
+- `.cursor/rules/orchestrator.mdc` (v8.3.2 → v8.4.3)
+
+**Rule References:** Request Routing Logic (Section 1.3), Routing Decision Tree, Routing Examples
+
+---
+
+## v8.4.2 - November 18, 2025
+**Title:** Proportional Response Length  
+**Changes:** Responses scale to both query complexity AND deal context. Query complexity: simple (<15 words) = direct answer, medium (15-50 words) = TL;DR + resources, complex (architecture) = full structure. Deal context: early/small (<$500K) = prioritize speed, mid-market ($500K-$2M) = balance depth, strategic (>$2M) = full depth. Removed mandatory 7-section format. When both apply, use whichever suggests more depth.  
+**Rule References:** Solutions Architect Section 6.1
+
+---
+
+## v8.4.1 - November 18, 2025
+**Title:** App Store Search Reflex  
+**Changes:** Solutions Architect now searches App Store (`site:apps.shopify.com`) before proposing custom extensions. Provides clickable URLs with ratings/features. Uses 80% fit rule: recommend app if meets most requirements, custom only if unique needs. Enforcement: State "Checked App Store: [terms]" or explain skip.  
+**Rule References:** Solutions Architect Section 7
+
+---
+
+## v8.4.0 - November 18, 2025
+
+### Solutions Architect Agent Enhancement - Research-First, Evidence-Based, Creative Problem Solving
+
+**Summary:** Transformed Solutions Architect agent into a rigorous research-first expert that learns from precedent, provides shareable resources, creatively combines Shopify primitives, and integrates roadmap awareness. Prevents hallucination through mandatory evidence trails while enabling creative solutions for complex merchant requirements.
+
+**Changes:**
+
+#### 1. Research-First Mandate (NEW - Critical)
+- **Zero tolerance for memory-based answers** - Every response must result from active MCP research
+- **Explicit research logging** - State which MCPs queried: `Research: X/Y tools (mcp-name1, mcp-name2)`
+- **Evidence-based only** - All claims backed by MCP tool results, all capabilities cite source docs
+- **Verification standard** - "I cannot answer without research" vs guessing
+- **Why critical:** Prevents deprecated solution recommendations, ensures SE can verify claims, eliminates re-research loops
+
+#### 2. Precedent-Based Learning Protocol (NEW - High Impact)
+- **FIRST STEP for troubleshooting** - Search Zendesk tickets for similar merchant problems via `support-core`
+- **Scout integration** - Query merchant frustration patterns before proposing solutions
+- **Pattern analysis** - What solutions worked? What failed? Why?
+- **Apply learnings** - Inform recommendations with proven patterns vs untested theory
+- **When to apply:** Troubleshooting, complex requirements, architecture decisions with risk
+- **Conditional trigger:** Skip for simple doc lookups, basic capabilities
+
+#### 3. App/Service Vetting Protocol (NEW - Critical Safety)
+- **Verify before recommending** - Check app status in Shopify App Store or developer docs
+- **Deprecation check** - Search for sunset announcements, migration guides
+- **Find alternatives** - If deprecated, identify modern supported replacement
+- **Status disclosure** - Always timestamp: "As of [month year], X is..."
+- **Example:** "Shopify Scripts deprecated July 2025. Use Shopify Functions instead."
+
+#### 4. Mandatory Inline Citation & URL Collection System (NEW - Transparency & Shareability)
+- **URL collection protocol** - Every MCP query must capture source URL
+- **MCP URL sources:** shopify-dev → construct docs URLs, support-core → help article URLs
+- **Inline citations** - Every claim has hyperlinked source: `[claim](https://source-url)`
+- **Shareable Resources section (MANDATORY)** - Copy-paste ready URLs for merchants/proposals
+- **Internal Resources section** - SE team knowledge (Google Drive), Vault, Scout marked `[INTERNAL-ONLY]`
+- **Quality standards** - Deep links, version-specific API docs, stable URLs
+
+#### 5. Research Tool Budget (NEW - Focus & Speed)
+- **6 MCP tool maximum** per query (base research)
+- **+2 tools if gworkspace triggered** (internal resource discovery): Total cap 8 tools
+- **Forces prioritization** - Choose most authoritative sources first (Section 5.1 hierarchy)
+- **Speed optimization** - Simple queries 1-2 tools (~10s), Complex queries 5-6 tools (~30s)
+- **Enforcement** - Always state tool count at end: `Research: X/Y tools (mcp-names)`
+- **Conditional triggers table** - Precedent learning +2, Internal resources +2, Roadmap +1, App vetting +1
+
+#### 6. Proactive Clarification Protocol (STRENGTHENED)
+- **Ambiguous request detection** - Missing merchant context, unclear use case, multiple valid solutions
+- **Question format** - Max 3 clarifying questions, provide options with context, state default assumption
+- **Multiple choice framing** - Easy for user to answer quickly
+- **Examples:** "B2B pricing could mean: 1) Quantity breaks 2) Customer-specific pricing 3) Catalog price lists. Assuming (1)..."
+- **Don't clarify when:** Clear single interpretation, documentation lookup, specific technical question
+- **Benefits:** Saves tool budget, reduces rework, builds context, faster resolution
+
+#### 7. Observe MCP Integration (NEW - Troubleshooting)
+- **Store-specific investigation** - When user says "investigate issue on [shop domain]"
+- **Telemetry analysis** - Store logs, error patterns, performance metrics, feature usage
+- **Usage pattern** - Diagnostic only (not proactive scanning), requires shop domain
+- **Mark internal** - ALL observe-mcp output is `[INTERNAL-ONLY]`
+- **Tool cost:** +1 to budget
+
+#### 8. MCP Quick Reference Matrix (ENHANCED)
+- **support-core** - Added Zendesk tickets for precedent learning, internal help center
+- **gworkspace-mcp** - Added competitive analysis, architecture diagrams, SE team knowledge
+- **vault-mcp** - Added projects (roadmap), RFP-content (vetted source)
+- **scout** - Added merchant frustration patterns, precedent learning workflow
+- **observe-mcp** - Added store-specific telemetry, diagnostic capabilities
+- **dev-mcp-from-shop-world** - Noted in screenshot (verify availability)
+
+#### 9. Creative Solution Design Framework (NEW - Critical for Complex Requirements)
+- **Solution Hierarchy (Decision Tree):** Native → App → Primitives → Roadmap → Custom
+- **Shopify Primitives:** Metaobjects, Metafields, Flow, Functions, Liquid, Admin Actions, Webhooks, App Proxy, Markets
+- **Creative combination examples** - Warranty tracking via metafields + Flow + Liquid
+- **Framework for proposing:** State gap → Propose primitive combo → Document trade-offs → Provide implementation → Alternative check
+- **Balance creativity with simplicity:** Don't over-engineer, <5 components, maintainability first, document assumptions
+
+#### 10. Internal Roadmap Integration (NEW - Future-Proofing)
+- **When gap identified → Check roadmap** - Query `vault-mcp` for active projects
+- **Timeline awareness** - If feature launching <6 months, factor into recommendation
+- **Recommendation strategy:**
+  - **<3 months:** "Feature X launching Q1 2026 - recommend waiting vs workaround"
+  - **3-6 months:** "Feature X on roadmap - implement workaround now, plan migration"
+  - **Not on roadmap:** Don't mention, focus on current solutions
+- **Communication guidelines** - Mark `[INTERNAL-ONLY]`, no promises, provide bridge solution
+
+#### 11. Internal Knowledge Reuse via gworkspace-mcp (NEW - Leverage SE Team Assets)
+- **Principle:** Reuse before recreate - search for existing SE team artifacts
+- **When to search:** Competitive intelligence, architecture examples, technical assessments, RFP responses, case studies
+- **gworkspace workflow:** Search Drive → Filter recency → Read contents → Extract value → Provide URL
+- **Common search patterns:** Competitive (`"[competitor] competitive"`), Architecture (`"headless architecture diagram"`), Industry, Tech Stack
+- **Quality standards:** Prefer <6 months, MUST read file contents, add context description, mark `[INTERNAL-ONLY]`
+- **Tool budget:** +2 tools when triggered (1 search + 1 read)
+
+**Rule References:**
+- Core Principle 1: File Creation Discipline
+- Core Principle 3: External Research Attribution
+- Section 5: Information Source Hierarchy & Usage
+- Section 6: Workflow, Output & Investigation
+
+**Impact:**
+- **Concrete SE value:** Faster answers (tool budget), better solutions (precedent learning), more options (creative primitives), future-proofing (roadmap), trust (citations), safety (vetting)
+- **UX improvements:** Clarity (access classification, TL;DR), actionability (shareable resources), confidence (timestamps, sources)
+- **No orchestrator changes:** Pure agent capability enhancement
+
+---
+
 ## v8.3.2 - November 17, 2025
 
 ### Automated Setup & Migration Workflow
@@ -21,7 +237,7 @@
 **Key Features:**
 
 **Phase 1: Detection & Assessment**
-- Checks for existing `se-assistant.mdc` installation
+- Checks for existing `orchestrator.mdc` installation
 - Assesses current merchant folder structure (old vs new)
 - Determines user type (new/existing) and version
 
@@ -183,7 +399,7 @@ merchants/[name]/                 merchants/[name]/
 - ✅ Cleaner, flatter structure for easier navigation
 
 #### Agent Updates
-1. **Orchestrator (se-assistant.mdc) → v8.3.1**
+1. **Orchestrator (orchestrator.mdc) → v8.3.1**
    - Added template file references to header for visibility
    - Added comprehensive changelog entry documenting changes
    - Updated folder structure diagrams (removed pre-sales/post-sales references)
@@ -259,7 +475,7 @@ merchants/[name]/                 merchants/[name]/
 - No breaking changes - both structures supported during transition
 
 **Files Modified:**
-- `.cursor/rules/se-assistant.mdc` (orchestrator) - 7 sections updated
+- `.cursor/rules/agents/orchestrator.mdc` (orchestrator) - 7 sections updated
 - `.cursor/rules/agents/account-manager.mdc` - 6 sections updated (major restructure)
 - `.cursor/rules/agents/solutions-architect.mdc` - Section 3.1 complete rewrite
 

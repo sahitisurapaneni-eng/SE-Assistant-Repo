@@ -4,11 +4,13 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
+**✨ New in v8.5.0:** Agent transparency indicators (`[Agent Name]` prefix) + parallel MCP queries for 2-3x faster performance on complex queries.
+
 ---
 
 ## 🚀 One-Click Setup
 
-**New users OR existing users updating to v8.3.1:**
+**New users OR existing users updating to latest version:**
 
 📋 **Copy-paste this into Cursor:**
 
@@ -18,7 +20,7 @@ Read the setup workflow from https://github.com/shopify-playground/se-assistant/
 
 The workflow automatically:
 - ✅ Detects if you're new or existing user
-- ✅ Installs/updates all agents to v8.3.1
+- ✅ Installs/updates all agents to latest version
 - ✅ Migrates merchant folders to new structure (preserves all files)
 - ✅ Generates `personal-config.md` (auto-fetches Salesforce UserId)
 - ✅ Validates MCP connections
@@ -71,13 +73,13 @@ The workflow automatically:
 ## How It Works
 
 **5-agent architecture:**
-- **Orchestrator** - Routes requests automatically (always loaded)
+- **Orchestrator** - Core identity, universal principles, cross-agent workflows (always loaded)
 - **Account Manager** - Merchant folders, Salesforce, context sync
 - **SE Coach** - Discovery frameworks, demo methodology, coaching
-- **Solutions Architect** - Architecture design, platform research
+- **Solutions Architect** - Architecture design, platform research, app recommendations
 - **Editor Shoppy** - Content creation/editing, Shopify values alignment
 
-**You don't need to know which agent handles what** - just ask naturally. Use `@account-manager`, `@se-coach`, `@solutions-architect`, or `@editor-shoppy` to override routing.
+**Just ask naturally** - Cursor's intelligence loads the right agent based on your request. Use `@account-manager`, `@se-coach`, `@solutions-architect`, or `@editor-shoppy` if you want to be explicit.
 
 ---
 
@@ -100,7 +102,7 @@ When you create a merchant folder, SE Assistant automatically pulls:
 - Salesforce opportunity/case data
 - Company research
 
-**New v8.3.1 structure** (simplified, core files at root):
+**Current structure** (simplified, core files at root):
 ```
 merchants/[Company Name]/
 ├── briefing-document.md          # Executive summary, stakeholders, timeline

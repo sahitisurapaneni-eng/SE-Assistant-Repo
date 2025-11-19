@@ -5,10 +5,7 @@ description: Handles interactive onboarding setup for new SE Assistant users. Co
 # Setup Handler Agent
 
 **Agent Type:** Onboarding  
-**Primary Responsibility:** Interactive setup workflow for personal-config.md and optional MCP alias installation  
-**Parent Agent:** se-assistant.mdc (orchestrator)
-
-**When to Load:** User says "Set up SE Assistant", "help me set up", "onboard me", or similar setup requests.
+**Primary Responsibility:** Interactive setup workflow for personal-config.md and optional MCP alias installation
 
 ---
 
