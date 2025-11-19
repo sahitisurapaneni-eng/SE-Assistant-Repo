@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.5.0
+# Orchestrator v8.6.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -53,7 +53,7 @@ alwaysApply: true
 - [ ] Correct MCP names? (match mcp.json: playground-slack-mcp, shopify-dev, etc.)
 - [ ] Document reading step completed? (search → read → extract)
 - [ ] GraphQL/components validated? (before returning code)
-- [ ] Gumloop validation completed? (MANDATORY: show current value → show proposed value → get user confirmation → execute)
+- [ ] Gumloop validation completed? (MANDATORY: show current value → show proposed value → get user confirmation → execute → wait 10s → validate)
 
 ---
 
@@ -409,13 +409,20 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 - **Optional MCP failures**: `vault-mcp`, `gworkspace-mcp`, `scout`, `observe-mcp` down → Skip, note limitation, continue with available tools
 - **Same citation standards**: Web search URLs must be included like MCP sources
 
-**Troubleshooting:** When encountering MCP errors (permission denied, auth failures, "not connected", sync issues):
-1. Identify error pattern from user feedback or tool failure
-2. **MUST** read `workflows/reference/mcp-troubleshooting.md` for diagnostic protocol - this guide contains comprehensive troubleshooting steps for PII permission errors, OAuth failures, stale tokens, merchant sync failures, and Salesforce write operation failures
-3. Execute diagnostic steps from the guide
-4. Report findings and solution to user
+**MCP Configuration Reflex (CRITICAL):**
+When ANY MCP tool fails:
+1. **First**: Check `~/.cursor/mcp.json` for that tool's configuration
+2. Extract environment variables (API keys, user IDs, saved item IDs, auth settings)
+3. Retry with correct values from mcp.json
+4. Prevents credential hallucination and ensures user-specific configurations are used
 
-**Note:** mcp-troubleshooting.md is maintained as a standalone technical reference for frequent troubleshooting scenarios.
+**Troubleshooting (If Config Correction Didn't Resolve):**
+When MCP errors persist after verifying configuration:
+1. **If error persists after config correction**: Load `troubleshooting.mdc` (if not already loaded) for diagnostic protocol
+2. Execute diagnostic steps from the guide (PII permissions, OAuth failures, stale tokens, etc.)
+3. Report findings and solution to user
+
+**Note:** troubleshooting.mdc is maintained as a lean agent (~350 lines) optimized for frequent loading. Includes JSON templates for all 10 MCPs for quick validation and repair.
 
 ### 0.5. SE-NTRAL Sync Protocol
 

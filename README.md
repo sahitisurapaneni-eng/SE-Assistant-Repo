@@ -42,7 +42,7 @@ The workflow automatically:
 
 **Test MCPs:** `@se-assistant "Get my Salesforce UserId"` (should return your ID)
 
-**Troubleshooting:** See `workflows/reference/mcp-troubleshooting.md` for common issues
+**Troubleshooting:** See `troubleshooting.mdc` or Vault MCP pages for setup and diagnostics
 
 ---
 
@@ -125,7 +125,7 @@ merchants/[Company Name]/
 ## Where to Get Help
 
 **Technical Issues:**
-- MCP troubleshooting: `workflows/reference/mcp-troubleshooting.md`
+- MCP troubleshooting: See `troubleshooting.mdc` or Vault MCP pages
 - Test MCPs: `@se-assistant "Get my Salesforce UserId"`
 
 **Common Issues:**
