@@ -27,7 +27,7 @@
 
 **Files Changed:**
 - `.cursor/rules/orchestrator.mdc` (v8.4.3 → v8.5.0) - Simplified routing, enhanced agent descriptions
-- `.cursor/rules/agents/*.mdc` (all agents) - Enhanced descriptions with trigger keywords
+- `.cursor/rules/*.mdc` (all agents) - Enhanced descriptions with trigger keywords
 
 **Rule References:** Request Routing Logic (simplified), Agent Descriptions (enhanced), Fallback Routing (minimal)
 
@@ -214,7 +214,7 @@
 **Key Features:**
 
 **Phase 1: Detection & Assessment**
-- Checks for existing `se-assistant.mdc` installation
+- Checks for existing `orchestrator.mdc` installation
 - Assesses current merchant folder structure (old vs new)
 - Determines user type (new/existing) and version
 
@@ -376,7 +376,7 @@ merchants/[name]/                 merchants/[name]/
 - ✅ Cleaner, flatter structure for easier navigation
 
 #### Agent Updates
-1. **Orchestrator (se-assistant.mdc) → v8.3.1**
+1. **Orchestrator (orchestrator.mdc) → v8.3.1**
    - Added template file references to header for visibility
    - Added comprehensive changelog entry documenting changes
    - Updated folder structure diagrams (removed pre-sales/post-sales references)
@@ -453,8 +453,8 @@ merchants/[name]/                 merchants/[name]/
 
 **Files Modified:**
 - `.cursor/rules/orchestrator.mdc` (orchestrator) - 7 sections updated
-- `.cursor/rules/agents/account-manager.mdc` - 6 sections updated (major restructure)
-- `.cursor/rules/agents/solutions-architect.mdc` - Section 3.1 complete rewrite
+- `.cursor/rules/account-manager.mdc` - 6 sections updated (major restructure)
+- `.cursor/rules/solutions-architect.mdc` - Section 3.1 complete rewrite
 
 **Files Created:**
 - `templates/briefing-document-template.md`
