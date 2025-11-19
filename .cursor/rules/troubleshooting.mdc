@@ -226,7 +226,7 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
    - **Symptom:** "command not found" errors
    - **Common mistakes:**
      - `uvx` instead of `/opt/homebrew/bin/uvx`
-     - `node` instead of full path like `/Users/[username]/.nvm/versions/node/v20.19.5/bin/node`
+     - `node` instead of full path like `/Users/[username]/.nvm/versions/node/v[version]/bin/node` (replace `[version]` with your installed Node.js version)
    - **Fix:** Use full path to executable (check templates above)
 
 3. **Typos in env var names**
