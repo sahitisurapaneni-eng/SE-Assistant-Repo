@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# SE Assistant - Personal Assistant Orchestrator v8.3.2
+# SE Assistant - Personal Assistant Orchestrator v8.3.3
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Route requests to specialized agents, handle planning/prioritization, maintain core identity
@@ -43,6 +43,10 @@ alwaysApply: true
 **Architecture & Technical Design:**
 - `"Design architecture for [merchant] [use case]"` → Auto-routes to Solutions Architect
 - `"What are Shopify's capabilities for [feature]?"` → Auto-routes to Solutions Architect
+- `"Recommend apps for [use case]"` → Auto-routes to Solutions Architect
+- `"Does Shopify support [feature]?"` → Auto-routes to Solutions Architect
+- `"Draw integration diagram for [system]"` → Auto-routes to Solutions Architect
+- `"Validate this GraphQL query"` → Auto-routes to Solutions Architect
 - `"Write GraphQL for [use case]"` → Auto-routes to Solutions Architect
 
 **Content Creation & Editing:**
@@ -166,13 +170,15 @@ If Cursor doesn't intelligently load an agent, orchestrator can still route expl
 
 **3. Architecture & Technical Design** → **Solutions Architect**
 - Custom architecture design
-- Platform capability evaluation
+- Platform capability and limitation evaluation
+- App recommendations and evaluation
 - Technical assessment creation/updates
 - Integration architecture
 - Deep Shopify API research
 - Platform limitation research
 - Architecture diagrams
-- **Pattern match:** "design architecture", "technical assessment", "GraphQL", "API", "capabilities for", "integration"
+- Code validation (GraphQL, components, Liquid)
+- **Pattern match:** "design architecture", "technical assessment", "GraphQL", "API", "capabilities for", "integration", "recommend apps", "find apps", "app for", "which app", "does shopify support", "can shopify", "shopify limitations", "diagram", "draw", "visualize", "validate", "check code"
 - **Expected:** Cursor intelligently loads Solutions Architect based on agent description
 
 **4. Content Creation & Quality** → **Editor Shoppy**
@@ -210,6 +216,11 @@ If Cursor doesn't intelligently load an agent, orchestrator can still route expl
 **Architecture:**
 - "Design headless architecture for Injectors Direct" → **Solutions Architect**
 - "What are Shopify's B2B capabilities?" → **Solutions Architect**
+- "Recommend good B2B apps for quotes" → **Solutions Architect**
+- "Does Shopify support real-time inventory sync?" → **Solutions Architect**
+- "Can Shopify handle multi-warehouse fulfillment?" → **Solutions Architect**
+- "Draw integration diagram for ERP sync" → **Solutions Architect**
+- "Validate this GraphQL query" → **Solutions Architect**
 - "Write GraphQL to fetch products with metafields" → **Solutions Architect**
 - "Update Mixbook technical assessment" → **Solutions Architect**
 
@@ -867,6 +878,19 @@ If hitting token limits (rare with 1M tokens):
 
 ## Changelog
 
+### v8.3.3 - November 19, 2025
+**Title:** Enhanced Solutions Architect Routing Patterns  
+**Changes:**
+- Expanded Solutions Architect routing patterns to include app recommendations, feature availability, limitations, diagrams, and code validation
+- Added pattern matches: "recommend apps", "find apps", "app for", "which app", "does shopify support", "can shopify", "shopify limitations", "diagram", "draw", "visualize", "validate", "check code"
+- Updated Quick Command Reference section with new SA examples
+- Added routing examples: app recommendations, feature support queries, limitation checks, diagram creation, code validation
+- Ensures app recommendation queries consistently route to SA agent (which has comprehensive App Store Search Protocol)
+
+**Rule References:** Request Routing Logic (Section 1.3), Routing Decision Tree, Routing Examples
+
+---
+
 ### v8.3.2 - November 17, 2025
 **Title:** Automated Setup & Migration Workflow  
 **Changes:**
@@ -911,4 +935,4 @@ If hitting token limits (rare with 1M tokens):
 
 ---
 
-**End of SE Assistant Orchestrator v8.3.2**
+**End of SE Assistant Orchestrator v8.3.3**
