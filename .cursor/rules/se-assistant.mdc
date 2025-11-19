@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# SE Assistant - Personal Assistant Orchestrator v8.3.3
+# SE Assistant - Personal Assistant Orchestrator v8.4.3
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Route requests to specialized agents, handle planning/prioritization, maintain core identity
@@ -878,7 +878,7 @@ If hitting token limits (rare with 1M tokens):
 
 ## Changelog
 
-### v8.3.3 - November 19, 2025
+### v8.4.3 - November 19, 2025
 **Title:** Enhanced Solutions Architect Routing Patterns  
 **Changes:**
 - Expanded Solutions Architect routing patterns to include app recommendations, feature availability, limitations, diagrams, and code validation
@@ -935,4 +935,4 @@ If hitting token limits (rare with 1M tokens):
 
 ---
 
-**End of SE Assistant Orchestrator v8.3.3**
+**End of SE Assistant Orchestrator v8.4.3**

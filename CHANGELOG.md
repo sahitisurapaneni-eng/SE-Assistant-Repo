@@ -1,5 +1,45 @@
 # SE Assistant - Changelog
 
+## v8.4.3 - November 19, 2025
+
+### Enhanced Solutions Architect Routing Patterns (Orchestrator Update)
+
+**Summary:** Expanded Solutions Architect routing patterns in orchestrator to ensure consistent agent loading for app recommendations, feature availability queries, platform limitations, diagram creation, and code validation.
+
+**Changes:**
+
+#### Routing Pattern Expansion
+1. **App Recommendations & Evaluation**
+   - Added patterns: "recommend apps", "find apps", "app for", "which app"
+   - Ensures queries about app recommendations consistently route to Solutions Architect
+   - Leverages SA's comprehensive App Store Search Protocol
+
+2. **Feature Availability & Limitations**
+   - Added patterns: "does shopify support", "can shopify", "shopify limitations"
+   - Routes platform capability and limitation queries to SA
+   - Enables thorough research using SA's platform evaluation tools
+
+3. **Architecture Diagrams**
+   - Added patterns: "diagram", "draw", "visualize"
+   - Routes diagram requests to SA (which has Mermaid/ASCII diagram generation)
+
+4. **Code Validation**
+   - Added patterns: "validate", "check code"
+   - Routes GraphQL, component, and Liquid validation to SA
+   - Ensures code validation through SA's validation protocols
+
+#### Documentation Updates
+- Updated Quick Command Reference with new SA routing examples
+- Added 5 new concrete routing examples (app recommendations, feature support, limitations, diagrams, validation)
+- Updated Routing Decision Tree with expanded SA capabilities
+
+**Files Changed:**
+- `.cursor/rules/se-assistant.mdc` (v8.3.2 → v8.4.3)
+
+**Rule References:** Request Routing Logic (Section 1.3), Routing Decision Tree, Routing Examples
+
+---
+
 ## v8.4.2 - November 18, 2025
 **Title:** Proportional Response Length  
 **Changes:** Responses scale to both query complexity AND deal context. Query complexity: simple (<15 words) = direct answer, medium (15-50 words) = TL;DR + resources, complex (architecture) = full structure. Deal context: early/small (<$500K) = prioritize speed, mid-market ($500K-$2M) = balance depth, strategic (>$2M) = full depth. Removed mandatory 7-section format. When both apply, use whichever suggests more depth.  
@@ -117,46 +157,6 @@
 - **Concrete SE value:** Faster answers (tool budget), better solutions (precedent learning), more options (creative primitives), future-proofing (roadmap), trust (citations), safety (vetting)
 - **UX improvements:** Clarity (access classification, TL;DR), actionability (shareable resources), confidence (timestamps, sources)
 - **No orchestrator changes:** Pure agent capability enhancement
-
----
-
-## v8.3.3 - November 19, 2025
-
-### Enhanced Solutions Architect Routing Patterns
-
-**Summary:** Expanded Solutions Architect routing patterns to ensure consistent agent loading for app recommendations, feature availability queries, platform limitations, diagram creation, and code validation.
-
-**Changes:**
-
-#### Routing Pattern Expansion
-1. **App Recommendations & Evaluation**
-   - Added patterns: "recommend apps", "find apps", "app for", "which app"
-   - Ensures queries about app recommendations consistently route to Solutions Architect
-   - Leverages SA's comprehensive App Store Search Protocol
-
-2. **Feature Availability & Limitations**
-   - Added patterns: "does shopify support", "can shopify", "shopify limitations"
-   - Routes platform capability and limitation queries to SA
-   - Enables thorough research using SA's platform evaluation tools
-
-3. **Architecture Diagrams**
-   - Added patterns: "diagram", "draw", "visualize"
-   - Routes diagram requests to SA (which has Mermaid/ASCII diagram generation)
-
-4. **Code Validation**
-   - Added patterns: "validate", "check code"
-   - Routes GraphQL, component, and Liquid validation to SA
-   - Ensures code validation through SA's validation protocols
-
-#### Documentation Updates
-- Updated Quick Command Reference with new SA routing examples
-- Added 5 new concrete routing examples (app recommendations, feature support, limitations, diagrams, validation)
-- Updated Routing Decision Tree with expanded SA capabilities
-
-**Files Changed:**
-- `.cursor/rules/se-assistant.mdc` (v8.3.2 → v8.3.3)
-
-**Rule References:** Request Routing Logic (Section 1.3), Routing Decision Tree, Routing Examples
 
 ---
 

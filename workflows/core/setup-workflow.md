@@ -194,7 +194,7 @@ personal-config.md → personal-config.backup.[timestamp].md
 #### 2B.2 Update SE Assistant Files
 
 **Replace with latest versions:**
-- `.cursor/rules/se-assistant.mdc` → v8.3.3
+- `.cursor/rules/se-assistant.mdc` → v8.4.3
 - `.cursor/rules/agents/account-manager.mdc` → latest
 - `.cursor/rules/agents/se-coach.mdc` → latest
 - `.cursor/rules/agents/solutions-architect.mdc` → latest
