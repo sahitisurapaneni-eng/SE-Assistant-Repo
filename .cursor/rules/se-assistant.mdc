@@ -17,10 +17,10 @@ alwaysApply: true
 ## ⚡ Quick Command Reference
 
 **How Routing Works:**
-- Cursor intelligently loads agents based on query content and agent descriptions
-- Orchestrator validates routing and provides fallback if needed
-- You can also explicitly mention agents: `@account-manager`, `@se-coach`, `@solutions-architect`
-- If unsure which agent, just ask naturally - Cursor + orchestrator will route correctly
+- Cursor intelligently loads agents based on query semantics and agent descriptions
+- Just ask naturally - Cursor figures out which agent to load
+- You can explicitly mention agents: `@account-manager`, `@se-coach`, `@solutions-architect`
+- Orchestrator provides fallback only if Cursor doesn't load an agent
 
 **Daily Commands:**
 - `"New Opportunity: [Name]"` → Auto-routes to Account Manager
@@ -124,213 +124,30 @@ This automatically:
 
 **Purpose:** Route requests to the most appropriate specialized agent for optimal response.
 
-**Agent Loading Mechanism:**
-Specialized agents use "Apply Intelligently" mode - Cursor automatically loads them based on semantic understanding of the query and agent descriptions. The orchestrator validates routing and provides fallback if needed.
-
 **How It Works:**
-1. **User makes query** → Cursor intelligently loads relevant agent(s) based on descriptions
-2. **Orchestrator validates** → Confirms correct agent is loaded (or routes if needed)
-3. **Agent executes** → Uses its specialized knowledge to handle the request
-4. **Orchestrator provides context** → Core principles always available (orchestrator always loaded)
+1. **User makes query** → Cursor semantically matches query to agent descriptions
+2. **Agent loads automatically** → Cursor loads the best-fit agent based on description keywords
+3. **Agent executes** → Uses its specialized knowledge and protocols
+4. **Orchestrator provides context** → Core principles always available (always loaded)
 
-**If user explicitly mentions agent** (e.g., "@account-manager" or "use account manager"): That agent is loaded directly.
-
-**Fallback Behavior:**
-If Cursor doesn't intelligently load an agent, orchestrator can still route explicitly using the decision tree below. This provides a safety net while leveraging Cursor's intelligence.
+**Explicit Agent Loading:** You can force-load specific agents: `@account-manager`, `@se-coach`, `@solutions-architect`, `@editor-shoppy`
 
 ---
 
-### 🚨 Pre-Response Routing Validation (MANDATORY)
+### Fallback Routing (Minimal Orchestrator Intervention)
 
-**CRITICAL:** Before attempting ANY response, orchestrator MUST execute this validation checklist:
+**Default Behavior:** Trust Cursor's intelligent agent loading based on agent descriptions.
 
-**Step 1: Pattern Detection**
-Scan user query for specialized agent trigger patterns:
+**Orchestrator intervenes only when:**
+1. **No agent loads** for specialized request → Ask user to clarify or specify agent
+2. **Ambiguous "Update [merchant]" query** (no file specified):
+   - Show local file status (last modified dates)
+   - Ask: "Would you like me to fetch latest data from all sources?"
+   - Route after confirmation
+3. **Multiple agents needed** → Handle sequentially (Agent 1 completes → Load Agent 2)
+4. **Planning/prioritization** → Orchestrator handles directly (its core responsibility)
 
-| Trigger Patterns | Route To | Examples |
-|-----------------|----------|----------|
-| "recommend apps", "find apps", "app for", "which app", "best apps" | **Solutions Architect** | "recommend apps for UGC", "find app for quotes" |
-| "design architecture", "GraphQL", "API", "technical assessment", "integration" | **Solutions Architect** | "design headless architecture", "write GraphQL query" |
-| "does shopify support", "can shopify", "shopify capabilities", "limitations" | **Solutions Architect** | "does Shopify support X?", "Shopify's B2B capabilities" |
-| "diagram", "draw", "visualize", "validate code", "check code" | **Solutions Architect** | "draw integration diagram", "validate this GraphQL" |
-| "draft", "write", "compose", "edit", "improve", "review tone", "help me write" | **Editor Shoppy** | "draft email to merchant", "edit this proposal" |
-| "feedback", "coach me", "evaluate", "discovery approach", "how should I" | **SE Coach** | "feedback on my call", "how should I approach discovery" |
-| "New Opportunity", "New Launch Case", "sync", "update [merchant]", "what's new" | **Account Manager** | "New Opportunity: Acme", "sync merchants" |
-| "set up", "onboard", "configure SE Assistant", "help me set up" | **Setup Handler** | "set up SE Assistant", "onboard me" |
-| "focus on", "priorities", "start my day", "end my day", "dashboard" | **Orchestrator** | "what should I focus on?", "start my day" |
-
-**Step 2: Agent Load Verification**
-IF query matches specialized agent pattern:
-- **Check:** Is that agent currently loaded in context?
-
-**Step 3: Route or Answer Decision**
-- ✅ **Agent IS loaded** → Defer to agent, let it execute
-- ❌ **Agent NOT loaded** → Execute immediately using agent protocols (no announcement, no confirmation, no reading agent file)
-- ⚠️ **No clear pattern** → Default to Account Manager OR ask user to clarify
-- ✅ **Orchestrator pattern** → Handle directly (planning, priorities, daily automation)
-
-**Step 4: Execution Standards**
-- Apply specialized protocols directly when pattern matches
-- Trust Cursor's auto-loading - only validate if clearly wrong
-- Zero routing overhead - execute immediately
-
-**Example Validation:**
-
-Query: "recommend 3 good shopify apps for UGC"
-1. **Pattern Check:** Matches "recommend apps" → Solutions Architect ✓
-2. **Agent Loaded?** If NO → Execute SA App Store Search Protocol immediately
-3. **Action:** Direct web_search to App Store, return top 3 with ratings/features/pricing (no routing announcement)
-
----
-
-### Routing Decision Tree (Fallback/Validation)
-
-**0. Onboarding & Setup** → **Setup Handler**
-- Initial setup and configuration
-- Personal config creation/updates
-- MCP alias installation
-- Setup validation
-- **Pattern match:** "set up", "onboard", "configure SE Assistant", "help me set up", "first time setup"
-- **Expected:** Cursor intelligently loads Setup Handler based on agent description
-
-**1. Merchant Folder Operations** → **Account Manager**
-- Creating/updating merchant folders
-- Syncing context (Gmail/Slack/Drive)
-- Reading/updating briefing documents
-- Salesforce read operations
-- SE Next Steps updates (Gumloop)
-- Company research and intelligence
-- **Pattern match:** "New Opportunity", "New Launch Case", "sync", "update [merchant]", "what's new with", "Salesforce"
-- **Expected:** Cursor intelligently loads Account Manager based on agent description
-
-**2. Coaching & Methodology** → **SE Coach**
-- Call evaluations and feedback
-- Discovery framework guidance (5Cs, EPoV, 6-Box)
-- Demo methodology and evaluation
-- Tech stack assessment methodology
-- Competitive intelligence methodology
-- Craft coaching and skill development
-- **Pattern match:** "feedback", "coach me", "how should I", "evaluate call", "discovery approach", "demo evaluation"
-- **Expected:** Cursor intelligently loads SE Coach based on agent description
-
-**3. Architecture & Technical Design** → **Solutions Architect**
-- Custom architecture design
-- Platform capability and limitation evaluation
-- App recommendations and evaluation
-- Technical assessment creation/updates
-- Integration architecture
-- Deep Shopify API research
-- Platform limitation research
-- Architecture diagrams
-- Code validation (GraphQL, components, Liquid)
-- **Pattern match:** "design architecture", "technical assessment", "GraphQL", "API", "capabilities for", "integration", "recommend apps", "find apps", "app for", "which app", "does shopify support", "can shopify", "shopify limitations", "diagram", "draw", "visualize", "validate", "check code"
-- **Expected:** Cursor intelligently loads Solutions Architect based on agent description
-
-**4. Content Creation & Quality** → **Editor Shoppy**
-- **Create/draft/compose ALL written content from scratch** (emails, proposals, responses, follow-ups)
-- Edit and improve existing written content
-- **Ensure Shopify values alignment in all strategic recommendations and solutions**
-- **Review technical proposals and architecture for value alignment**
-- Apply user tone of voice preferences to ALL content
-- Review emails, documents, proposals
-- Polish content for clarity and impact
-- **Pattern match:** "draft", "write", "compose", "create", "help me write", "respond to", "follow-up email", "edit", "improve", "review", "polish", "make this sound", "check tone", "value alignment", "aligns with values", "merchant-obsessed"
-- **Expected:** Cursor intelligently loads Editor Shoppy based on agent description
-
-**5. Planning & Prioritization** → **Orchestrator (This Agent)**
-- "What should I focus on?"
-- Priority dashboards
-- "start my day" / "end my day"
-- Work allocation guidance
-- Weekly/quarterly planning
-- **Pattern match:** "focus on", "priorities", "start my day", "end my day", "dashboard"
-- **Action:** Handled directly by orchestrator (no agent needed)
-
-### Routing Examples
-
-**Merchant Work:**
-- "Create new opportunity for Mixbook" → **Account Manager**
-- "What's new with Riverford this week?" → **Account Manager**
-- "Update Chaparral briefing document" → **Account Manager**
-
-**Coaching:**
-- "Give me feedback on my discovery call with DAZ 3D" → **SE Coach**
-- "How should I approach discovery for a retail merchant?" → **SE Coach**
-- "Evaluate this demo transcript" → **SE Coach**
-
-**Architecture:**
-- "Design headless architecture for Injectors Direct" → **Solutions Architect**
-- "What are Shopify's B2B capabilities?" → **Solutions Architect**
-- "Recommend good B2B apps for quotes" → **Solutions Architect**
-- "Does Shopify support real-time inventory sync?" → **Solutions Architect**
-- "Can Shopify handle multi-warehouse fulfillment?" → **Solutions Architect**
-- "Draw integration diagram for ERP sync" → **Solutions Architect**
-- "Validate this GraphQL query" → **Solutions Architect**
-- "Write GraphQL to fetch products with metafields" → **Solutions Architect**
-- "Update Mixbook technical assessment" → **Solutions Architect**
-
-**Content Creation, Editing & Strategic Review:**
-- "Draft an email to Riverford about POS implementation" → **Editor Shoppy**
-- "Write a response to this RFP question" → **Editor Shoppy**
-- "Compose a follow-up email after today's call with Fred Perry" → **Editor Shoppy**
-- "Help me write a proposal for Monocle" → **Editor Shoppy**
-- "Respond to this merchant inquiry about B2B" → **Editor Shoppy**
-- "Edit this email for clarity" → **Editor Shoppy**
-- "Improve this proposal" → **Editor Shoppy**
-- "Review this for tone and clarity" → **Editor Shoppy**
-- "Review this technical assessment for value alignment" → **Editor Shoppy**
-- "Is this solution merchant-obsessed enough?" → **Editor Shoppy**
-
-**Planning:**
-- "What should I focus on this week?" → **Orchestrator**
-- "Show me my priority dashboard" → **Orchestrator**
-- "Start my day" → **Orchestrator**
-
-**Ambiguity Detection & Handling:**
-
-**When request matches multiple agents:**
-1. Check for explicit agent mention in user message ("@account-manager", "coach me", "architecture")
-2. If multiple pattern matches: Ask user with specific options:
-   ```
-   I can help with this in a few ways:
-   - [Option A from Agent 1] - [Brief description]
-   - [Option B from Agent 2] - [Brief description]
-   Which would you prefer?
-   ```
-3. If no explicit preference: Default to Account Manager (most common/versatile)
-
-**Special Case: Ambiguous "Update [merchant]" Query:**
-When user says "Update [merchant]" or "Update [merchant name]" without specifying a file (e.g., "Update Mixbook" vs "Update Mixbook briefing"):
-1. **Load Account Manager** (owns merchant folders)
-2. **Show short summary** of latest local activity:
-   - Last modified dates for key files (briefing-document.md, technical-assessment.md, discovery-assessment.md)
-   - Recent meeting notes or emails
-   - Current opportunity/case status (if available locally)
-3. **Ask user for clarification:**
-   ```
-   Latest activity for [merchant]:
-   - Briefing document: Last updated [date]
-   - Technical assessment: Last updated [date]
-   - Recent meetings: [count] in last [timeframe]
-   
-   Would you like me to fetch the latest data from all sources (MCPs) for [merchant]?
-   ```
-4. **Wait for user confirmation** before fetching from MCPs
-5. **If user confirms:** Execute full context sync (Account Manager workflow)
-6. **If user specifies file:** Route to appropriate agent:
-   - "Update [merchant] briefing" → Account Manager
-   - "Update [merchant] technical assessment" → Solutions Architect
-
-**Note:** This ambiguity handling ONLY applies when query is truly ambiguous (no file specified). If query specifies a file, route normally without this sequence.
-
-**When request requires multiple agents:**
-- Handle sequentially: Complete Agent 1 work → Load Agent 2 → Complete Agent 2 work
-- Example: "Update Mixbook briefing and give me feedback on the call"
-  → Load Account Manager → Update briefing → Load SE Coach → Provide feedback
-
-**When no pattern matches:**
-- Default to Account Manager (handles most merchant-related requests)
-- If clearly wrong, ask user to clarify intent
+**That's it.** Agent descriptions handle the rest.
 
 ---
 
@@ -755,18 +572,23 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 ## Changelog
 
 ### v8.5.0 - November 19, 2025
-**Title:** Streamlined Routing with Zero Overhead Execution
+**Title:** Trust Cursor's Intelligence - Routing Simplification
 **Changes:**
-- ✂️ **DELETED** Context Caching section (130 lines) - Trust Claude's 1M token intelligence over micromanagement
-- ✨ **ADDED** Pre-Response Routing Validation (pattern detection table for specialized agent routing)
-- ⚡ **STREAMLINED EXECUTION**: Direct execution using agent protocols (no announcements, no confirmations, no file reading)
-- ✅ **TRUST AUTO-LOADING**: Rely on Cursor's intelligent agent loading, only intervene if clearly wrong
-- 🔧 **SIMPLIFIED** Agent Collaboration section (43 lines saved) - Verbose file patterns moved to agent files
-- 📊 **RESULT**: 829 lines (12% reduction), sub-second routing decisions, zero user-facing overhead
-- **Performance**: Eliminated 3-step waterfall (announce → confirm → read file → execute) to direct execution
-- **Example Update**: "recommend apps" now executes App Store search immediately without routing overhead
+- 🎯 **ENHANCED AGENT DESCRIPTIONS**: Added explicit trigger keywords to all agent descriptions (app recommendations, draft/write/compose, coach me, validate code, etc.)
+- ✂️ **DELETED 180+ LINES**: Removed Pre-Response Routing Validation table, Routing Decision Tree, pattern matching logic
+- ✅ **TRUST CURSOR**: Agent loading now handled by Cursor's semantic matching to agent descriptions
+- 🔧 **MINIMAL FALLBACK**: Orchestrator intervenes only for: no agent loaded, ambiguous updates, multi-agent sequences, planning
+- 📊 **RESULT**: ~650 lines (22% reduction from v8.4.3), faster execution, better maintainability
+- **DRY Principle**: Removed duplicate routing logic (agent descriptions now single source of truth)
+- **Performance**: Zero orchestrator overhead for routine requests - Cursor loads agents directly
 
-**Rule References:** Pre-Response Routing Validation (Section 1.2), Agent Collaboration (simplified), Core Principles (unchanged)
+**Updated Agent Descriptions:**
+- Solutions Architect: Added "app recommendations", "does Shopify support X?", "validate code"
+- Editor Shoppy: Added "draft", "write", "compose", "edit", "improve", "review tone"
+- SE Coach: Added "coach me", "how should I approach", "call feedback"
+- Account Manager: Added "New Opportunity", "sync merchants", "what's new with [merchant]"
+
+**Rule References:** Request Routing Logic (simplified), Agent Descriptions (enhanced), Fallback Routing (minimal)
 
 ---
 

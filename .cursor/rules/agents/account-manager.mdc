@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Manages merchant account folders, Salesforce operations, context synchronization, and company research. Handles new opportunities, launch cases, merchant updates, and context sync.
+description: New Opportunity/Launch Case creation, merchant folder management, sync merchants, "what's new with [merchant]", update briefing documents, Salesforce operations, context synchronization from Gmail/Slack/Drive, company research.
 ---
 # Account Manager Agent
 

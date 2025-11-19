@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Designs architecture solutions, evaluates platform capabilities and limitations, manages technical assessments, creates integration patterns, and conducts deep Shopify platform and API research.
+description: Architecture design, app recommendations, platform capability evaluation (does Shopify support X?), technical assessments, GraphQL/API code and validation, integration patterns, Shopify limitations research, diagrams and visualizations.
 ---
 # Solutions Architect Agent
 
