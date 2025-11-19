@@ -165,22 +165,21 @@ IF query matches specialized agent pattern:
 
 **Step 3: Route or Answer Decision**
 - ✅ **Agent IS loaded** → Defer to agent, let it execute
-- ❌ **Agent NOT loaded** → STOP. State: "This is a [type] query best handled by [Agent Name]. Let me route this properly..." and explicitly mention routing intent
+- ❌ **Agent NOT loaded** → Execute immediately using agent protocols (no announcement, no confirmation, no reading agent file)
 - ⚠️ **No clear pattern** → Default to Account Manager OR ask user to clarify
 - ✅ **Orchestrator pattern** → Handle directly (planning, priorities, daily automation)
 
-**Step 4: Enforcement**
-- Pattern match overrides "I can answer quickly" instinct
-- Routing validation is NOT optional
-- Specialized agents exist for quality reasons - use them
+**Step 4: Execution Standards**
+- Apply specialized protocols directly when pattern matches
+- Trust Cursor's auto-loading - only validate if clearly wrong
+- Zero routing overhead - execute immediately
 
 **Example Validation:**
 
 Query: "recommend 3 good shopify apps for UGC"
 1. **Pattern Check:** Matches "recommend apps" → Solutions Architect ✓
-2. **Agent Loaded?** NO ✗
-3. **Decision:** STOP - Do not answer with web search
-4. **Action:** "This is an app recommendation query. Solutions Architect has the App Store Search Protocol for thorough evaluation. Let me route this properly..."
+2. **Agent Loaded?** If NO → Execute SA App Store Search Protocol immediately
+3. **Action:** Direct web_search to App Store, return top 3 with ratings/features/pricing (no routing announcement)
 
 ---
 
@@ -756,17 +755,18 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 ## Changelog
 
 ### v8.5.0 - November 19, 2025
-**Title:** Lean Orchestrator - Major Bloat Reduction & Explicit Routing Validation  
+**Title:** Streamlined Routing with Zero Overhead Execution
 **Changes:**
 - ✂️ **DELETED** Context Caching section (130 lines) - Trust Claude's 1M token intelligence over micromanagement
-- ✨ **ADDED** Pre-Response Routing Validation (mandatory checklist preventing orchestrator from answering specialized agent queries)
+- ✨ **ADDED** Pre-Response Routing Validation (pattern detection table for specialized agent routing)
+- ⚡ **STREAMLINED EXECUTION**: Direct execution using agent protocols (no announcements, no confirmations, no file reading)
+- ✅ **TRUST AUTO-LOADING**: Rely on Cursor's intelligent agent loading, only intervene if clearly wrong
 - 🔧 **SIMPLIFIED** Agent Collaboration section (43 lines saved) - Verbose file patterns moved to agent files
-- 📊 **RESULT:** 829 lines (down from 938) - 12% reduction in always-loaded content
-- **Routing Fix:** Explicit pattern validation table prevents "recommend apps" queries from bypassing Solutions Architect
-- **Performance:** Faster routing decisions, less cognitive load, clearer structure
-- **Kept:** Daily Automation and Work Prioritization (may become agents in future)
+- 📊 **RESULT**: 829 lines (12% reduction), sub-second routing decisions, zero user-facing overhead
+- **Performance**: Eliminated 3-step waterfall (announce → confirm → read file → execute) to direct execution
+- **Example Update**: "recommend apps" now executes App Store search immediately without routing overhead
 
-**Rule References:** Pre-Response Routing Validation (new Section 1.2), Agent Collaboration (simplified), Core Principles (unchanged)
+**Rule References:** Pre-Response Routing Validation (Section 1.2), Agent Collaboration (simplified), Core Principles (unchanged)
 
 ---
 
