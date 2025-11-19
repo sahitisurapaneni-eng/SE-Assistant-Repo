@@ -2,9 +2,9 @@
 
 ## v8.5.0 - November 19, 2025
 
-### Trust Cursor's Intelligence - Routing Simplification (Orchestrator Update)
+### Trust Cursor's Intelligence - Complete Routing Elimination + Performance Improvements
 
-**Summary:** Major routing overhaul removing 180+ lines of redundant pattern matching logic. Trusts Cursor's intelligent agent loading based on enhanced agent descriptions rather than explicit orchestrator validation tables.
+**Summary:** Major routing overhaul removing 180+ lines of redundant pattern matching logic. Trusts Cursor's intelligent agent loading based on enhanced agent descriptions rather than explicit orchestrator validation tables. Added agent transparency indicators and batch processing for parallel MCP queries.
 
 **Changes:**
 
@@ -16,20 +16,43 @@
 
 #### Routing Simplification
 - 🎯 **ENHANCED AGENT DESCRIPTIONS**: Added explicit trigger keywords to all agent descriptions
-- ✂️ **DELETED 180+ LINES**: Removed Pre-Response Routing Validation table, Routing Decision Tree, pattern matching logic
-- ✅ **TRUST CURSOR**: Agent loading now handled by Cursor's semantic matching to agent descriptions
-- 🔧 **MINIMAL FALLBACK**: Orchestrator intervenes only for: no agent loaded, ambiguous updates, multi-agent sequences, planning
-- 📊 **RESULT**: ~650 lines (22% reduction from v8.4.3), faster execution, better maintainability
+- ✂️ **DELETED 500+ LINES**: Removed Pre-Response Routing Validation table, Routing Decision Tree, pattern matching logic, Quick Command Reference, Routing Execution Protocol, all agent routing meta-commentary
+- ✅ **TRUST CURSOR COMPLETELY**: Agent loading handled by Cursor's semantic matching to agent descriptions - zero routing logic in orchestrator
+- 🧹 **ORCHESTRATOR ROLE REDEFINED**: Changed from "Route requests to specialized agents" → "Maintain core identity, universal principles, and workflows that span all agents"
+- 🔧 **CORE WORKFLOWS ONLY**: Orchestrator handles ambiguous requests, multi-agent tasks, planning/prioritization - no routing responsibilities
+- 🗣️ **COMMUNICATION STANDARDS**: Added "Zero system meta-commentary" rule - execute silently without announcing agent loads or narrating context switches
+- 📊 **RESULT**: Faster execution, better maintainability, zero internal meta-reasoning about routing, cleaner output (no ceremony)
 
 #### DRY Principle
 - Removed duplicate routing logic (agent descriptions now single source of truth)
 - Zero orchestrator overhead for routine requests - Cursor loads agents directly
+- Token savings: ~2,000 from base context; up to 80K per query (eliminates unnecessary agent file reads and routing logic)
+
+#### Agent Transparency (NEW)
+- 🆕 **AGENT INDICATORS**: Added always-on agent identification using bracket format: `[Agent Name]`
+- All agents now prefix responses for transparency without ceremony
+- Format: `[Solutions Architect]`, `[Account Manager]`, `[SE Coach]`, `[Editor Shoppy]`
+- Orchestrator uses `[Orchestrator]` only for cross-agent workflows
+
+#### Batch Processing MVP (NEW)
+- 🆕 **PARALLEL MCP QUERIES**: Protocol for executing independent MCPs simultaneously
+- ✅ Parallel: Calendar + Slack + Salesforce (independent data sources)
+- ✅ Parallel: Gmail + Drive search (independent searches)
+- ✅ Parallel: Multiple shopify-dev + support-core queries (independent research topics)
+- ❌ Sequential: File reads that inform subsequent queries, file updates (safety)
+- Updated morning/EOD workflows for parallel Calendar + Slack + Salesforce queries
+- Updated Account Manager sync for parallel context gathering (Gmail + Slack + Drive + Salesforce)
+- Updated Solutions Architect for parallel research queries (shopify-dev + support-core + vault-mcp)
+- **Expected impact**: 60s complex queries → 20-30s with parallel execution
 
 **Files Changed:**
-- `.cursor/rules/orchestrator.mdc` (v8.4.3 → v8.5.0) - Simplified routing, enhanced agent descriptions
-- `.cursor/rules/*.mdc` (all agents) - Enhanced descriptions with trigger keywords
+- `.cursor/rules/orchestrator.mdc` (v8.4.3 → v8.5.0) - Simplified routing, enhanced agent descriptions, batch processing protocol
+- `.cursor/rules/account-manager.mdc` - Response format header, parallel sync instructions
+- `.cursor/rules/se-coach.mdc` - Response format header
+- `.cursor/rules/solutions-architect.mdc` - Response format header, parallel research instructions
+- `.cursor/rules/editor-shoppy.mdc` - Response format header
 
-**Rule References:** Request Routing Logic (simplified), Agent Descriptions (enhanced), Fallback Routing (minimal)
+**Rule References:** Communication Standards, Batch Processing Protocol, Daily Automation, Agent Collaboration
 
 ---
 

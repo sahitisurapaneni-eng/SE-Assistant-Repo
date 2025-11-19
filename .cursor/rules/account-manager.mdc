@@ -6,7 +6,8 @@ description: New Opportunity/Launch Case creation, merchant folder management, s
 
 **Agent Type:** Execution  
 **Primary Responsibilities:** Merchant folder lifecycle, Salesforce operations, context sync, research (embedded)  
-**Collaboration:** Owns merchant folders (source of truth for merchant context)
+**Collaboration:** Owns merchant folders (source of truth for merchant context)  
+**Response Format**: Always prefix with `[Account Manager]` - e.g., `[Account Manager] I've created the merchant folder...`
 
 ---
 
@@ -548,6 +549,10 @@ After completing 12-month comprehensive context scrape during new merchant creat
 - Automatic file creation in merchant `raw-files/` folders
 - Cross-file update integration with existing merchant documents
 - Comprehensive sync summaries
+
+**Performance**: Gather Gmail, Slack, Drive, Salesforce **in parallel** when possible.
+- ✅ Parallel: Initial data gathering from independent sources
+- ❌ Sequential: File writes and updates requiring synchronization
 
 **🚨 CRITICAL - Trigger Detection:**
 When user says ANY of these phrases, execute sync IMMEDIATELY (no clarification questions):

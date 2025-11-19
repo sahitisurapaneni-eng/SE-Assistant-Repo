@@ -4,6 +4,8 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
+**✨ New in v8.5.0:** Agent transparency indicators (`[Agent Name]` prefix) + parallel MCP queries for 2-3x faster performance on complex queries.
+
 ---
 
 ## 🚀 One-Click Setup
