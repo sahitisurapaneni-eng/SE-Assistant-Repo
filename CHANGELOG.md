@@ -1,5 +1,71 @@
 # SE Assistant - Changelog
 
+## v8.7.0 - November 19, 2025
+
+### Complete Automated Setup Workflow - One Command for All Users
+
+**Summary:** Created streamlined setup workflow that handles installation, updates, and merchant migration in one command. Works for both new and existing users regardless of version. Zero data loss migration with automatic git operations.
+
+**Changes:**
+
+#### New Setup Workflow
+- 🆕 **workflows/core/setup-workflow.md**: Complete automated setup instructions for Cursor
+- **Smart Detection**: Checks if files exist → new user (git clone) or existing user (git pull)
+- **Auto-Migration**: Migrates merchant folders from old structure to v8.3.1+ structure
+- **Zero Data Loss**: Preserves all old files in `raw-files/documents/[filename]-old.md` before creating fresh versions
+- **Merchant Sync**: Triggers Account Manager to create fresh core files from latest MCP data
+- **Git Updates**: Guides users to use status bar (↓) indicator for future updates
+
+#### Migration Strategy
+**Old structure (pre-v8.3.1):**
+```
+merchants/[merchant]/
+├── pre-sales/
+│   ├── briefing-document.md
+│   └── discovery-assessment.md
+└── post-sales/
+```
+
+**New structure (v8.3.1+):**
+```
+merchants/[merchant]/
+├── briefing-document.md          # Root level
+├── discovery-assessment.md       # Root level
+├── technical-assessment.md       # Root level
+└── raw-files/
+    ├── documents/
+    │   ├── briefing-document-old.md    # Preserved
+    │   └── discovery-assessment-old.md # Preserved
+    ├── pre-sales-archive/              # Old folder archived
+    └── post-sales-archive/             # Old folder archived
+```
+
+#### User Experience
+**Single command for all users:**
+```
+Set up SE Assistant. Follow the instructions in the setup workflow: 
+https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md
+```
+
+**Workflow handles:**
+1. Check files exist
+2. New user → git clone | Existing user → git pull
+3. Migrate merchants (if old structure detected)
+4. Personal-config setup (auto-fetch Salesforce, Q&A)
+5. Completion + git update instructions
+
+**Previous Issue:** Users had to manually clone repo, then run separate setup  
+**Resolution:** One command does everything - install/update + migrate + configure
+
+**Files Changed:**
+- `workflows/core/setup-workflow.md` (CREATE - v1.0)
+- `.cursor/rules/orchestrator.mdc` (v8.6.0 → v8.7.0) - Fixed setup-handler path
+- `README.md` (UPDATE - One-command setup with workflow link)
+
+**Rule References:** Core Principle 1 (File Creation Discipline), Merchant Folder Management
+
+---
+
 ## v8.6.0 - November 19, 2025
 
 ### Lean MCP Troubleshooting Agent - Focused Diagnostics + JSON Templates
