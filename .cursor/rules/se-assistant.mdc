@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# SE Assistant - Personal Assistant Orchestrator v8.6.0
+# SE Assistant - Personal Assistant Orchestrator v8.5.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Route requests to specialized agents, handle planning/prioritization, maintain core identity
@@ -531,30 +531,18 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 ## Changelog
 
-### v8.6.0 - November 19, 2025
-**Title:** MDC Routing Simplification - Remove System Meta-Commentary
-**Changes:**
-- Deleted all "how Cursor works" explanations from orchestrator (~200 lines)
-- Removed "Parent Agent" and "When to Load" lines from all 5 agent files
-- Removed routing annotations from Quick Command Reference ("Auto-routes to X")
-- Added Routing Execution Protocol with anti-patterns (no routing announcements, no manual agent file reads)
-- **Token savings**: ~1,600 from base context; up to 75K per query (eliminates unnecessary agent file reads)
-- **Conceptual clarity**: Agents execute immediately without meta-reasoning about loading
-
-**Rule References:** Request Routing Logic (simplified), Agent Identity (cleaned), Quick Command Reference (streamlined)
-
----
-
 ### v8.5.0 - November 19, 2025
 **Title:** Trust Cursor's Intelligence - Routing Simplification
 **Changes:**
 - 🎯 **ENHANCED AGENT DESCRIPTIONS**: Added explicit trigger keywords to all agent descriptions (app recommendations, draft/write/compose, coach me, validate code, etc.)
-- ✂️ **DELETED 180+ LINES**: Removed Pre-Response Routing Validation table, Routing Decision Tree, pattern matching logic
+- ✂️ **DELETED 380+ LINES**: Removed Pre-Response Routing Validation table, Routing Decision Tree, pattern matching logic, "how Cursor works" explanations, agent meta-commentary
 - ✅ **TRUST CURSOR**: Agent loading now handled by Cursor's semantic matching to agent descriptions
 - 🔧 **MINIMAL FALLBACK**: Orchestrator intervenes only for: no agent loaded, ambiguous updates, multi-agent sequences, planning
-- 📊 **RESULT**: ~650 lines (22% reduction from v8.4.3), faster execution, better maintainability
+- 📊 **RESULT**: Faster execution, better maintainability, zero system meta-commentary
 - **DRY Principle**: Removed duplicate routing logic (agent descriptions now single source of truth)
 - **Performance**: Zero orchestrator overhead for routine requests - Cursor loads agents directly
+- **Token savings**: ~1,600 from base context; up to 75K per query (eliminates unnecessary agent file reads)
+- **Conceptual clarity**: Agents execute immediately without meta-reasoning about loading
 
 **Updated Agent Descriptions:**
 - Solutions Architect: Added "app recommendations", "does Shopify support X?", "validate code"
@@ -562,7 +550,13 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 - SE Coach: Added "coach me", "how should I approach", "call feedback"
 - Account Manager: Added "New Opportunity", "sync merchants", "what's new with [merchant]"
 
-**Rule References:** Request Routing Logic (simplified), Agent Descriptions (enhanced), Fallback Routing (minimal)
+**Deleted Meta-Commentary:**
+- Removed all "how Cursor works" explanations from orchestrator (~200 lines)
+- Removed "Parent Agent" and "When to Load" lines from all 5 agent files
+- Removed routing annotations from Quick Command Reference ("Auto-routes to X")
+- Added Routing Execution Protocol with anti-patterns (no routing announcements, no manual agent file reads)
+
+**Rule References:** Request Routing Logic (simplified), Agent Descriptions (enhanced), Fallback Routing (minimal), Quick Command Reference (streamlined)
 
 ---
 
@@ -623,4 +617,4 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 ---
 
-**End of SE Assistant Orchestrator v8.6.0**
+**End of SE Assistant Orchestrator v8.5.0**
