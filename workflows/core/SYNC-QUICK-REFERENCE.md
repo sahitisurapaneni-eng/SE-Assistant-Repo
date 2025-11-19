@@ -108,7 +108,7 @@ Batch 3: Pentland, Indeks, Moda
 → Normal, log as "No activity", continue to next merchant
 
 **Auth Error:**
-→ Read `/workflows/reference/mcp-troubleshooting.md`
+→ See `troubleshooting.mdc` for diagnostics
 
 **Rate Limit:**
 → Reduce batch size, add 5-second delays
@@ -119,7 +119,7 @@ Batch 3: Pentland, Indeks, Moda
 
 **Setup/Migration:** `/workflows/core/setup-workflow.md`  
 **Complete Protocol:** `/workflows/core/merchant-sync-protocol.md`  
-**Troubleshooting:** `/workflows/reference/mcp-troubleshooting.md`  
+**Troubleshooting:** `troubleshooting.mdc`  
 **Agent Rules:** `.cursor/rules/account-manager.mdc` Section 11
 
 ---
