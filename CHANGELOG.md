@@ -26,7 +26,7 @@
 - Zero orchestrator overhead for routine requests - Cursor loads agents directly
 
 **Files Changed:**
-- `.cursor/rules/se-assistant.mdc` (v8.4.3 → v8.5.0) - Simplified routing, enhanced agent descriptions
+- `.cursor/rules/orchestrator.mdc` (v8.4.3 → v8.5.0) - Simplified routing, enhanced agent descriptions
 - `.cursor/rules/agents/*.mdc` (all agents) - Enhanced descriptions with trigger keywords
 
 **Rule References:** Request Routing Logic (simplified), Agent Descriptions (enhanced), Fallback Routing (minimal)
@@ -67,7 +67,7 @@
 - Updated Routing Decision Tree with expanded SA capabilities
 
 **Files Changed:**
-- `.cursor/rules/se-assistant.mdc` (v8.3.2 → v8.4.3)
+- `.cursor/rules/orchestrator.mdc` (v8.3.2 → v8.4.3)
 
 **Rule References:** Request Routing Logic (Section 1.3), Routing Decision Tree, Routing Examples
 
@@ -452,7 +452,7 @@ merchants/[name]/                 merchants/[name]/
 - No breaking changes - both structures supported during transition
 
 **Files Modified:**
-- `.cursor/rules/se-assistant.mdc` (orchestrator) - 7 sections updated
+- `.cursor/rules/orchestrator.mdc` (orchestrator) - 7 sections updated
 - `.cursor/rules/agents/account-manager.mdc` - 6 sections updated (major restructure)
 - `.cursor/rules/agents/solutions-architect.mdc` - Section 3.1 complete rewrite
 

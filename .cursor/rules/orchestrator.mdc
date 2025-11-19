@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# SE Assistant - Personal Assistant Orchestrator v8.5.0
+# Orchestrator v8.5.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -357,7 +357,7 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 - **Required:** Version, date, title, description, rule references
 
 **File Location Protocol:**
-- **Correct Location:** `[workspace]/.cursor/rules/se-assistant.mdc`
+- **Correct Location:** `[workspace]/.cursor/rules/orchestrator.mdc`
 - **NEVER:** Create in workspace root
 - **Always:** Use absolute paths, verify location before updates
 - **Status Format:** `[Status: Action MM-DD, YYYY - details]`

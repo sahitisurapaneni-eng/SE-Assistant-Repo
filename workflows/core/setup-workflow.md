@@ -34,13 +34,13 @@ This workflow handles:
 ### 1.1 Check for Existing Installation
 
 **Search for:**
-- `se-assistant.mdc` (check `.cursor/rules/` and workspace root)
+- `orchestrator.mdc` (check `.cursor/rules/` and workspace root)
 - `personal-config.md` (workspace root)
 - Agent files: `account-manager.mdc`, `se-coach.mdc`, `solutions-architect.mdc`, `setup-handler.mdc`, `editor-shoppy.mdc`
 
 **Determine:**
-- **New user**: No `se-assistant.mdc` found anywhere
-- **Existing user**: `se-assistant.mdc` found (extract version from file if possible)
+- **New user**: No `orchestrator.mdc` found anywhere
+- **Existing user**: `orchestrator.mdc` found (extract version from file if possible)
 
 **Report to user:**
 ```
@@ -96,7 +96,7 @@ Merchant Folders Found: [N]
 [workspace]/
 ├── .cursor/
 │   └── rules/
-│       ├── se-assistant.mdc
+│       ├── orchestrator.mdc
 │       └── agents/
 │           ├── account-manager.mdc
 │           ├── se-coach.mdc
@@ -128,7 +128,7 @@ Merchant Folders Found: [N]
 
 **Report progress:**
 ```
-✅ Installed se-assistant.mdc (v8.3.1)
+✅ Installed orchestrator.mdc (v8.3.1)
 ✅ Installed 5 agent files
 ✅ Created merchants/ directory
 ✅ Installed 4 templates
@@ -194,7 +194,7 @@ personal-config.md → personal-config.backup.[timestamp].md
 #### 2B.2 Update SE Assistant Files
 
 **Replace with latest versions:**
-- `.cursor/rules/se-assistant.mdc` → v8.4.3
+- `.cursor/rules/orchestrator.mdc` → v8.4.3
 - `.cursor/rules/agents/account-manager.mdc` → latest
 - `.cursor/rules/agents/se-coach.mdc` → latest
 - `.cursor/rules/agents/solutions-architect.mdc` → latest
@@ -208,7 +208,7 @@ personal-config.md → personal-config.backup.[timestamp].md
 
 **Report:**
 ```
-✅ Updated se-assistant.mdc to v8.3.1
+✅ Updated orchestrator.mdc to v8.3.1
 ✅ Updated 5 agent files
 ✅ Updated templates
 ✅ Updated workflows
@@ -402,7 +402,7 @@ rm -rf post-sales/ (if empty)
 **Check all required files:**
 
 ✅ **Agent files:**
-- `.cursor/rules/se-assistant.mdc`
+- `.cursor/rules/orchestrator.mdc`
 - `.cursor/rules/agents/account-manager.mdc`
 - `.cursor/rules/agents/se-coach.mdc`
 - `.cursor/rules/agents/solutions-architect.mdc`
@@ -472,7 +472,7 @@ MCP Connection Tests:
 [New Installation / Existing Installation Updated to v8.3.1]
 
 ## Agent Files Installed
-- ✅ se-assistant.mdc (v8.3.1)
+- ✅ orchestrator.mdc (v8.3.1)
 - ✅ account-manager.mdc
 - ✅ se-coach.mdc
 - ✅ solutions-architect.mdc
@@ -588,7 +588,7 @@ What would you like to do?
 
 ### Agent Loading
 
-- **Orchestrator** (`se-assistant.mdc`): Always loaded (`alwaysApply: true`)
+- **Orchestrator** (`orchestrator.mdc`): Always loaded (`alwaysApply: true`)
 - **Specialized agents**: Intelligently loaded by Cursor based on query context
 - **Setup Handler**: Loaded when "set up", "onboard", "configure" detected
 
