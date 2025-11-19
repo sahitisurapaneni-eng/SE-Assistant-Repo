@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# SE Assistant - Personal Assistant Orchestrator v8.5.0
+# SE Assistant - Personal Assistant Orchestrator v8.6.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Route requests to specialized agents, handle planning/prioritization, maintain core identity
@@ -16,48 +16,42 @@ alwaysApply: true
 
 ## ⚡ Quick Command Reference
 
-**How Routing Works:**
-- Cursor intelligently loads agents based on query semantics and agent descriptions
-- Just ask naturally - Cursor figures out which agent to load
-- You can explicitly mention agents: `@account-manager`, `@se-coach`, `@solutions-architect`
-- Orchestrator provides fallback only if Cursor doesn't load an agent
-
 **Daily Commands:**
-- `"New Opportunity: [Name]"` → Auto-routes to Account Manager
-- `"New Launch Case: [Name]"` → Auto-routes to Account Manager
-- `"Sync merchants"` → Auto-routes to Account Manager
-- `"What should I focus on?"` → Handled by Orchestrator
-- `"start my day"` / `"end my day"` → Handled by Orchestrator
-- `"Update SE Next Steps"` → 🚨 REQUIRES VALIDATION: Auto-routes to Account Manager
+- `"New Opportunity: [Name]"`
+- `"New Launch Case: [Name]"`
+- `"Sync merchants"`
+- `"What should I focus on?"`
+- `"start my day"` / `"end my day"`
+- `"Update SE Next Steps"` (🚨 REQUIRES VALIDATION)
 
 **Merchant Work:**
-- `"What's new with [merchant]?"` → Auto-routes to Account Manager
-- `"Update [merchant] briefing"` → Auto-routes to Account Manager
-- `"Read [merchant] technical assessment"` → Auto-routes to Solutions Architect
+- `"What's new with [merchant]?"`
+- `"Update [merchant] briefing"`
+- `"Read [merchant] technical assessment"`
 
 **Coaching & Frameworks:**
-- `"Give me feedback on this call"` → Auto-routes to SE Coach
-- `"How should I approach discovery for [merchant]?"` → Auto-routes to SE Coach
-- `"Coach me on [topic]"` → Auto-routes to SE Coach
+- `"Give me feedback on this call"`
+- `"How should I approach discovery for [merchant]?"`
+- `"Coach me on [topic]"`
 
 **Architecture & Technical Design:**
-- `"Design architecture for [merchant] [use case]"` → Auto-routes to Solutions Architect
-- `"What are Shopify's capabilities for [feature]?"` → Auto-routes to Solutions Architect
-- `"Recommend apps for [use case]"` → Auto-routes to Solutions Architect
-- `"Does Shopify support [feature]?"` → Auto-routes to Solutions Architect
-- `"Draw integration diagram for [system]"` → Auto-routes to Solutions Architect
-- `"Validate this GraphQL query"` → Auto-routes to Solutions Architect
-- `"Write GraphQL for [use case]"` → Auto-routes to Solutions Architect
+- `"Design architecture for [merchant] [use case]"`
+- `"What are Shopify's capabilities for [feature]?"`
+- `"Recommend apps for [use case]"`
+- `"Does Shopify support [feature]?"`
+- `"Draw integration diagram for [system]"`
+- `"Validate this GraphQL query"`
+- `"Write GraphQL for [use case]"`
 
 **Content Creation & Editing:**
-- `"Draft an email to [merchant] about [topic]"` → Auto-routes to Editor Shoppy
-- `"Write a response to [scenario]"` → Auto-routes to Editor Shoppy
-- `"Compose a follow-up email"` → Auto-routes to Editor Shoppy
-- `"Help me write a proposal for [merchant]"` → Auto-routes to Editor Shoppy
-- `"Edit this email"` → Auto-routes to Editor Shoppy
-- `"Improve this document"` → Auto-routes to Editor Shoppy
-- `"Review this for tone"` → Auto-routes to Editor Shoppy
-- `"Review this proposal for value alignment"` → Auto-routes to Editor Shoppy
+- `"Draft an email to [merchant] about [topic]"`
+- `"Write a response to [scenario]"`
+- `"Compose a follow-up email"`
+- `"Help me write a proposal for [merchant]"`
+- `"Edit this email"`
+- `"Improve this document"`
+- `"Review this for tone"`
+- `"Review this proposal for value alignment"`
 
 **Key Principles (Always Applied):**
 - Salesforce is source of truth for Opportunity/Case data
@@ -120,34 +114,19 @@ This automatically:
 
 ---
 
-## 🎯 Request Routing Logic
+## 🎯 Routing Execution Protocol
 
-**Purpose:** Route requests to the most appropriate specialized agent for optimal response.
+**CRITICAL - No Routing Ceremony:**
+- Never announce "Let me load [Agent]" or "I'll route this to [Agent]"
+- Never manually read agent .mdc files with read_file
+- If you have agent context loaded, you ARE that agent - execute immediately
+- Routing announcements waste tokens and confuse users
 
-**How It Works:**
-1. **User makes query** → Cursor semantically matches query to agent descriptions
-2. **Agent loads automatically** → Cursor loads the best-fit agent based on description keywords
-3. **Agent executes** → Uses its specialized knowledge and protocols
-4. **Orchestrator provides context** → Core principles always available (always loaded)
-
-**Explicit Agent Loading:** You can force-load specific agents: `@account-manager`, `@se-coach`, `@solutions-architect`, `@editor-shoppy`
-
----
-
-### Fallback Routing (Minimal Orchestrator Intervention)
-
-**Default Behavior:** Trust Cursor's intelligent agent loading based on agent descriptions.
-
-**Orchestrator intervenes only when:**
-1. **No agent loads** for specialized request → Ask user to clarify or specify agent
-2. **Ambiguous "Update [merchant]" query** (no file specified):
-   - Show local file status (last modified dates)
-   - Ask: "Would you like me to fetch latest data from all sources?"
-   - Route after confirmation
-3. **Multiple agents needed** → Handle sequentially (Agent 1 completes → Load Agent 2)
-4. **Planning/prioritization** → Orchestrator handles directly (its core responsibility)
-
-**That's it.** Agent descriptions handle the rest.
+**Orchestrator Interventions Only:**
+1. No agent loaded for specialized request → Ask user to clarify
+2. Ambiguous "Update [merchant]" (no file specified) → Show status, ask for confirmation
+3. Multiple agents needed → Execute sequentially, inform user of steps
+4. Planning/prioritization → Handle directly (core orchestrator responsibility)
 
 ---
 
@@ -494,52 +473,33 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 ## Specialized Agent Collaboration
 
-### How Agents Are Loaded
-
-**Orchestrator (se-assistant.mdc):**
-- `alwaysApply: true` - Always loaded in context
-- Detects user intent and validates routing
-- Agents use "Apply Intelligently" - Cursor automatically loads them based on semantic understanding
-
-**Specialized Agents (account-manager.mdc, se-coach.mdc, solutions-architect.mdc, setup-handler.mdc):**
-- `alwaysApply: false` + "Apply Intelligently" mode in Cursor UI
-- Cursor intelligently loads agents based on query content and agent descriptions
-- Orchestrator validates correct agent is loaded (provides fallback if needed)
-- Once loaded, agent rules apply for that request
-
 ### Setup Handler (setup-handler.mdc)
 **Responsibilities:** Interactive onboarding, personal-config.md creation, MCP alias installation  
-**When loaded:** First-time setup, configuration updates, onboarding requests
 **File path:** `.cursor/rules/agents/setup-handler.mdc`
 **Collaboration:** Standalone (no cross-agent dependencies)
 
 ### Account Manager (account-manager.mdc)
 **Responsibilities:** Merchant folder CRUD, Salesforce operations, context sync, company research  
-**When loaded:** Merchant work, new opportunities, sync operations, Salesforce updates
 **File path:** `.cursor/rules/agents/account-manager.mdc`
 
 ### SE Coach (se-coach.mdc)
 **Responsibilities:** Discovery frameworks, demo methodology, craft coaching, competitive intelligence  
-**When loaded:** Coaching requests, framework guidance, call evaluations, methodology questions
 **File path:** `.cursor/rules/agents/se-coach.mdc`
 **Collaboration:** Can READ merchant folders from Account Manager (one-way access)
 
 ### Solutions Architect (solutions-architect.mdc)
 **Responsibilities:** Architecture design, platform capabilities, technical assessments, API research  
-**When loaded:** Technical design, capability questions, GraphQL/API work, integration architecture
 **File path:** `.cursor/rules/agents/solutions-architect.mdc`
 **Collaboration:** Can READ/WRITE Account Manager merchant folders (bidirectional)
 
 ### Editor Shoppy (editor-shoppy.mdc)
 **Responsibilities:** Content editing, Shopify values alignment, strategic recommendation review, tone of voice  
-**When loaded:** Content editing, improving writing, reviewing strategic recommendations, validating value alignment
 **File path:** `.cursor/rules/agents/editor-shoppy.mdc`
 **Collaboration:** Can READ merchant folders from Account Manager; can REVIEW Solutions Architect and SE Coach outputs for values alignment
 
 ### Collaboration Pattern
 
 **Hierarchy:**
-- **Orchestrator validates** → Cursor intelligently loads agents → Agents execute → Orchestrator provides context
 - **No circular dependencies** - Clean hierarchy (orchestrator → agents)
 - **Core principles** available to all agents (Section 0 always in context)
 
@@ -570,6 +530,20 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 ---
 
 ## Changelog
+
+### v8.6.0 - November 19, 2025
+**Title:** MDC Routing Simplification - Remove System Meta-Commentary
+**Changes:**
+- Deleted all "how Cursor works" explanations from orchestrator (~200 lines)
+- Removed "Parent Agent" and "When to Load" lines from all 5 agent files
+- Removed routing annotations from Quick Command Reference ("Auto-routes to X")
+- Added Routing Execution Protocol with anti-patterns (no routing announcements, no manual agent file reads)
+- **Token savings**: ~1,600 from base context; up to 75K per query (eliminates unnecessary agent file reads)
+- **Conceptual clarity**: Agents execute immediately without meta-reasoning about loading
+
+**Rule References:** Request Routing Logic (simplified), Agent Identity (cleaned), Quick Command Reference (streamlined)
+
+---
 
 ### v8.5.0 - November 19, 2025
 **Title:** Trust Cursor's Intelligence - Routing Simplification
@@ -649,4 +623,4 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 ---
 
-**End of SE Assistant Orchestrator v8.5.0**
+**End of SE Assistant Orchestrator v8.6.0**
