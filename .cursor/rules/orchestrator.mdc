@@ -455,26 +455,26 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 ### Setup Handler (setup-handler.mdc)
 **Responsibilities:** Interactive onboarding, personal-config.md creation, MCP alias installation  
-**File path:** `.cursor/rules/agents/setup-handler.mdc`
+**File path:** `.cursor/rules/setup-handler.mdc`
 **Collaboration:** Standalone (no cross-agent dependencies)
 
 ### Account Manager (account-manager.mdc)
 **Responsibilities:** Merchant folder CRUD, Salesforce operations, context sync, company research  
-**File path:** `.cursor/rules/agents/account-manager.mdc`
+**File path:** `.cursor/rules/account-manager.mdc`
 
 ### SE Coach (se-coach.mdc)
 **Responsibilities:** Discovery frameworks, demo methodology, craft coaching, competitive intelligence  
-**File path:** `.cursor/rules/agents/se-coach.mdc`
+**File path:** `.cursor/rules/se-coach.mdc`
 **Collaboration:** Can READ merchant folders from Account Manager (one-way access)
 
 ### Solutions Architect (solutions-architect.mdc)
 **Responsibilities:** Architecture design, platform capabilities, technical assessments, API research  
-**File path:** `.cursor/rules/agents/solutions-architect.mdc`
+**File path:** `.cursor/rules/solutions-architect.mdc`
 **Collaboration:** Can READ/WRITE Account Manager merchant folders (bidirectional)
 
 ### Editor Shoppy (editor-shoppy.mdc)
 **Responsibilities:** Content editing, Shopify values alignment, strategic recommendation review, tone of voice  
-**File path:** `.cursor/rules/agents/editor-shoppy.mdc`
+**File path:** `.cursor/rules/editor-shoppy.mdc`
 **Collaboration:** Can READ merchant folders from Account Manager; can REVIEW Solutions Architect and SE Coach outputs for values alignment
 
 ### Collaboration Pattern
