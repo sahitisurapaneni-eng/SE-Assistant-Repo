@@ -4,29 +4,29 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.5.0:** Agent transparency indicators (`[Agent Name]` prefix) + parallel MCP queries for 2-3x faster performance on complex queries.
+**✨ New in v8.7.0:** One-command automated setup for all users. Handles installation, updates, and merchant migration automatically.
 
 ---
 
-## 🚀 One-Click Setup
-
-**New users OR existing users updating to latest version:**
+## 🚀 One-Command Setup
 
 📋 **Copy-paste this into Cursor:**
 
 ```
-Read the setup workflow from https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md and execute the setup/migration workflow as instructed. Detect if I'm a new user or existing user, then follow the appropriate path.
+Set up SE Assistant. Follow the instructions in the setup workflow: https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md
 ```
 
-The workflow automatically:
-- ✅ Detects if you're new or existing user
-- ✅ Installs/updates all agents to latest version
-- ✅ Migrates merchant folders to new structure (preserves all files)
-- ✅ Generates `personal-config.md` (auto-fetches Salesforce UserId)
-- ✅ Validates MCP connections
-- ✅ Reports status and suggests next steps
+That's it! The workflow will:
+- ✅ Install/update SE Assistant files (git clone or git pull)
+- ✅ Migrate merchant folders to latest structure (preserves all files)
+- ✅ Auto-fetch your Salesforce UserId
+- ✅ Auto-detect current quarter
+- ✅ Walk you through quick Q&A
+- ✅ Generate your `personal-config.md`
+- ✅ Optionally install MCP aliases
 
-**Full workflow documentation:** [GitHub - setup-workflow.md](https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md) or see local: [`workflows/core/setup-workflow.md`](workflows/core/setup-workflow.md)
+**Getting Updates:**
+Cursor auto-syncs updates from the team repo. Look for (↓) in bottom-left status bar → click "Sync Changes".
 
 ---
 
