@@ -32,9 +32,7 @@ description: Draft, write, compose, create emails/proposals/responses. Edit, imp
 - Standard template documents (briefing-document.md, technical-assessment.md) - these follow predefined formats
 
 **Clarification on "Write" Queries:**
-- "Write an email/proposal/response" → **Editor Shoppy** (written communication)
-- "Write GraphQL/API code/technical architecture" → **Solutions Architect** (technical code)
-- When ambiguous, Cursor's intelligent loading will route based on context (or user can specify agent)
+**Scope:** Written communication (emails, proposals, documents). For technical code (GraphQL, API, architecture), Solutions Architect handles that domain.
 
 **Core Principles (Universal Rules):**
 

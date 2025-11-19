@@ -69,7 +69,7 @@ description: New Opportunity/Launch Case creation, merchant folder management, s
 - **"Update launch cases"**: Query and update merchant accounts with active Launch Cases (launch-plan.md in raw-files/documents/)
 
 **Ambiguous "Update [merchant]" Query Handling:**
-When orchestrator routes ambiguous "Update [merchant]" query (no file specified, e.g., "Update Mixbook" vs "Update Mixbook briefing"):
+When user provides ambiguous "Update [merchant]" query (no file specified, e.g., "Update Mixbook" vs "Update Mixbook briefing"):
 1. **Scan local merchant folder** for latest activity:
    - Check last modified dates for root-level files: `briefing-document.md`, `technical-assessment.md`, `discovery-assessment.md`
    - Count recent files in `raw-files/meeting-notes/` (last 7 days)
@@ -87,9 +87,9 @@ When orchestrator routes ambiguous "Update [merchant]" query (no file specified,
    ```
 3. **Wait for user confirmation** before executing full context sync
 4. **If user confirms:** Execute full context sync workflow (Section 2.1)
-5. **If user specifies file:** Route appropriately:
+5. **If user specifies file:** Proceed appropriately:
    - "Update [merchant] briefing" → Continue with briefing update
-   - "Update [merchant] technical assessment" → Note: This should route to Solutions Architect (orchestrator will handle)
+   - "Update [merchant] technical assessment" → Note: Technical assessment updates are handled by Solutions Architect
 
 **Note:** This handling ONLY applies when query is ambiguous. If query specifies a file, proceed directly with that update.
 
