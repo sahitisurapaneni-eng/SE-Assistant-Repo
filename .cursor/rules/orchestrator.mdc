@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.6.0
+# Orchestrator v8.7.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -92,7 +92,7 @@ alwaysApply: true
 - Comprehensive error handling (MCP connection, CloudDo permits)
 - Optional MCP alias installation with preview
 
-**See:** `.cursor/rules/agents/setup-handler.mdc` for full implementation
+**See:** `.cursor/rules/setup-handler.mdc` for full implementation
 
 ---
 
