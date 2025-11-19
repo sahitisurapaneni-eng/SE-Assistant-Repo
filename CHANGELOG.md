@@ -1,5 +1,38 @@
 # SE Assistant - Changelog
 
+## v8.5.0 - November 19, 2025
+
+### Trust Cursor's Intelligence - Routing Simplification (Orchestrator Update)
+
+**Summary:** Major routing overhaul removing 180+ lines of redundant pattern matching logic. Trusts Cursor's intelligent agent loading based on enhanced agent descriptions rather than explicit orchestrator validation tables.
+
+**Changes:**
+
+#### Enhanced Agent Descriptions
+- **Solutions Architect**: Added "app recommendations", "does Shopify support X?", "validate code"
+- **Editor Shoppy**: Added "draft", "write", "compose", "edit", "improve", "review tone"  
+- **SE Coach**: Added "coach me", "how should I approach", "call feedback"
+- **Account Manager**: Added "New Opportunity", "sync merchants", "what's new with [merchant]"
+
+#### Routing Simplification
+- 🎯 **ENHANCED AGENT DESCRIPTIONS**: Added explicit trigger keywords to all agent descriptions
+- ✂️ **DELETED 180+ LINES**: Removed Pre-Response Routing Validation table, Routing Decision Tree, pattern matching logic
+- ✅ **TRUST CURSOR**: Agent loading now handled by Cursor's semantic matching to agent descriptions
+- 🔧 **MINIMAL FALLBACK**: Orchestrator intervenes only for: no agent loaded, ambiguous updates, multi-agent sequences, planning
+- 📊 **RESULT**: ~650 lines (22% reduction from v8.4.3), faster execution, better maintainability
+
+#### DRY Principle
+- Removed duplicate routing logic (agent descriptions now single source of truth)
+- Zero orchestrator overhead for routine requests - Cursor loads agents directly
+
+**Files Changed:**
+- `.cursor/rules/se-assistant.mdc` (v8.4.3 → v8.5.0) - Simplified routing, enhanced agent descriptions
+- `.cursor/rules/agents/*.mdc` (all agents) - Enhanced descriptions with trigger keywords
+
+**Rule References:** Request Routing Logic (simplified), Agent Descriptions (enhanced), Fallback Routing (minimal)
+
+---
+
 ## v8.4.3 - November 19, 2025
 
 ### Enhanced Solutions Architect Routing Patterns (Orchestrator Update)
