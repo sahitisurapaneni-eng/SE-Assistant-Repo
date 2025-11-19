@@ -480,4 +480,4 @@ Then reload: `source ~/.zshrc`
 - Proactive mcp.json validation with auto-fix logic
 - 8 common diagnostic issues with solutions
 - Links to Vault for detailed setup guides
-- Optimized for frequent loading (~350 lines with templates)
+- Optimized for frequent loading (~483 lines with templates)
