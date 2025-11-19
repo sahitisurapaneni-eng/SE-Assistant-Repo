@@ -475,9 +475,9 @@ merchants/[name]/                 merchants/[name]/
 - No breaking changes - both structures supported during transition
 
 **Files Modified:**
-- `.cursor/rules/orchestrator.mdc` (orchestrator) - 7 sections updated
-- `.cursor/rules/account-manager.mdc` - 6 sections updated (major restructure)
-- `.cursor/rules/solutions-architect.mdc` - Section 3.1 complete rewrite
+- `.cursor/rules/agents/orchestrator.mdc` (orchestrator) - 7 sections updated
+- `.cursor/rules/agents/account-manager.mdc` - 6 sections updated (major restructure)
+- `.cursor/rules/agents/solutions-architect.mdc` - Section 3.1 complete rewrite
 
 **Files Created:**
 - `templates/briefing-document-template.md`
