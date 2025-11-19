@@ -1290,7 +1290,8 @@ Should I proceed with these [N] updates? (yes/no)
 3. **Show Comparison:** Display both values side-by-side (truncate if batch)
 4. **Wait for Confirmation:** User must explicitly approve ("yes") or reject ("no")
 5. **Execute (if approved):** Call `start_flow()` with `records` array
-6. **Validate Writes:** Re-query Salesforce to confirm all updates succeeded
+6. **Wait 10 seconds:** Allow Gumloop webhook to complete execution
+7. **Validate Writes:** Re-query Salesforce to confirm all updates succeeded (poll again if not ready)
 
 **Webhook Body Format:**
 
@@ -1402,7 +1403,7 @@ Validated: [Timestamp]
 
 
 **Critical Rules:**
-- Always validate writes by re-querying Salesforce
+- Always validate writes by re-querying Salesforce (wait 10 seconds after execution, poll again if not ready)
 - Salesforce is source of truth - local copy is read-only
 - "Next Steps:" line = living/current actions (replace when complete)
 - DD/MM/YYYY entries = historical log (add at top, never delete)

@@ -1,5 +1,96 @@
 # SE Assistant - Changelog
 
+## v8.6.0 - November 19, 2025
+
+### Lean MCP Troubleshooting Agent - Focused Diagnostics + JSON Templates
+
+**Summary:** Migrated MCP troubleshooting from static markdown file to intelligent `troubleshooting.mdc` agent optimized for frequent loading. Includes JSON configuration templates for all 10 MCPs, proactive mcp.json validation with auto-fix logic, and 8 common diagnostic procedures. Lean design (~350 lines) focuses on self-sufficient diagnostics while linking to Vault for detailed setup guides.
+
+**Changes:**
+
+#### New Troubleshooting Agent
+- 🆕 **troubleshooting.mdc**: Lean intelligent agent for MCP diagnostics (~350 lines)
+- **MCP Quick Reference**: JSON templates + basic descriptions for all 10 MCPs (revenue-mcp, gworkspace-mcp, support-core, vault-mcp, shopify-dev, scout, data-portal-mcp, playground-slack-mcp, gumloop-mcp-tools)
+- **Proactive Validation**: Auto-validates and repairs `~/.cursor/mcp.json` using templates
+- **Auto-Fix Logic**: Identifies common issues (missing fields, wrong paths, typos, placeholder tokens, URL-decoded cookies)
+- **8 Diagnostic Issues**: PII permissions, "not connected", OAuth failures, stale tokens, merchant sync, Gumloop 403, Slack cookie encoding, gworkspace secrets
+- **Vault Links**: Each MCP includes link to detailed setup guide for deeper troubleshooting
+
+#### Updated Orchestrator
+- Enhanced `orchestrator.mdc` Section 0.4 troubleshooting reference
+- Documents automatic loading of troubleshooting.mdc on MCP errors
+- Clarifies logical escalation: config check → troubleshooting agent → Vault setup guides
+
+#### Cleanup & Documentation
+- 🗑️ **Deleted**: `workflows/reference/mcp-troubleshooting.md` (content migrated to troubleshooting.mdc)
+- 🗑️ **Deleted**: `mcp_instructions_from_vault.md` (temporary file, content extracted)
+- Updated `README.md`: Changed 2 references to point to troubleshooting.mdc
+- Updated `workflows/core/SYNC-QUICK-REFERENCE.md`: Changed 2 references to troubleshooting.mdc
+
+#### Design Philosophy
+- **Token Efficient**: Loads frequently, stays focused (~350 lines with JSON templates)
+- **Self-Sufficient**: Has templates for validation & quick fixes (no external dependencies for common issues)
+- **Proactive**: Validates and repairs mcp.json automatically with user explanation
+- **Clear Path**: Basic info in agent → Detailed setup in Vault (no duplication)
+- **Clear Separation**: orchestrator (config check) → troubleshooting (diagnostics + repair) → Vault (detailed setup)
+
+**Why This Matters:**
+- MCP errors are frequent (PII permits, auth refreshes, connection drops)
+- Previous approach: Static markdown file required manual lookup
+- New approach: Intelligent agent loads automatically, validates config, auto-fixes when possible
+- JSON templates enable instant validation and repair without external lookups
+- Lean design keeps token cost low despite frequent loading
+
+**Files Changed:**
+- `.cursor/rules/troubleshooting.mdc` (CREATE - v1.0)
+- `.cursor/rules/orchestrator.mdc` (v8.5.1 → v8.6.0) - Updated Section 0.4 troubleshooting reference
+- `workflows/reference/mcp-troubleshooting.md` (DELETE)
+- `mcp_instructions_from_vault.md` (DELETE)
+- `README.md` (UPDATE - 2 references)
+- `workflows/core/SYNC-QUICK-REFERENCE.md` (UPDATE - 2 references)
+- `CHANGELOG.md` (ADD v8.6.0)
+
+**Migration:** None required - troubleshooting.mdc loads automatically on MCP errors via intelligent agent routing
+
+---
+
+## v8.5.1 - November 19, 2025
+
+### MCP Configuration Reflex - Prevent Credential Hallucination
+
+**Summary:** Added critical reflex to check `~/.cursor/mcp.json` whenever ANY MCP tool fails. Prevents credential hallucination by forcing extraction of actual user-specific configuration values rather than generating/assuming credentials.
+
+**Changes:**
+
+#### Core Principles Enhancement
+- 🆕 **MCP CONFIGURATION REFLEX**: When ANY MCP tool fails → check `~/.cursor/mcp.json` for that tool's config
+- Extract environment variables (API keys, user IDs, saved item IDs, auth settings) from actual config file
+- Retry with correct values to ensure user-specific configurations are used
+- Prevents AI from hallucinating or using training data examples as credentials
+- **Logical escalation**: Config check FIRST (fast) → If still failing → Deep troubleshooting (escalate only when needed)
+
+#### Troubleshooting Documentation
+- Updated `workflows/reference/mcp-troubleshooting.md` (v1.2 → v1.3)
+- Added **Issue 6: Gumloop 403 Unauthorized** troubleshooting section
+- Documented root cause: Using incorrect credentials instead of checking mcp.json first
+- Added Quick Reference entry for Gumloop 403 errors
+- **Critical format details**: Must use "records" array, "se_next_steps_value", "record_id", "object_type" for Gumloop webhook
+
+#### Why This Matters
+- **Discovered during**: Oldies.com account initialization - Gumloop call failed with 403 due to hallucinated credentials
+- **Root cause**: AI generated plausible-looking credentials from training data instead of checking actual config
+- **Impact**: Every user's first MCP call with credentials would fail, then self-correct (wasting time)
+- **Solution**: Reactive reflex triggers on ANY MCP error → check mcp.json → extract → retry
+- **Result**: Self-correcting behavior, zero overhead on success path, works for all users' configurations
+
+**Files Changed:**
+- `.cursor/rules/orchestrator.mdc` (v8.5.0 → v8.5.1) - Added MCP Configuration Reflex to Section 0.4
+- `workflows/reference/mcp-troubleshooting.md` (v1.2 → v1.3) - Added Gumloop 403 troubleshooting
+
+**Migration:** None required - reflex activates automatically on MCP errors
+
+---
+
 ## v8.5.0 - November 19, 2025
 
 ### Trust Cursor's Intelligence - Complete Routing Elimination + Performance Improvements
