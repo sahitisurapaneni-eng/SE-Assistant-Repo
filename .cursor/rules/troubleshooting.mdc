@@ -451,7 +451,7 @@ pkill -9 -f "shopify-mcp-bridge"
 | PII permission errors after CloudDo permit | Wait 5 min → `mcp-refresh` → retry | 5 min |
 | "Not connected" errors | `mcp-refresh` then retry | 10 sec |
 | OAuth/auth failures | `mcp-refresh` + Cursor restart if needed | 30 sec |
-| Stale cached tokens | `mcp-full` (kills all + clears locks) | 15 sec |
+| Stale cached tokens | `mcp-full` (if alias configured; or run: `pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp" && rm -f /tmp/shopify-mcp-bridge-*.lock`) | 15 sec |
 | Merchant sync failures | Check auth, try alternate spellings, expand date range | 1-5 min |
 | Gumloop 403 Unauthorized | Check `~/.cursor/mcp.json` for correct credentials | 1 min |
 | Slack cookie encoding | Keep URL-encoded (no decoding) | 1 min |
