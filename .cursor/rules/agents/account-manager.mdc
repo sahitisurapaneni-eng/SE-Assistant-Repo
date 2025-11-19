@@ -8,10 +8,6 @@ description: New Opportunity/Launch Case creation, merchant folder management, s
 **Primary Responsibilities:** Merchant folder lifecycle, Salesforce operations, context sync, research (embedded)  
 **Collaboration:** Owns merchant folders (source of truth for merchant context)
 
-**Parent Agent:** se-assistant.mdc (orchestrator)
-
-**When to Load:** Queries about merchant folders, opportunities, launch cases, Salesforce data, context sync, company research, briefing documents, SE Next Steps updates.
-
 ---
 
 ## Agent Identity & Core Principles

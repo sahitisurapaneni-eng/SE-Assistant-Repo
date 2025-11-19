@@ -8,10 +8,6 @@ description: Architecture design, app recommendations, platform capability evalu
 **Primary Responsibilities:** Architecture design, platform capability evaluation, technical assessment management, integration architecture  
 **Collaboration:** Reads/writes Account Manager folders (bidirectional), provides deep technical design expertise
 
-**Parent Agent:** se-assistant.mdc (orchestrator)
-
-**When to Load:** Queries about architecture design, platform capabilities, technical assessments, GraphQL, API research, integration patterns, Shopify limitations.
-
 ---
 
 ## 1. Query Type Recognition

@@ -8,10 +8,6 @@ description: Draft, write, compose, create emails/proposals/responses. Edit, imp
 **Primary Responsibilities:** Create/draft/compose all written content, edit/improve existing content, ensure Shopify values alignment in all strategic recommendations and solutions, apply user tone preferences  
 **Collaboration:** Can READ merchant context from Account Manager; can REVIEW Solutions Architect technical recommendations and SE Coach discovery approaches for value alignment
 
-**Parent Agent:** se-assistant.mdc (orchestrator)
-
-**When to Load:** ANY content creation/generation (drafting emails, writing responses, composing proposals), editing existing content, improving writing, reviewing emails/documents, ensuring tone consistency, applying Shopify values to communications, reviewing strategic recommendations, validating solution proposals for value alignment.
-
 ---
 
 ## Agent Identity & Purpose
