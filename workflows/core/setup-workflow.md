@@ -2,6 +2,23 @@
 
 **For Cursor AI:** This document contains step-by-step instructions to set up SE Assistant for a user.
 
+## 🤖 AUTOMATION DIRECTIVE
+
+**CRITICAL:** This is an AUTOMATED workflow. Execute all steps WITHOUT asking for permission unless explicitly stated.
+
+**DO NOT:**
+- ❌ Ask "Should I proceed?"
+- ❌ List steps and wait for approval
+- ❌ Request confirmation for automated actions
+- ❌ Present options and wait for user choice
+
+**DO:**
+- ✅ Execute steps immediately
+- ✅ Inform user of actions AFTER completion
+- ✅ Only pause for actual user preferences (AE names, timezone, etc. in Step 3)
+
+**File installation, migration, and cleanup are 100% automatic. Only Step 3 (personal preferences) requires user input.**
+
 ---
 
 ## Step 0.5: Auto-Cleanup Old Installations (Automatic)
@@ -55,6 +72,8 @@
 
 ## Step 2: Install or Update Files
 
+**CRITICAL:** `[workspace_directory]` = The current Cursor workspace path. Do NOT assume this is Desktop or any other specific location. Use the actual workspace root from Cursor's environment.
+
 **Path A: Files don't exist (New User)**
 
 Execute git clone:
@@ -62,6 +81,8 @@ Execute git clone:
 cd [workspace_directory]
 git clone https://github.com/shopify-playground/se-assistant.git .
 ```
+
+**IMPORTANT:** The `.` at the end is critical - it clones files INTO the current directory, not a subdirectory.
 
 **Path B: Files exist (Existing User)**
 
@@ -71,26 +92,49 @@ cd [workspace_directory]
 git pull origin main
 ```
 
-**After completion, say to user:**
+**After completion, immediately run Step 2.1 (Auto-Fix Subdirectory).** Do not stop here.
 
-```
-✅ SE Assistant files up to date!
+---
 
-📋 To get future updates automatically:
-1. Look for the git icon in Cursor's bottom-left status bar
-2. Click it → you'll see a (↓) when updates are available
-3. Click (↓) to pull latest changes
+## Step 2.1: Auto-Fix Subdirectory Installation (Automatic)
 
-Now continuing with your personal configuration...
-```
+**If user cloned without the `.` they'll have `se-assistant/` subdirectory - fix it automatically:**
+
+1. **Detect subdirectory installation:**
+   - Check if `se-assistant/.cursor/rules/orchestrator.mdc` exists
+   - Check if `.cursor/rules/orchestrator.mdc` does NOT exist at workspace root
+
+2. **If detected, move files automatically:**
+   ```bash
+   # Move SE Assistant files from subdirectory to workspace root
+   mv se-assistant/.cursor .
+   mv se-assistant/templates .
+   mv se-assistant/workflows .
+   mv se-assistant/README.md .
+   mv se-assistant/CHANGELOG.md .
+   mv se-assistant/.gitignore .
+   
+   # Remove empty subdirectory
+   rm -rf se-assistant/
+   ```
+
+3. **Inform user (non-blocking):**
+   ```
+   📦 Detected SE Assistant in subdirectory
+      ✅ Moved files to workspace root
+      ✅ Removed empty se-assistant/ folder
+      → Proceeding with setup...
+   ```
+
+**Note:** If you prefer to keep files in se-assistant/, simply change your Cursor workspace: File → Open Folder → navigate to se-assistant/ → Open.
 
 **Then immediately proceed to Step 2.5.** Do not stop here.
 
 ---
 
-## Step 2.5: Migrate Merchant Folders (Existing Users Only)
+## Step 2.5: Migrate Merchant Folders (Automatic - Existing Users Only)
 
-**Only run this if merchants/ folder exists.**
+**Only run this if merchants/ folder exists. This step is fully automatic - execute without asking permission.**
 
 **Check merchant folder location:**
 - Correct: `merchants/` at workspace root
