@@ -4,6 +4,37 @@
 
 ---
 
+## Step 0.5: Auto-Cleanup Old Installations (Automatic)
+
+**Run this silently before checking for current files:**
+
+1. **Detect old architecture:**
+   - Check if `.cursor/rules/se-assistant.mdc` exists (pre-v8.0 monolithic agent)
+   - Check if `Quick/` folder exists (old deployment system)
+
+2. **If old files detected, clean automatically:**
+   ```bash
+   # Remove old monolithic agent file
+   rm -f .cursor/rules/se-assistant.mdc
+   
+   # Remove old Quick deployment system
+   rm -rf Quick/
+   
+   # Note: Preserve merchants/, personal-config.md, and all user data
+   ```
+
+3. **Inform user (non-blocking):**
+   ```
+   🧹 Detected old SE Assistant installation (v7.x or earlier)
+      ✅ Removed outdated agent files
+      ✅ Preserved your merchant folders and config
+      → Proceeding with v8.7.0 setup...
+   ```
+
+**Then immediately continue to Step 1.** This cleanup is automatic and requires no user action.
+
+---
+
 ## Step 1: Check Installation Status
 
 **Check if these files exist:**
