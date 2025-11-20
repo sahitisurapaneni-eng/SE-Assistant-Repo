@@ -62,6 +62,25 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 - `.cursor/rules/orchestrator.mdc` (v8.6.0 → v8.7.0) - Fixed setup-handler path
 - `README.md` (UPDATE - One-command setup with workflow link)
 
+#### Workspace Validation
+
+- **Update Handler**: setup-handler now validates workspace after git updates
+- **Trigger**: "Update SE Assistant" or "Validate my setup"
+- **Auto-fix**: Detects and corrects agent configuration issues (alwaysApply settings)
+- **@se-assistant Deprecation**: Informs users of natural language routing (no @ tags needed)
+
+**Update Workflow:**
+1. User runs: git pull, update-se-assistant.sh, or Cursor sync (↓)
+2. User says: "Update SE Assistant"
+3. Handler validates workspace (agent settings verified)
+4. Handler reports issues and applies auto-fixes if needed
+5. User sees completion summary
+
+**Validations:**
+- **Agent Configuration**: Verifies orchestrator has alwaysApply: true, others have alwaysApply: false
+- **Scenario Detection**: Automatically detects fresh setup vs update validation
+- **Silent Success**: No noise if everything is clean (99% of cases)
+
 **Rule References:** Core Principle 1 (File Creation Discipline), Merchant Folder Management
 
 ---

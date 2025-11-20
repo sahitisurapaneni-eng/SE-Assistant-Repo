@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Handles interactive onboarding setup for new SE Assistant users. Collects configuration via conversational Q&A, auto-fetches Salesforce data, and optionally installs MCP troubleshooting aliases. Triggered by: "set up SE Assistant", "help me set up", "configure SE Assistant", onboarding requests.
+description: Handles SE Assistant setup (new users) and workspace validation (existing users). Interactive onboarding with Salesforce auto-fetch, personal-config creation, MCP aliases. Validates agent configuration after updates. Triggered by: "set up SE Assistant", "update SE Assistant", "validate my setup", "configure SE Assistant", onboarding/update requests.
 ---
 # Setup Handler Agent
 
@@ -351,6 +351,14 @@ You can always install them later from:
 - ✅ Role: [Role]
 - ✅ AEs: [AE names]
 - [✅/⏭️] MCP aliases: [Installed/Skipped]
+
+**🎯 Note: @se-assistant → Natural Language**
+
+No @ tags needed! Just ask naturally:
+- "New Opportunity: Acme Corp" 
+- "Design architecture for..."
+
+Orchestrator routes automatically.
 
 **Try these commands now:**
 - "New Opportunity: [Company Name]" - Create merchant folder with auto-context

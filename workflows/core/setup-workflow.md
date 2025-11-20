@@ -21,6 +21,20 @@
 
 ---
 
+## Step 0.1: Detect Scenario
+
+**Check if personal-config.md exists:**
+
+- **If does NOT exist:** Fresh setup → run all steps (0.5 → 4)
+- **If exists:** Update validation → skip to Step 2.75
+
+**Inform user:**
+```
+🔍 Running: [Fresh setup / Update validation]
+```
+
+---
+
 ## Step 0.5: Auto-Cleanup Old Installations (Automatic)
 
 **Run this silently before checking for current files:**
@@ -128,7 +142,23 @@ git pull origin main
 
 **Note:** If you prefer to keep files in se-assistant/, simply change your Cursor workspace: File → Open Folder → navigate to se-assistant/ → Open.
 
-**Then immediately proceed to Step 2.5.** Do not stop here.
+**Then immediately proceed to Step 2.75.** Do not stop here.
+
+---
+
+## Step 2.75: Verify Agent Settings (Silent Check)
+
+**Run automatically - only report if issues found.**
+
+1. Check each agent YAML frontmatter (line 2):
+   - `orchestrator.mdc`: should be `alwaysApply: true`
+   - All others: should be `alwaysApply: false`
+
+2. **If any incorrect:**
+   - Fix with search_replace
+   - Show: `⚙️ Fixed agent settings (restart Cursor to apply)`
+
+3. **If all correct:** Proceed silently to Step 2.5
 
 ---
 
