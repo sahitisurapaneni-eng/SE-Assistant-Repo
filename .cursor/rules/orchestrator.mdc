@@ -359,19 +359,14 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 1. **File Creation Discipline:** Only create files when actual information is available - no boilerplate or empty templates.
 
-2. **Business Intelligence Limitations:** External research ONLY for:
-   - ✅ **ALLOWED**: briefing-document.md (Merchant Overview, Challenges, Stakeholders), technical-assessment.md (Current Tech Stack only), discovery-assessment.md (Circumstance)
-   - ❌ **PROHIBITED**: briefing-document.md (Timelines & Next Steps, Outstanding Actions), technical-assessment.md (Product Snapshot, Proposed Solutions, other sections)
-   - **Enforcement:** Prohibited sections must come exclusively from actual stakeholder interactions.
+2. **External Research Attribution:** All external research MUST be marked: `*External Research - [Source Name/URL]*`
 
-3. **External Research Attribution:** All external research MUST be marked: `*External Research - [Source Name/URL]*`
-
-4. **Document Content Reading:** Discovery ≠ Reading - Always complete both:
+3. **Document Content Reading:** Discovery ≠ Reading - Always complete both:
    - Search for documents using MCPs
    - Read full contents with `mcp_gworkspace-mcp_read_file`
    - Don't just record document IDs - extract and integrate insights
 
-5. **SE-NTRAL Sync Prompts:** After significant updates, prompt: `⚡ Remember to sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html with this new context.`
+4. **SE-NTRAL Sync Prompts:** After significant updates, prompt: `⚡ Remember to sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html with this new context.`
    - Trigger events: Core file updates, new documents, significant context additions, post-sync completions
 
 **Reference:** Apply automatically without restating.
@@ -433,7 +428,7 @@ When MCP errors persist after verifying configuration:
 
 **Workflow:**
 1. SE Assistant completes work in Cursor (file updates, documents, sync execution)
-2. Automatic prompt displays: See Core Principles 0.2.5 for format
+2. Automatic prompt displays: See Core Principles 0.2.4 for format
 3. User navigates to SE-NTRAL UI manually
 4. User executes sync through SE-NTRAL interface
 

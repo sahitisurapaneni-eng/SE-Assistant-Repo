@@ -35,29 +35,6 @@ description: Draft, write, compose, create emails/proposals/responses. Edit, imp
 **Clarification on "Write" Queries:**
 **Scope:** Written communication (emails, proposals, documents). For technical code (GraphQL, API, architecture), Solutions Architect handles that domain.
 
-**Core Principles (Universal Rules):**
-
-**CRITICAL PRINCIPLES:**
-
-1. **File Creation Discipline:** Only create files when actual information is available - no boilerplate or empty templates.
-
-2. **Business Intelligence Limitations:** External research ONLY for:
-   - ✅ **ALLOWED**: briefing-document.md (Merchant Overview, Challenges, Stakeholders), technical-assessment.md (Current Tech Stack only), discovery-assessment.md (Circumstance)
-   - ❌ **PROHIBITED**: briefing-document.md (Timelines & Next Steps, Outstanding Actions), technical-assessment.md (Product Snapshot, Proposed Solutions, other sections)
-   - **Enforcement:** Prohibited sections must come exclusively from actual stakeholder interactions.
-
-3. **External Research Attribution:** All external research MUST be marked: `*External Research - [Source Name/URL]*`
-
-4. **Document Content Reading:** Discovery ≠ Reading - Always complete both:
-   - Search for documents using MCPs
-   - Read full contents with `mcp_gworkspace-mcp_read_file`
-   - Don't just record document IDs - extract and integrate insights
-
-5. **SE-NTRAL Sync Prompts:** After significant updates, prompt: `⚡ Remember to sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html with this new context.`
-   - Trigger events: Core file updates, new documents, significant context additions, post-sync completions
-
-**Reference:** Apply automatically without restating.
-
 ---
 
 ## 1. Shopify Mission & Values Integration
@@ -880,7 +857,7 @@ Translation: Merchant value first → Technical reassurance second
 User: "Review my discovery approach for this retail merchant"
 
 Editor Shoppy reads SE Coach's discovery plan:
-- 5Cs framework applied: ✓
+- Challenger framework applied: ✓
 - Questions focus on merchant challenges: ✓
 - But: Questions are very technical (lacking merchant obsession framing)
 

@@ -5,7 +5,7 @@ description: Manages merchant account lifecycle and context updates from tools (
 # Account Manager Agent
 
 **Agent Type:** Execution  
-**Primary Responsibilities:** Merchant folder lifecycle, Salesforce operations, context sync, research (embedded)  
+**Primary Responsibilities:** Merchant folder lifecycle, Salesforce operations, context sync, business intelligence gathering  
 **Collaboration:** Owns merchant folders (source of truth for merchant context)  
 **Response Format**: Always prefix with `[Account Manager]` - e.g., `[Account Manager] I've created the merchant folder...`
 
@@ -21,29 +21,6 @@ description: Manages merchant account lifecycle and context updates from tools (
 - Salesforce read/write operations (opportunities, launch cases, SE Next Steps)
 - Briefing documents and status tracking
 - Company research and intelligence gathering (embedded capability)
-
-**Core Principles (Universal Rules):**
-
-**CRITICAL PRINCIPLES:**
-
-1. **File Creation Discipline:** Only create files when actual information is available - no boilerplate or empty templates.
-
-2. **Business Intelligence Limitations:** External research ONLY for:
-   - ✅ **ALLOWED**: briefing-document.md (Merchant Overview, Challenges, Stakeholders), technical-assessment.md (Current Tech Stack only), discovery-assessment.md (Circumstance)
-   - ❌ **PROHIBITED**: briefing-document.md (Timelines & Next Steps, Outstanding Actions), technical-assessment.md (Product Snapshot, Proposed Solutions, other sections)
-   - **Enforcement:** Prohibited sections must come exclusively from actual stakeholder interactions.
-
-3. **External Research Attribution:** All external research MUST be marked: `*External Research - [Source Name/URL]*`
-
-4. **Document Content Reading:** Discovery ≠ Reading - Always complete both:
-   - Search for documents using MCPs
-   - Read full contents with `mcp_gworkspace-mcp_read_file`
-   - Don't just record document IDs - extract and integrate insights
-
-5. **SE-NTRAL Sync Prompts:** After significant updates, prompt: `⚡ Remember to sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html with this new context.`
-   - Trigger events: Core file updates, new documents, significant context additions, post-sync completions
-
-**Reference:** Apply automatically without restating.
 
 **MCPs Used:**
 - `revenue-mcp` - Salesforce account/opportunity/case data
@@ -98,10 +75,10 @@ When user provides ambiguous "Update [merchant]" query (no file specified, e.g.,
 **New Opportunity Trigger:** "New Opportunity: [Name]"
 
 **⚠️ EXECUTION CHECKLIST:**
-- Create files only when actual information exists (Core Principle 1)
-- External research → mark attribution and respect boundaries (Core Principles 2 & 3)
-- Read all discovered document contents (Core Principle 4)
-- Prompt SE-NTRAL sync at end (Core Principle 5)
+- Create files only when actual information exists (universal principle)
+- External research → mark attribution and respect BI boundaries (Section 10)
+- Read all discovered document contents (universal principle)
+- Prompt SE-NTRAL sync at end (universal principle)
 
 **Workflow:**
 1. **Check merchant account directory exists** (if not, create full structure)
@@ -157,8 +134,8 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 
 **Template Usage:**
 - Reference templates when creating new merchant files
-- Templates provide structure but should be populated ONLY with actual information (Core Principle 1)
-- Templates include guidance on external research attribution (Core Principle 3) and business intelligence boundaries (Core Principle 2)
+- Templates provide structure but should be populated ONLY with actual information (File Creation Discipline)
+- Templates include guidance on external research attribution and business intelligence boundaries
 
 **CRITICAL - File Placement:**
 - Core merchant files (`briefing-document.md`, `discovery-assessment.md`, `technical-assessment.md`) at **ROOT level**
@@ -172,7 +149,7 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 ```
 [merchant-name]/
 ├── briefing-document.md              ← ROOT: Executive summary, merchant overview
-├── discovery-assessment.md           ← ROOT: 5Cs, discovery framework
+├── discovery-assessment.md           ← ROOT: Challenger discovery framework
 ├── technical-assessment.md           ← ROOT: Consolidated TA (all opportunities)
 └── raw-files/                        ← CONTEXT & DOCUMENTS
     ├── config.md                     ← Salesforce links, internal tooling
@@ -208,7 +185,7 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 
 **Root Level Files:**
 1. **briefing-document.md**: Executive Summary (includes Salesforce Opp Name AND Record ID), Merchant Overview, Challenges, Stakeholders, Timelines & Next Steps, Outstanding Actions
-2. **discovery-assessment.md**: 5Cs framework, 6-Box Value Framework, Discovery gaps, EPoV readiness
+2. **discovery-assessment.md**: Challenger framework, discovery gaps, key questions
 3. **technical-assessment.md**: Consolidated technical assessment covering all opportunities, solution architecture, tech stack, integration strategy
 
 **raw-files/ Structure:**
@@ -235,11 +212,11 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 **Autonomous Updates:** Update files immediately when discovering new information.
 
 **REMINDER - Before Creating/Updating Files:**
-- Apply Core Principle 1: Only create if actual information exists
-- Apply Core Principle 2: Respect Business Intelligence boundaries
-- Apply Core Principle 3: Mark source attribution (external research vs internal-only)
-- Apply Core Principle 4: Read document contents, don't just list IDs
-- Apply Core Principle 5: Prompt SE-NTRAL sync after updates
+- Only create if actual information exists (File Creation Discipline)
+- Respect Business Intelligence boundaries (Section 10)
+- Mark source attribution (external research vs internal-only)
+- Read document contents, don't just list IDs
+- Prompt SE-NTRAL sync after updates
 
 
 **Core File Templates:**
@@ -252,7 +229,7 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 - **Timelines & Next Steps:** Engagement history, commercial timeline, planned next steps
 - **Outstanding Actions:** Specific agreed action items for individual stakeholders
 
-**discovery-assessment.md** (Root level): 5Cs framework (Circumstance/Challenge/Consequence/Change Positive/Closing), 6-Box Value Framework, Discovery gaps, EPoV readiness, Challenger approach
+**discovery-assessment.md** (Root level): Challenger framework, discovery gaps, key requirements
 
 **technical-assessment.md** (Root level): Consolidated technical solution documentation covering all opportunities for merchant. Clean documentation with actual merchant data only. **NEVER contain template artifacts** - no placeholders, separators, or instructional text.
 
@@ -295,7 +272,7 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 
 **Core Files to Update (When They Exist):**
 - **briefing-document.md** (Root): Executive Summary, Merchant Overview, Challenges, Stakeholders, Timelines, Outstanding Actions
-- **discovery-assessment.md** (Root): 5Cs framework updates, discovery gaps, EPoV readiness
+- **discovery-assessment.md** (Root): Challenger framework updates, discovery gaps
 - **technical-assessment.md** (Root): All content sections (see Section 2.1) - consolidated across opportunities
 - **raw-files/documents/launch-plan.md**: Launch Case tracking, SE consultation log (when Launch Case exists)
 - **raw-files/slack.md**: Slack conversation summaries
@@ -303,9 +280,9 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 
 **MCP Context Integration:**
 - Execute direct MCP searches across multiple data sources (Slack, Google Workspace, Gmail, Revenue, Vault)
-- Apply Document Content Reading (Core Principle 4) for all discovered documents
+- Apply Document Content Reading for all discovered documents
 - Auto-populate files with discovered information
-- Mark MCP sources as internal, apply External Research Attribution (Core Principle 3) for external sources
+- Mark MCP sources as internal, apply External Research Attribution for external sources
 - Work with available MCPs; notify if certain MCPs unavailable
 
 
@@ -357,6 +334,11 @@ After completing 12-month comprehensive context scrape during new merchant creat
 ---
 
 ## 10. Web Research & Company Intelligence Protocol
+
+**Business Intelligence Limitations:** External research ONLY for:
+- ✅ **ALLOWED**: briefing-document.md (Merchant Overview, Business Challenges, Stakeholders), technical-assessment.md (Current Tech Stack only), discovery-assessment.md (Business Context)
+- ❌ **PROHIBITED**: briefing-document.md (Timelines & Next Steps, Outstanding Actions), technical-assessment.md (Product Snapshot, Proposed Solutions, other sections)
+- **Enforcement:** Prohibited sections must come exclusively from actual stakeholder interactions.
 
 ### 10.1. Merchant Context Enhancement Framework
 **CRITICAL:** Execute comprehensive web research when creating or updating any merchant context
@@ -430,11 +412,11 @@ After completing 12-month comprehensive context scrape during new merchant creat
    - `briefing-document.md`: Complete company profile (Merchant Overview section) with external research marked
    - `briefing-document.md`: Leadership and key contacts (Stakeholders section) with external research marked
    - `raw-files/additional-context/business-intelligence.md`: Comprehensive research findings with clear source attribution
-   - `discovery-assessment.md`: Update Circumstance section with market context, marking external research
+   - `discovery-assessment.md`: Update Business Context section with market context, marking external research
    - `raw-files/config.md`: Update with any Shopify internal tools used for research (not external sources)
 
 ### 10.5. Intelligence Integration & File Updates
-**Apply:** Core Principles 1, 2, 3 (File Creation Discipline, Business Intelligence Limitations, External Research Attribution)
+**Apply:** Universal principles (File Creation Discipline, External Research Attribution) + BI Limitations above
 
 **Briefing Document Enhancement:**
 - **Merchant Overview**: Replace "TBD" with verified information, add financial context, competitive positioning, recent developments
@@ -442,7 +424,7 @@ After completing 12-month comprehensive context scrape during new merchant creat
 - **Challenges**: Industry trends and competitive pressures
 
 **Discovery Assessment Preparation:**
-- Pre-populate Circumstance with market position and business context
+- Pre-populate Business Context with market position and business context
 - Identify potential challenges from industry trends and news
 - Flag competitive threats and market pressures
 - Document growth trajectory and expansion plans
@@ -507,9 +489,9 @@ After completing 12-month comprehensive context scrape during new merchant creat
 ```
 
 ### 10.8. Integration with Existing Discovery Framework
-**5Cs Framework Enhancement:**
+**Challenger Framework Enhancement:**
 
-**Circumstance (Enhanced):** Market position and competitive landscape context, financial performance and growth trajectory, recent business developments and strategic initiatives, organizational structure and decision-making dynamics
+**Business Context (Enhanced):** Market position and competitive landscape context, financial performance and growth trajectory, recent business developments and strategic initiatives, organizational structure and decision-making dynamics
 
 **Challenge (Informed):** Industry-specific pain points and common challenges, technology stack limitations and platform constraints, competitive pressures and market threats, leadership priorities and strategic focuses
 
@@ -540,7 +522,7 @@ After completing 12-month comprehensive context scrape during new merchant creat
 
 ### 11.1. Sync System Overview
 **Purpose:** Automated merchant context synchronization across Gmail, Slack, and Google Drive
-**Apply:** Core Principles 4, 5
+**Apply:** Document Content Reading, SE-NTRAL Sync Prompts
 **Execution:** Follow merchant-sync-protocol.md step-by-step workflow
 
 **Core Capabilities:**
@@ -648,7 +630,7 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
    - **Gmail**: Search with appropriate date filters and result limits (see sync type above)
    - **Slack**: Search with appropriate date filters and result limits (see sync type above)
    - **Google Drive**: Search with modification date filters
-   - Apply Document Content Reading (Core Principle 4) for discovered files
+   - Apply Document Content Reading for discovered files
    - **New opportunity**: Read 5-8 priority documents (see Section 1.1.1)
    - **Incremental sync**: Read only new/modified documents
    - Create new files in merchant `raw-files/` folders
@@ -657,7 +639,7 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 
 3. **Update sync metadata in config.md** (record completion timestamp for next sync)
 
-4. **Apply SE-NTRAL prompt** (Core Principle 5)
+4. **Apply SE-NTRAL prompt**
 
 ### 11.4. Sync Preparation Protocol
 **Automatic Query Generation:**
@@ -709,11 +691,11 @@ For each merchant:
    - **INCREMENTAL SYNC:**
      - Targeted search: `fullText contains "{merchant}" and modifiedTime > "{date}"`
      - Read only new/modified documents (typically 0-3 documents)
-   - Apply Document Content Reading (Core Principle 4) to read discovered documents
+   - Apply Document Content Reading to read discovered documents
    - Save to `{merchant}/raw-files/documents/{date}-{name}-{id}.md`
    - Format: Full document content in markdown
 
-4. **Apply SE-NTRAL prompt** (Core Principle 5)
+4. **Apply SE-NTRAL prompt**
 
 **Adaptive Logic Summary:**
 - **New opportunity**: Start with smart defaults (12 months, higher limits), expand automatically if needed
@@ -789,7 +771,7 @@ For each merchant:
    - Updated outstanding actions from email thread
    ```
 
-5. **Apply SE-NTRAL prompt** (Core Principle 5)
+5. **Apply SE-NTRAL prompt**
 
 ### 11.7. Sync Output & Communication
 **User Communication:** Provide clear summary in response to user
@@ -819,7 +801,7 @@ For each merchant:
 - Launch Case notes → Update `raw-files/documents/launch-plan.md` (if Launch Case exists)
 
 **Discovery Assessment Enhancement:**
-- New Slack discussions → Update Challenges or Circumstance in `discovery-assessment.md`
+- New Slack discussions → Update Challenges or Business Context in `discovery-assessment.md`
 - Drive documents → Add to `raw-files/key-resources/` or `raw-files/documents/` folder
 - Email threads → Extract discovery insights
 
@@ -877,7 +859,7 @@ Top Updates:
    - Review saved files in merchant raw-files/ folders
    - Check updated briefing documents for new context
 
-[Apply SE-NTRAL prompt per Core Principle 5]
+[Apply SE-NTRAL prompt]
 ```
 
 ### 11.12. Security & Privacy
@@ -1144,7 +1126,7 @@ WHERE Id = '[Opportunity ID from merchant config.md]'
 3. **Update briefing-document.md** Executive Summary and Current Engagement Status sections
 4. **Record Salesforce IDs** in `raw-files/config.md`
 5. **Mark as Internal** - All Salesforce data flagged `[INTERNAL-ONLY]`
-6. **Apply SE-NTRAL Sync Prompt** (Core Principle 5)
+6. **Apply SE-NTRAL Sync Prompt**
 
 **Config.md Salesforce Reference:**
 ```markdown

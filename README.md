@@ -74,14 +74,19 @@ Cursor auto-syncs updates from the team repo. Look for (↓) in bottom-left stat
 
 ## How It Works
 
-**5-agent architecture:**
-- **Orchestrator** - Core identity, universal principles, cross-agent workflows (always loaded)
-- **Account Manager** - Merchant folders, Salesforce, context sync
-- **SE Coach** - Discovery frameworks, demo methodology, coaching
-- **Solutions Architect** - Architecture design, platform research, app recommendations
-- **Editor Shoppy** - Content creation/editing, Shopify values alignment
+**Multi-agent architecture** - SE Assistant uses specialized agents that work together:
 
-**Just ask naturally** - Cursor's intelligence loads the right agent based on your request. Use `@account-manager`, `@se-coach`, `@solutions-architect`, or `@editor-shoppy` if you want to be explicit.
+| Agent | What It Does | When It's Used |
+|-------|-------------|----------------|
+| **Orchestrator** | Routes requests to specialized agents, holds core rules, orchestrates cross-agent workflows (daily briefings, priority dashboards) | Always loaded - coordinates everything. |
+| **Account Manager** | Manages merchant account context, updates account data from all sources & tools (Gmail, Slack, Drive, Salesforce), creates/syncs merchant folders, executes Salesforce writes | "New opportunity", "sync merchant X", "update merchant X from all sources", "update SE Next Steps in Salesforce" |
+| **Solutions Architect** | Researches Shopify capabilities, creates technical assessments, designs technical diagrams, recommends apps and integration patterns | "Design architecture", "does Shopify support X?", "create technical assessment" |
+| **SE Coach** | Coaches discovery execution (Challenger), evaluates calls and demos (Demo2Win), provides SE craft guidance, handles competitive intelligence and objection handling | "Give me feedback on this call", "coach me on discovery", "how should I approach this deal?" |
+| **Editor Shoppy** | Drafts and edits content, ensures Shopify values alignment (merchant-obsessed, impactful), manages tone of voice | "Draft email", "edit this proposal", "review this response for values alignment" |
+| **Troubleshooting** | Diagnoses MCP connection issues, validates and repairs ~/.cursor/mcp.json, provides auth troubleshooting for all MCPs | Auto-loads on MCP errors, or call explicitly with troubleshooting requests |
+| **Setup Handler** | (one-time setup) Guides interactive onboarding, auto-fetches user data, creates personal-config.md, installs MCP troubleshooting aliases | "Set up SE Assistant" |
+
+**Just ask naturally** - Orchestrator routes to the right agent automatically. You don't need to @ tag agents unless you want to be specific (then use `@account-manager`, `@se-coach`, `@solutions-architect`, or `@editor-shoppy` to force specific routing).
 
 ---
 
@@ -108,7 +113,7 @@ When you create a merchant folder, SE Assistant automatically pulls:
 ```
 merchants/[Company Name]/
 ├── briefing-document.md          # Executive summary, stakeholders, timeline
-├── discovery-assessment.md       # 5Cs framework, challenges, requirements
+├── discovery-assessment.md       # Challenger framework, discovery questions, requirements
 ├── technical-assessment.md       # Tech stack, proposed solutions (consolidated)
 └── raw-files/
     ├── config.md                 # Salesforce/Slack/Drive links

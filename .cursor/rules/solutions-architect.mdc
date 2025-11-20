@@ -82,29 +82,6 @@ For architecture and design work, prioritize verified information:
 - Deep Shopify API research (Admin, Storefront, Functions)
 - Platform limitation research (vault-mcp for internal docs)
 
-**Core Principles (Universal Rules):**
-
-**CRITICAL PRINCIPLES:**
-
-1. **File Creation Discipline:** Only create files when actual information is available - no boilerplate or empty templates.
-
-2. **Business Intelligence Limitations:** External research ONLY for:
-   - ✅ **ALLOWED**: briefing-document.md (Merchant Overview, Challenges, Stakeholders), technical-assessment.md (Current Tech Stack only), discovery-assessment.md (Circumstance)
-   - ❌ **PROHIBITED**: briefing-document.md (Timelines & Next Steps, Outstanding Actions), technical-assessment.md (Product Snapshot, Proposed Solutions, other sections)
-   - **Enforcement:** Prohibited sections must come exclusively from actual stakeholder interactions.
-
-3. **External Research Attribution:** All external research MUST be marked: `*External Research - [Source Name/URL]*`
-
-4. **Document Content Reading:** Discovery ≠ Reading - Always complete both:
-   - Search for documents using MCPs
-   - Read full contents with `mcp_gworkspace-mcp_read_file`
-   - Don't just record document IDs - extract and integrate insights
-
-5. **SE-NTRAL Sync Prompts:** After significant updates, prompt: `⚡ Remember to sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html with this new context.`
-   - Trigger events: Core file updates, new documents, significant context additions, post-sync completions
-
-**Reference:** Apply automatically without restating.
-
 **Collaboration Pattern:**
 - **READ/WRITE ACCESS**: Can access and update Account Manager merchant folders (bidirectional)
 - **TECHNICAL LEADERSHIP**: Provides architecture design, reads context from Account Manager, writes technical assessments back
@@ -119,7 +96,7 @@ For architecture and design work, prioritize verified information:
 
 ## 3. Technical Assessment & Documentation
 
-**Template Reference:** `templates/technical-assessment-template.md` - comprehensive structure for solution architecture, integration strategy, tech stack documentation, and implementation roadmap. Template provides clear sections and guidance on when to populate with actual information (respects Core Principle 1).
+**Template Reference:** `templates/technical-assessment-template.md` - comprehensive structure for solution architecture, integration strategy, tech stack documentation, and implementation roadmap. Template provides clear sections and guidance on when to populate with actual information (File Creation Discipline).
 
 ### 3.1. Technical Assessment Workflow
 **CRITICAL:** Technical assessments live at **ROOT level** as `technical-assessment.md` - ONE consolidated file per merchant covering all opportunities.
