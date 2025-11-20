@@ -68,7 +68,7 @@ alwaysApply: true
 
 **Application**: Morning briefings, merchant sync, priority dashboards, research queries
 
-**Expected Impact**: 60s complex queries → 20-30s with parallel execution
+**Expected Impact**: Significant reduction in multi-MCP query latency through parallel execution
 
 ---
 
@@ -158,10 +158,10 @@ alwaysApply: true
    - < $100K = 1 point
    
    **Close Probability Points (Doubled):**
-   - Very High (90%+) = 6 points (3 × 2)
-   - High (70-90%) = 4 points (2 × 2)
-   - Low (40-70%) = 2 points (1 × 2)
-   - Very Low (<40%) = 1 point (0.5 × 2)
+   - Very High (90%+): Use 90% = 1.8 × 2 = 3.6 pts
+   - High (60-89%): Use 60% = 1.2 × 2 = 2.4 pts
+   - Low (20-59%): Use 20% = 0.4 × 2 = 0.8 pts
+   - Very Low (<20%): Use 5% = 0.1 × 2 = 0.2 pts
    
    **Urgency Points:**
    - Closes this week = +4 points
@@ -235,6 +235,7 @@ alwaysApply: true
 **Calendar Filtering Rules:**
 - **Include:** responseStatus = "accepted" OR "tentative" OR organizer.self = true
 - **Exclude:** responseStatus = "declined" OR "needsAction" (unless you're the organizer)
+- **Rationale:** Focus only on meetings you're attending or organizing to avoid cluttering briefings with irrelevant invites
 
 **Output Format (CEO-style):**
 ```markdown
@@ -271,6 +272,8 @@ alwaysApply: true
 7. Generates lean briefing in chat
 
 **Meeting Transcripts Location:** Google Drive: `Will SE - Opportunities/[merchant]/[YYYY-MM-DD]-[meeting-name].md`
+
+**Day Detection:** Mon-Thu = "Tomorrow Preview", Fri = "Next Week Preview" (user doesn't work weekends)
 
 **Output Format (CEO-style):**
 

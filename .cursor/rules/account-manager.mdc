@@ -1290,8 +1290,9 @@ Should I proceed with these [N] updates? (yes/no)
 3. **Show Comparison:** Display both values side-by-side (truncate if batch)
 4. **Wait for Confirmation:** User must explicitly approve ("yes") or reject ("no")
 5. **Execute (if approved):** Call `start_flow()` with `records` array
-6. **Wait 10 seconds:** Allow Gumloop webhook to complete execution
-7. **Validate Writes:** Re-query Salesforce to confirm all updates succeeded (poll again if not ready)
+6. **Wait 15 seconds:** Allow Gumloop webhook to complete Salesforce sync
+7. **Validate Writes:** Re-query Salesforce to confirm all updates succeeded
+8. **Show Confirmation:** Display before/after comparison to user
 
 **Webhook Body Format:**
 
@@ -1354,12 +1355,12 @@ start_flow(
 ```
 
 **Field Content Format:**
-- Template: `Next Steps: [current actionable items]\n\nMMM D, YYYY: [log entry]\nMMM D, YYYY: [log entry]`
-- Formatting: `\n\n` for empty line between header and dates, `\n` for line returns
-- Date format: `MMM D, YYYY` (e.g., Nov 3, 2025)
+- Template: `Next Steps\n\n[Date] - [Action/Update]\n[Date] - [Action/Update]`
+- Formatting: `\n\n` after header, `\n` between entries (plain text with escape sequences to Salesforce)
+- Date format: `MMM D, YYYY - [text]` (hyphen separator)
 - Most recent entries at top (reverse chronological)
-- "Next Steps:" line = Current action items (replace when completed)
-- Date entries = Merchant-facing activity log (add at top, never delete)
+- Display to user: Plain text, no HTML. Send to Salesforce: Plain text with `\n` escapes.
+- **Note:** Format specific to SE_Next_Steps__c rich text field only.
 
 
 ### 15.4. User Communication & Triggers
