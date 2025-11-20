@@ -40,13 +40,15 @@ Cursor auto-syncs updates from the team repo. Look for (↓) in bottom-left stat
 
 **Setup guide:** [Shopify MCP Documentation](https://vault.shopify.io/ai/mcp_servers)
 
-**Test MCPs:** `@se-assistant "Get my Salesforce UserId"` (should return your ID)
+**Test MCPs:** `"Get my Salesforce UserId"` (should return your ID)
 
 **Troubleshooting:** See `troubleshooting.mdc` or Vault MCP pages for setup and diagnostics
 
 ---
 
 ## Essential Commands
+
+**Note:** Orchestrator routes requests automatically - no @ tag needed. For specialized agents, you can optionally use `@account-manager`, `@solutions-architect`, `@se-coach`, or `@editor-shoppy` to force specific routing (useful if Cursor's auto-routing picks the wrong agent).
 
 **Daily Work:**
 - `"start my day"` - Morning briefing (calendar, Slack, priorities)
@@ -126,7 +128,7 @@ merchants/[Company Name]/
 
 **Technical Issues:**
 - MCP troubleshooting: See `troubleshooting.mdc` or Vault MCP pages
-- Test MCPs: `@se-assistant "Get my Salesforce UserId"`
+- Test MCPs: `"Get my Salesforce UserId"` (orchestrator always loaded - no @ tag needed)
 
 **Common Issues:**
 - Returns other SEs' opps → Check `personal-config.md` has correct Salesforce UserId
