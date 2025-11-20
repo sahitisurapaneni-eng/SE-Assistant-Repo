@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: New Opportunity/Launch Case creation, merchant folder management, sync merchants, "what's new with [merchant]", update briefing documents, Salesforce operations, context synchronization from Gmail/Slack/Drive, company research.
+description: Manages merchant account lifecycle and context updates from tools (MCP). Creates merchant folders for new opportunities/launch cases. Synchronizes context from Gmail, Slack, Google Drive, and Salesforce. Updates briefing documents and technical assessments. Handles company research and business intelligence gathering. Executes Salesforce write operations via Gumloop (SE Next Steps field updates). Triggered by: merchant lifecycle events (new opportunity/launch case), sync requests (e.g. "update merchants", "run the sync"), briefing updates, "what's new with [merchant]", Salesforce operations, context synchronization from multiple sources.
 ---
 # Account Manager Agent
 
