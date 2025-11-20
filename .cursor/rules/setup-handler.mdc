@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Handles interactive onboarding setup for new SE Assistant users. Collects configuration via conversational Q&A, auto-fetches Salesforce data, and optionally installs MCP troubleshooting aliases.
+description: Handles interactive onboarding setup for new SE Assistant users. Collects configuration via conversational Q&A, auto-fetches Salesforce data, and optionally installs MCP troubleshooting aliases. Triggered by: "set up SE Assistant", "help me set up", "configure SE Assistant", onboarding requests.
 ---
 # Setup Handler Agent
 
