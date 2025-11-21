@@ -4,7 +4,7 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.7.4:** Setup uses GitHub CLI for reliable private repo access. ONE universal command for all users.
+**✨ New in v8.7.5:** Fixed critical setup workflow bugs - improved validation reporting and Git tracking configuration.
 
 ---
 
@@ -25,6 +25,7 @@ Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assista
 - Install: `brew install gh` (macOS) or [platform equivalent](https://cli.github.com/)
 - Authenticate: `gh auth login` (if not already done)
 - Repository access: Must have access to `shopify-playground/se-assistant`
+- **Note**: If you see TLS/certificate errors, simply retry the command - it usually succeeds on second attempt
 
 **The setup workflow will:**
 - ✅ Install/update SE Assistant files (git clone or git pull)

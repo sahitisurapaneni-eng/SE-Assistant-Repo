@@ -27,12 +27,12 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
    - Step 0.5: Auto-cleanup old installations
    - Step 1: Check installation status
    - Step 2: Install/update files via git
-   - Step 2.2: Configure Git tracking (NEW - enables Cursor update notifications)
+   - Step 2.2: Configure Git tracking (enables Cursor update notifications)
    - Step 2.1: Auto-fix subdirectory
    - Step 2.75: Verify agent settings
-   - Step 2.5: Migrate merchant folders
+   - Step 2.5: Migrate merchant folders (CHECK EACH MERCHANT INDIVIDUALLY)
    - Step 3: Personal config setup (use Interactive Setup Workflow below)
-   - Step 4: Completion
+   - Step 4: Completion (with comprehensive validation summary)
 
 3. **The workflow file contains ALL implementation details** - follow it exactly
 
@@ -40,6 +40,8 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 - ✅ Read the workflow
 - ✅ Follow its steps
 - ✅ Use the Interactive Setup Workflow (below) for Step 3 only
+
+**GitHub CLI Error Handling:** If fetching workflow via GitHub CLI fails with TLS/certificate errors, implement automatic retry (3 attempts) per setup-workflow.md guidance.
 
 ---
 
