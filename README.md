@@ -160,7 +160,7 @@ merchants/[Company Name]/
 
 **Version History:** [CHANGELOG.md](CHANGELOG.md)
 
-**Questions?** Contact @william.bedard in Slack
+**Questions?** #se-assistant
 
 ---
 
@@ -168,4 +168,4 @@ merchants/[Company Name]/
 
 Build context locally → Sync to [SE-NTRAL](https://se-ntral.quick.shopify.io/sync.html) for team-wide knowledge sharing.
 
-*Shoutout to @Stephen.Brook and @Ben Homer for SE-NTRAL!*
+
