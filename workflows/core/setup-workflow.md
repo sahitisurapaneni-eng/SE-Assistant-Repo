@@ -123,7 +123,77 @@ cd [workspace_directory]
 git pull origin main
 ```
 
-**After completion, immediately run Step 2.1 (Auto-Fix Subdirectory).** Do not stop here.
+**After completion, immediately run Step 2.2 (Configure Git Tracking).** Do not stop here.
+
+---
+
+## Step 2.2: Configure Git Tracking (Automatic)
+
+**Run this immediately after Step 2 to ensure Cursor update notifications work.**
+
+**Purpose:** Configure local branch to track `origin/main` so Cursor shows (↓) indicator when updates are available.
+
+1. **Verify Git repository initialized:**
+   ```bash
+   cd [workspace_directory]
+   
+   # If .git doesn't exist, initialize it
+   if [ ! -d .git ]; then
+     git init
+     git remote add origin https://github.com/shopify-playground/se-assistant.git
+     git fetch origin
+     git checkout -b main origin/main
+   fi
+   ```
+
+2. **Configure remote tracking:**
+   ```bash
+   # Ensure origin remote exists and points to correct URL
+   git remote set-url origin https://github.com/shopify-playground/se-assistant.git 2>/dev/null || \
+     git remote add origin https://github.com/shopify-playground/se-assistant.git
+   
+   # Fetch latest remote state
+   git fetch origin
+   
+   # Ensure we're on main branch
+   CURRENT_BRANCH=$(git branch --show-current)
+   if [ "$CURRENT_BRANCH" != "main" ]; then
+     git checkout main 2>/dev/null || git checkout -b main
+   fi
+   
+   # Set up tracking relationship (the critical step)
+   git branch --set-upstream-to=origin/main main
+   ```
+
+3. **Verify tracking is configured:**
+   ```bash
+   # This should show tracking info like: "main ... [origin/main]"
+   git branch -vv | grep "^\* main"
+   ```
+
+4. **Inform user (only if tracking was just configured):**
+   ```
+   ✅ Configured Git tracking
+      → Cursor will show (↓) indicator when updates available
+      → Look in bottom-left status bar for update notifications
+   ```
+
+**If errors occur (rare - usually permission issues):**
+```
+⚠️  Git tracking setup encountered issues.
+
+Manual fix:
+  1. Open terminal
+  2. cd [workspace path]
+  3. git remote add origin https://github.com/shopify-playground/se-assistant.git
+  4. git fetch origin
+  5. git branch --set-upstream-to=origin/main main
+  6. Restart Cursor
+
+Then updates will appear in Cursor's bottom-left corner.
+```
+
+**Then immediately proceed to Step 2.1 (Auto-Fix Subdirectory).** Do not stop here.
 
 ---
 
@@ -159,7 +229,7 @@ git pull origin main
 
 **Note:** If you prefer to keep files in se-assistant/, simply change your Cursor workspace: File → Open Folder → navigate to se-assistant/ → Open.
 
-**Then immediately proceed to Step 2.75.** Do not stop here.
+**Then immediately proceed to Step 2.75 (Verify Agent Settings).** Do not stop here.
 
 ---
 
@@ -308,10 +378,10 @@ merchants/[merchant]/
 ✅ SE Assistant setup complete!
 
 **Getting Updates:**
-Look for the git icon in Cursor's bottom-left status bar:
-- (↓) indicator = updates available
-- Click to pull latest version
-- Alternative: Cmd+Shift+P → "Run Task: 🔄 Update SE Assistant"
+Your workspace is now tracking the team repo. Look for update notifications:
+- **Bottom-left status bar**: (↓) indicator when updates available
+- **Click the indicator** to pull latest version
+- **Or just say**: "Set up SE Assistant" (same command works for updates)
 
 **Try These Commands:**
 - "What should I focus on?" - Priority dashboard
@@ -330,6 +400,7 @@ All workflows available via natural language - just ask!
 - Step 0.5: Skip (no old files)
 - Step 1: Files missing
 - Step 2: `git clone` into workspace
+- Step 2.2: ✅ **Configure Git tracking (enables update notifications)**
 - Step 2.1: Skip (cloned to correct location)
 - Step 2.75: Verify agent settings
 - Step 2.5: Skip (no merchants folder)
@@ -341,6 +412,7 @@ All workflows available via natural language - just ask!
 - Step 0.5: ✅ **Remove se-assistant.mdc and Quick/**
 - Step 1: Files missing (after cleanup)
 - Step 2: `git clone` new agent files
+- Step 2.2: ✅ **Configure Git tracking**
 - Step 2.1: Auto-fix if needed
 - Step 2.75: Verify agent settings
 - Step 2.5: ✅ **Migrate merchants from pre-sales/ structure**
@@ -352,6 +424,7 @@ All workflows available via natural language - just ask!
 - Step 0.5: Skip (no old monolithic files)
 - Step 1: Files exist (agent files already there)
 - Step 2: `git pull` for updates
+- Step 2.2: ✅ **Configure Git tracking (critical for existing users)**
 - Step 2.1: Skip (no subdirectory)
 - Step 2.75: Verify agent settings
 - Step 2.5: ✅ **Migrate merchants to v8.3.1+ structure**
@@ -363,6 +436,7 @@ All workflows available via natural language - just ask!
 - Step 0.5: Skip (no old files) ✅
 - Step 1: Files exist ✅
 - Step 2: `git pull` → "Already up to date" ✅
+- Step 2.2: ✅ **Configure Git tracking if not already set** (most existing users need this)
 - Step 2.1: Skip (no subdirectory) ✅
 - Step 2.75: Verify agent settings → Fix if needed, skip if correct ✅
 - Step 2.5: Check merchants → "Already migrated" ✅
@@ -374,6 +448,7 @@ All workflows available via natural language - just ask!
 - Step 0.5: Skip
 - Step 1: Files missing at root (in subdirectory)
 - Step 2: Already cloned
+- Step 2.2: ✅ **Configure Git tracking**
 - Step 2.1: ✅ **Auto-move files from se-assistant/ to workspace root**
 - Step 2.75: Verify agent settings
 - Step 2.5: Migrate if needed
@@ -384,6 +459,7 @@ All workflows available via natural language - just ask!
 Running setup on an already-configured instance should:
 - ✅ Enter update validation mode (Step 0.1 detects personal-config.md)
 - ✅ Pull latest updates (`git pull`)
+- ✅ Configure Git tracking if not already set (Step 2.2) - **enables update notifications**
 - ✅ Verify/fix agent settings if needed (Step 2.75)
 - ✅ Skip merchant migration (already current)
 - ✅ Skip personal config wizard (already exists)

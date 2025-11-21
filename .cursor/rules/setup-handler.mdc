@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Handles SE Assistant setup (new users) and workspace validation (existing users). Reads and executes automated setup workflow from GitHub. Interactive onboarding with Salesforce auto-fetch, personal-config creation, MCP aliases. Triggered by: "set up SE Assistant", "update SE Assistant", "validate my setup", "configure SE Assistant", onboarding/update requests.
+description: Handles SE Assistant setup (new users) and workspace validation (existing users). Reads and executes automated setup workflow from local file. Interactive onboarding with Salesforce auto-fetch, personal-config creation, MCP aliases. Triggered by: "set up SE Assistant", "update SE Assistant", "validate my setup", "configure SE Assistant", onboarding/update requests.
 ---
 # Setup Handler Agent
 
@@ -11,18 +11,23 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 
 ## 🚀 Automated Setup Execution (Primary Workflow)
 
-**CRITICAL:** When user says "Set up SE Assistant" or provides the setup workflow URL, you MUST:
+**CRITICAL:** This agent runs when SE Assistant files already exist (v8.0+).
 
-1. **Read the setup workflow from GitHub:**
+**When user provides setup command, you MUST:**
+
+1. **Read the setup workflow from local file:**
    ```
-   https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md
+   workflows/core/setup-workflow.md
    ```
+   
+   This file exists in your workspace and contains all detailed implementation steps.
 
 2. **Execute the steps automatically:**
    - Step 0.1: Detect scenario (fresh vs update)
    - Step 0.5: Auto-cleanup old installations
    - Step 1: Check installation status
    - Step 2: Install/update files via git
+   - Step 2.2: Configure Git tracking (NEW - enables Cursor update notifications)
    - Step 2.1: Auto-fix subdirectory
    - Step 2.75: Verify agent settings
    - Step 2.5: Migrate merchant folders

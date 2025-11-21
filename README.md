@@ -4,19 +4,24 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.7.0:** One-command automated setup for all users. Handles installation, updates, and merchant migration automatically.
+**✨ New in v8.7.3:** ONE universal command for all users. Automatic Git tracking enables Cursor update notifications.
 
 ---
 
-## 🚀 One-Command Setup
+## 🚀 Setup Instructions
 
-📋 **Copy-paste this into Cursor:**
+📋 **Open your workspace folder in Cursor, then copy-paste this:**
 
 ```
 Set up SE Assistant. Follow the instructions in the setup workflow: https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md
 ```
 
-That's it! The workflow will:
+**That's it!** Works for:
+- ✅ Brand new installations (clones files into your current workspace)
+- ✅ v7 and below upgrades (migrates your merchant folders)
+- ✅ v8+ updates (pulls latest changes)
+
+**The setup workflow will:**
 - ✅ Install/update SE Assistant files (git clone or git pull)
 - ✅ Migrate merchant folders to latest structure (preserves all files)
 - ✅ Auto-fetch your Salesforce UserId
@@ -26,7 +31,10 @@ That's it! The workflow will:
 - ✅ Optionally install MCP aliases
 
 **Getting Updates:**
-Cursor auto-syncs updates from the team repo. Look for (↓) in bottom-left status bar → click "Sync Changes".
+Your workspace tracks the team repo automatically. When updates are available:
+- Look for **(↓)** indicator in Cursor's bottom-left status bar
+- Click it to pull the latest version
+- Or say: `"Set up SE Assistant"` to check for updates anytime
 
 ---
 

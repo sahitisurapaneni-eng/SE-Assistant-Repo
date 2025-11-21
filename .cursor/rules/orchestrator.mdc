@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.7.2
+# Orchestrator v8.7.3
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -74,25 +74,41 @@ alwaysApply: true
 
 ## 🚀 Onboarding Setup
 
-**If user says: "Set up SE Assistant" / "Help me set up" / "Configure SE Assistant" / "Onboard me":**
+**If user says: "Set up SE Assistant" / provides setup workflow URL / "Help me set up" / "Configure SE Assistant" / "Onboard me":**
 
-**Setup workflow automatically:**
-1. Welcome + explain setup process
-2. Auto-fetch Salesforce UserId via Revenue MCP
-3. Auto-detect current quarter dates
-4. Conversational Q&A: Role, AE names, timezone, Drive folder
-5. Generate personal-config.md (gitignored)
-6. (Optional) Install MCP troubleshooting aliases to shell
-7. Validate setup with test query
-8. Show "Setup Complete!" with next steps
+**UNIVERSAL PROMPT:** User will provide: `"Set up SE Assistant. Follow the instructions in the setup workflow: https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md"`
+
+**This prompt works for ALL user types** - the setup workflow handles detection automatically.
+
+### Routing Logic:
+
+1. **Check if `.cursor/rules/setup-handler.mdc` exists**
+   - YES → Delegate to setup-handler (reads local workflow file)
+   - NO → Execute workflow directly from this orchestrator
+
+2. **Execute workflow steps:**
+   - Step 0.1: Detect scenario (fresh/v7/v8+)
+   - Step 0.5: Auto-cleanup old installations (if detected)
+   - Step 1: Check installation status
+   - Step 2: Install/update files (`git clone` or `git pull`)
+   - Step 2.2: Configure Git tracking (enables Cursor update notifications)
+   - Step 2.1: Auto-fix subdirectory (if needed)
+   - Step 2.75: Verify agent settings
+   - Step 2.5: Migrate merchant folders (if needed)
+   - Step 3: Personal config setup (conversational Q&A)
+   - Step 4: Completion message
+
+**Key Insight:** The GitHub URL in the prompt serves as the workflow instructions. When setup-handler doesn't exist (fresh/v7 users), this orchestrator (or base Cursor AI) executes the workflow steps directly.
 
 **User Experience:**
-- 2-minute conversational setup (no manual template editing)
-- Smart defaults + optional customizations
-- Comprehensive error handling (MCP connection, CloudDo permits)
-- Optional MCP alias installation with preview
+- ONE command works for everyone (fresh, v7, v8+)
+- Auto-detects current state
+- 2-minute conversational setup
+- Comprehensive error handling
 
-**See:** `.cursor/rules/setup-handler.mdc` for full implementation
+**Implementation:**
+- **v8+ users**: Setup-handler reads local workflow file
+- **Fresh/v7 users**: Orchestrator/base AI executes workflow from instructions
 
 ---
 
