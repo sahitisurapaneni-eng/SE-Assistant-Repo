@@ -36,11 +36,6 @@ PERSONAL_NOTES.md
 scratch.md
 temp/
 
-# Release summaries (use CHANGELOG.md instead)
-V8-RELEASE-SUMMARY.md
-*-RELEASE-SUMMARY.md
-*-UPDATE-SUMMARY.md
-
 # Python cache
 __pycache__/
 *.pyc
