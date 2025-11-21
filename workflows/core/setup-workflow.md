@@ -2,6 +2,23 @@
 
 **For Cursor AI:** This document contains step-by-step instructions to set up SE Assistant for a user.
 
+---
+
+## 📦 Version Compatibility
+
+**This workflow handles all SE Assistant versions:**
+
+| Version | Architecture | Merchant Structure | Handled By |
+|---------|-------------|-------------------|------------|
+| v7.x and earlier | Monolithic (`se-assistant.mdc`) + Quick deployment | `pre-sales/`, `post-sales/` | Step 0.5 + Step 2.5 |
+| v8.0 - v8.3.0 | Multi-agent (orchestrator, etc.) | `pre-sales/`, `post-sales/` | Step 2.5 |
+| v8.3.1 - v8.7.0 | Multi-agent | Core files at root, `raw-files/` | Already current ✅ |
+| v8.7.1+ (current) | Multi-agent | Core files at root, `raw-files/` | Already current ✅ |
+
+**Migration is automatic and preserves all data.**
+
+---
+
 ## 🤖 AUTOMATION DIRECTIVE
 
 **CRITICAL:** This is an AUTOMATED workflow. Execute all steps WITHOUT asking for permission unless explicitly stated.
@@ -182,28 +199,53 @@ merchants/[merchant]/
 └── raw-files/
 ```
 
-**Old structure - NEEDS MIGRATION:**
+**Old structures - NEED MIGRATION:**
+
+**Version 1: Named folders (v8.0-v8.3.0)**
 ```
 merchants/[merchant]/
 ├── pre-sales/
 │   ├── briefing-document.md
 │   ├── discovery-assessment.md
 │   └── technical-assessment.md
+├── post-sales/  # If exists
+└── raw-files/
+```
+
+**Version 2: Numbered folders (v8.x variants)**
+```
+merchants/[merchant]/
+├── 1-overview/
+│   └── briefing-document.md
+├── 2-meeting-notes/
+│   └── discovery-assessment.md
+├── 3-research/
+│   └── technical-assessment.md
 └── raw-files/
 ```
 
 **Migration steps per merchant:**
 
-1. **If briefing-document.md at root:** Skip (already migrated)
+1. **If briefing-document.md at root:** Skip (already v8.3.1+)
 
-2. **If briefing-document.md in pre-sales/ or other subfolder:**
+2. **If briefing-document.md in any subfolder (pre-sales/, 1-overview/, etc.):**
    
-   a) **Preserve old files first:**
+   a) **Detect old structure and preserve files:**
    ```bash
-   # Move old core files to archives
-   mv pre-sales/briefing-document.md raw-files/documents/briefing-document-old.md
-   mv pre-sales/discovery-assessment.md raw-files/documents/discovery-assessment-old.md
-   mv pre-sales/technical-assessment.md raw-files/documents/technical-assessment-old.md
+   # Create archive directory
+   mkdir -p raw-files/documents/
+   
+   # Find and move briefing-document.md (searches all subdirs)
+   find . -maxdepth 2 -name "briefing-document.md" -not -path "./raw-files/*" \
+     -exec mv {} raw-files/documents/briefing-document-old.md \;
+   
+   # Find and move discovery-assessment.md
+   find . -maxdepth 2 -name "discovery-assessment.md" -not -path "./raw-files/*" \
+     -exec mv {} raw-files/documents/discovery-assessment-old.md \;
+   
+   # Find and move technical-assessment.md (if exists)
+   find . -maxdepth 2 -name "technical-assessment.md" -not -path "./raw-files/*" \
+     -exec mv {} raw-files/documents/technical-assessment-old.md \; 2>/dev/null || true
    ```
    
    b) **Trigger Account Manager sync:**
@@ -211,11 +253,14 @@ merchants/[merchant]/
    - This creates NEW files at root from latest MCP data
    - Files: briefing-document.md, discovery-assessment.md, technical-assessment.md (at root)
    
-   c) **Archive old folders:**
+   c) **Archive old folder structures:**
    ```bash
-   # Move old folder structures to archives
-   mv post-sales/ raw-files/post-sales-archive/  # If exists
-   mv pre-sales/ raw-files/pre-sales-archive/    # If empty after file moves
+   # Move any old folder structures to archives (if now empty)
+   [ -d "pre-sales" ] && [ -z "$(ls -A pre-sales)" ] && mv pre-sales raw-files/pre-sales-archive/
+   [ -d "post-sales" ] && mv post-sales raw-files/post-sales-archive/
+   [ -d "1-overview" ] && [ -z "$(ls -A 1-overview)" ] && mv 1-overview raw-files/1-overview-archive/
+   [ -d "2-meeting-notes" ] && [ -z "$(ls -A 2-meeting-notes)" ] && mv 2-meeting-notes raw-files/2-meeting-notes-archive/
+   [ -d "3-research" ] && [ -z "$(ls -A 3-research)" ] && mv 3-research raw-files/3-research-archive/
    ```
 
 3. **Report per merchant:**
@@ -275,6 +320,75 @@ Look for the git icon in Cursor's bottom-left status bar:
 
 All workflows available via natural language - just ask!
 ```
+
+---
+
+## 🧪 Testing Scenarios
+
+**Scenario 1: Brand new user (no SE Assistant files)**
+- Step 0.1: No personal-config.md → Fresh setup mode
+- Step 0.5: Skip (no old files)
+- Step 1: Files missing
+- Step 2: `git clone` into workspace
+- Step 2.1: Skip (cloned to correct location)
+- Step 2.75: Verify agent settings
+- Step 2.5: Skip (no merchants folder)
+- Step 3: Run full setup wizard (creates personal-config.md)
+- Step 4: Complete ✅
+
+**Scenario 2: User with v7.x (se-assistant.mdc + Quick/)**
+- Step 0.1: No personal-config.md → Fresh setup mode
+- Step 0.5: ✅ **Remove se-assistant.mdc and Quick/**
+- Step 1: Files missing (after cleanup)
+- Step 2: `git clone` new agent files
+- Step 2.1: Auto-fix if needed
+- Step 2.75: Verify agent settings
+- Step 2.5: ✅ **Migrate merchants from pre-sales/ structure**
+- Step 3: Run setup wizard (create personal-config.md)
+- Step 4: Complete ✅
+
+**Scenario 3: User with v8.0-v8.3.0 (pre-sales/ folders)**
+- Step 0.1: Check personal-config.md → May or may not exist
+- Step 0.5: Skip (no old monolithic files)
+- Step 1: Files exist (agent files already there)
+- Step 2: `git pull` for updates
+- Step 2.1: Skip (no subdirectory)
+- Step 2.75: Verify agent settings
+- Step 2.5: ✅ **Migrate merchants to v8.3.1+ structure**
+- Step 3: Run wizard if no personal-config.md, skip if exists
+- Step 4: Complete ✅
+
+**Scenario 4: User with v8.3.1+ already (current version)**
+- Step 0.1: personal-config.md exists → **Update validation mode** ✅
+- Step 0.5: Skip (no old files) ✅
+- Step 1: Files exist ✅
+- Step 2: `git pull` → "Already up to date" ✅
+- Step 2.1: Skip (no subdirectory) ✅
+- Step 2.75: Verify agent settings → Fix if needed, skip if correct ✅
+- Step 2.5: Check merchants → "Already migrated" ✅
+- Step 3: Skip (personal-config.md exists) ✅
+- Step 4: Complete (minimal/no changes) ✅
+
+**Scenario 5: User cloned to se-assistant/ subdirectory**
+- Step 0.1: Check personal-config.md status
+- Step 0.5: Skip
+- Step 1: Files missing at root (in subdirectory)
+- Step 2: Already cloned
+- Step 2.1: ✅ **Auto-move files from se-assistant/ to workspace root**
+- Step 2.75: Verify agent settings
+- Step 2.5: Migrate if needed
+- Step 3: Setup wizard if needed
+- Step 4: Complete ✅
+
+**Expected Result for Current Installations:**
+Running setup on an already-configured instance should:
+- ✅ Enter update validation mode (Step 0.1 detects personal-config.md)
+- ✅ Pull latest updates (`git pull`)
+- ✅ Verify/fix agent settings if needed (Step 2.75)
+- ✅ Skip merchant migration (already current)
+- ✅ Skip personal config wizard (already exists)
+- ✅ Show completion message
+- ✅ **Make zero or minimal changes to user data**
 
 ---
 
