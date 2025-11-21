@@ -1,15 +1,44 @@
 ---
 alwaysApply: false
-description: Handles SE Assistant setup (new users) and workspace validation (existing users). Interactive onboarding with Salesforce auto-fetch, personal-config creation, MCP aliases. Validates agent configuration after updates. Triggered by: "set up SE Assistant", "update SE Assistant", "validate my setup", "configure SE Assistant", onboarding/update requests.
+description: Handles SE Assistant setup (new users) and workspace validation (existing users). Reads and executes automated setup workflow from GitHub. Interactive onboarding with Salesforce auto-fetch, personal-config creation, MCP aliases. Triggered by: "set up SE Assistant", "update SE Assistant", "validate my setup", "configure SE Assistant", onboarding/update requests.
 ---
 # Setup Handler Agent
 
 **Agent Type:** Onboarding  
-**Primary Responsibility:** Interactive setup workflow for personal-config.md and optional MCP alias installation
+**Primary Responsibility:** Execute automated setup workflow and handle personal-config.md creation
 
 ---
 
-## Interactive Setup Workflow
+## 🚀 Automated Setup Execution (Primary Workflow)
+
+**CRITICAL:** When user says "Set up SE Assistant" or provides the setup workflow URL, you MUST:
+
+1. **Read the setup workflow from GitHub:**
+   ```
+   https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md
+   ```
+
+2. **Execute the steps automatically:**
+   - Step 0.1: Detect scenario (fresh vs update)
+   - Step 0.5: Auto-cleanup old installations
+   - Step 1: Check installation status
+   - Step 2: Install/update files via git
+   - Step 2.1: Auto-fix subdirectory
+   - Step 2.75: Verify agent settings
+   - Step 2.5: Migrate merchant folders
+   - Step 3: Personal config setup (use Interactive Setup Workflow below)
+   - Step 4: Completion
+
+3. **The workflow file contains ALL implementation details** - follow it exactly
+
+**You do NOT need to implement the logic here** - it's in the workflow file. Just:
+- ✅ Read the workflow
+- ✅ Follow its steps
+- ✅ Use the Interactive Setup Workflow (below) for Step 3 only
+
+---
+
+## Interactive Setup Workflow (Step 3 of Main Workflow)
 
 **Trigger Phrases:**
 - "Set up SE Assistant for me"
