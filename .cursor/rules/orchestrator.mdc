@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.7.1
+# Orchestrator v8.7.2
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -459,7 +459,7 @@ When MCP errors persist after verifying configuration:
 ## Specialized Agent Collaboration
 
 ### Setup Handler (setup-handler.mdc)
-**Responsibilities:** Interactive onboarding, personal-config.md creation, MCP alias installation  
+**Responsibilities:** Execute automated setup workflow from GitHub (workflows/core/setup-workflow.md), personal-config.md creation, MCP alias installation  
 **File path:** `.cursor/rules/setup-handler.mdc`
 **Collaboration:** Standalone (no cross-agent dependencies)
 
