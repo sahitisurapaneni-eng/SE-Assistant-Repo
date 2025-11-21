@@ -1,5 +1,48 @@
 # SE Assistant - Changelog
 
+## v8.7.1 - November 21, 2025
+
+### Enhanced Setup Workflow - Version Compatibility & Testing Scenarios
+
+**Summary:** Enhanced setup workflow with comprehensive version compatibility matrix and robust migration handling for all historical folder structures. Adds testing scenarios documentation for validation.
+
+**Changes:**
+
+#### Version Compatibility Matrix
+- 📋 **Complete compatibility documentation** for v7.x through v8.7.1+
+- Clear migration paths for each version (what changes, what's preserved)
+- Expected behavior documentation for fresh setup vs update validation scenarios
+
+#### Enhanced Merchant Migration
+- 🔧 **Multi-structure detection**: Handles all historical folder patterns
+  - `pre-sales/post-sales` folders (v8.0-v8.3.0)
+  - Numbered folders: `1-overview`, `2-meeting-notes`, `3-research` (early versions)
+  - Current v8.3.1+ structure (root-level core files)
+- **Robust file detection**: Uses `find` command for reliable detection across all variants
+- Zero data loss for all structure types
+
+#### Testing Scenarios Documentation
+- 📖 **5 comprehensive test scenarios**:
+  1. Fresh installation (first-time user)
+  2. Update from v8.0-v8.3.0 (pre-sales/post-sales structure)
+  3. Update from v8.3.1+ (current structure)
+  4. Update from v7.x (legacy numbered folders)
+  5. Validation-only mode (existing v8.7.1 installation)
+- Expected behaviors and validation checkpoints for each scenario
+- Troubleshooting guidance for edge cases
+
+#### Existing Features Enhanced
+- **Step 0.1**: Scenario detection (fresh setup vs update validation) - now documented with examples
+- **Step 2.75**: Agent settings verification - clarified expected behavior
+- **Idempotent design**: Safe to run multiple times on current installations
+
+**Files Changed:**
+- `workflows/core/setup-workflow.md` (+126 lines, -12 lines)
+
+**Migration:** No breaking changes - purely additive documentation and enhanced migration logic
+
+---
+
 ## v8.7.0 - November 19, 2025
 
 ### Complete Automated Setup Workflow - One Command for All Users
