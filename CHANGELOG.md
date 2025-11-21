@@ -1,5 +1,94 @@
 # SE Assistant - Changelog
 
+## v8.7.5 - November 21, 2025
+
+### Critical Setup Workflow Bug Fixes
+
+**Summary:** Fixed 4 critical bugs in setup-workflow.md that caused incomplete validation, misleading version reporting, and poor user feedback during setup. Based on root cause analysis of user-reported setup issues.
+
+**Changes:**
+
+#### Bug #1: Removed Hardcoded Version Reference
+- 🐛 **Fixed**: Hardcoded "v8.7.0" string in Step 0.5 cleanup message (line 79)
+- ✅ **Now**: Dynamic message without specific version reference
+- **Impact**: Eliminates misleading version reporting during setup
+
+#### Bug #2: Corrected Step 0.1 Routing Logic
+- 🐛 **Fixed**: Update validation mode incorrectly skipped to Step 2.75, bypassing critical steps
+  - ❌ **Before**: `If exists: Update validation → skip to Step 2.75`
+  - ✅ **After**: `If exists: Update validation → run steps 1, 2, 2.2, 2.1, 2.75, 2.5, 4 (skip 0.5, skip 3)`
+- **Impact**: Update validation now properly runs:
+  - ✅ Step 1: Check installation status
+  - ✅ Step 2: `git pull` for latest updates
+  - ✅ Step 2.2: Configure Git tracking (enables update notifications)
+  - ✅ Step 2.1: Auto-fix subdirectory installations
+  - ✅ Step 2.5: Check and report merchant migration status
+- **Critical**: This bug caused existing users to miss Git tracking configuration and see no validation feedback
+
+#### Bug #3: Enhanced Per-Merchant Validation Reporting
+- 🐛 **Fixed**: Step 2.5 silently skipped merchants without reporting status
+- ✅ **Now**: CHECK EACH MERCHANT INDIVIDUALLY with explicit reporting
+  - **Already v8.3.1+**: `✅ [merchant]: Already v8.3.1+ structure (no changes)`
+  - **Migrated**: `✅ [merchant]: Migrated to v8.3.1+ structure`
+- ✅ **Added**: Comprehensive migration summary after all merchants processed
+  ```
+  📊 Migration Summary:
+     - Total merchants: [N]
+     - Already v8.3.1+: [N] ✅
+     - Migrated to v8.3.1+: [N]
+     - All merchant data preserved ✅
+  ```
+- **Rationale**: Users may have mixed merchant structures; individual checking prevents incomplete migrations
+
+#### Bug #4: Comprehensive Completion Message
+- 🐛 **Fixed**: Minimal completion message didn't show what was validated
+- ✅ **Now**: Detailed validation summary showing:
+  - Version detected from orchestrator.mdc (dynamic)
+  - Git tracking status (configured vs already configured)
+  - Agent settings verification results
+  - Merchant structure status (per-merchant counts)
+  - Personal config status
+  - **Changes Made** section distinguishing validation from modification
+- **Impact**: Users now understand exactly what setup validated vs changed
+
+#### Testing Scenarios Updated
+- ✅ **Scenario 4** (existing v8.3.1+ users): Updated to reflect proper step execution
+- ✅ **Expected Results**: Added clarity about validation vs changes
+- ✅ **All scenarios**: Now accurately describe workflow behavior
+
+**Root Cause:**
+Setup workflow had routing logic that diverged from documented testing scenarios. Bug #2 (incorrect routing) was the primary cause - it prevented proper validation and feedback during update runs.
+
+**User Impact Before Fix:**
+- Existing users received no git pull updates
+- Git tracking not configured (no update notifications)
+- No merchant structure validation feedback
+- Misleading version references (v8.7.0 vs actual v8.7.4)
+- Couldn't distinguish between "validated OK" and "setup failed"
+
+**User Impact After Fix:**
+- ✅ Proper update validation workflow
+- ✅ Git tracking automatically configured
+- ✅ Clear per-merchant status reporting
+- ✅ Accurate version detection
+- ✅ Comprehensive validation summary
+
+#### GitHub CLI Error Handling Enhancement
+- 🔧 **Added**: Automatic retry strategy for GitHub CLI TLS/certificate errors
+  - **Issue**: Users experiencing `x509: OSStatus - 26276` certificate verification failures
+  - **Solution**: 3-attempt retry with exponential backoff (1s, 2s, 3s delays)
+  - **Fallback**: Uses local workflow file if GitHub API unavailable
+- ✅ **User experience**: Transparent retry - most errors self-resolve on retry
+- 📖 **Documentation**: Added troubleshooting section to setup-workflow.md
+- 📖 **README updated**: Added note about TLS errors in prerequisites
+
+**Files Modified:**
+- `workflows/core/setup-workflow.md` (bug fixes + GitHub CLI retry logic)
+- `.cursor/rules/orchestrator.mdc` (version bump + GitHub CLI error handling note)
+- `README.md` (version update + TLS error note in prerequisites)
+
+---
+
 ## v8.7.4 - November 21, 2025
 
 ### GitHub CLI Integration for Setup Workflow

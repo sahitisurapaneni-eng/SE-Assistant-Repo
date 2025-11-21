@@ -38,17 +38,85 @@
 
 ---
 
+## ⚠️ GitHub CLI Error Handling
+
+**Common Issue:** TLS certificate verification errors when fetching workflow:
+```
+error connecting to api.github.com
+tls: failed to verify certificate: x509: OSStatus - 26276
+```
+
+**Causes:**
+- Corporate VPN or proxy interfering with SSL
+- System certificate trust issues
+- Temporary GitHub API connectivity issues
+
+**Automatic Retry Strategy (for Cursor AI):**
+
+When executing the GitHub CLI fetch command, implement automatic retries:
+
+```bash
+# Retry up to 3 times with exponential backoff
+for i in 1 2 3; do
+  echo "Attempt $i: Fetching setup workflow from GitHub..."
+  
+  WORKFLOW=$(gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md \
+    --jq '.content' 2>/dev/null | base64 -d)
+  
+  if [ $? -eq 0 ] && [ -n "$WORKFLOW" ]; then
+    echo "✅ Successfully fetched workflow"
+    break
+  else
+    echo "⚠️  Attempt $i failed. Retrying in ${i}s..."
+    sleep $i
+  fi
+done
+
+if [ -z "$WORKFLOW" ]; then
+  echo "❌ Failed to fetch workflow after 3 attempts"
+  # Fallback: Try reading local file if it exists
+  if [ -f "workflows/core/setup-workflow.md" ]; then
+    echo "✅ Using local workflow file instead"
+    WORKFLOW=$(cat workflows/core/setup-workflow.md)
+  else
+    echo "Error: Cannot proceed without workflow file"
+    exit 1
+  fi
+fi
+```
+
+**User-Facing Error Message (if all retries fail):**
+```
+⚠️  GitHub CLI connection issues detected
+
+**Quick fixes:**
+1. Check VPN/proxy: Temporarily disable if possible
+2. Retry the command: Often succeeds on second attempt
+3. Certificate issues: Run `gh auth logout && gh auth login`
+4. Use local workflow: If files already exist, setup can use local copy
+
+**Manual workaround:**
+If issues persist, you can manually clone the repository:
+  git clone https://github.com/shopify-playground/se-assistant.git [workspace]
+
+Then run setup again - it will use the local files.
+```
+
+---
+
 ## Step 0.1: Detect Scenario
 
 **Check if personal-config.md exists:**
 
 - **If does NOT exist:** Fresh setup → run all steps (0.5 → 4)
-- **If exists:** Update validation → skip to Step 2.75
+- **If exists:** Update validation → run steps 1, 2, 2.2, 2.1, 2.75, 2.5, 4 (skip 0.5, skip 3)
 
 **Inform user:**
 ```
 🔍 Running: [Fresh setup / Update validation]
 ```
+
+**Note:** Update validation ensures your installation is current without recreating existing configuration.
 
 ---
 
@@ -76,7 +144,7 @@
    🧹 Detected old SE Assistant installation (v7.x or earlier)
       ✅ Removed outdated agent files
       ✅ Preserved your merchant folders and config
-      → Proceeding with v8.7.0 setup...
+      → Proceeding with setup...
    ```
 
 **Then immediately continue to Step 1.** This cleanup is automatic and requires no user action.
@@ -294,11 +362,25 @@ merchants/[merchant]/
 └── raw-files/
 ```
 
-**Migration steps per merchant:**
+**Migration steps - CHECK EACH MERCHANT INDIVIDUALLY:**
 
-1. **If briefing-document.md at root:** Skip (already v8.3.1+)
+**CRITICAL:** Users may have a mix of old and new structures. Check every merchant folder separately.
 
-2. **If briefing-document.md in any subfolder (pre-sales/, 1-overview/, etc.):**
+**For each merchant in merchants/ directory:**
+
+1. **Check structure type:**
+   - If `briefing-document.md` exists at root → Already v8.3.1+ ✅
+   - If `pre-sales/briefing-document.md` exists → Old structure (v8.0-v8.3.0)
+   - If `1-overview/briefing-document.md` exists → Old structure (numbered folders)
+
+2. **If already v8.3.1+ (briefing-document.md at root):**
+   - **Action**: Skip migration (no changes needed)
+   - **Report**:
+     ```
+     ✅ [merchant]: Already v8.3.1+ structure (no changes)
+     ```
+
+3. **If old structure detected (briefing-document.md in subfolder):**
    
    a) **Detect old structure and preserve files:**
    ```bash
@@ -332,21 +414,25 @@ merchants/[merchant]/
    [ -d "2-meeting-notes" ] && [ -z "$(ls -A 2-meeting-notes)" ] && mv 2-meeting-notes raw-files/2-meeting-notes-archive/
    [ -d "3-research" ] && [ -z "$(ls -A 3-research)" ] && mv 3-research raw-files/3-research-archive/
    ```
-
-3. **Report per merchant:**
+   
+   d) **Report per merchant:**
    ```
-   ✅ Migrated [merchant] to v8.3.1 structure
+   ✅ [merchant]: Migrated to v8.3.1+ structure
       - Preserved old files in raw-files/documents/
       - Created fresh core files from latest data
    ```
 
-**After all merchants processed:**
+**After all merchants processed, show summary:**
 ```
 📊 Migration Summary:
    - Total merchants: [N]
-   - Already v8.3.1: [N]
-   - Migrated: [N]
-   - All files preserved ✅
+   - Already v8.3.1+: [N] ✅
+   - Migrated to v8.3.1+: [N]
+   - All merchant data preserved ✅
+
+[If any migrations occurred:]
+   Note: Old files archived in raw-files/documents/
+         Fresh core files generated from latest MCP data
 ```
 
 **Then immediately proceed to Step 3.** Do not stop here.
@@ -372,10 +458,29 @@ merchants/[merchant]/
 
 ## Step 4: Completion
 
-**Show user:**
+**Detect orchestrator.mdc version (read line 4):**
+```bash
+DETECTED_VERSION=$(grep "^# Orchestrator v" .cursor/rules/orchestrator.mdc | sed 's/# Orchestrator v//')
+```
+
+**Show comprehensive completion message:**
 
 ```
 ✅ SE Assistant setup complete!
+
+**Validation Summary:**
+- Version: v[DETECTED_VERSION] ([latest/outdated - compare with origin/main]) ✅
+- Git tracking: [Configured/Already configured] to origin/main ✅
+- Agent settings: [Verified/Fixed] ✅
+- Merchants: [N] folders, [Already v8.3.1+: X, Migrated: Y] ✅
+- Personal config: [Exists/Created] ✅
+
+**Changes Made:** 
+[If update validation mode and no changes:]
+   None - your installation was already up-to-date ✅
+
+[If any changes made:]
+   - [List specific changes: Git tracking configured, agents fixed, merchants migrated, etc.]
 
 **Getting Updates:**
 Your workspace is now tracking the team repo. Look for update notifications:
@@ -390,6 +495,8 @@ Your workspace is now tracking the team repo. Look for update notifications:
 
 All workflows available via natural language - just ask!
 ```
+
+**Note:** This completion message should accurately reflect what was validated vs what was changed, preventing confusion about whether setup "did anything".
 
 ---
 
@@ -433,15 +540,15 @@ All workflows available via natural language - just ask!
 
 **Scenario 4: User with v8.3.1+ already (current version)**
 - Step 0.1: personal-config.md exists → **Update validation mode** ✅
-- Step 0.5: Skip (no old files) ✅
+  - Routing: Run steps 1, 2, 2.2, 2.1, 2.75, 2.5, 4 (skip 0.5, skip 3)
 - Step 1: Files exist ✅
 - Step 2: `git pull` → "Already up to date" ✅
 - Step 2.2: ✅ **Configure Git tracking if not already set** (most existing users need this)
 - Step 2.1: Skip (no subdirectory) ✅
-- Step 2.75: Verify agent settings → Fix if needed, skip if correct ✅
-- Step 2.5: Check merchants → "Already migrated" ✅
+- Step 2.75: Verify agent settings → Fix if needed, report if correct ✅
+- Step 2.5: Check each merchant → Report "Already v8.3.1+" for all ✅
 - Step 3: Skip (personal-config.md exists) ✅
-- Step 4: Complete (minimal/no changes) ✅
+- Step 4: Complete with validation summary (shows what was checked) ✅
 
 **Scenario 5: User cloned to se-assistant/ subdirectory**
 - Step 0.1: Check personal-config.md status
@@ -458,13 +565,15 @@ All workflows available via natural language - just ask!
 **Expected Result for Current Installations:**
 Running setup on an already-configured instance should:
 - ✅ Enter update validation mode (Step 0.1 detects personal-config.md)
+- ✅ Run steps 1, 2, 2.2, 2.1, 2.75, 2.5, 4 (proper validation workflow)
 - ✅ Pull latest updates (`git pull`)
 - ✅ Configure Git tracking if not already set (Step 2.2) - **enables update notifications**
 - ✅ Verify/fix agent settings if needed (Step 2.75)
-- ✅ Skip merchant migration (already current)
+- ✅ Check each merchant individually and report status (Step 2.5)
 - ✅ Skip personal config wizard (already exists)
-- ✅ Show completion message
+- ✅ Show comprehensive completion message with validation summary
 - ✅ **Make zero or minimal changes to user data**
+- ✅ **Clearly communicate what was validated vs what was changed**
 
 ---
 

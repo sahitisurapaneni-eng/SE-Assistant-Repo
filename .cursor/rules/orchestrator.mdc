@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.7.4
+# Orchestrator v8.7.5
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -79,6 +79,8 @@ alwaysApply: true
 **UNIVERSAL PROMPT:** User will provide: `"Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d"`
 
 **This prompt works for ALL user types** - fetches latest workflow from private GitHub repository.
+
+**GitHub CLI Error Handling:** If TLS/certificate errors occur (x509, api.github.com connection issues), implement automatic retry with exponential backoff (3 attempts). Fallback to local workflow file if available. See setup-workflow.md for detailed retry strategy.
 
 ### Routing Logic:
 
