@@ -4,7 +4,7 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.7.3:** ONE universal command for all users. Automatic Git tracking enables Cursor update notifications.
+**✨ New in v8.7.4:** Setup uses GitHub CLI for reliable private repo access. ONE universal command for all users.
 
 ---
 
@@ -13,13 +13,18 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 📋 **Open your workspace folder in Cursor, then copy-paste this:**
 
 ```
-Set up SE Assistant. Follow the instructions in the setup workflow: https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md
+Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d
 ```
 
 **That's it!** Works for:
 - ✅ Brand new installations (clones files into your current workspace)
 - ✅ v7 and below upgrades (migrates your merchant folders)
 - ✅ v8+ updates (pulls latest changes)
+
+**Requires GitHub CLI:**
+- Install: `brew install gh` (macOS) or [platform equivalent](https://cli.github.com/)
+- Authenticate: `gh auth login` (if not already done)
+- Repository access: Must have access to `shopify-playground/se-assistant`
 
 **The setup workflow will:**
 - ✅ Install/update SE Assistant files (git clone or git pull)
@@ -39,6 +44,11 @@ Your workspace tracks the team repo automatically. When updates are available:
 ---
 
 ### Prerequisites
+
+**GitHub CLI required for setup:**
+- Install: `brew install gh` (macOS), `winget install --id GitHub.cli` (Windows), or [other platforms](https://cli.github.com/)
+- Authenticate: `gh auth login` (uses your Shopify GitHub account)
+- Verify access: `gh repo view shopify-playground/se-assistant` (should show repo details)
 
 **MCPs required** - These connect the AI to Shopify's internal tools:
 - Revenue MCP (Salesforce, account data)

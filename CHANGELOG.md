@@ -1,5 +1,49 @@
 # SE Assistant - Changelog
 
+## v8.7.4 - November 21, 2025
+
+### GitHub CLI Integration for Setup Workflow
+
+**Summary:** Updated universal setup prompt to explicitly use GitHub CLI (`gh`) for fetching setup workflow from private repository. Resolves issue where users without local files couldn't access the private GitHub URL.
+
+**Changes:**
+
+#### Setup Prompt Enhancement
+- 🔧 **New UNIVERSAL PROMPT**: Uses GitHub CLI command directly in prompt
+  - Command: `gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d`
+  - Leverages user's `gh auth` credentials to access private repository
+  - Works with any authenticated GitHub CLI installation
+- ✅ **Explicit tool usage**: Cursor AI now knows to use `run_terminal_cmd` with `gh` CLI
+- ✅ **No web_search failures**: Prevents incorrect tool selection that caused "private repo" errors
+- ✅ **Always latest**: Fetches current workflow version from GitHub main branch
+
+#### Prerequisites Documentation
+- 📖 **Prerequisites added**: User must have GitHub CLI installed and authenticated
+  - Installation: `brew install gh` (macOS) or platform equivalent
+  - Authentication: `gh auth login`
+  - Repository access: Must have access to `shopify-playground/se-assistant`
+- 📖 **Fallback guidance**: If `gh` not available, instructs user to install GitHub CLI
+- 📖 **Error handling**: Clear message if repository access denied
+
+#### User Experience Improvements
+- **Same one-command setup**: Still ONE prompt for all users
+- **Better reliability**: GitHub CLI authentication more robust than web_search
+- **Clear prerequisites**: Users know what tools they need before starting
+- **Offline fallback**: v8+ users still read local workflow files (faster, offline-capable)
+
+**Impact:**
+- ✅ **Fixes private repo access**: Users with `gh auth` can now access setup workflow
+- ✅ **Explicit tool guidance**: AI uses correct tool (terminal + gh CLI) instead of web_search
+- ✅ **Always current**: Fetches latest workflow version automatically
+- ✅ **Better error messages**: Clear guidance on prerequisites and authentication
+
+**Migration:**
+- No action required for existing v8+ users (setup-handler still reads local files)
+- Fresh/v7 users benefit immediately from new prompt
+- All users get clearer setup instructions
+
+---
+
 ## v8.7.3 - November 21, 2025
 
 ### Git Tracking Configuration & Setup Workflow Fix

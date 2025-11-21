@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.7.3
+# Orchestrator v8.7.4
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -76,17 +76,23 @@ alwaysApply: true
 
 **If user says: "Set up SE Assistant" / provides setup workflow URL / "Help me set up" / "Configure SE Assistant" / "Onboard me":**
 
-**UNIVERSAL PROMPT:** User will provide: `"Set up SE Assistant. Follow the instructions in the setup workflow: https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setup-workflow.md"`
+**UNIVERSAL PROMPT:** User will provide: `"Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d"`
 
-**This prompt works for ALL user types** - the setup workflow handles detection automatically.
+**This prompt works for ALL user types** - fetches latest workflow from private GitHub repository.
 
 ### Routing Logic:
 
 1. **Check if `.cursor/rules/setup-handler.mdc` exists**
    - YES → Delegate to setup-handler (reads local workflow file)
-   - NO → Execute workflow directly from this orchestrator
+   - NO → Fetch and execute workflow using GitHub CLI
 
-2. **Execute workflow steps:**
+2. **Fetch workflow using GitHub CLI:**
+   ```bash
+   gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md \
+     --jq '.content' | base64 -d
+   ```
+
+3. **Execute workflow steps from fetched content:**
    - Step 0.1: Detect scenario (fresh/v7/v8+)
    - Step 0.5: Auto-cleanup old installations (if detected)
    - Step 1: Check installation status
@@ -98,17 +104,23 @@ alwaysApply: true
    - Step 3: Personal config setup (conversational Q&A)
    - Step 4: Completion message
 
-**Key Insight:** The GitHub URL in the prompt serves as the workflow instructions. When setup-handler doesn't exist (fresh/v7 users), this orchestrator (or base Cursor AI) executes the workflow steps directly.
+**Key Insight:** Use GitHub CLI to fetch the latest workflow from private repository. The user's `gh auth` credentials handle authentication automatically.
+
+**Prerequisites:**
+- GitHub CLI (`gh`) must be installed and authenticated (`gh auth login`)
+- User must have access to `shopify-playground/se-assistant` repository
 
 **User Experience:**
 - ONE command works for everyone (fresh, v7, v8+)
+- Always gets latest workflow version from GitHub
 - Auto-detects current state
 - 2-minute conversational setup
 - Comprehensive error handling
 
 **Implementation:**
-- **v8+ users**: Setup-handler reads local workflow file
-- **Fresh/v7 users**: Orchestrator/base AI executes workflow from instructions
+- **v8+ users**: Setup-handler reads local workflow file (faster, offline-capable)
+- **Fresh/v7 users**: Fetch workflow via GitHub CLI, then execute
+- **Fallback**: If `gh` not available, inform user to install GitHub CLI
 
 ---
 
