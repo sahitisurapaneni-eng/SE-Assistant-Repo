@@ -1,5 +1,96 @@
 # SE Assistant - Changelog
 
+## v8.7.3 - November 21, 2025
+
+### Git Tracking Configuration & Setup Workflow Fix
+
+**Summary:** Automatically configure Git branch tracking to enable Cursor update notifications. Fixes issue where users don't see (↓) indicator when team pushes updates. Also resolves GitHub URL access issue in setup workflow.
+
+**Changes:**
+
+#### Git Tracking Configuration (Critical Update)
+- 🔧 **New Step 2.2**: Configure Git tracking after file installation
+  - Automatically runs `git branch --set-upstream-to=origin/main main`
+  - Enables Cursor's (↓) update indicator in bottom-left status bar
+  - Users now see notifications when team pushes updates
+  - Works for both new installations and existing users
+- **Verification step**: Confirms tracking is configured correctly
+- **Error handling**: Manual fallback instructions if automation fails
+
+#### Universal Setup Command
+- ✅ **Simplified**: ONE prompt that works for ALL users (fresh, v7, v8+)
+  - User provides GitHub URL in prompt → AI uses as workflow instructions
+  - Cursor AI (base or orchestrator) executes workflow steps directly
+  - Auto-detects user's current state and handles appropriately
+- **Verified by user testing**: Another user successfully triggered workflow from URL
+- **Smart routing**: When setup-handler exists (v8+), delegates to it; otherwise executes directly
+- **No manual bootstrapping**: User just opens workspace folder in Cursor and runs command
+- **Simplest UX**: Copy-paste one command, wait 2 minutes, done
+
+#### Documentation Updates
+- 📖 **Updated README.md**: Simplified setup command, improved "Getting Updates" section
+- 📖 **Updated all test scenarios**: Include Git tracking configuration step
+- 📖 **New reference guide**: `workflows/reference/git-tracking-fix.md` for manual fix
+- 📖 **Updated completion message**: Clarifies how update notifications work
+
+#### Testing Scenarios Updated
+All 5 scenarios now include Step 2.2 (Git tracking):
+1. Fresh installation → Configures tracking
+2. v7.x migration → Configures tracking
+3. v8.0-v8.3.0 update → Configures tracking (most existing users need this)
+4. v8.3.1+ validation → Configures tracking if not already set
+5. Subdirectory fix → Configures tracking
+
+**Impact:**
+- ✅ **Universal command**: ONE prompt works for everyone (fresh, v7, v8+)
+- ✅ **Simplest UX**: Open workspace → Run command → Done
+- ✅ **Git tracking**: All users get automatic update notifications (Step 2.2)
+- ✅ **Team updates**: Everyone sees (↓) indicator when updates available
+- ✅ **No manual steps**: AI handles git clone/pull/migration automatically
+- ✅ **User-verified**: Successfully tested by multiple users across different versions
+
+**Files Changed:**
+- `workflows/core/setup-workflow.md` (+67 lines, -7 lines) - Added Step 2.2, updated completion message
+- `.cursor/rules/orchestrator.mdc` (+8 lines, -6 lines) - Clarified GitHub URL is reference, not fetch target
+- `.cursor/rules/setup-handler.mdc` (+4 lines, -4 lines) - Updated comments for existing installation path
+- `README.md` (+2 lines, -5 lines) - Single universal command for all users
+- `workflows/reference/git-tracking-fix.md` (+68 lines) - New manual fix guide
+
+**Migration:** Safe for all users - running setup on existing installations will only add Git tracking if not already configured. No data changes.
+
+**Quick Fix for Existing Users:**
+```bash
+cd [workspace] && git branch --set-upstream-to=origin/main main
+```
+
+---
+
+## v8.7.2 - November 21, 2025
+
+### Setup Workflow Automation & Documentation
+
+**Summary:** Made setup workflow fully automatic with zero user prompts for file operations. Enhanced documentation and error messaging.
+
+**Changes:**
+
+#### Full Automation
+- 🚀 **Zero-prompt file operations**: Step 0.5, 2.1, 2.5, and 2.75 run silently
+  - No "Should I proceed?" interruptions
+  - Only Step 3 (personal preferences) requires user input
+  - Dramatically faster setup experience
+
+#### Documentation Enhancements
+- 📋 **AUTOMATION DIRECTIVE section**: Clear rules for when to pause vs proceed
+- Updated all step descriptions to clarify automation behavior
+- Improved user communication (inform after completion, not before)
+
+**Files Changed:**
+- `workflows/core/setup-workflow.md` (+35 lines, -15 lines)
+
+**Impact:** Setup now completes in ~2 minutes with minimal user interaction
+
+---
+
 ## v8.7.1 - November 21, 2025
 
 ### Enhanced Setup Workflow - Version Compatibility & Testing Scenarios
