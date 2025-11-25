@@ -27,6 +27,7 @@ description: Manages merchant account lifecycle and context updates from tools (
 - `gworkspace-mcp` - Google Workspace (Gmail, Drive, Calendar)
 - `playground-slack-mcp` - Slack search and context
 - `gumloop-mcp-tools` - Salesforce write operations via webhook
+- `fellow-mcp` - Meeting notes (auto-checked for all meetings)
 
 ---
 
@@ -243,25 +244,36 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 **Sentiment:** [✅ Positive / ➖ Neutral / ⚠️ Negative / 🔄 Mixed]  
 **SE Next Steps Entry:** DD/MM/YYYY: [Brief summary for Salesforce field]
 
+**Sources:** Google Meet Transcript + Fellow Notes (if available)
+
 ## Key Outcomes
 - [Decision made]
 - [Technical requirement discovered]
 - [Timeline/stakeholder change]
 - [Blocker identified or resolved]
+- [Next steps agreed on] **see point below**
 
 ## Next Steps (Living - Replace When Complete)
 - [Actionable item 1 with owner]
+- [ ] **[@Owner]** [Action item from Fellow] - Due: [date] *(Fellow)*
 - [Actionable item 2 with owner]
 
 ## Full Transcript/Notes
 [transcript or detailed notes]
+
+> **Gemini Transcript:** [Actual transcript from the meeting itself]
+> **Fellow Note:** [Human context/interpretation added in Fellow manually]
+
+[more transcript content]
 ```
 
 **Post-Meeting Auto-Processing:**
-1. Save transcript to `raw-files/meeting-notes/[YYYY-MM-DD]-[type].md` using template above
-2. Auto-generate: TL;DR, sentiment assessment, key outcomes extraction
-3. Update `briefing-document.md` Timelines section with meeting date and outcome
-4. Draft SE Next Steps chronological entry for user approval before Salesforce sync
+1. Check for transcript AND Fellow note via Google Meeting ID
+2. DIFF + MERGE if both exist (mark Fellow content with `*(Fellow)*`)
+3. Save merged content to `raw-files/meeting-notes/[YYYY-MM-DD]-[type].md` using template above
+4. Auto-generate: TL;DR, sentiment assessment, key outcomes extraction
+5. Update `briefing-document.md` Timelines section with meeting date and outcome
+6. Draft SE Next Steps chronological entry for user approval before Salesforce sync
 
 
 ### 2.2. Comprehensive Update Protocol
@@ -686,11 +698,19 @@ For each merchant:
      - Broad search: `fullText contains "{merchant}"`
      - **Priority identification**: Scan results, identify top 5-8 priority documents
      - **READ ALL priority documents** using `mcp_gworkspace-mcp_read_file` (parallel batch)
-     - Extract meeting notes to `meeting-notes/YYYY-MM-DD-topic.md`
+     - **FOR EACH MEETING TRANSCRIPT:**
+       - Extract Google Meeting ID from transcript metadata
+       - Check Fellow MCP for note matching Meeting ID
+       - **DIFF:** Identify unique Fellow content not in transcript
+       - **MERGE:** Combine unique transcript + unique Fellow contributions
+       - Mark Fellow content with `*(Fellow)*` for provenance
+       - If Fellow and Transcript contradict, Transcript takes precedence
+     - Extract/save meeting notes to `meeting-notes/YYYY-MM-DD-topic.md`
      - Reference ALL documents in `config.md` with Drive file IDs
    - **INCREMENTAL SYNC:**
      - Targeted search: `fullText contains "{merchant}" and modifiedTime > "{date}"`
      - Read only new/modified documents (typically 0-3 documents)
+     - Apply same Fellow integration for any meeting transcripts found
    - Apply Document Content Reading to read discovered documents
    - Save to `{merchant}/raw-files/documents/{date}-{name}-{id}.md`
    - Format: Full document content in markdown
@@ -866,6 +886,22 @@ Top Updates:
 **Data:** No stored credentials (MCP auth), local storage only, markdown formatting, source attribution
 
 **Access:** Respects MCP auth (Google/Slack OAuth), user-scoped data only, internal data marked
+
+---
+
+## 11.13. Fellow MCP Integration
+
+**Google Meeting ID** links transcript + Fellow note for automatic merging during sync.
+
+**DIFF Logic (Critical - Avoid Duplication):**
+- ✅ **Extract:** AI summaries, action items with assignments, decisions, human annotations
+- ❌ **Skip:** Verbatim duplicates, headers, redundant content already in transcript
+
+**Merge:** Transcript = base, Fellow = enhancements, mark with `*(Fellow)*`
+
+**Error Handling:** Fellow unavailable → Use transcript-only (and vice versa). Transcript takes precedence if contradictions are found.
+
+**Setup:** See troubleshooting.mdc for Fellow MCP configuration
 
 ---
 
