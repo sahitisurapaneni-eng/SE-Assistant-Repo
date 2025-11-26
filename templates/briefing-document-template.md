@@ -191,6 +191,17 @@ Next Steps: [current actionable items - LIVING LINE, replace when complete]
 
 **Last Synced from Salesforce:** [Timestamp]
 
+**Launch Case Notes (Salesforce):**
+*Only include this section if Launch Case exists*
+
+Expected Launch Date: [Date]
+
+Launch Updates:
+[Most recent launch update]
+[Previous launch update]
+
+**Last Synced from Salesforce:** [Timestamp]
+
 ---
 
 *Last Updated: [Date]*  
