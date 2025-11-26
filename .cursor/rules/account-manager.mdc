@@ -1214,6 +1214,8 @@ MMM D, YYYY: [merchant interaction - meeting/email/decision]
 
 **🚨 MANDATORY VALIDATION PROTOCOL:**
 
+**Note:** This validation protocol applies to BOTH SE Next Steps (Opportunities) and Launch Case Notes (Cases). See Section 15.4 for Launch Case Notes specifics.
+
 **BEFORE any Gumloop MCP execution, MUST:**
 1. Display current Salesforce field value
 2. Display proposed new field value
@@ -1221,7 +1223,8 @@ MMM D, YYYY: [merchant interaction - meeting/email/decision]
 4. Only execute after user approves
 
 **This applies to ALL Gumloop operations:**
-- SE Next Steps field updates
+- SE Next Steps field updates (Opportunities)
+- Launch Case Notes field updates (Cases)
 - Any Salesforce field modifications
 - Any data writes via Gumloop webhooks
 
@@ -1345,50 +1348,106 @@ start_flow(
 - **Note:** Format specific to SE_Next_Steps__c rich text field only.
 
 
-### 15.4. User Communication & Triggers
+### 15.4. Launch Case Notes Field Management
 
+**Applies same workflow as Section 15.3 with these differences:**
 
-**When to Suggest Sync:**
-- After discovery/demo meetings with new outcomes
-- When user updates Outstanding Actions with merchant-facing info
-- Before important calls (if local context differs from Salesforce)
-- NEVER auto-sync - always require user confirmation
+**Field & Object:**
+- Field: `Description` (not `SE_Next_Steps__c`)
+- Object: `Case` (not `Opportunity`)
+- Flow ID: Second value from GUMLOOP_SAVED_ITEM_IDS (index 1)
+- Storage: `raw-files/documents/launch-plan.md` (not `briefing-document.md`)
 
-
-**Communication Formats:**
-
-**No update needed:**
-```
-ℹ️  SE Next Steps Already Current
-Analysis: No merchant-facing updates to sync.
-```
-
-**Update executed:**
-```
-✅ Salesforce Update Complete
-Record: [Opp Name] (ID)
-Changes: [Added DD/MM/YYYY entry / Updated Next Steps line]
-Validated: [Timestamp]
+**Reading from Salesforce:**
+```soql
+SELECT Id, CaseNumber, Description, Status, Health__c, Expected_Launch_Date__c
+FROM Case
+WHERE Id = '[Case ID]' AND Type = 'Launch Services - Complimentary'
 ```
 
-**Error handling:** When Salesforce write operations fail:
-- Follow diagnostic protocol for troubleshooting
-- Common issues: Gumloop flow errors, validation mismatches, missing Opp IDs, format errors
+**Format (Hybrid Structure):**
+```
+Expected Launch Date: MMM D, YYYY
+
+Launch Updates:
+MMM D, YYYY - [Migration status, partner progress, platform guidance]
+MMM D, YYYY - [Implementation updates, blockers resolved]
+```
+
+**Webhook Body:** Same as Section 15.3, change `object_type: "Case"` and use index 1 flow ID
+
+**Content Focus:**
+- Launch implementation progress (migration, partner work, go-live prep)
+- Platform guidance provided to partners/merchants
+- Blockers and resolutions
+- Expected Launch Date changes
+
+**Validation Protocol:** Same as Section 15.3 (show current → show proposed → confirm → execute → wait 15s → validate)
 
 
-### 15.5. Integration & Best Practices
+### 15.5. Field Update Routing
+
+**Purpose:** Auto-detect user intent and route to correct Gumloop flow (SE Next Steps vs Launch Case Notes)
+
+**Routing Logic:**
+
+**Step 1: Check User Query Keywords**
+- Keywords for Launch Case Notes: "launch case", "case notes", "launch notes", "post-sales", "case description"
+- Keywords for SE Next Steps: "se next steps", "opportunity", "next steps", "opp"
+
+**Step 2: Check Merchant Context**
+- Read merchant `raw-files/config.md` for Salesforce references (Section 12.6)
+- Check for Launch Case ID presence
+- Check for Opportunity ID presence
+
+**Step 3: Apply Decision Tree**
+
+```
+IF user query contains ["launch case", "case notes", "post-sales", "case description"]
+  → Route to Launch Case Notes (flow ID index 1)
+ELSE IF user query contains ["opportunity", "opp", "se next steps"]
+  → Route to SE Next Steps (flow ID index 0)
+ELSE IF merchant config.md has Case ID AND no Opportunity ID
+  → Route to Launch Case Notes (flow ID index 1)
+ELSE IF merchant config.md has Opportunity ID
+  → Route to SE Next Steps (flow ID index 0)
+ELSE
+  → Ask user to clarify which field to update
+```
+
+**Clarification Template (When Ambiguous):**
+
+```markdown
+🤔 Which field would you like to update?
+
+**Options:**
+1. **SE Next Steps** (Opportunity field) - For pre-sales activities, discovery, demos
+2. **Launch Case Notes** (Case Description field) - For post-sales implementation, launch updates
+
+Please specify which field to update.
+```
+
+**Integration Points:**
+- Post-meeting processing (Section 2.1): Check meeting type to determine field
+- Context sync (Section 11): Update appropriate field based on merchant status
+- Briefing updates: Route based on Outstanding Actions vs Launch Consultation Log
+
+
+### 15.6. Integration & Best Practices
 
 
 **Workflow Integration:**
 - **New Opportunity (Section 1.1):** Pull SE_Next_Steps__c during initial scraping, store in `briefing-document.md`
-- **Context Sync (Section 11):** Refresh SE Next Steps from Salesforce, flag discrepancies
-- **Post-Meeting (Section 2.1):** Auto-draft SE Next Steps entry from meeting summary for user approval
+- **New Launch Case (Section 1.1):** Pull Description field during case creation, store in `launch-plan.md`
+- **Context Sync (Section 11):** Refresh appropriate field from Salesforce based on merchant status, flag discrepancies
+- **Post-Meeting (Section 2.1):** Auto-draft field entry from meeting summary for user approval, route to correct field
 
 
 **Critical Rules:**
-- Always validate writes by re-querying Salesforce (wait 10 seconds after execution, poll again if not ready)
+- Always validate writes by re-querying Salesforce (wait 15 seconds after execution, poll again if not ready)
 - Salesforce is source of truth - local copy is read-only
-- "Next Steps:" line = living/current actions (replace when complete)
+- For SE Next Steps: "Next Steps:" line = living/current actions (replace when complete)
+- For Launch Case Notes: "Expected Launch Date:" line = current target date (update when changed)
 - DD/MM/YYYY entries = historical log (add at top, never delete)
 - Only sync merchant-facing activities (meetings, emails, decisions)
 
@@ -1396,6 +1455,8 @@ Validated: [Timestamp]
 **Gumloop MCP:**
 - Pre-configured in `~/.cursor/mcp.json` and `personal-config.md`
 - Supports batch updates via `records` array
+- Multiple flows configured via comma-separated GUMLOOP_SAVED_ITEM_IDS
+- Flow routing handled automatically based on user intent (Section 15.5)
 
 ---
 
