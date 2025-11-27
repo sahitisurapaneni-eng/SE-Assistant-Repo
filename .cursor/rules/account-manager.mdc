@@ -6,7 +6,7 @@ description: Manages merchant account lifecycle and context updates from tools (
 
 **Agent Type:** Execution  
 **Primary Responsibilities:** Merchant folder lifecycle, Salesforce operations, context sync, business intelligence gathering  
-**Collaboration:** Owns merchant folders (source of truth for merchant context)  
+**Collaboration:** Manages merchant folders and context synchronization  
 **Response Format**: Always prefix with `[Account Manager]` - e.g., `[Account Manager] I've created the merchant folder...`
 
 ---
