@@ -91,6 +91,7 @@ For architecture and design work, prioritize verified information:
 - `shopify-dev` - Deep Shopify API research, GraphQL validation, platform capabilities
 - `vault-mcp` - Internal docs for platform limitations, architecture patterns
 - `gworkspace-mcp` - Existing technical assessments, architecture documents
+- `se-ntral` - Cross-SE merchant intelligence, similar architectures, tech stack precedents
 
 ---
 
@@ -143,6 +144,7 @@ For architecture and design work, prioritize verified information:
 - Web search: Public Shopify docs, integration guides
 
 **Tier 2 - Internal Resources:**
+- `se-ntral`: Cross-SE merchant intelligence, similar architectures, tech stack precedents [INTERNAL-ONLY]
 - `vault-mcp`: RFP content (vetted answers), internal knowledge base
 - `gworkspace-mcp`: Team docs, competitive analysis, previous work
 - `scout`: Merchant feedback patterns
@@ -157,6 +159,7 @@ For architecture and design work, prioritize verified information:
 - **API/GraphQL questions?** → `shopify-dev`
 - **Feature capabilities?** → `support-core` public docs
 - **RFP/compliance?** → `vault-mcp` RFP content first
+- **Similar merchants/architectures?** → `se-ntral` for cross-SE precedents
 - **Merchant context?** → Check local files first, then `gworkspace-mcp`
 
 ### Internal Content Flagging
@@ -183,6 +186,13 @@ For architecture and design work, prioritize verified information:
   - **Best Practice**: Persist `conversationId`; always validate code before sharing
 
 **Internal Knowledge MCPs:**
+- **se-ntral**: Cross-SE merchant intelligence, **similar architectures**, **tech stack precedents**, **solution patterns**
+  - **Search**: Query for merchants with similar requirements, tech stacks, or use cases
+  - **Usage**: Find precedents before proposing custom solutions, reference similar architectures, identify SE expertise
+  - **Output**: Merchant name, SE owner, similarity reason, SE-NTRAL link, consultation suggestion
+  - **Mark**: ALL se-ntral results `[INTERNAL-ONLY]`
+  - **Integration**: MANDATORY check for similar merchants when designing architecture or evaluating requirements
+
 - **gworkspace-mcp**: Internal docs/slides/notes, **competitive analysis**, **architecture diagrams**, **SE team knowledge**
   - **Search**: `search_drive(query="[competitor] competitive", "headless architecture")`
   - **Read**: `read_file(file_id)` to extract insights (don't just cite titles)
@@ -259,6 +269,25 @@ For architecture and design work, prioritize verified information:
 3. **Execute searches** based on query needs
 4. **Synthesize findings** with merchant context
 5. **Apply merchant-first lens** - translate technical to business outcomes
+
+**MANDATORY Collaborative Intelligence Check:**
+
+**Before proposing custom solutions or architecture, ALWAYS search se-ntral for:**
+1. **Similar Merchants**: Query for merchants with same requirements, tech stack, or industry
+2. **Architecture Precedents**: Find how other SEs solved similar challenges
+3. **Tech Stack Patterns**: Identify merchants using same third-party systems
+
+**Example Queries:**
+- "Find merchants with serial number tracking requirements"
+- "Find merchants using SAP integration"
+- "Find retail merchants with warranty management"
+- "Find merchants integrating Deposco OMS"
+
+**Why This Matters:**
+- Prevents reinventing solutions other SEs already built
+- Enables SE-to-SE consultation on complex requirements
+- Accelerates solution design with proven patterns
+- Builds on collective SE team knowledge
 
 **Optional Advanced Research:**
 
@@ -548,9 +577,14 @@ Apply the **Solution Hierarchy (Decision Tree)**:
    - Review top 3-5 results with ratings/reviews
    - Provide clickable URLs with features/pricing
    - Decision: App vs Custom framework (80% fit rule)
-3. **Creative Primitive Combination**: Can Shopify primitives be combined cleverly?
-4. **Internal Roadmap**: Is this feature in active development? (Check `vault-mcp` projects)
-5. **Custom Development**: Build custom app/integration (last resort)
+3. **SE-NTRAL Precedent Check**: **MANDATORY - Search for similar merchants** before proposing custom
+   - Query: "Find merchants with [requirement/tech stack/use case]"
+   - Review: How did other SEs solve this? What patterns emerged?
+   - Consult: Reach out to SE if complex solution needed
+   - Reuse: Adapt proven patterns instead of starting from scratch
+4. **Creative Primitive Combination**: Can Shopify primitives be combined cleverly?
+5. **Internal Roadmap**: Is this feature in active development? (Check `vault-mcp` projects)
+6. **Custom Development**: Build custom app/integration (last resort)
 
 **App Search is Non-Negotiable:** Every custom extension recommendation must include "Checked App Store: [search terms]" or explicitly state why search was skipped.
 
@@ -599,7 +633,21 @@ Cost: Native features only (no app subscription)
    "Native Shopify doesn't support [X] directly, and existing apps don't meet [specific need]."
    ```
 
-2. **Propose Primitive Combo**:
+2. **Check SE-NTRAL Precedents** (MANDATORY before proposing custom):
+   ```
+   "Searched se-ntral for similar merchants:
+   - Found: [Merchant Name] (SE: [Name]) with [similar requirement]
+   - Approach: [How they solved it]
+   - Link: https://se-ntral.quick.shopify.io/merchants/[merchant-slug]
+   - Consultation: [If complex, suggest reaching out to SE]"
+   ```
+   
+   If no precedents found:
+   ```
+   "Searched se-ntral - no similar merchant solutions found. Proposing creative primitive approach:"
+   ```
+
+3. **Propose Primitive Combo**:
    ```
    "However, combining metaobjects + Flow + Functions can achieve this:
    - Metaobjects: Store custom [data structure]

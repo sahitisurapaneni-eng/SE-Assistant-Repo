@@ -1,5 +1,74 @@
 # SE Assistant - Changelog
 
+## v8.9.0 - November 28, 2025
+
+### SE-NTRAL Collaborative Intelligence Integration
+
+**Summary:** Integrated se-ntral MCP to enable cross-SE merchant intelligence, collaborative learning, and architecture pattern sharing. Solutions Engineers can now search for similar merchants, reference proven solutions, and consult with peers on complex requirements.
+
+**Version Note:** Bumped to v8.9.0 (Will's v8.8.0 = Fellow MCP, v8.8.1 = Launch Case Notes Gumloop)
+
+**Changes:**
+
+#### New MCP Integration: se-ntral
+- ✨ **Added**: `se-ntral` MCP to core Shopify MCPs list
+- 🎯 **Purpose**: Cross-reference merchant requirements, architecture, and tech stacks across all SEs
+- 🔍 **Capabilities**:
+  - Similar merchant discovery by tech stack, requirements, or industry
+  - Architecture precedent lookup (how other SEs solved similar challenges)
+  - Pattern recognition across merchant segments
+  - SE consultation identification for complex use cases
+
+#### Orchestrator Updates (v8.9.0)
+- 📋 **Section 0.4**: Added `se-ntral` to Core Shopify MCPs list
+- 🔒 **Classification**: All se-ntral results marked `[INTERNAL-ONLY]`
+- 📐 **Design Pattern**: Maintains consistency - no dedicated subsection for se-ntral (like other MCPs, detailed usage lives in agent files)
+
+#### Solutions Architect Updates
+- ✅ **MANDATORY Collaborative Intelligence Check**: Added to research process (Section 6.2)
+  - Before proposing custom solutions, ALWAYS search se-ntral for similar merchants
+  - Query examples: tech stack, requirements, integrations
+  - Prevents reinventing solutions, enables SE-to-SE consultation
+- 🏗️ **Solution Hierarchy Enhancement** (Platform Limitation Research):
+  - Step 3: **NEW** - SE-NTRAL Precedent Check (mandatory before custom development)
+  - Query similar merchants, review SE solutions, consult peers, reuse patterns
+  - Reordered: Native → App → SE-NTRAL → Primitives → Roadmap → Custom
+- 📚 **Information Sources Update** (Section 5):
+  - Added se-ntral to Tier 2 Internal Resources
+  - Simple routing: "Similar merchants/architectures?" → se-ntral
+  - MCP Quick Reference: se-ntral entry with search, usage, output format
+- 🔧 **Framework Enhancement**: Updated creative solution proposal framework
+  - Step 2: Check se-ntral precedents (MANDATORY) before proposing custom
+  - Include precedent findings in architecture recommendations
+  - Document consultation suggestions when complex solutions found
+
+#### Key Features
+- **Proactive Search**: Solutions Architect automatically searches se-ntral when designing architecture
+- **User-Triggered**: Account Manager can search on user request or during new opportunities
+- **Search Strategies**:
+  - By tech stack: "Find merchants using [SAP/NetSuite/Deposco]"
+  - By requirement: "Find merchants with [serial tracking/warranty/B2B pricing]"
+  - By industry: "Find [retail/fashion] merchants with [requirement]"
+  - By integration: "Find merchants integrating [system] with Shopify"
+- **Output Format**: Merchant name, SE owner, similarity reason, SE-NTRAL link, consultation suggestion
+- **Collaboration**: Direct links to merchant pages: `https://se-ntral.quick.shopify.io/merchants/[merchant-slug]`
+
+**User Impact:**
+- ✅ **Accelerated Solution Design**: Reference proven patterns instead of starting from scratch
+- ✅ **SE-to-SE Collaboration**: Easy identification of subject matter experts for consultation
+- ✅ **Reduced Rework**: Prevent proposing solutions that other SEs already built
+- ✅ **Knowledge Sharing**: Collective SE team intelligence accessible across all merchants
+- ✅ **Better Recommendations**: Data-driven architecture decisions based on similar merchant precedents
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.9.0 - added se-ntral integration)
+- `.cursor/rules/solutions-architect.mdc` (added se-ntral to workflow, sources, solution hierarchy)
+- `CHANGELOG.md` (v8.9.0 release notes)
+
+**Note:** se-ntral MCP is already configured in `~/.cursor/mcp.json` via Quick command.
+
+---
+
 ## v8.7.5 - November 21, 2025
 
 ### Critical Setup Workflow Bug Fixes

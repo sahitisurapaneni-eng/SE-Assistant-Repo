@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.7.5
+# Orchestrator v8.9.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -423,6 +423,7 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 - **`revenue-mcp`**: **PRIMARY SOURCE** - Account/shop data, Salesforce integration, document generation
 - **`playground-slack-mcp`**: **PRIMARY SOURCE** - Slack integration for team context
 - **`gumloop-mcp-tools`**: Salesforce write operations via webhook (SE Next Steps updates)
+- **`se-ntral`**: **COLLABORATIVE INTELLIGENCE** - Cross-SE merchant context, similar use cases, architecture patterns, shared learning
 
 **Advanced MCPs (Internal Access Required):**
 - **`data-portal-mcp`**: Internal quantitative data and analytics
