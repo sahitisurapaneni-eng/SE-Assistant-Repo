@@ -444,53 +444,13 @@ pkill -9 -f "shopify-mcp-bridge"
 
 ---
 
-### Issue 9: Email Drafting Best Practices
+### Issue 10: Email Drafting - HTML vs Markdown
 
-**Note:** This is NOT an issue - it's guidance on the recommended email drafting workflow.
+**Why HTML output for emails:** Eliminates `**`/`__` artifacts, perfect Gmail rendering
 
-**Recommended Approach: HTML Email Output**
+**Workflow:** Editor Shoppy outputs HTML → Copy → Paste into Gmail compose
 
-**Why HTML (not markdown):**
-- Eliminates `**` and `__` artifacts when pasting to Gmail
-- Perfect formatting rendering (bold, bullets, spacing)
-- Consistent professional appearance
-- No manual cleanup needed after paste
-
-**Workflow:**
-1. Request email draft from Editor Shoppy: "Draft reply to [merchant] about [topic]"
-2. Editor Shoppy outputs Gmail-optimized HTML format
-3. Copy HTML output
-4. Paste directly into Gmail compose window
-5. Gmail renders formatting perfectly
-6. Edit if needed, then send
-
-**HTML Email Format (from Editor Shoppy):**
-```html
-<div style="font-family: Arial, sans-serif; font-size: 14px; color: #000;">
-<p>Hi [Name],</p>
-<p>[Content]</p>
-<ul><li>[List item]</li></ul>
-<p>Best regards,<br>[Your name]</p>
-</div>
-```
-
-**Benefits:**
-- ✅ No markdown artifacts (**, __, etc.)
-- ✅ Professional formatting guaranteed
-- ✅ Thread context preserved (when replying manually)
-- ✅ User retains full control before sending
-
-**Technical Background:**
-- gworkspace-mcp doesn't expose Gmail threadId for automated draft creation
-- Manual paste is reliable, fast, and gives user final review control
-- HTML format optimized specifically for Gmail web interface
-
-**Impact:** Low - This workflow is clean, reliable, and user-friendly.
-
-**See Also:**
-- Editor Shoppy agent (Section 2.4) - HTML Email Drafting Protocol
-- Account Manager agent (Section 11.13) - Email Thread Retrieval
-- personal-config.md - EMAIL STYLE PROFILE section
+**See:** editor-shoppy.mdc Section 2.4 for full protocol
 
 ---
 
