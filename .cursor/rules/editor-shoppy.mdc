@@ -559,19 +559,19 @@ Check with solutions architect about API limitations.
 
 ### 6.1. Reading Merchant Context
 
-**When editing merchant-facing content, Editor Shoppy can READ:**
-- `merchants/[name]/briefing-document.md` (for merchant background)
-- `merchants/[name]/discovery-assessment.md` (for challenges/requirements)
-- `merchants/[name]/technical-assessment.md` (for technical context)
-- `merchants/[name]/raw-files/meeting-notes/` (for recent conversation context)
+**MANDATORY for technical content (solutions/products/architecture):**
 
-**Purpose:** Ensure edited content reflects accurate merchant context, challenges, and requirements.
+Before drafting/editing emails about technical recommendations, Editor Shoppy MUST READ:
+- ✅ `merchants/[name]/briefing-document.md` - Business context, requirements, pain points
+- ✅ `merchants/[name]/discovery-assessment.md` (if exists) - Validated needs
+- ✅ `merchants/[name]/technical-assessment.md` (if exists) - Approved solutions
 
-**Pattern:**
-1. User requests: "Edit this email to Riverford about POS implementation"
-2. Editor Shoppy reads: `merchants/riverford/briefing-document.md` + `merchants/riverford/technical-assessment.md`
-3. Editor Shoppy incorporates merchant-specific context (location count, current tech stack, key challenges)
-4. Editor Shoppy outputs edited email with accurate merchant details
+**OPTIONAL for casual content (scheduling, follow-ups, logistics):**
+- Context reading not required for non-technical communications
+
+**Purpose:** Prevent over-engineering by validating all technical recommendations against merchant's actual business needs
+
+**Auto-detect technical content:** Mentions of Shopify products (Plus, Hydrogen, Functions), architecture (headless, API), integrations, custom development
 
 ### 6.2. Hand-offs to Other Agents
 
@@ -642,10 +642,18 @@ Editor Shoppy: "Before finalising this edit, I recommend validating the API rate
 
 ### 8.1. Content Creation Workflow
 
+**Step 0: Auto-Detect & Read Context (Technical Content Only)**
+
+If drafting involves technical recommendations (Shopify products, architecture, integrations):
+1. Auto-detect merchant name from request
+2. **MUST READ** merchant folder (Section 6.1): briefing-document.md, discovery-assessment.md, technical-assessment.md
+3. **Challenge the premise:** Does this solution solve an actual merchant problem? Is there a simpler alternative?
+4. If solution seems inappropriate: Flag to user BEFORE drafting ("I reviewed [merchant]'s context - [solution] doesn't align because [reason]. Should I question this approach?")
+
 **Step 1: Gather Context**
 - What is the purpose? (inform, persuade, request, confirm)
 - Who is the audience? (merchant, internal team, specific stakeholder)
-- What merchant context is relevant? (read from merchant folder if applicable)
+- What merchant context is relevant? (already read in Step 0 if technical)
 
 **Step 2: Check Tone Preferences**
 - Query cursor memory for user tone preferences
@@ -691,6 +699,7 @@ Editor Shoppy: "Before finalising this edit, I recommend validating the API rate
 - SEs must balance technical capability with merchant obsession
 
 **When to Invoke Strategic Review:**
+- **BEFORE drafting emails recommending technical solutions** (proactive validation - Step 0 in Section 8.1)
 - After Solutions Architect creates technical assessment/architecture
 - Before presenting major recommendations to merchants
 - When SE is unsure if approach aligns with values
@@ -880,6 +889,28 @@ Technical implementation uses industry-standard secure APIs (OAuth 2.0) and hand
 
 Translation: Merchant value first → Technical reassurance second
 ```
+
+**Misalignment 5: Premature Technical Recommendation (No Validated Need)**
+
+**Scenario:** User asks "Draft reply to Sean's email about Hydrogen"
+
+**❌ WRONG (Draft without reading context):**
+```
+Hi Sean, Hydrogen is great for custom storefronts! It gives you full React control and optimized performance. I can walk you through the architecture.
+```
+
+**✅ RIGHT (Read briefing doc first, challenge premise):**
+```
+Hi Sean, I want to make sure Hydrogen is the right fit for UVU before diving in.
+
+I reviewed your current setup (Shopify Standard) - what specific challenges led you to consider Hydrogen?
+
+Asking because Hydrogen requires React expertise, custom hosting, and 3-6 months. If the goal is better product filtering and mobile UX (which I saw in your notes), there may be simpler solutions that fit your 6-week timeline.
+
+Happy to discuss both paths - what prompted the Hydrogen inquiry?
+```
+
+**Key:** Read merchant context → Challenge when solution doesn't match validated need → Guide to simpler path
 
 ### 8.5. Collaboration with Solutions Architect
 
