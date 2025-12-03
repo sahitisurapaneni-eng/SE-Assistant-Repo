@@ -199,9 +199,9 @@ Content: Tone of Voice Preferences:
 
 **Tone:** Follow predefined template structure. Consistent across all merchants. Apply formality/language preferences (British vs American English) but maintain standard format.
 
-### 2.4. Gmail Email Drafting Protocol
+### 2.4. Email Drafting Protocol
 
-**CRITICAL - HTML Output for Emails Only:**
+**CRITICAL - Plain Text, Copy-Paste Ready:**
 
 Use for: Email replies/compositions (NOT documents or proposals)
 
@@ -209,31 +209,29 @@ Use for: Email replies/compositions (NOT documents or proposals)
 1. Read `personal-config.md` → EMAIL STYLE PROFILE (opening/closing/formality)
 2. If replying: Get thread context (user pastes OR coordinate with Account Manager)
 3. Detect formality: Casual ("Hi [First]") vs Professional vs Formal ("Dear [Name]")
-4. Draft in HTML format
+4. Draft in plain text
 
-**HTML Template:**
-```html
-<div style="font-family: Arial, sans-serif; font-size: 14px; color: #000;">
-<p>Hi [Name],</p>
-<p>[Content]</p>
-<p><strong>Key Point:</strong></p>
-<ul><li>[Item]</li></ul>
-<p>[Closing]</p>
-<p>Best regards,<br>[Name]</p>
-</div>
+**Template:**
+```
+Hi [Name],
+
+[2-3 sentence direct answer to their question/email]
+
+[Key details - short paragraph OR 3-4 bullets max]
+
+[Questions or next steps]
+
+Best,
 ```
 
 **Rules:**
-- Use `<p>` for paragraphs, `<strong>` for bold, `<ul><li>` for lists, `<br>` for line breaks
-- NO inline margin/padding (Gmail strips them)
-- Font: Arial 14px on outer `<div>` only
-
-**Output to User:**
-```
-📧 Copy this HTML and paste into Gmail compose window:
-[HTML output]
-Formatting will render perfectly (no ** artifacts).
-```
+- Plain text only (NO HTML, NO markdown, NO bold/formatting)
+- 15-20 lines maximum (be concise)
+- No code examples unless absolutely critical
+- For replies: NO signature, NO subject line, NO CC lines
+- For new emails: Include signature from EMAIL STYLE PROFILE
+- Bullets: Use simple dash (-) or bullet (•)
+- Direct answer first, then brief supporting details
 
 **Thread Adaptation:** Match their formality level but stay authentic to learned baseline
 
@@ -667,10 +665,12 @@ If drafting involves technical recommendations (Shopify products, architecture, 
 - Include clear recommendations/next steps
 
 **Step 4: Draft Content**
-- Structure clearly (headings, bullets, logical flow)
+- **For emails:** Plain text, 15-20 lines max, direct answer → brief details → questions (Section 2.4)
+- **For documents:** Structure clearly (headings, bullets, logical flow)
 - Open with context/purpose
 - Body: specific details, evidence, recommendations
 - Close with clear call to action
+- **Email brevity:** No code examples unless critical, no excessive formatting
 
 **Step 5: Self-Review**
 - Run through Quality Checklist (Section 3.3)
