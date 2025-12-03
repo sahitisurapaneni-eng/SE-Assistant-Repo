@@ -867,6 +867,120 @@ Top Updates:
 
 **Access:** Respects MCP auth (Google/Slack OAuth), user-scoped data only, internal data marked
 
+### 11.13. Email Thread Retrieval for Editor Shoppy
+
+**Purpose:** Support Editor Shoppy agent with email thread context for drafting merchant replies.
+
+**When Triggered:** Editor Shoppy requests email thread via coordination pattern (Section 6.3 of editor-shoppy.mdc)
+
+**Workflow:**
+
+**Pattern:** Editor Shoppy → Account Manager: "Get latest email from [merchant]" or "Fetch email thread for [merchant]"
+
+**Execution Steps:**
+
+1. **Search Gmail using gworkspace-mcp:**
+   ```javascript
+   mcp_gworkspace-mcp_read_mail({
+     query: "[merchant_name] OR from:[merchant-domain] OR to:[merchant-domain]",
+     max_results: 5
+   })
+   ```
+
+2. **Sort results by date (most recent first)**
+   - gworkspace-mcp returns emails in reverse chronological order by default
+   - Select most recent email (index 0)
+
+3. **Return thread context to Editor Shoppy:**
+   ```markdown
+   **Email Thread Context:**
+   From: [Sender Name] <email@company.com>
+   Date: [Timestamp]
+   Subject: [Email subject]
+   
+   Body:
+   [Full email content - plain text or HTML converted to text]
+   
+   --- Previous Message (if thread exists) ---
+   From: [Previous sender]
+   Date: [Previous timestamp]
+   [Previous email content]
+   ```
+
+**Format Requirements:**
+- **From:** Full name and email address
+- **Date:** Human-readable timestamp (e.g., "Dec 3, 2025 10:30 AM")
+- **Subject:** Complete email subject line
+- **Body:** Full email content (converted from HTML to plain text if needed)
+- **Thread:** Include 1-2 previous messages if available (for context)
+
+**Merchant Domain Detection:**
+- Check `merchants/[merchant]/raw-files/config.md` for known domains
+- Check `merchants/[merchant]/raw-files/emails/` for past email patterns
+- Use merchant name in search query if domain unknown
+
+**Error Handling:**
+
+**No Emails Found:**
+```
+**Email Thread Context:** Not found
+
+I couldn't find recent emails for [merchant]. Tried:
+- Search query: "[merchant_name]"
+- Last 6 months of email history
+
+Editor Shoppy: User can paste email content directly or provide merchant email domain.
+```
+
+**Multiple Possible Emails:**
+- Return most recent by date
+- Note to Editor Shoppy: "Found [X] emails, showing most recent"
+
+**gworkspace-mcp Connection Error:**
+```
+**Email Thread Context:** Error fetching
+
+gworkspace-mcp connection failed. Editor Shoppy should ask user to paste email content directly.
+```
+
+**Use Case Example:**
+
+```
+Editor Shoppy: "Get latest email from Riverford"
+
+Account Manager: *Searches Gmail*
+Account Manager: *Finds email from sarah@riverford.co.uk*
+Account Manager: Returns:
+
+**Email Thread Context:**
+From: Sarah Johnson <sarah@riverford.co.uk>
+Date: Dec 3, 2025 2:15 PM
+Subject: POS Hardware Compatibility Question
+
+Body:
+Hi Will,
+
+Quick question about the Star TSP654II receipt printer compatibility with Shopify POS. We're looking at deploying 15 locations next quarter and want to make sure this model will work.
+
+Can you confirm compatibility and lead time for setup?
+
+Thanks,
+Sarah
+
+Editor Shoppy: *Receives context → Analyzes formality (Professional) → Drafts HTML reply*
+```
+
+**Benefits:**
+- Seamless email reply workflow for Editor Shoppy
+- Automatic merchant email discovery (no manual searching)
+- Thread context preservation (better merchant experience)
+- Consistent coordination pattern between agents
+
+**Integration:**
+- Editor Shoppy Section 6.3 documents this collaboration pattern from Editor Shoppy perspective
+- This section (11.13) documents Account Manager's implementation
+- Both agents reference each other for complete workflow
+
 ---
 
 ## 12. Merchant Status Tracking & Salesforce Integration

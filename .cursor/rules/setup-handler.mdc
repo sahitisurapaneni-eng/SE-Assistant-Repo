@@ -162,6 +162,136 @@ if (month >= 1 && month <= 3) {
 
 ---
 
+### Step 3.5: Learn Email Style Profile (NEW - Automated)
+
+**Execute automatically during setup:**
+
+**Purpose:** Analyze user's past sent emails to learn their natural writing style for email drafting automation.
+
+**Step 3.5.1: Query Sent Emails via gworkspace-mcp**
+
+```javascript
+// Use gworkspace-mcp to fetch recent merchant-facing emails
+mcp_gworkspace-mcp_read_mail({
+  query: "from:[user_email] -to:*@shopify.com",
+  max_results: 25
+})
+
+// Filters out internal Shopify emails, focuses on merchant communications
+```
+
+**Step 3.5.2: Analyze Patterns from 20-25 Emails**
+
+Extract the following patterns:
+
+1. **Opening Patterns:**
+   - Count frequency of: "Hi [FirstName]," vs "Hello [Name]," vs "Good morning [Name],"
+   - Most common = opening_pattern
+
+2. **Closing Patterns:**
+   - Count frequency of: "Best regards," vs "Best," vs "Thanks," vs "Cheers,"
+   - Most common = closing_pattern
+
+3. **Sentence Length:**
+   - Calculate average words per sentence across emails
+   - 15-20 words = balanced, 8-12 = short/punchy, 20+ = detailed
+
+4. **Paragraph Structure:**
+   - Average sentences per paragraph (2-4 = typical, 1-2 = concise, 4+ = detailed)
+
+5. **Bullet Usage:**
+   - Check if bullets appear frequently (3+ items) or rarely
+   - yes = use bullets for lists, no = prefer prose
+
+6. **Formality Level:**
+   - Assess overall tone:
+     - **casual:** First names, contractions, informal
+     - **professional_warm:** First names, no contractions, friendly
+     - **formal:** Full names, no contractions, structured
+
+**Step 3.5.3: Generate Email Style Profile**
+
+Append to `personal-config.md` (after Work Schedule section):
+
+```markdown
+## EMAIL STYLE PROFILE (Learned from sent emails)
+
+baseline_formality: professional_warm
+opening_pattern: "Hi [FirstName],"
+closing_pattern: "Best regards," or "Best,"
+signature: "[User's name]"
+
+sentence_structure:
+  average_length: 15-20 words
+  complexity: balanced (mix simple + compound)
+  
+paragraph_style:
+  length: 2-4 sentences per paragraph
+  structure: topic_sentence + supporting_details
+  
+formatting_preferences:
+  use_bullets: true (for 3+ items)
+  use_bold: sparingly (key terms only)
+  use_sections: true (for emails >3 paragraphs)
+  
+transition_patterns:
+  - "Based on our discussion..."
+  - "To summarize..."
+  - "Next steps:"
+  
+learned_from: 23 merchant emails
+last_updated: [current_date]
+```
+
+**Step 3.5.4: Show to User**
+
+```
+✅ Analyzed 23 sent emails to learn your style:
+   Opening: "Hi [FirstName],"
+   Closing: "Best regards," or "Best,"
+   Formality: Professional with warmth
+   Sentence Length: 15-20 words (balanced)
+   Bullet Usage: Yes (for 3+ items)
+   
+📧 This profile will be used for email drafting automation.
+   Saved to personal-config.md → EMAIL STYLE PROFILE
+```
+
+**Error Handling:**
+
+**If gworkspace-mcp fails:**
+```
+⚠️  Couldn't analyze sent emails (gworkspace-mcp not connected).
+
+**Skipping email style learning for now.**
+You can run this later with: "@se-assistant learn my email style"
+
+Proceeding with default email style...
+```
+
+**If no emails found:**
+```
+ℹ️  No sent merchant emails found in last 6 months.
+
+**Using default professional email style.**
+You can update this later in personal-config.md → EMAIL STYLE PROFILE
+```
+
+**If only a few emails (< 10):**
+```
+ℹ️  Found only [X] sent emails - limited data for style learning.
+
+**Using basic analysis with default fallbacks.**
+You can refresh this later as you send more emails.
+```
+
+**Integration Note:**
+- This step runs automatically during setup (no user confirmation needed)
+- If it fails, setup continues (non-blocking)
+- Email Style Profile is optional enhancement, not required for SE Assistant to work
+
+---
+
 ### Step 4: Collect User Preferences (Q&A)
 
 **Ask conversationally (one at a time):**
