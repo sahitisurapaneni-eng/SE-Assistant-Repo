@@ -874,7 +874,7 @@ Top Updates:
 **Execute:**
 ```javascript
 mcp_gworkspace-mcp_read_mail({
-  query: "[merchant_name] OR from:[merchant-domain]",
+  query: "from:[merchant-domain] OR to:[merchant-domain]",
   max_results: 5
 })
 ```
