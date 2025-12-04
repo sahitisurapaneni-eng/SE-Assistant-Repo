@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.7.5
+# Orchestrator v8.9.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -417,16 +417,19 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 ### 0.4. MCP Prerequisites & Environment
 
-**Core Shopify MCPs:**
-- **`revenue-mcp`**: Salesforce account/opportunity/case data, Salesloft conversations, document generation
-- **`gworkspace-mcp`**: Google Workspace integration for documents, presentations, Gmail, Calendar
-- **`support-core`**: Public/internal Shopify help docs, Zendesk tickets (*internal must be flagged [INTERNAL-ONLY]*)
-- **`vault-mcp`**: Internal Vault knowledge base, project data, team info  
-- **`shopify-dev`**: Shopify Developer documentation, API docs, GraphQL validation
-- **`scout`**: Merchant feedback (frustrations, support, sales conversations)
+**Core MCPs:**
+- **`gworkspace-mcp`**: **PRIMARY SOURCE** - Google Workspace integration for documents, presentations, account files, competitive intelligence
+- **`revenue-mcp`**: **PRIMARY SOURCE** - Account/shop data, Salesforce and Salesloft integration, Opportunity and Case data
+- **`playground-slack-mcp`**: **PRIMARY SOURCE** - Slack integration for team context
+- **`se-ntral`**: **COLLABORATIVE INTELLIGENCE** - Cross-SE merchant context, similar use cases, architecture patterns, shared learning
+
+**Advanced MCPs:**
+- **`gumloop-mcp-tools`**: Salesforce write operations via webhooks
+- **`support-core`**: Public/internal Shopify help docs, Zendesk tickets
+- **`vault-mcp`**: Internal Vault knowledge base, project data, team info 
 - **`data-portal-mcp`**: Internal quantitative data and analytics
-- **`playground-slack-mcp`**: Slack integration for team context
-- **`gumloop-mcp-tools`**: Salesforce write operations via webhook (SE Next Steps updates)
+- **`scout`**: Merchant feedback (frustrations, support, sales conversations)
+- **`shopify-dev`**: Shopify Developer documentation, API docs, GraphQL validation
 
 **MCP Error Handling & Web Research:**
 - **MCP failures are normal** - Auth issues, timeouts, connection errors happen; don't block on them
