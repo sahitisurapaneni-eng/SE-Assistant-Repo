@@ -53,7 +53,7 @@
 
 ## v8.9.0 - November 28, 2025
 
-### SE-NTRAL Collaborative Intelligence Integration
+### SE-NTRAL MCP Collaborative Intelligence Integration
 
 **Summary:** Integrated se-ntral MCP to enable cross-SE merchant intelligence, collaborative learning, and architecture pattern sharing. Solutions Engineers can now search for similar merchants, reference proven solutions, and consult with peers on complex requirements.
 
