@@ -867,6 +867,28 @@ Top Updates:
 
 **Access:** Respects MCP auth (Google/Slack OAuth), user-scoped data only, internal data marked
 
+### 11.13. Email Thread Retrieval for Editor Shoppy
+
+**When Editor Shoppy requests:** "Get latest email from [merchant]"
+
+**Execute:**
+```javascript
+mcp_gworkspace-mcp_read_mail({
+  query: "from:[merchant-domain] OR to:[merchant-domain]",
+  max_results: 5
+})
+```
+
+**Return format:**
+```
+From: [Name] <email@company.com>
+Date: [Timestamp]
+Subject: [Subject]
+Body: [Full email content]
+```
+
+**If not found:** Ask user to paste email or provide merchant domain
+
 ---
 
 ## 12. Merchant Status Tracking & Salesforce Integration

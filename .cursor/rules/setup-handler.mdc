@@ -162,6 +162,42 @@ if (month >= 1 && month <= 3) {
 
 ---
 
+### Step 3.5: Learn Email Style Profile (NEW - Automated)
+
+**Query sent emails:**
+```javascript
+// Excludes internal Shopify emails to learn merchant-facing style
+mcp_gworkspace-mcp_read_mail({
+  query: "from:[user_email] -to:*@shopify.com",
+  max_results: 25
+})
+```
+
+**Analyze 20-25 emails for:**
+- Opening patterns: "Hi [FirstName]" vs "Hello [Name]" (most common = opening_pattern)
+- Closing patterns: "Best regards" vs "Best" vs "Thanks" (most common = closing_pattern)
+- Sentence length: 15-20 words = balanced, 8-12 = short/punchy
+- Bullet usage: Frequent (3+ items) vs rarely
+- Formality: casual vs professional_warm vs formal
+
+**Append to personal-config.md:**
+```yaml
+## EMAIL STYLE PROFILE
+baseline_formality: professional_warm
+opening_pattern: "Hi [FirstName],"
+closing_pattern: "Best regards,"
+sentence_structure: { average_length: 15-20 words }
+formatting_preferences: { use_bullets: true }
+learned_from: 23 merchant emails
+last_updated: [date]
+```
+
+**Show user:** "✅ Analyzed 23 emails: Opening 'Hi [First]', Closing 'Best regards', Formality: Professional"
+
+**Error handling:** If gworkspace-mcp fails, skip (non-blocking), show: "⚠️ Skipping email style learning - run later with '@se-assistant learn my email style'"
+
+---
+
 ### Step 4: Collect User Preferences (Q&A)
 
 **Ask conversationally (one at a time):**
