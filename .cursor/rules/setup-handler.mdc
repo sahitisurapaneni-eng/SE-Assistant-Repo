@@ -166,6 +166,7 @@ if (month >= 1 && month <= 3) {
 
 **Query sent emails:**
 ```javascript
+// Excludes internal Shopify emails to learn merchant-facing style
 mcp_gworkspace-mcp_read_mail({
   query: "from:[user_email] -to:*@shopify.com",
   max_results: 25
