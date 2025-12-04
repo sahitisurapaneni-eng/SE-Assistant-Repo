@@ -201,13 +201,10 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
   "env": {
     "GUMLOOP_API_KEY": "your-api-key-here",
     "GUMLOOP_USER_ID": "your-user-id-here",
-    "GUMLOOP_SAVED_ITEM_IDS": "flowId1,flowId2",
+    "GUMLOOP_SAVED_ITEM_ID": "flowId1,flowId2",
     "GUMLOOP_USE_WEBHOOK_AUTH": "true"
   }
 }
-```
-
-**Required Fields:** `type`, `command`, `args`, `env.GUMLOOP_API_KEY`, `env.GUMLOOP_USER_ID`, `env.GUMLOOP_SAVED_ITEM_IDS`  
 **Multiple Flow IDs:** Use comma-separated list (no spaces) for routing to different flows  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/43-gumloop-mcp-tools
 
