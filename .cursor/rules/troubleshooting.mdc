@@ -201,13 +201,11 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
   "env": {
     "GUMLOOP_API_KEY": "your-api-key-here",
     "GUMLOOP_USER_ID": "your-user-id-here",
-    "GUMLOOP_SAVED_ITEM_IDS": "your-flow-id",
-    "GUMLOOP_USE_WEBHOOK_AUTH": "false"
+    "GUMLOOP_SAVED_ITEM_ID": "flowId1,flowId2",
+    "GUMLOOP_USE_WEBHOOK_AUTH": "true"
   }
 }
-```
-
-**Required Fields:** `type`, `command`, `args`, `env.GUMLOOP_API_KEY`, `env.GUMLOOP_USER_ID`, `env.GUMLOOP_SAVED_ITEM_IDS`  
+**Multiple Flow IDs:** Use comma-separated list (no spaces) for routing to different flows  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/43-gumloop-mcp-tools
 
 ---
@@ -410,7 +408,13 @@ pkill -9 -f "shopify-mcp-bridge"
 - Wrap in `"records"` array (not bare inputs)
 - Use `"se_next_steps_value"` (not `"se_next_steps"` or `"seNextSteps"`)
 - Use `"record_id"` (not `"opportunityId"`)
-- Always include `"object_type": "Opportunity"`
+- Always include `"object_type": "Opportunity"` or `"object_type": "Case"`
+
+**Multiple Webhook IDs (for routing to different flows):**
+- **Format:** `"GUMLOOP_SAVED_ITEM_IDS": "flowId1,flowId2"` (comma-separated, NO spaces)
+- **Index-based routing:** Index 0 = SE Next Steps, Index 1 = Launch Case Notes
+- **Common mistake:** Adding spaces between IDs breaks parsing
+- **Verify:** `cat ~/.cursor/mcp.json | grep GUMLOOP_SAVED_ITEM_IDS` should show no spaces after commas
 
 ---
 
@@ -454,6 +458,7 @@ pkill -9 -f "shopify-mcp-bridge"
 | Stale cached tokens | `mcp-full` (if alias configured; or run: `pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp" && rm -f /tmp/shopify-mcp-bridge-*.lock`) | 15 sec |
 | Merchant sync failures | Check auth, try alternate spellings, expand date range | 1-5 min |
 | Gumloop 403 Unauthorized | Check `~/.cursor/mcp.json` for correct credentials | 1 min |
+| Gumloop multiple webhook IDs | Format as comma-separated list (no spaces), verify index order | 2 min |
 | Slack cookie encoding | Keep URL-encoded (no decoding) | 1 min |
 | gworkspace client secrets | Download + place at `~/.gworkspace_mcp/` | 2 min |
 

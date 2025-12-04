@@ -396,8 +396,13 @@ Oct 25, 2025 - Initial outreach, merchant interested in POS Pro
 # Current config from mcp.json:
 api_key: [Your Gumloop API Key]
 user_id: [Your Gumloop User ID]
-saved_item_id: [Your Flow ID]  # SE Next Steps updater
+saved_item_ids: [Flow ID 1, Flow ID 2]  # Comma-separated list
 use_webhook_auth: true
+
+# Flow mapping:
+gumloop_flows:
+  se_next_steps: "6XyrReHhKyXrvLDaaTPNcF"  # Opportunity updates (index 0)
+  launch_case_notes: "<NEW_FLOW_ID>"        # Launch Case updates (index 1)
 ```
 
 **Verify current credentials:**

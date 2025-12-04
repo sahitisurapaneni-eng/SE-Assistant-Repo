@@ -40,6 +40,8 @@
 
 ## SE Consultation Log
 
+**Salesforce Sync:** Updates also logged to Case > Description field for visibility
+
 ### [Date] - [Topic]
 **Requested By:** [Partner/Merchant contact]  
 **Question/Topic:** [Brief description of what they needed]  
