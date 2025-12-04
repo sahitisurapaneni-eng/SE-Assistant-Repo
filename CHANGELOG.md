@@ -1,5 +1,56 @@
 # SE Assistant - Changelog
 
+## v8.10.0 - December 4, 2025
+
+### Email Drafting Enhancements & Performance Optimizations
+
+**Summary:** Refined email drafting workflow with copy-paste ready format, pre-draft validation to prevent over-engineering, and aggressive MDC file condensing for faster agent loading.
+
+**Changes:**
+
+#### Email Drafting Refinements (Editor Shoppy)
+- 🔧 **Copy-Paste Ready Format**: Removed HTML/plain text contradictions
+  - Unified terminology: "copy-paste ready format" throughout
+  - Clear ending guidance: ALWAYS end after closing pattern (e.g., "Best,")
+  - **CRITICAL**: Never include user's name/signature - Gmail adds signatures automatically
+  - Added closing pattern examples (casual/professional/formal)
+  - Learn opening/closing patterns from EMAIL STYLE PROFILE
+- ✅ **Template Updates**: Fixed all example emails to demonstrate proper ending (4 examples updated)
+- 📝 **User Experience**: Emails end cleanly at closing - no signature bloat, ready to paste into Gmail
+
+#### Pre-Draft Validation (Editor Shoppy)
+- 🚨 **Mandatory Merchant Context Check**: Before drafting technical content, MUST read merchant folder
+  - Auto-detect merchant name from request
+  - Read briefing-document.md, discovery-assessment.md, technical-assessment.md
+  - Challenge premise: Does solution solve actual merchant problem? Is there simpler alternative?
+  - Flag inappropriate solutions BEFORE drafting
+- 💡 **Example**: "Draft reply to Sean about Hydrogen" → Read UVU context → Challenge if no validated need
+- ✅ **Result**: Prevents over-engineering by validating against merchant's actual requirements
+
+#### MDC File Condensing (Performance)
+- ⚡ **Account Manager Section 11.13**: Condensed Gmail thread context protocol to essentials only
+  - Removed redundant examples and verbose explanations
+  - Kept critical workflow: search → extract → format → return
+  - ~40% reduction in section size
+- ⚡ **Setup Handler Updates**: Minor refinements for clarity
+- 🎯 **Impact**: Faster agent loading when Email/Account Manager agents invoked together
+
+**Files Modified:**
+- `.cursor/rules/editor-shoppy.mdc` - Email format refinements, pre-draft validation
+- `.cursor/rules/account-manager.mdc` - Section 11.13 condensing
+- `.cursor/rules/setup-handler.mdc` - Minor updates
+- `CHANGELOG.md` - v8.10.0 release notes
+
+**User Impact:**
+- ✅ **Cleaner emails**: No more accidental signature duplication in Gmail
+- ✅ **Better recommendations**: Pre-draft validation prevents over-engineering solutions
+- ✅ **Faster responses**: MDC condensing reduces agent loading time
+- ✅ **Clear patterns**: Learn and apply user's preferred closing style
+
+**Migration:** No action required - improvements apply automatically to all email drafting workflows
+
+---
+
 ## v8.9.0 - November 28, 2025
 
 ### SE-NTRAL Collaborative Intelligence Integration

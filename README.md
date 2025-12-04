@@ -4,7 +4,7 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.7.5:** Fixed critical setup workflow bugs - improved validation reporting and Git tracking configuration.
+**✨ New in v8.10.0:** Email drafting enhancements (copy-paste ready format, no signature duplication), pre-draft validation to prevent over-engineering, faster agent loading.
 
 ---
 
