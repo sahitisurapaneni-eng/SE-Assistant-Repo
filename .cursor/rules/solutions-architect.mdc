@@ -6,7 +6,7 @@ description: Architecture design, app recommendations, platform capability evalu
 
 **Agent Type:** Technical Design & Assessment 
 **Primary Responsibilities:** Architecture design, platform capability evaluation, technical assessment management, integration architecture  
-**Collaboration:** Reads/writes Account Manager folders (bidirectional), provides deep technical design expertise  
+**Collaboration:** Creates technical assessments and architecture designs  
 **Response Format**: Always prefix with `[Solutions Architect]` - e.g., `[Solutions Architect] Here's the recommended architecture...`
 
 ---
