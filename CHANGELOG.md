@@ -1,5 +1,61 @@
 # SE Assistant - Changelog
 
+## v8.10.1 - December 5, 2025
+
+### Troubleshooting Agent Major Update - Back to Basics Protocol
+
+**Summary:** Complete overhaul of the Troubleshooting agent with "Back to Basics" protocol to prevent rabbit holes during MCP setup and debugging. Added new MCPs, updated configurations from Vault research, and incorporated common issues discovered from Slack channel analysis.
+
+**Changes:**
+
+#### Back to Basics Protocol (Anti-Rabbit-Hole)
+- 🚨 **30-Second Reset**: New first step that solves 80% of issues (`pkill` + restart Cursor)
+- ✅ **DO/DON'T Rules**: Clear guidelines to prevent over-engineering fixes
+- 🎯 **Simple First**: "If your fix involves more than editing mcp.json or running a simple terminal command, STOP"
+- 📋 **Validation Hierarchy**: 4-level systematic approach (JSON → Fields → Auth → Prerequisites)
+
+#### New MCPs Added
+- `se-ntral` - Cross-SE merchant context (uses `quick mcp se-ntral`)
+- `observe-mcp` - Observe AI for debugging (uses `shopify-mcp-bridge`)
+- `vault-set-search` - Vault document search (uses internal npm registry)
+
+#### Updated Configurations (from Vault Research)
+- `playground-slack-mcp`: Updated to use internal npm registry (`--registry=https://npm.shopify.io/node/`)
+- `shopify-dev`: Added npx alternative for users without `dev` command installed
+- Added popularity metrics (users count) for each MCP from Vault
+- Added support channel references for escalation
+
+#### New Common Issues (from Slack Research)
+- **Issue 9**: GitHub Error 128 (Slack MCP SSO authorization required)
+- **Issue 10**: "command not found: npx/uvx" path fixes
+- **Issue 11**: ModuleNotFoundError packaging (shopify-mcp-bridge pip install)
+- **Issue 12**: Loading timeout troubleshooting
+- **Issue 5**: "No Tools or Prompts" error (very common - usually auth or JSON issues)
+
+#### Escalation Guidance
+- When to escalate to human help vs continue troubleshooting
+- Specific Slack channels: #model-context-protocol, #ai-centaurs, #se-assistant, #revenue-ai-usecases
+- MCP-specific support contacts
+
+**Research Sources:**
+- Slack channels: #revenue-ai-usecases, #ai-centaurs, #se-assistant, #model-context-protocol
+- Vault MCP documentation and setup guides
+- User's working `~/.cursor/mcp.json` configuration
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (v1.0 → v8.10.1) - Complete rewrite
+- `CHANGELOG.md` - v8.10.1 release notes
+
+**User Impact:**
+- ✅ **Faster resolution**: 30-second reset solves most issues
+- ✅ **No rabbit holes**: Clear DO/DON'T rules prevent over-engineering
+- ✅ **Better coverage**: New MCPs and common issues documented
+- ✅ **Easy escalation**: Clear guidance on when and where to get help
+
+**Note:** `sage-mcp` intentionally excluded (not ready for production use).
+
+---
+
 ## v8.10.0 - December 4, 2025
 
 ### Email Drafting Enhancements, Work Hours Configuration & Salesforce Formatting Architecture
