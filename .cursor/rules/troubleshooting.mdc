@@ -535,20 +535,3 @@ Then reload: `source ~/.zshrc`
 
 ---
 
-## Version History
-
-**v1.1 (Dec 9, 2024)**
-- Added Issue 0: Gumloop Initial Setup with step-by-step configuration guide
-- Included specific template URLs for SE Next Steps and Launch Case Notes flows
-- Added webhook credential extraction instructions
-- Documented multiple flow ID routing (index-based: 0 = Opps, 1 = Cases)
-- Added common setup issues and troubleshooting
-- Updated Quick Reference Table with Gumloop setup time estimate
-
-**v1.0 (Nov 19, 2024)**
-- Initial creation with lean approach (focused on diagnostics + validation)
-- MCP Quick Reference with JSON templates for 10 MCPs
-- Proactive mcp.json validation with auto-fix logic
-- 8 common diagnostic issues with solutions
-- Links to Vault for detailed setup guides
-- Optimized for frequent loading (~483 lines with templates)

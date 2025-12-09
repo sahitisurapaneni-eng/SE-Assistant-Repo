@@ -1,57 +1,10 @@
 # SE Assistant - Changelog
 
-## v8.11.0 - December 9, 2024
-
-### Work Hours & Calendar Rules Configuration + Salesforce Formatting Template Architecture
-
-**Summary:** Added optional work hours and calendar rules setup during onboarding, with sensible defaults (9-5, lunch 12-1, meeting thresholds). Simplified Salesforce formatting architecture so only setup-handler references template, all other agents read personal-config.md only.
-
-**Changes:**
-
-#### Work Hours & Calendar Rules Setup (Step 4.5)
-- ✨ **New Optional Step**: Ask user for work hours and calendar preferences during setup
-- 📅 **Sensible Defaults**: 9-5 work hours, 12-1pm lunch, 2hrs continuous meetings max, 6hrs daily max, 4+ merchant meetings = heavy day
-- 🎯 **Template-Based**: Defaults in `templates/personal-config-template.md` with real values (no placeholders)
-- ⚙️ **Customizable**: User can accept defaults or customize each rule (work hours, morning prep, lunch, thresholds, Friday blocks)
-- ✅ **Always Complete**: Every user gets usable calendar rules in personal-config.md (no manual editing needed)
-- 🌍 **Timezone-Aware**: Uses timezone from Step 4 for all time-based rules
-- 🚫 **Optional Rules**: Can disable morning prep block, lunch hour, or Friday blocks if not applicable
-
-**Calendar Rule Categories:**
-- **Hard Boundaries**: Work hours (9-5 default), morning prep block (9-10am optional), focus time blocks
-- **Strong Preferences**: Lunch hour (12-1pm), continuous meeting threshold (2hrs), recurring touchbase protection
-- **Nice-to-Have**: Heavy meeting day threshold (4+ merchants), daily hours limit (6hrs), Friday protected blocks (L&D 2-4pm, Planning 4-5pm)
-
-#### Salesforce Formatting Architecture Simplification
-- 🏗️ **Architecture Change**: Only `setup-handler.mdc` references `templates/personal-config-template.md`
-- 📋 **Setup Flow**: Handler reads template → Writes to personal-config.md (whether default or custom)
-- 🎯 **Agent Simplification**: All other agents only read `personal-config.md` (no template references, no fallback logic)
-- ✅ **Result**: personal-config.md ALWAYS has formatting rules after setup
-- 🧹 **Cleaner**: Agents don't need to know about template location or fallback patterns
-
-**Files Modified:**
-- `.cursor/rules/setup-handler.mdc` - Added Step 4.5, simplified template architecture, removed version history (belongs in CHANGELOG only)
-- `templates/personal-config-template.md` - Added complete calendar rules with sensible defaults (no placeholders)
-- `.cursor/rules/account-manager.mdc` - Removed template references, only reads personal-config.md
-- `.cursor/rules/troubleshooting.mdc` - Removed template references, only reads personal-config.md
-- `CHANGELOG.md` - v8.11.0 release notes
-
-**User Impact:**
-- ✅ **Complete Setup**: Users get both work hours and Salesforce formatting during onboarding
-- ✅ **No Placeholders**: Calendar rules have real values (9-5, 12-1pm, etc.) ready to use
-- ✅ **Easy Customization**: Can accept defaults or customize each rule individually
-- ✅ **Simpler Agents**: Cleaner code, faster loading (no template fallback logic)
-- ✅ **Single Source**: personal-config.md is complete after setup (agents only need one file)
-
-**Migration:** No action required - improvements apply to new setups and optional re-setup for existing users
-
----
-
 ## v8.10.0 - December 4, 2025
 
-### Email Drafting Enhancements & Performance Optimizations
+### Email Drafting Enhancements, Work Hours Configuration & Salesforce Formatting Architecture
 
-**Summary:** Refined email drafting workflow with copy-paste ready format, pre-draft validation to prevent over-engineering, and aggressive MDC file condensing for faster agent loading.
+**Summary:** Refined email drafting workflow with copy-paste ready format, pre-draft validation to prevent over-engineering, aggressive MDC file condensing for faster agent loading, optional work hours and calendar rules setup, and simplified Salesforce formatting architecture.
 
 **Changes:**
 
@@ -82,10 +35,38 @@
 - ⚡ **Setup Handler Updates**: Minor refinements for clarity
 - 🎯 **Impact**: Faster agent loading when Email/Account Manager agents invoked together
 
+#### Work Hours & Calendar Rules Setup (NEW)
+- ✨ **New Optional Step 4.5**: Ask user for work hours and calendar preferences during setup
+- 📅 **Sensible Defaults**: 9-5 work hours, 12-1pm lunch, 2hrs continuous meetings max, 6hrs daily max, 4+ merchant meetings = heavy day
+- 🎯 **Template-Based**: Defaults in `templates/personal-config-template.md` with real values (no placeholders)
+- ⚙️ **Customizable**: User can accept defaults or customize each rule (work hours, morning prep, lunch, thresholds, Friday blocks)
+- ✅ **Always Complete**: Every user gets usable calendar rules in personal-config.md (no manual editing needed)
+- 🌍 **Timezone-Aware**: Uses timezone from Step 4 for all time-based rules
+- 🚫 **Optional Rules**: Can disable morning prep block, lunch hour, or Friday blocks if not applicable
+- **Calendar Rule Categories:**
+  - **Hard Boundaries**: Work hours (9-5 default), morning prep block (9-10am optional), focus time blocks
+  - **Strong Preferences**: Lunch hour (12-1pm), continuous meeting threshold (2hrs), recurring touchbase protection
+  - **Nice-to-Have**: Heavy meeting day threshold (4+ merchants), daily hours limit (6hrs), Friday protected blocks (L&D 2-4pm, Planning 4-5pm)
+
+#### Salesforce Formatting Architecture Simplification (NEW)
+- 🏗️ **Architecture Change**: Only `setup-handler.mdc` references `templates/personal-config-template.md`
+- 📋 **Setup Flow**: Handler reads template → Writes to personal-config.md (whether default or custom)
+- 🎯 **Agent Simplification**: All other agents only read `personal-config.md` (no template references, no fallback logic)
+- ✅ **Result**: personal-config.md ALWAYS has formatting rules after setup
+- 🧹 **Cleaner**: Agents don't need to know about template location or fallback patterns
+
+#### MDC File Cleanup (NEW)
+- 🧹 **Lean MDC Files**: Removed version history sections from all MDC files
+- 📋 **Single Source of Truth**: All version tracking now ONLY in CHANGELOG.md
+- ⚡ **Reduced Bloat**: setup-handler.mdc (~40 lines removed), troubleshooting.mdc (~17 lines removed)
+- 🎯 **Focus**: MDC files stay operational, not historical
+
 **Files Modified:**
 - `.cursor/rules/editor-shoppy.mdc` - Email format refinements, pre-draft validation
-- `.cursor/rules/account-manager.mdc` - Section 11.13 condensing
-- `.cursor/rules/setup-handler.mdc` - Minor updates
+- `.cursor/rules/account-manager.mdc` - Section 11.13 condensing, Salesforce formatting references simplified
+- `.cursor/rules/setup-handler.mdc` - Added Step 4.5 (calendar rules), simplified template architecture, removed version history
+- `.cursor/rules/troubleshooting.mdc` - Salesforce formatting references simplified, removed version history
+- `templates/personal-config-template.md` - Added complete calendar rules with sensible defaults (no placeholders)
 - `CHANGELOG.md` - v8.10.0 release notes
 
 **User Impact:**
@@ -93,8 +74,13 @@
 - ✅ **Better recommendations**: Pre-draft validation prevents over-engineering solutions
 - ✅ **Faster responses**: MDC condensing reduces agent loading time
 - ✅ **Clear patterns**: Learn and apply user's preferred closing style
+- ✅ **Complete Setup**: Users get work hours, calendar rules, and Salesforce formatting during onboarding
+- ✅ **No Placeholders**: Calendar rules have real values (9-5, 12-1pm, etc.) ready to use
+- ✅ **Easy Customization**: Can accept defaults or customize each rule individually
+- ✅ **Simpler Agents**: Cleaner code, faster loading (no template fallback logic)
+- ✅ **Lean MDC Files**: Version history removed from operational files
 
-**Migration:** No action required - improvements apply automatically to all email drafting workflows
+**Migration:** No action required - improvements apply automatically to all workflows and new setups
 
 ---
 
