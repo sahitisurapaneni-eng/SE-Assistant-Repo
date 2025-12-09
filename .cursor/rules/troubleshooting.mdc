@@ -451,16 +451,6 @@ pkill -9 -f "shopify-mcp-bridge"
 
 ---
 
-### Issue 10: Email Drafting - HTML vs Markdown
-
-**Why HTML output for emails:** Eliminates `**`/`__` artifacts, perfect Gmail rendering
-
-**Workflow:** Editor Shoppy outputs HTML → Copy → Paste into Gmail compose
-
-**See:** editor-shoppy.mdc Section 2.4 for full protocol
-
----
-
 ## D. Quick Reference Table
 
 | Issue | Solution | Time |
