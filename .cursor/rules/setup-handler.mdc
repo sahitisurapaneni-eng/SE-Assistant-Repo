@@ -505,6 +505,80 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 
 ---
 
+**Step 8.4: Formatting Preferences (Optional)**
+
+**Ask user:**
+```
+🎨 Salesforce Field Formatting (Optional)
+
+Configure how SE Next Steps and Launch Case Notes appear in Salesforce.
+
+**Default format (recommended):**
+```html
+<p><strong>Next Steps:</strong> Current action items</p>
+<ul>
+<li>Nov 3, 2025: Recent update</li>
+<li>Oct 29, 2025: Previous update</li>
+</ul>
+```
+
+**Use default format?** (yes/no/customize): _________
+```
+
+**If "yes" or just Enter → Skip to Step 9**
+
+**If "customize" → Ask for each field:**
+
+**SE Next Steps (Opportunities):**
+```
+**Default:** <ul><li> structure (bullet list)
+
+**Custom format example:**
+<p><strong>Next Steps:</strong> ...</p>
+<p>Nov 3, 2025 - Update</p>
+
+**Format:** (press Enter for default, or paste your HTML structure): _________
+```
+
+**Launch Case Notes:**
+```
+**Default:** Same <ul><li> structure
+
+**Custom format:** (press Enter for default, or paste your HTML structure): _________
+```
+
+**Update personal-config.md:**
+```yaml
+## 📝 SALESFORCE FIELD FORMATTING RULES
+
+### SE Next Steps Field (Rich Text)
+
+**Chat Display Format (User Validation):**
+```markdown
+**Next Steps:** [Current items]
+
+- Nov 3, 2025: [Update]
+- Oct 29, 2025: [Update]
+```
+
+**Salesforce Push Format (Gumloop Execution):**
+```html
+[User's custom format OR default <ul><li> format]
+```
+
+### Launch Case Notes (Same structure)
+[User's custom format OR default <ul><li> format]
+```
+
+**Show confirmation:**
+```
+✅ Format preferences saved to personal-config.md
+
+**Format:** [default / custom]
+```
+
+---
+
 ### Step 9: Setup Complete!
 
 **Show success message:**
@@ -518,6 +592,7 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 - ✅ AEs: [AE names]
 - [✅/⏭️] MCP aliases: [Installed/Skipped]
 - [✅/⏭️] Gumloop flows: [Configured (SE Next Steps, Launch Case Notes)/Skipped]
+- [✅/⏭️] Field formatting: [Default <ul><li> / Custom / Skipped]
 
 **🎯 Note: @se-assistant → Natural Language**
 
@@ -607,6 +682,14 @@ Orchestrator routes automatically.
 ---
 
 ## Version History
+
+**v3.2 (Dec 9, 2024)** - Field Formatting Preferences
+- Added Step 8.4: Optional Salesforce field formatting customization
+- Ask user for SE Next Steps format preference (default: `<ul><li>`)
+- Ask user for Launch Case Notes format preference (default: `<ul><li>`)
+- Show default format with option to customize or accept
+- Store preferences in personal-config.md → SALESFORCE FIELD FORMATTING RULES
+- Keeps formatting as single source of truth in personal-config.md
 
 **v3.1 (Dec 9, 2024)** - Gumloop Flow Setup
 - Added Step 8: Optional Gumloop flow setup for Salesforce write operations
