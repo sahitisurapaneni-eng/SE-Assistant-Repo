@@ -1429,6 +1429,8 @@ IF user query contains ["launch case", "case notes", "post-sales", "case descrip
   → Route to Launch Case Notes (flow ID index 1)
 ELSE IF user query contains ["opportunity", "opp", "se next steps"]
   → Route to SE Next Steps (flow ID index 0)
+ELSE IF merchant config.md has BOTH Case ID AND Opportunity ID
+  → Ask user to clarify which field to update (Opportunity or Launch Case)
 ELSE IF merchant config.md has Case ID AND no Opportunity ID
   → Route to Launch Case Notes (flow ID index 1)
 ELSE IF merchant config.md has Opportunity ID
