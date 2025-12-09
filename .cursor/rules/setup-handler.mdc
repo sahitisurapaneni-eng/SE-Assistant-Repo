@@ -523,14 +523,24 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 
 **If "yes" or just Enter:**
 ```
-✅ Using default formatting (no customization needed)
+✅ Using default formatting
 
-**Defaults:**
+**Copying defaults from template to your personal-config.md...**
+```
+
+**Copy formatting section from template to personal-config.md:**
+- Read: `templates/personal-config-template.md` → SALESFORCE FIELD FORMATTING RULES section
+- Write: Complete section to `personal-config.md`
+- Result: User has formatting rules in their config (no need to reference template later)
+
+```
+✅ Default formatting added to personal-config.md
+
+**Format:**
 - SE Next Steps: HTML <ul><li> with <strong>Next Steps:</strong>
 - Launch Case Notes: Same HTML structure
-- Defined in: templates/personal-config-template.md
 ```
-→ Skip to Step 9 (no file writes needed)
+→ Continue to Step 9
 
 ---
 
@@ -558,19 +568,25 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 ```yaml
 ## 📝 SALESFORCE FIELD FORMATTING RULES (Customized)
 
-**Note:** Customized from template defaults. See templates/personal-config-template.md for reference.
+**Note:** Customized from template defaults during setup.
 
 ### SE Next Steps Field (Rich Text)
 
+**Chat Display Format (User Validation):**
+[Copy from template]
+
 **Salesforce Push Format (Gumloop Execution):**
 ```html
-[User's custom HTML format]
+[User's custom HTML format OR copy from template if they kept default]
 ```
 
 ### Launch Case Notes
+**Chat Display Format:**
+[Copy from template]
+
 **Salesforce Push Format:**
 ```html
-[User's custom HTML format OR "Using template default"]
+[User's custom HTML format OR copy from template if they kept default]
 ```
 
 **Last Updated:** [Timestamp]
@@ -578,13 +594,11 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 
 **Show confirmation:**
 ```
-✅ Custom formatting saved to personal-config.md
+✅ Formatting saved to personal-config.md
 
-**Customizations:**
+**Your formats:**
 - SE Next Steps: [Custom / Default]
 - Launch Case Notes: [Custom / Default]
-
-**Default reference:** templates/personal-config-template.md
 ```
 
 ---
@@ -695,11 +709,11 @@ Orchestrator routes automatically.
 
 **v3.2 (Dec 9, 2024)** - Field Formatting Preferences (Template-Based)
 - Added Step 8.4: Optional Salesforce field formatting customization
-- **Architecture:** Defaults in templates/personal-config-template.md (single source of truth)
-- Setup handler references template, only writes to user's config if customized
-- Default: HTML `<ul><li>` with `<strong>` header (fully specified in template)
-- User's personal-config.md only contains formatting IF they customize
-- Cleaner: No duplication, easier to update defaults globally
+- **Architecture:** Setup handler reads template, always writes to personal-config.md
+- If user accepts defaults → Copy formatting section from template to personal-config.md
+- If user customizes → Write custom formatting to personal-config.md
+- **Result:** personal-config.md ALWAYS has formatting rules (agents only need to check this file)
+- **Only setup-handler references template** - all other agents read personal-config.md only
 
 **v3.1 (Dec 9, 2024)** - Gumloop Flow Setup
 - Added Step 8: Optional Gumloop flow setup for Salesforce write operations
