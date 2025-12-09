@@ -1309,7 +1309,7 @@ Should I proceed with these [N] updates? (yes/no)
   "records": [
     {
       "record_id": "006OG00000HPXGkYAP",
-      "se_next_steps_value": "Next Steps\n\nNov 3, 2025 - Update text",
+      "se_next_steps_value": "<p><strong>Next Steps:</strong></p><p>Nov 3, 2025 - Update text</p>",
       "object_type": "Opportunity"
     }
   ]
@@ -1332,7 +1332,7 @@ start_flow(
     "records": [
       {
         "record_id": "006OG00000HPXGkYAP",
-        "se_next_steps_value": "Next Steps\n\nNov 3, 2025 - Completed discovery",
+        "se_next_steps_value": "<p><strong>Next Steps:</strong></p><p>Nov 3, 2025 - Completed discovery</p>",
         "object_type": "Opportunity"
       }
     ]
@@ -1348,12 +1348,12 @@ start_flow(
     "records": [
       {
         "record_id": "006OG00000HPXGkYAP",
-        "se_next_steps_value": "Next Steps\n\nNov 3, 2025 - Demo scheduled",
+        "se_next_steps_value": "<p><strong>Next Steps:</strong></p><p>Nov 3, 2025 - Demo scheduled</p>",
         "object_type": "Opportunity"
       },
       {
         "record_id": "006OG00000HPXGkYBQ",
-        "se_next_steps_value": "Next Steps\n\nNov 3, 2025 - Technical review",
+        "se_next_steps_value": "<p><strong>Next Steps:</strong></p><p>Nov 3, 2025 - Technical review</p>",
         "object_type": "Opportunity"
       }
     ]
@@ -1362,12 +1362,12 @@ start_flow(
 ```
 
 **Field Content Format:**
-- Template: `Next Steps\n\n[Date] - [Action/Update]\n[Date] - [Action/Update]`
-- Formatting: `\n\n` after header, `\n` between entries (plain text with escape sequences to Salesforce)
+- Template: `<p><strong>Next Steps:</strong></p><p>[Date] - [Action/Update]</p><p>[Date] - [Action/Update]</p>`
+- Formatting: HTML with `<p>` tags for paragraphs, `<strong>` for emphasis
 - Date format: `MMM D, YYYY - [text]` (hyphen separator)
 - Most recent entries at top (reverse chronological)
-- Display to user: Plain text, no HTML. Send to Salesforce: Plain text with `\n` escapes.
-- **Note:** Format specific to SE_Next_Steps__c rich text field only.
+- Display to user: Plain text preview. Send to Salesforce: HTML format with proper tags.
+- **Note:** HTML format required for SE_Next_Steps__c rich text field rendering in Salesforce.
 
 
 ### 15.4. Launch Case Notes Field Management
@@ -1387,16 +1387,12 @@ FROM Case
 WHERE Id = '[Case ID]' AND Type = 'Launch Services - Complimentary'
 ```
 
-**Format (Hybrid Structure):**
+**Format (HTML Structure):**
 ```
-Expected Launch Date: MMM D, YYYY
-
-Launch Updates:
-MMM D, YYYY - [Migration status, partner progress, platform guidance]
-MMM D, YYYY - [Implementation updates, blockers resolved]
+<p><strong>Expected Launch Date:</strong> MMM D, YYYY</p><p><strong>Launch Updates:</strong></p><p>MMM D, YYYY - [Migration status, partner progress, platform guidance]</p><p>MMM D, YYYY - [Implementation updates, blockers resolved]</p>
 ```
 
-**Webhook Body:** Same as Section 15.3, change `object_type: "Case"` and use index 1 flow ID
+**Webhook Body:** Same HTML format as Section 15.3, change `object_type: "Case"` and use index 1 flow ID
 
 **Content Focus:**
 - Launch implementation progress (migration, partner work, go-live prep)
