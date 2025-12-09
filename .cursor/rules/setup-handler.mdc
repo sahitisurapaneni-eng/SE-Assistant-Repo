@@ -44,11 +44,13 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 1. Welcome + explain what setup will do
 2. Fetch Salesforce UserId automatically
 3. Detect current quarter dates automatically
+3.5. Learn email style profile (automated from sent emails)
 4. Prompt for: Role, AE names, preferences
+4.5. Work hours & calendar rules (optional, template-based defaults)
 5. Generate personal-config.md
 6. Optionally install MCP aliases
 7. Validate with test query
-8. Optional Gumloop flow setup (Salesforce writes)
+8. Optional Gumloop flow setup (Salesforce writes + formatting preferences)
 9. Show "Setup Complete!" with next steps
 
 ---
