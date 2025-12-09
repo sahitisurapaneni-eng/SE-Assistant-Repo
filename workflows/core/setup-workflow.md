@@ -441,18 +441,19 @@ merchants/[merchant]/
 
 ## Step 3: Run Personal Config Setup
 
-**Trigger setup-handler agent** by following its workflow in `.cursor/rules/setup-handler.mdc`:
+**This step is implemented by setup-handler.mdc agent (which is executing this workflow).**
 
-1. Welcome user
-2. Auto-fetch Salesforce UserId via revenue-mcp
-3. Auto-detect current quarter dates
-4. Ask conversational questions (role, AE names, timezone, Drive folder)
-5. Generate `personal-config.md`
-6. Optional: Install MCP aliases
-7. Validate with test query
-8. Show completion message
+**Control returns to setup-handler agent now for interactive setup:**
+- Personal config Q&A (Salesforce ID, quarter, role, AEs, timezone, Drive folder)
+- Work hours & calendar rules (optional, template-based with sensible defaults)
+- Gumloop flow setup (optional, Salesforce write operations)
+- Salesforce field formatting preferences (optional, template-based)
+- MCP aliases installation (optional, shell integration)
+- Validation and completion
 
-**See setup-handler.mdc for detailed implementation of each step.**
+**All detailed steps and instructions are in `.cursor/rules/setup-handler.mdc`.**
+
+After Step 3 completes, control returns here for Step 4 (Completion).
 
 ---
 

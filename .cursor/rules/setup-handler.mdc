@@ -9,39 +9,25 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 
 ---
 
-## 🚀 Automated Setup Execution (Primary Workflow)
+## 🚀 Setup Execution
 
-**CRITICAL:** This agent runs when SE Assistant files already exist (v8.0+).
+**This agent is the ENTRY POINT for all setup and update requests.**
 
-**When user provides setup command, you MUST:**
+**Workflow:**
 
-1. **Read the setup workflow from local file:**
-   ```
-   workflows/core/setup-workflow.md
-   ```
+1. **Execute Steps 0-2** (git operations, migration, validation):
+   → Read and execute `workflows/core/setup-workflow.md`
+   - Step 0-2: Git clone/pull, cleanup, migration, tracking, agent verification
+   - Returns control to this agent for Step 3
+
+2. **Execute Step 3** (personal config setup):
+   → Implement Interactive Setup Workflow (below)
+   - All detailed steps implemented in this agent
+   - Template-based defaults from `templates/personal-config-template.md`
    
-   This file exists in your workspace and contains all detailed implementation steps.
+3. **Completion**: Return to setup-workflow.md Step 4 for validation summary
 
-2. **Execute the steps automatically:**
-   - Step 0.1: Detect scenario (fresh vs update)
-   - Step 0.5: Auto-cleanup old installations
-   - Step 1: Check installation status
-   - Step 2: Install/update files via git
-   - Step 2.2: Configure Git tracking (enables Cursor update notifications)
-   - Step 2.1: Auto-fix subdirectory
-   - Step 2.75: Verify agent settings
-   - Step 2.5: Migrate merchant folders (CHECK EACH MERCHANT INDIVIDUALLY)
-   - Step 3: Personal config setup (use Interactive Setup Workflow below)
-   - Step 4: Completion (with comprehensive validation summary)
-
-3. **The workflow file contains ALL implementation details** - follow it exactly
-
-**You do NOT need to implement the logic here** - it's in the workflow file. Just:
-- ✅ Read the workflow
-- ✅ Follow its steps
-- ✅ Use the Interactive Setup Workflow (below) for Step 3 only
-
-**GitHub CLI Error Handling:** If fetching workflow via GitHub CLI fails with TLS/certificate errors, implement automatic retry (3 attempts) per setup-workflow.md guidance.
+**Note:** This agent owns ALL personal config setup details. setup-workflow.md only handles git/migration.
 
 ---
 
