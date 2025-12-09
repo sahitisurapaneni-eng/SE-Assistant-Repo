@@ -1309,12 +1309,14 @@ Should I proceed with these [N] updates? (yes/no)
   "records": [
     {
       "record_id": "006OG00000HPXGkYAP",
-      "se_next_steps_value": "<p><strong>Next Steps:</strong></p><p>Nov 3, 2025 - Update text</p>",
+      "se_next_steps_value": "<p><strong>Next Steps:</strong> Current action items</p><ul><li>Nov 3, 2025: Update text</li></ul>",
       "object_type": "Opportunity"
     }
   ]
 }
 ```
+
+**Format Reference:** See `personal-config.md` → SALESFORCE FIELD FORMATTING RULES for complete HTML structure
 
 **Key Points:**
 - Always pass `records` as an array (even for single updates)
@@ -1332,7 +1334,7 @@ start_flow(
     "records": [
       {
         "record_id": "006OG00000HPXGkYAP",
-        "se_next_steps_value": "<p><strong>Next Steps:</strong></p><p>Nov 3, 2025 - Completed discovery</p>",
+        "se_next_steps_value": "<p><strong>Next Steps:</strong> Follow up on API requirements</p><ul><li>Nov 3, 2025: Completed discovery</li></ul>",
         "object_type": "Opportunity"
       }
     ]
@@ -1348,12 +1350,12 @@ start_flow(
     "records": [
       {
         "record_id": "006OG00000HPXGkYAP",
-        "se_next_steps_value": "<p><strong>Next Steps:</strong></p><p>Nov 3, 2025 - Demo scheduled</p>",
+        "se_next_steps_value": "<p><strong>Next Steps:</strong> Demo scheduled for Nov 10</p><ul><li>Nov 3, 2025: Demo scheduled</li></ul>",
         "object_type": "Opportunity"
       },
       {
         "record_id": "006OG00000HPXGkYBQ",
-        "se_next_steps_value": "<p><strong>Next Steps:</strong></p><p>Nov 3, 2025 - Technical review</p>",
+        "se_next_steps_value": "<p><strong>Next Steps:</strong> Awaiting technical requirements</p><ul><li>Nov 3, 2025: Technical review completed</li></ul>",
         "object_type": "Opportunity"
       }
     ]
@@ -1362,12 +1364,12 @@ start_flow(
 ```
 
 **Field Content Format:**
-- Template: `<p><strong>Next Steps:</strong></p><p>[Date] - [Action/Update]</p><p>[Date] - [Action/Update]</p>`
-- Formatting: HTML with `<p>` tags for paragraphs, `<strong>` for emphasis
-- Date format: `MMM D, YYYY - [text]` (hyphen separator)
+- **Source of Truth:** See `personal-config.md` → SALESFORCE FIELD FORMATTING RULES for complete HTML formatting specifications
+- Display to user: Plain text preview (markdown format)
+- Send to Salesforce: HTML format with `<ul><li>` structure (per personal-config.md)
+- Date format: `MMM D, YYYY` (per personal-config.md)
 - Most recent entries at top (reverse chronological)
-- Display to user: Plain text preview. Send to Salesforce: HTML format with proper tags.
-- **Note:** HTML format required for SE_Next_Steps__c rich text field rendering in Salesforce.
+- **CRITICAL:** Always validate formatting against personal-config.md before Gumloop execution
 
 
 ### 15.4. Launch Case Notes Field Management
@@ -1387,12 +1389,13 @@ FROM Case
 WHERE Id = '[Case ID]' AND Type = 'Launch Services - Complimentary'
 ```
 
-**Format (HTML Structure):**
-```
-<p><strong>Expected Launch Date:</strong> MMM D, YYYY</p><p><strong>Launch Updates:</strong></p><p>MMM D, YYYY - [Migration status, partner progress, platform guidance]</p><p>MMM D, YYYY - [Implementation updates, blockers resolved]</p>
-```
+**Format:**
+- **Source of Truth:** See `personal-config.md` → SALESFORCE FIELD FORMATTING RULES
+- Structure: Similar to SE Next Steps but adapted for launch case context
+- Use HTML with `<ul><li>` for chronological updates (per personal-config.md)
 
 **Webhook Body:** Same HTML format as Section 15.3, change `object_type: "Case"` and use index 1 flow ID
+- **CRITICAL:** Validate formatting against personal-config.md before execution
 
 **Content Focus:**
 - Launch implementation progress (migration, partner work, go-live prep)
