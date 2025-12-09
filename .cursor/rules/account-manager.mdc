@@ -1297,7 +1297,7 @@ Should I proceed with these [N] updates? (yes/no)
 3. **Show Comparison:** Display both values side-by-side (truncate if batch)
 4. **Wait for Confirmation:** User must explicitly approve ("yes") or reject ("no")
 5. **Execute (if approved):** Call `start_flow()` with `records` array
-6. **Wait 15 seconds:** Allow Gumloop webhook to complete Salesforce sync
+6. **Wait 10 seconds:** Allow Gumloop webhook to complete Salesforce sync
 7. **Validate Writes:** Re-query Salesforce to confirm all updates succeeded
 8. **Show Confirmation:** Display before/after comparison to user
 
@@ -1404,7 +1404,7 @@ MMM D, YYYY - [Implementation updates, blockers resolved]
 - Blockers and resolutions
 - Expected Launch Date changes
 
-**Validation Protocol:** Same as Section 15.3 (show current → show proposed → confirm → execute → wait 15s → validate)
+**Validation Protocol:** Same as Section 15.3 (show current → show proposed → confirm → execute → wait 10s → validate)
 
 
 ### 15.5. Field Update Routing
@@ -1468,7 +1468,7 @@ Please specify which field to update.
 
 
 **Critical Rules:**
-- Always validate writes by re-querying Salesforce (wait 15 seconds after execution, poll again if not ready)
+- Always validate writes by re-querying Salesforce (wait 10 seconds after execution, poll again if not ready)
 - Salesforce is source of truth - local copy is read-only
 - For SE Next Steps: "Next Steps:" line = living/current actions (replace when complete)
 - For Launch Case Notes: "Expected Launch Date:" line = current target date (update when changed)

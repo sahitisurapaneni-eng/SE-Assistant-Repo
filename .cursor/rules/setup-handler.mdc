@@ -62,7 +62,8 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 5. Generate personal-config.md
 6. Optionally install MCP aliases
 7. Validate with test query
-8. Show "Setup Complete!" with next steps
+8. Optional Gumloop flow setup (Salesforce writes)
+9. Show "Setup Complete!" with next steps
 
 ---
 
@@ -411,7 +412,100 @@ You can always install them later from:
 
 ---
 
-### Step 8: Setup Complete!
+### Step 8: Optional Gumloop Flow Setup (Salesforce Write Operations)
+
+**Ask user:**
+```
+🔧 Optional: Set up Gumloop for Salesforce writes?
+
+Enables: SE Next Steps updates, Launch Case Notes (via natural language)
+Time: 3-5 minutes
+
+**Set up now?** (yes/no): _________
+```
+
+**If no → Skip:**
+```
+⏭️  Skipped. Set up later: "Set up Gumloop flows"
+```
+
+**If yes:**
+
+**Step 8.1: Copy templates and extract credentials**
+
+```
+**1. Copy template(s):**
+- SE Next Steps: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=3
+- Launch Case Notes: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=4
+
+Click "Copy Template & Get Started" (bottom left) for each one you want.
+
+**2. Get webhook URL(s):**
+- Open webhooks panel in flow editor (🔗 icon)
+- Copy the webhook URL
+
+**3. Paste webhook URL(s) here:**
+(If you copied both, paste both URLs separated by a line)
+_________
+```
+
+**Implementation:**
+```javascript
+// Parse webhook URL(s) to extract:
+// - api_key
+// - user_id  
+// - saved_item_ids (combine if multiple flows: "id1,id2" NO SPACES)
+
+// Show extracted:
+console.log(`API Key: gl_xxx...`);
+console.log(`User ID: xxx...`);
+console.log(`Saved Item IDs: ${savedItemIds}`);
+```
+
+---
+
+**Step 8.2: Update mcp.json**
+
+```
+**Configuration to add:**
+- API Key: gl_xxx...
+- User ID: xxx...
+- Saved Item IDs: xxx,yyy
+
+**Add to ~/.cursor/mcp.json?** (yes/no): _________
+```
+
+**If yes:**
+```javascript
+// Update ~/.cursor/mcp.json with gumloop-mcp-tools config
+// Use template from troubleshooting.mdc Section A
+// Set GUMLOOP_USE_WEBHOOK_AUTH: "true"
+```
+
+---
+
+**Step 8.3: Test connection**
+
+```javascript
+// Call: mcp_gumloop-mcp-tools_list_saved_items
+```
+
+**If successful:**
+```
+✅ Gumloop configured! Flows: [SE Next Steps, Launch Case Notes]
+
+**Usage:** "Update SE Next Steps for [Opportunity Name]"
+```
+
+**If fails:**
+```
+⚠️  Connection failed. Troubleshoot: Issue 0 in troubleshooting.mdc
+**Continue anyway?** (yes/no): _________
+```
+
+---
+
+### Step 9: Setup Complete!
 
 **Show success message:**
 ```
@@ -423,6 +517,7 @@ You can always install them later from:
 - ✅ Role: [Role]
 - ✅ AEs: [AE names]
 - [✅/⏭️] MCP aliases: [Installed/Skipped]
+- [✅/⏭️] Gumloop flows: [Configured (SE Next Steps, Launch Case Notes)/Skipped]
 
 **🎯 Note: @se-assistant → Natural Language**
 
@@ -512,6 +607,15 @@ Orchestrator routes automatically.
 ---
 
 ## Version History
+
+**v3.1 (Dec 9, 2024)** - Gumloop Flow Setup
+- Added Step 8: Optional Gumloop flow setup for Salesforce write operations
+- Guided template copying (SE Next Steps + Launch Case Notes)
+- Automatic webhook credential extraction and parsing
+- mcp.json configuration with preview and confirmation
+- Multiple flow routing setup (index-based: 0 = Opps, 1 = Cases)
+- Connection testing and validation
+- Error handling and troubleshooting links
 
 **v3.0** - Interactive setup workflow (this implementation)
 - Conversational Q&A replaces manual template editing

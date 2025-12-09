@@ -261,6 +261,59 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 
 ## C. Common Diagnostic Issues
 
+### Issue 0: Gumloop Initial Setup (First-Time Configuration)
+
+**When to use:** User wants to enable Salesforce write operations (SE Next Steps, Launch Case Notes)
+
+**Prerequisites:**
+- CloudDo PII permit claimed
+- Salesforce User ID in personal-config.md
+
+---
+
+**Quick Setup (3 steps):**
+
+**1. Copy template flow(s):**
+- SE Next Steps: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=3
+- Launch Case Notes: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=4
+- Click "Copy Template & Get Started" (bottom left)
+
+**2. Extract credentials from webhook URL:**
+- Open webhooks panel in flow editor (🔗 icon)
+- Copy the webhook URL
+- Extract these params:
+  - `api_key=gl_xxx` → GUMLOOP_API_KEY
+  - `user_id=xxx` → GUMLOOP_USER_ID
+  - `saved_item_ids=xxx,yyy` → GUMLOOP_SAVED_ITEM_IDS
+
+**⚠️ Multiple flows:** Use comma-separated IDs (no spaces). Order: Index 0 = SE Next Steps, Index 1 = Launch Case Notes
+
+**3. Add to ~/.cursor/mcp.json:**
+
+Use gumloop-mcp-tools template from Section A above, with:
+- Your extracted credentials
+- `"GUMLOOP_USE_WEBHOOK_AUTH": "true"` (required)
+
+Or ask SE Assistant: `"Configure Gumloop with API Key: gl_xxx, User ID: xxx, Saved Item IDs: xxx,yyy"`
+
+**4. Test:**
+```
+"List my Gumloop flows"
+```
+
+**If 403 errors:** See Issue 6 below for troubleshooting
+
+---
+
+**Usage:**
+```
+"Update SE Next Steps for [Opportunity Name]"
+```
+
+SE Assistant always shows current → proposed and waits for confirmation before executing.
+
+---
+
 ### Issue 1: PII Permission Errors (After Claiming CloudDo Permit)
 
 **Symptoms:**
@@ -455,6 +508,7 @@ pkill -9 -f "shopify-mcp-bridge"
 
 | Issue | Solution | Time |
 |-------|----------|------|
+| Gumloop initial setup | Copy template → Extract webhook credentials → Add to mcp.json | 3-5 min |
 | PII permission errors after CloudDo permit | Wait 5 min → `mcp-refresh` → retry | 5 min |
 | "Not connected" errors | `mcp-refresh` then retry | 10 sec |
 | OAuth/auth failures | `mcp-refresh` + Cursor restart if needed | 30 sec |
@@ -482,7 +536,15 @@ Then reload: `source ~/.zshrc`
 
 ## Version History
 
-**v1.0 (Nov 19, 2025)**
+**v1.1 (Dec 9, 2024)**
+- Added Issue 0: Gumloop Initial Setup with step-by-step configuration guide
+- Included specific template URLs for SE Next Steps and Launch Case Notes flows
+- Added webhook credential extraction instructions
+- Documented multiple flow ID routing (index-based: 0 = Opps, 1 = Cases)
+- Added common setup issues and troubleshooting
+- Updated Quick Reference Table with Gumloop setup time estimate
+
+**v1.0 (Nov 19, 2024)**
 - Initial creation with lean approach (focused on diagnostics + validation)
 - MCP Quick Reference with JSON templates for 10 MCPs
 - Proactive mcp.json validation with auto-fix logic
