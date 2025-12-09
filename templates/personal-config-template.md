@@ -53,21 +53,21 @@ work_location: [e.g., Home (Monday-Friday), Hybrid, Office]
 
 ---
 
-## 📋 CALENDAR MANAGEMENT RULES (Actions)
+## 📋 CALENDAR MANAGEMENT RULES (Default Settings)
+
+**Note:** These are RECOMMENDED defaults. Customize during setup or update later if needed.
 
 ### 🚨 HARD BOUNDARIES (Never Violate Without Explicit Permission)
 
 | Rule ID | Condition | Action | Parameters |
 |---------|-----------|--------|------------|
-| **HB-1** | Meeting scheduled before work hours | **FLAG** as boundary violation + suggest reschedule | `time < [YOUR_START_TIME]` |
-| **HB-2** | Meeting scheduled after work hours | **FLAG** as boundary violation + suggest reschedule | `time > [YOUR_END_TIME]` |
-| **HB-3** | Meeting scheduled over morning planning block (optional) | **FLAG** as critical violation + **NEVER** suggest this time | `[YOUR_MORNING_BLOCK_TIME, if you have one]` |
+| **HB-1** | Meeting scheduled before work hours | **FLAG** as boundary violation + suggest reschedule | `time < 09:00` |
+| **HB-2** | Meeting scheduled after work hours | **FLAG** as boundary violation + suggest reschedule | `time > 17:00` |
+| **HB-3** | Meeting scheduled over morning prep block | **FLAG** as critical violation + **NEVER** suggest this time | `09:00-10:00 every weekday` |
 | **HB-4** | Attempting to schedule over "Focus time" blocks | **PROTECT** + treat as unavailable time | `event.title contains "Focus time"` |
 
-**Example values to fill in:**
-- `[YOUR_START_TIME]`: e.g., `09:00`
-- `[YOUR_END_TIME]`: e.g., `16:00` or `17:00`
-- `[YOUR_MORNING_BLOCK_TIME]`: e.g., `09:00-10:00 every weekday` (optional - remove HB-3 if not applicable)
+**Default Work Hours:** 9am-5pm  
+**Default Morning Prep Block:** 9-10am (optional - can be disabled)
 
 ---
 
@@ -75,11 +75,14 @@ work_location: [e.g., Home (Monday-Friday), Hybrid, Office]
 
 | Rule ID | Condition | Action | Parameters |
 |---------|-----------|--------|------------|
-| **SP-1** | Meeting during lunch hour | **FLAG** as suboptimal + suggest alternative | `[YOUR_LUNCH_TIME, e.g., 12:00-13:00]` |
+| **SP-1** | Meeting during lunch hour | **FLAG** as suboptimal + suggest alternative | `12:00-13:00` |
 | **SP-2** | Tentative optional meeting | **IGNORE** in meeting count + assume NOT attending | `event.responseStatus == "tentative" AND event.title contains ["L&L", "Office Hours", "Optional"]` |
 | **SP-3** | Missing prep block before critical demo | **FLAG** + suggest adding prep block | If `demo_duration >= 60min` and no buffer >= 30min before |
-| **SP-4** | Back-to-back meetings exceeding threshold | **WARN** + suggest break | If continuous meetings > [YOUR_THRESHOLD, e.g., 120min] |
+| **SP-4** | Back-to-back meetings exceeding threshold | **WARN** + suggest break | If continuous meetings > 120min |
 | **SP-5** | Recurring merchant touchbase | **PROTECT** + never suggest rescheduling | `event.summary contains ["Weekly Touch base", "Weekly sync", etc.]` |
+
+**Default Lunch:** 12-1pm  
+**Default Meeting Threshold:** 2 hours continuous
 
 ---
 
@@ -87,15 +90,21 @@ work_location: [e.g., Home (Monday-Friday), Hybrid, Office]
 
 | Rule ID | Condition | Action | Parameters |
 |---------|-----------|--------|------------|
-| **NH-1** | Multiple merchant meetings in one day | **NOTE** heavy meeting load | Count meetings with external attendees >= [YOUR_LIMIT, e.g., 4] |
-| **NH-2** | Total meeting hours exceeds threshold | **WARN** + suggest declining optional meetings | Sum meeting duration >= [YOUR_LIMIT, e.g., 360min] |
-| **NH-3** | Protected recurring block has meetings | **FLAG** as flex-but-suboptimal + suggest alternatives | `day == [YOUR_DAY] AND time == [YOUR_BLOCK]` |
-| **NH-4** | Weekly ritual disrupted | **FLAG** + note disrupts important routine | `day == [YOUR_DAY] AND time == [YOUR_RITUAL_TIME]` |
+| **NH-1** | Multiple merchant meetings in one day | **NOTE** heavy meeting load | Count meetings with external attendees >= 4 |
+| **NH-2** | Total meeting hours exceeds threshold | **WARN** + suggest declining optional meetings | Sum meeting duration >= 360min (6 hours) |
+| **NH-3** | Protected recurring block has meetings | **FLAG** as flex-but-suboptimal + suggest alternatives | `day == "Friday" AND time == 14:00-16:00` (L&D Time) |
+| **NH-4** | Weekly ritual disrupted | **FLAG** + note disrupts important routine | `day == "Friday" AND time == 16:00-17:00` (Planning) |
 
-**Customize these rules based on your work style:**
-- Adjust meeting thresholds based on your capacity
-- Add/remove rules as needed for your scheduling preferences
-- Make rules stricter (move to STRONG PREFERENCES) if they're critical for you
+**Default Thresholds:**
+- Heavy meeting day: 4+ merchant meetings
+- Maximum meeting hours: 6 hours/day
+- Protected Friday blocks: 2-4pm (L&D), 4-5pm (Planning)
+
+**Customization Notes:**
+- All times are in your local timezone (set in Work Schedule section)
+- Adjust thresholds based on your capacity and role
+- Remove optional rules (HB-3, NH-3, NH-4) if not applicable
+- Add your own protected time blocks as needed
 
 ---
 

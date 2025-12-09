@@ -237,6 +237,150 @@ Folder name (or press enter to skip): _________
 
 ---
 
+### Step 4.5: Work Hours & Calendar Rules (Optional)
+
+**Ask user:**
+```
+📅 Work Hours & Calendar Preferences (Optional)
+
+**Default settings** (from template):
+- Work hours: 9am-5pm (in your timezone: [User's timezone from Step 4])
+- Morning prep block: 9-10am (protected)
+- Lunch: 12-1pm
+- Meeting thresholds: Max 2hrs continuous, 6hrs total/day, 4+ merchant meetings = heavy day
+- Protected Friday blocks: 2-4pm (L&D), 4-5pm (Planning)
+
+**Use default calendar rules?** (yes/customize): _________
+```
+
+**If "yes" or just Enter:**
+```
+✅ Using default calendar rules
+
+**Copying defaults to your personal-config.md...**
+```
+
+**Copy calendar section from template to personal-config.md:**
+- Read: `templates/personal-config-template.md` → CALENDAR MANAGEMENT RULES section
+- Write: Complete section to `personal-config.md` (with default values, no placeholders)
+
+```
+✅ Calendar rules configured
+
+**Your settings:**
+- Work hours: 9am-5pm ([Timezone])
+- Morning prep: 9-10am (protected)
+- Lunch: 12-1pm (flagged if scheduled)
+- Meeting limits: 2hrs continuous, 6hrs daily
+```
+→ Continue to Step 5
+
+---
+
+**If "customize":**
+
+**Work Hours:**
+```
+**Default:** 9am-5pm
+
+**Your work hours:**
+Start time (e.g., 9am, 8:30am): _________
+End time (e.g., 5pm, 6pm): _________
+```
+
+**Morning Prep Block (Optional):**
+```
+**Default:** 9-10am (protected for planning/admin)
+
+**Do you have a protected morning block?** (yes/no/time): _________
+- yes: Use 9-10am
+- no: Skip (disable HB-3 rule)
+- time: Custom time (e.g., "8-9am")
+```
+
+**Lunch Time:**
+```
+**Default:** 12-1pm
+
+**Your lunch hour** (e.g., 12-1pm, 1-2pm, or "skip"): _________
+```
+
+**Meeting Thresholds:**
+```
+**Defaults:**
+- Continuous meetings: 2 hours before suggesting break
+- Daily total: 6 hours before warning
+- Heavy day: 4+ merchant meetings
+
+**Customize thresholds?** (yes/no): _________
+```
+
+**If yes to thresholds:**
+```
+Max continuous meetings (hours, default 2): _________
+Max daily meeting hours (hours, default 6): _________
+Heavy meeting day threshold (count, default 4): _________
+```
+
+**Protected Friday Blocks:**
+```
+**Defaults:**
+- 2-4pm: L&D Time
+- 4-5pm: Planning/Review
+
+**Keep Friday protected blocks?** (yes/no/custom): _________
+```
+
+---
+
+**Write to personal-config.md:**
+```yaml
+## 📋 CALENDAR MANAGEMENT RULES
+
+### 🚨 HARD BOUNDARIES (Never Violate Without Explicit Permission)
+
+| Rule ID | Condition | Action | Parameters |
+|---------|-----------|--------|------------|
+| **HB-1** | Meeting before work hours | **FLAG** + reschedule | `time < [User's start time]` |
+| **HB-2** | Meeting after work hours | **FLAG** + reschedule | `time > [User's end time]` |
+[Optional: **HB-3** | Morning prep block | **CRITICAL FLAG** | `[User's prep time or "Disabled"]`]
+| **HB-4** | Over "Focus time" blocks | **PROTECT** | `event.title contains "Focus time"` |
+
+### 🎯 STRONG PREFERENCES
+
+| Rule ID | Condition | Action | Parameters |
+|---------|-----------|--------|------------|
+| **SP-1** | Lunch hour | **FLAG** + alternative | `[User's lunch time or "Disabled"]` |
+| **SP-2** | Tentative optional | **IGNORE** in count | Standard |
+| **SP-3** | Missing demo prep | **FLAG** + suggest | Standard |
+| **SP-4** | Continuous meetings | **WARN** + break | `> [User threshold]min` |
+| **SP-5** | Recurring touchbase | **PROTECT** | Standard |
+
+### 💡 NICE-TO-HAVE
+
+| Rule ID | Condition | Action | Parameters |
+|---------|-----------|--------|------------|
+| **NH-1** | Heavy meeting day | **NOTE** load | `>= [User threshold] merchant meetings` |
+| **NH-2** | Daily hours exceeded | **WARN** | `>= [User threshold] hours` |
+[Optional: **NH-3** & **NH-4** | Friday blocks | **FLAG** | `[User's Friday blocks or "Disabled"]`]
+
+**Last Updated:** [Timestamp]
+```
+
+**Show confirmation:**
+```
+✅ Custom calendar rules saved
+
+**Your settings:**
+- Work hours: [Start]-[End] ([Timezone])
+- Morning prep: [Time or "Disabled"]
+- Lunch: [Time or "Disabled"]
+- Meeting limits: [Continuous]hrs continuous, [Daily]hrs daily, [Count]+ = heavy day
+- Friday blocks: [Enabled/Custom/Disabled]
+```
+
+---
+
 ### Step 5: Generate personal-config.md
 
 **Create file with collected data:**
@@ -614,6 +758,7 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 - ✅ Current quarter: [Quarter]
 - ✅ Role: [Role]
 - ✅ AEs: [AE names]
+- ✅ Work hours & calendar rules: [9-5 defaults / Custom / [Start]-[End]]
 - [✅/⏭️] MCP aliases: [Installed/Skipped]
 - [✅/⏭️] Gumloop flows: [Configured (SE Next Steps, Launch Case Notes)/Skipped]
 - [✅/⏭️] Field formatting: [Default <ul><li> / Custom / Skipped]
@@ -705,36 +850,5 @@ Orchestrator routes automatically.
 
 ---
 
-## Version History
-
-**v3.2 (Dec 9, 2024)** - Field Formatting Preferences (Template-Based)
-- Added Step 8.4: Optional Salesforce field formatting customization
-- **Architecture:** Setup handler reads template, always writes to personal-config.md
-- If user accepts defaults → Copy formatting section from template to personal-config.md
-- If user customizes → Write custom formatting to personal-config.md
-- **Result:** personal-config.md ALWAYS has formatting rules (agents only need to check this file)
-- **Only setup-handler references template** - all other agents read personal-config.md only
-
-**v3.1 (Dec 9, 2024)** - Gumloop Flow Setup
-- Added Step 8: Optional Gumloop flow setup for Salesforce write operations
-- Guided template copying (SE Next Steps + Launch Case Notes)
-- Automatic webhook credential extraction and parsing
-- mcp.json configuration with preview and confirmation
-- Multiple flow routing setup (index-based: 0 = Opps, 1 = Cases)
-- Connection testing and validation
-- Error handling and troubleshooting links
-
-**v3.0** - Interactive setup workflow (this implementation)
-- Conversational Q&A replaces manual template editing
-- Auto-fetch Salesforce ID via revenue-mcp
-- Auto-detect quarter dates
-- Optional MCP alias installation
-- Comprehensive validation and error handling
-
-**v2.0** - Template-based setup (previous method)
-- User copies template → personal-config.md
-- Manual editing required
-
----
 
 **End of Setup Handler Agent**
