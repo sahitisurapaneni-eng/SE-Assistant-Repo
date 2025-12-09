@@ -1316,7 +1316,7 @@ Should I proceed with these [N] updates? (yes/no)
 }
 ```
 
-**Format Reference:** See `personal-config.md` → SALESFORCE FIELD FORMATTING RULES for complete HTML structure
+**Format Reference:** See `templates/personal-config-template.md` → SALESFORCE FIELD FORMATTING RULES (defaults) or `personal-config.md` (if customized)
 
 **Key Points:**
 - Always pass `records` as an array (even for single updates)
@@ -1364,12 +1364,13 @@ start_flow(
 ```
 
 **Field Content Format:**
-- **Source of Truth:** See `personal-config.md` → SALESFORCE FIELD FORMATTING RULES for complete HTML formatting specifications
+- **Source of Truth:** `templates/personal-config-template.md` → SALESFORCE FIELD FORMATTING RULES (defaults)
+- **User Customizations:** Check `personal-config.md` → SALESFORCE FIELD FORMATTING RULES (if exists, overrides template)
 - Display to user: Plain text preview (markdown format)
-- Send to Salesforce: HTML format with `<ul><li>` structure (per personal-config.md)
-- Date format: `MMM D, YYYY` (per personal-config.md)
+- Send to Salesforce: HTML format with `<ul><li>` structure (default) or user's custom format
+- Date format: `MMM D, YYYY` (default)
 - Most recent entries at top (reverse chronological)
-- **CRITICAL:** Always validate formatting against personal-config.md before Gumloop execution
+- **CRITICAL:** Always validate formatting against personal-config.md (if customized) or template (if default) before Gumloop execution
 
 
 ### 15.4. Launch Case Notes Field Management
@@ -1390,12 +1391,13 @@ WHERE Id = '[Case ID]' AND Type = 'Launch Services - Complimentary'
 ```
 
 **Format:**
-- **Source of Truth:** See `personal-config.md` → SALESFORCE FIELD FORMATTING RULES
+- **Source of Truth:** `templates/personal-config-template.md` → SALESFORCE FIELD FORMATTING RULES (defaults)
+- **User Customizations:** Check `personal-config.md` (if exists, overrides template)
 - Structure: Similar to SE Next Steps but adapted for launch case context
-- Use HTML with `<ul><li>` for chronological updates (per personal-config.md)
+- Use HTML with `<ul><li>` for chronological updates (default) or user's custom format
 
 **Webhook Body:** Same HTML format as Section 15.3, change `object_type: "Case"` and use index 1 flow ID
-- **CRITICAL:** Validate formatting against personal-config.md before execution
+- **CRITICAL:** Validate formatting against personal-config.md (if customized) or template (if default) before execution
 
 **Content Focus:**
 - Launch implementation progress (migration, partner work, go-live prep)

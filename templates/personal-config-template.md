@@ -345,46 +345,113 @@ ELSE IF ambiguous:
 
 ---
 
-## 📝 SALESFORCE FIELD FORMATTING RULES
+## 📝 SALESFORCE FIELD FORMATTING RULES (Default)
+
+**Note:** These are the DEFAULT formats used by SE Assistant. Customize during setup or update later if needed.
 
 ### SE Next Steps Field (Rich Text)
 
 **Field Type:** Rich Text  
 **Field Name:** SE_Next_Steps__c
 
-**Formatting Requirements:**
-1. Each date entry must have a line return (new line)
-2. Add an empty line between "Next Steps" header and the first historical date
-3. Most recent updates go at the top (reverse chronological order)
+**CRITICAL:** Salesforce rich text fields require HTML formatting for proper display and persistence.
 
-**Format Template:**
-```
-Next Steps
+---
 
-[Date] - [Action/Update text]
-[Date] - [Action/Update text]
-[Date] - [Action/Update text]
+#### Chat Display Format (User Validation)
+
+**Use markdown for readability when showing to user:**
+```markdown
+**Next Steps:** [Current actionable items]
+
+- Nov 3, 2025: [Most recent merchant interaction]
+- Oct 29, 2025: [Previous interaction]
+- Oct 22, 2025: [Earlier interaction]
 ```
 
 **Example:**
-```
-Next Steps
+```markdown
+**Next Steps:** Anatoli to ship API docs first week of Nov; SDG to deliver SOW within 24-48hrs
 
-Nov 3, 2025 - Completed technical deep-dive, working on custom integration requirements doc
-Oct 28, 2025 - Discovery call scheduled for Oct 30
-Oct 25, 2025 - Initial outreach, merchant interested in POS Pro
+- Nov 3, 2025: Weekly touchbase cancelled by O'Neal. Chris (CTO) back from paternity leave
+- Oct 29, 2025: Weekly touchbase - discussed resource constraints and timeline adjustments
+- Oct 22, 2025: Meeting conflicts due to executive team peak priorities
 ```
 
-**Implementation Notes:**
-- Use `\n\n` for empty line between header and dates
-- Use `\n` for line return between each date entry
+---
+
+#### Salesforce Push Format (Gumloop Execution)
+
+**Convert to HTML before sending to Gumloop:**
+```html
+<p><strong>Next Steps:</strong> [Current actionable items]</p>
+<ul>
+<li>MMM D, YYYY: [Most recent merchant interaction]</li>
+<li>MMM D, YYYY: [Previous interaction]</li>
+<li>MMM D, YYYY: [Earlier interaction]</li>
+</ul>
+```
+
+**Example:**
+```html
+<p><strong>Next Steps:</strong> Anatoli to ship API docs first week of Nov; SDG to deliver SOW within 24-48hrs</p>
+<ul>
+<li>Nov 3, 2025: Weekly touchbase cancelled by O'Neal. Chris (CTO) back from paternity leave</li>
+<li>Oct 29, 2025: Weekly touchbase - discussed resource constraints and timeline adjustments</li>
+<li>Oct 22, 2025: Meeting conflicts due to executive team peak priorities</li>
+</ul>
+```
+
+**HTML Structure Details:**
+- `<p><strong>Next Steps:</strong> ...</p>` - Header with current action items (bold "Next Steps:")
+- `<ul>` - Unordered list wrapper for chronological entries
+- `<li>MMM D, YYYY: Update text</li>` - Individual date entries as list items
+- Most recent entries at top (reverse chronological)
 - Date format: `MMM D, YYYY` (e.g., Nov 3, 2025)
-- Each entry format: `[Date] - [Brief action/update]`
 
-**Customization:**
-- Adjust date format if your region uses different conventions
-- Modify entry format to match your communication style
-- Keep formatting consistent with Salesforce rich text requirements
+---
+
+### Launch Case Notes (Case Description Field)
+
+**Field Type:** Rich Text  
+**Field Name:** Description (on Case object)
+
+**Same HTML structure as SE Next Steps:**
+
+**Chat Display:**
+```markdown
+**Expected Launch Date:** MMM D, YYYY
+
+**Launch Updates:**
+- Nov 3, 2025: Migration status update
+- Oct 29, 2025: Implementation progress
+```
+
+**Salesforce Push:**
+```html
+<p><strong>Expected Launch Date:</strong> MMM D, YYYY</p>
+<p><strong>Launch Updates:</strong></p>
+<ul>
+<li>Nov 3, 2025: Migration status update</li>
+<li>Oct 29, 2025: Implementation progress</li>
+</ul>
+```
+
+**Content Focus:**
+- Launch implementation progress (migration, partner work, go-live prep)
+- Platform guidance provided to partners/merchants
+- Blockers and resolutions
+- Expected Launch Date changes
+
+---
+
+### Customization Notes
+
+**If you want different formatting:**
+- Customize during setup (Step 8.4)
+- Or update later: Copy this section to your personal-config.md and modify
+- Keep HTML structure valid for Salesforce rich text fields
+- Maintain consistency between Chat Display and Salesforce Push formats
 
 ---
 

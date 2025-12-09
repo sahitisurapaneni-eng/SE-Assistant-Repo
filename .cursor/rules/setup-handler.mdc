@@ -511,70 +511,80 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 ```
 🎨 Salesforce Field Formatting (Optional)
 
-Configure how SE Next Steps and Launch Case Notes appear in Salesforce.
+**Default format** (from templates/personal-config-template.md):
+- Chat Display: Markdown with bullets
+- Salesforce Push: HTML <ul><li> structure
+- Bold "Next Steps:" header
 
-**Default format (recommended):**
-```html
-<p><strong>Next Steps:</strong> Current action items</p>
-<ul>
-<li>Nov 3, 2025: Recent update</li>
-<li>Oct 29, 2025: Previous update</li>
-</ul>
+**See full spec:** templates/personal-config-template.md → SALESFORCE FIELD FORMATTING RULES
+
+**Use default format?** (yes/customize): _________
 ```
 
-**Use default format?** (yes/no/customize): _________
+**If "yes" or just Enter:**
 ```
+✅ Using default formatting (no customization needed)
 
-**If "yes" or just Enter → Skip to Step 9**
+**Defaults:**
+- SE Next Steps: HTML <ul><li> with <strong>Next Steps:</strong>
+- Launch Case Notes: Same HTML structure
+- Defined in: templates/personal-config-template.md
+```
+→ Skip to Step 9 (no file writes needed)
 
-**If "customize" → Ask for each field:**
+---
+
+**If "customize":**
 
 **SE Next Steps (Opportunities):**
 ```
-**Default:** <ul><li> structure (bullet list)
+**Current default:** <p><strong>Next Steps:</strong> ...</p><ul><li>Date: Update</li></ul>
 
-**Custom format example:**
-<p><strong>Next Steps:</strong> ...</p>
-<p>Nov 3, 2025 - Update</p>
-
-**Format:** (press Enter for default, or paste your HTML structure): _________
+**Paste your custom HTML format** (or Enter to keep default): _________
 ```
 
 **Launch Case Notes:**
 ```
-**Default:** Same <ul><li> structure
+**Current default:** Same <ul><li> structure
 
-**Custom format:** (press Enter for default, or paste your HTML structure): _________
+**Paste your custom HTML format** (or Enter to keep default): _________
 ```
 
-**Update personal-config.md:**
+---
+
+**If user provided custom format(s):**
+
+**Write to personal-config.md:**
 ```yaml
-## 📝 SALESFORCE FIELD FORMATTING RULES
+## 📝 SALESFORCE FIELD FORMATTING RULES (Customized)
+
+**Note:** Customized from template defaults. See templates/personal-config-template.md for reference.
 
 ### SE Next Steps Field (Rich Text)
 
-**Chat Display Format (User Validation):**
-```markdown
-**Next Steps:** [Current items]
-
-- Nov 3, 2025: [Update]
-- Oct 29, 2025: [Update]
-```
-
 **Salesforce Push Format (Gumloop Execution):**
 ```html
-[User's custom format OR default <ul><li> format]
+[User's custom HTML format]
 ```
 
-### Launch Case Notes (Same structure)
-[User's custom format OR default <ul><li> format]
+### Launch Case Notes
+**Salesforce Push Format:**
+```html
+[User's custom HTML format OR "Using template default"]
+```
+
+**Last Updated:** [Timestamp]
 ```
 
 **Show confirmation:**
 ```
-✅ Format preferences saved to personal-config.md
+✅ Custom formatting saved to personal-config.md
 
-**Format:** [default / custom]
+**Customizations:**
+- SE Next Steps: [Custom / Default]
+- Launch Case Notes: [Custom / Default]
+
+**Default reference:** templates/personal-config-template.md
 ```
 
 ---
@@ -683,13 +693,13 @@ Orchestrator routes automatically.
 
 ## Version History
 
-**v3.2 (Dec 9, 2024)** - Field Formatting Preferences
+**v3.2 (Dec 9, 2024)** - Field Formatting Preferences (Template-Based)
 - Added Step 8.4: Optional Salesforce field formatting customization
-- Ask user for SE Next Steps format preference (default: `<ul><li>`)
-- Ask user for Launch Case Notes format preference (default: `<ul><li>`)
-- Show default format with option to customize or accept
-- Store preferences in personal-config.md → SALESFORCE FIELD FORMATTING RULES
-- Keeps formatting as single source of truth in personal-config.md
+- **Architecture:** Defaults in templates/personal-config-template.md (single source of truth)
+- Setup handler references template, only writes to user's config if customized
+- Default: HTML `<ul><li>` with `<strong>` header (fully specified in template)
+- User's personal-config.md only contains formatting IF they customize
+- Cleaner: No duplication, easier to update defaults globally
 
 **v3.1 (Dec 9, 2024)** - Gumloop Flow Setup
 - Added Step 8: Optional Gumloop flow setup for Salesforce write operations
