@@ -391,7 +391,7 @@ ELSE IF ambiguous:
 
 #### Salesforce Push Format (Gumloop Execution)
 
-**Convert to HTML before sending to Gumloop:**
+**Convert to HTML before sending to Gumloop (single continuous string, no newlines):**
 ```html
 <p><strong>Next Steps:</strong> [Current actionable items]</p>
 <ul>

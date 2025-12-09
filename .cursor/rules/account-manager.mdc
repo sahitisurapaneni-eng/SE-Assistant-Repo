@@ -1317,6 +1317,7 @@ Should I proceed with these [N] updates? (yes/no)
 ```
 
 **Format Reference:** See `personal-config.md` → SALESFORCE FIELD FORMATTING RULES for complete HTML structure
+**HTML Format:** Must be single continuous string (no newlines within the HTML value)
 
 **Key Points:**
 - Always pass `records` as an array (even for single updates)

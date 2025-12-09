@@ -466,6 +466,7 @@ pkill -9 -f "shopify-mcp-bridge"
 - Use `"record_id"` (not `"opportunityId"`)
 - Always include `"object_type": "Opportunity"` or `"object_type": "Case"`
 - **HTML Format:** See `personal-config.md` → SALESFORCE FIELD FORMATTING RULES for complete structure
+- **JSON Requirement:** HTML value must be single continuous string (no newlines within the HTML)
 
 **Multiple Webhook IDs (for routing to different flows):**
 - **Format:** `"GUMLOOP_SAVED_ITEM_IDS": "flowId1,flowId2"` (comma-separated, NO spaces)
