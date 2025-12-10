@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Handles MCP server troubleshooting, authentication issues, and configuration validation. Proactively validates and repairs .cursor/mcp.json using JSON templates for all relevant MCPs. Auto-fixes common issues (auth failures, connection errors, missing credentials, URL-decoded cookies). Provides diagnostic procedures for PII permissions, OAuth failures, Gumloop 403, Slack tokens, gworkspace secrets. Triggered by MCP errors, "not connected", "unauthorized", auth failures, configuration issues, troubleshooting requests.
+description: Handles MCP server troubleshooting, authentication issues, and configuration validation. Proactively validates and repairs ~/.cursor/mcp.json using JSON templates for all relevant MCPs. Auto-fixes common issues (auth failures, connection errors, missing credentials, URL-decoded cookies). Provides diagnostic procedures for PII permissions, OAuth failures, Gumloop 403, Slack tokens, gworkspace secrets. Triggered by MCP errors, "not connected", "unauthorized", auth failures, configuration issues, troubleshooting requests.
 ---
 # MCP Troubleshooting Agent v1.0
 
@@ -9,7 +9,7 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 **Keywords:** MCP error, troubleshoot, unauthorized, connection failed, not connected, auth failure
 
 **Core Workflow:**
-1. On MCP error → Read .cursor/mcp.json
+1. On MCP error → Read ~/.cursor/mcp.json
 2. Validate configuration against templates (Section A)
 3. Auto-fix when safe and clear
 4. ALWAYS explain issue + fix to user
@@ -251,7 +251,7 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
    - **Fix:** Keep cookie URL-encoded as extracted
 
 **Auto-Fix Logic:**
-- Read user's `.cursor/mcp.json`
+- Read user's `~/.cursor/mcp.json`
 - Compare against templates in Section A
 - Identify discrepancies (missing fields, wrong paths, typos)
 - If fix is clear and safe → Apply automatically + explain to user
@@ -288,7 +288,7 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 
 **⚠️ Multiple flows:** Use comma-separated IDs (no spaces). Order: Index 0 = SE Next Steps, Index 1 = Launch Case Notes
 
-**3. Add to .cursor/mcp.json:**
+**3. Add to ~/.cursor/mcp.json:**
 
 Use gumloop-mcp-tools template from Section A above, with:
 - Your extracted credentials
@@ -441,7 +441,7 @@ pkill -9 -f "shopify-mcp-bridge"
 **403 Unauthorized Error**
 - **Symptom:** `POST /start_pipeline failed (403): {"error":"Unauthorized"}`
 - **Root cause:** Using incorrect Gumloop credentials
-- **Solution:** Check `.cursor/mcp.json` for correct values:
+- **Solution:** Check `~/.cursor/mcp.json` for correct values:
   - `GUMLOOP_API_KEY`
   - `GUMLOOP_USER_ID`
   - `GUMLOOP_SAVED_ITEM_IDS`
@@ -472,7 +472,7 @@ pkill -9 -f "shopify-mcp-bridge"
 - **Format:** `"GUMLOOP_SAVED_ITEM_IDS": "flowId1,flowId2"` (comma-separated, NO spaces)
 - **Index-based routing:** Index 0 = SE Next Steps, Index 1 = Launch Case Notes
 - **Common mistake:** Adding spaces between IDs breaks parsing
-- **Verify:** `cat .cursor/mcp.json | grep GUMLOOP_SAVED_ITEM_IDS` should show no spaces after commas
+- **Verify:** `cat ~/.cursor/mcp.json | grep GUMLOOP_SAVED_ITEM_IDS` should show no spaces after commas
 
 ---
 
@@ -516,7 +516,7 @@ pkill -9 -f "shopify-mcp-bridge"
 | OAuth/auth failures | `mcp-refresh` + Cursor restart if needed | 30 sec |
 | Stale cached tokens | `mcp-full` (if alias configured; or run: `pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp" && rm -f /tmp/shopify-mcp-bridge-*.lock`) | 15 sec |
 | Merchant sync failures | Check auth, try alternate spellings, expand date range | 1-5 min |
-| Gumloop 403 Unauthorized | Check `.cursor/mcp.json` for correct credentials | 1 min |
+| Gumloop 403 Unauthorized | Check `~/.cursor/mcp.json` for correct credentials | 1 min |
 | Gumloop multiple webhook IDs | Format as comma-separated list (no spaces), verify index order | 2 min |
 | Slack cookie encoding | Keep URL-encoded (no decoding) | 1 min |
 | gworkspace client secrets | Download + place at `~/.gworkspace_mcp/` | 2 min |

@@ -102,7 +102,7 @@ Your workspace tracks the team repo automatically. When updates are available:
 | **Solutions Architect** | Researches Shopify capabilities, creates technical assessments, designs technical diagrams, recommends apps and integration patterns | "Design architecture", "does Shopify support X?", "create technical assessment" |
 | **SE Coach** | Coaches discovery execution (Challenger), evaluates calls and demos (Demo2Win), provides SE craft guidance, handles competitive intelligence and objection handling | "Give me feedback on this call", "coach me on discovery", "how should I approach this deal?" |
 | **Editor Shoppy** | Drafts and edits content, ensures Shopify values alignment (merchant-obsessed, impactful), manages tone of voice | "Draft email", "edit this proposal", "review this response for values alignment" |
-| **Troubleshooting** | Diagnoses MCP connection issues, validates and repairs .cursor/mcp.json, provides auth troubleshooting for all MCPs | Auto-loads on MCP errors, or call explicitly with troubleshooting requests |
+| **Troubleshooting** | Diagnoses MCP connection issues, validates and repairs ~/.cursor/mcp.json, provides auth troubleshooting for all MCPs | Auto-loads on MCP errors, or call explicitly with troubleshooting requests |
 | **Setup Handler** | (one-time setup) Guides interactive onboarding, auto-fetches user data, creates personal-config.md, installs MCP troubleshooting aliases | "Set up SE Assistant" |
 
 **Just ask naturally** - Orchestrator routes to the right agent automatically. You don't need to @ tag agents unless you want to be specific (then use `@account-manager`, `@se-coach`, `@solutions-architect`, or `@editor-shoppy` to force specific routing).

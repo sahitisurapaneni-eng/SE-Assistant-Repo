@@ -56,4 +56,3 @@ yarn.lock
 .env
 .env.local
 
-.cursor/mcp.json

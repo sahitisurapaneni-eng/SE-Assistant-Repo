@@ -1477,7 +1477,7 @@ Please specify which field to update.
 
 
 **Gumloop MCP:**
-- Pre-configured in `.cursor/mcp.json` and `personal-config.md`
+- Pre-configured in `~/.cursor/mcp.json` and `personal-config.md`
 - Supports batch updates via `records` array
 - Multiple flows configured via comma-separated GUMLOOP_SAVED_ITEM_IDS
 - Flow routing handled automatically based on user intent (Section 15.5)

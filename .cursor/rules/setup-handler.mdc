@@ -604,12 +604,12 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 - User ID: xxx...
 - Saved Item IDs: xxx,yyy
 
-**Add to .cursor/mcp.json?** (yes/no): _________
+**Add to ~/.cursor/mcp.json?** (yes/no): _________
 ```
 
 **If yes:**
 ```javascript
-// Update .cursor/mcp.json with gumloop-mcp-tools config
+// Update ~/.cursor/mcp.json with gumloop-mcp-tools config
 // Use template from troubleshooting.mdc Section A
 // Set GUMLOOP_USE_WEBHOOK_AUTH: "true"
 ```
