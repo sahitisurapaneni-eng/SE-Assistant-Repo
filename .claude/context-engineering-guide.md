@@ -34,16 +34,17 @@ SE-ASSISTANT uses a **multi-agent architecture** with one always-loaded orchestr
    - Provides universal principles, core identity, MCP configuration
    - Acts as foundation for all specialized agents
 
-2. **`description` field in YAML header** (Specialized agents)
-   - Cursor's agent routing uses semantic matching between user query and agent description
+2. **`description` field + "Apply Intelligently"** (Specialized agents)
+   - Cursor's "apply intelligently" feature uses LLM-based reasoning to determine which agents are relevant
+   - Not simple keyword matching - it understands query intent and agent capabilities
    - Example from solutions-architect.mdc:
      ```yaml
      description: Architecture design, app recommendations, platform capability evaluation (does Shopify support X?), technical assessments, GraphQL/API code and validation, integration patterns, Shopify limitations research, diagrams and visualizations.
      ```
-   - User asks "How do I integrate with NetSuite?" → Cursor loads Solutions Architect
-   - User asks "Update Acme Corp merchant folder" → Cursor loads Account Manager
+   - User asks "How do I integrate with NetSuite?" → Cursor reasons this needs architecture + integration expertise → Loads Solutions Architect
+   - User asks "Update Acme Corp merchant folder" → Cursor reasons this needs merchant data management → Loads Account Manager
 
-**Key Insight:** Agent descriptions are **semantic routing logic**, not just documentation. Keywords matter.
+**Key Insight:** Agent descriptions are **intelligent routing signals**, not just documentation. Cursor's LLM reasons about which agent capabilities match the user's intent.
 
 ### 1.3. Agent Collaboration Patterns
 
@@ -501,7 +502,7 @@ Before stating any fact about pricing, fees, capabilities, or technical specific
 **Warning: Don't compress these:**
 
 1. **Operational rules** - "MUST cross-validate pricing" (actionable)
-2. **Agent descriptions** - Used for semantic routing
+2. **Agent descriptions** - Used by Cursor's "apply intelligently" feature for intelligent routing
 3. **MCP configuration examples** - Needed for troubleshooting
 4. **Template references** - File paths and structures
 
