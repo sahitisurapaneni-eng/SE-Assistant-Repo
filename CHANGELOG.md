@@ -149,7 +149,7 @@
 - `.cursor/rules/solutions-architect.mdc` (added se-ntral to workflow, sources, solution hierarchy)
 - `CHANGELOG.md` (v8.9.0 release notes)
 
-**Note:** se-ntral MCP is already configured in `~/.cursor/mcp.json` via Quick command.
+**Note:** se-ntral MCP is already configured in `.cursor/mcp.json` via Quick command.
 
 ---
 
@@ -516,7 +516,7 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 #### New Troubleshooting Agent
 - 🆕 **troubleshooting.mdc**: Lean intelligent agent for MCP diagnostics (~350 lines)
 - **MCP Quick Reference**: JSON templates + basic descriptions for all 10 MCPs (revenue-mcp, gworkspace-mcp, support-core, vault-mcp, shopify-dev, scout, data-portal-mcp, playground-slack-mcp, gumloop-mcp-tools)
-- **Proactive Validation**: Auto-validates and repairs `~/.cursor/mcp.json` using templates
+- **Proactive Validation**: Auto-validates and repairs `.cursor/mcp.json` using templates
 - **Auto-Fix Logic**: Identifies common issues (missing fields, wrong paths, typos, placeholder tokens, URL-decoded cookies)
 - **8 Diagnostic Issues**: PII permissions, "not connected", OAuth failures, stale tokens, merchant sync, Gumloop 403, Slack cookie encoding, gworkspace secrets
 - **Vault Links**: Each MCP includes link to detailed setup guide for deeper troubleshooting
@@ -563,12 +563,12 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 
 ### MCP Configuration Reflex - Prevent Credential Hallucination
 
-**Summary:** Added critical reflex to check `~/.cursor/mcp.json` whenever ANY MCP tool fails. Prevents credential hallucination by forcing extraction of actual user-specific configuration values rather than generating/assuming credentials.
+**Summary:** Added critical reflex to check `.cursor/mcp.json` whenever ANY MCP tool fails. Prevents credential hallucination by forcing extraction of actual user-specific configuration values rather than generating/assuming credentials.
 
 **Changes:**
 
 #### Core Principles Enhancement
-- 🆕 **MCP CONFIGURATION REFLEX**: When ANY MCP tool fails → check `~/.cursor/mcp.json` for that tool's config
+- 🆕 **MCP CONFIGURATION REFLEX**: When ANY MCP tool fails → check `.cursor/mcp.json` for that tool's config
 - Extract environment variables (API keys, user IDs, saved item IDs, auth settings) from actual config file
 - Retry with correct values to ensure user-specific configurations are used
 - Prevents AI from hallucinating or using training data examples as credentials

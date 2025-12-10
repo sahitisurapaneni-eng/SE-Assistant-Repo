@@ -441,7 +441,7 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 **MCP Configuration Reflex (CRITICAL):**
 When ANY MCP tool fails:
-1. **First**: Check `~/.cursor/mcp.json` for that tool's configuration
+1. **First**: Check `.cursor/mcp.json` for that tool's configuration
 2. Extract environment variables (API keys, user IDs, saved item IDs, auth settings)
 3. Retry with correct values from mcp.json
 4. Prevents credential hallucination and ensures user-specific configurations are used

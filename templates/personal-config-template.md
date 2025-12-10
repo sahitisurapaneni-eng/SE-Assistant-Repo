@@ -466,7 +466,7 @@ ELSE IF ambiguous:
 
 ## 🔧 GUMLOOP CONFIGURATION
 
-**Source of Truth:** `~/.cursor/mcp.json` → Always check mcp.json first for credentials
+**Source of Truth:** `.cursor/mcp.json` → Always check mcp.json first for credentials
 
 ```yaml
 # Current config from mcp.json:
@@ -483,7 +483,7 @@ gumloop_flows:
 
 **Verify current credentials:**
 ```bash
-cat ~/.cursor/mcp.json | grep -A 10 "gumloop-mcp-tools"
+cat .cursor/mcp.json | grep -A 10 "gumloop-mcp-tools"
 ```
 
 ---
