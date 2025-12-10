@@ -1,5 +1,60 @@
 # SE Assistant - Changelog
 
+## v8.12.0 - December 10, 2025
+
+### Content Classification & Meeting Transcript Extraction
+
+**Summary:** Fixed critical sync issue where meeting notes were being incorrectly categorized as emails. Added intelligent content classification that routes content to the correct `raw-files/` subfolder based on actual content type, not source. Added explicit meeting transcript extraction from Google Drive folders.
+
+**Problem Identified:**
+- Meeting notes from Gemini, Otter, Fathom, etc. were being saved to `emails/` folder
+- Content classification was based on source (Gmail MCP) rather than content type
+- Meeting transcripts in Google Drive weren't being systematically extracted
+
+**Changes:**
+
+#### New Content Classification Protocol (Section 11.5.0)
+- 🆕 **Content-Based Routing**: Routes content to correct folder based on actual content, not source MCP
+- 📋 **Classification Table**: Clear mapping of content types to destination folders
+  - Meeting Notes/Transcripts → `meeting-notes/`
+  - Email Threads → `emails/`
+  - Meeting Invites (agenda-only) → `emails/`
+  - Documents → `documents/`
+- 🔍 **Detection Algorithm**: Pattern matching for meeting note indicators
+  - "Meeting Notes", "Gemini Notes", "Transcript", "Call Summary"
+  - "Discovery Call", "Demo", "Workshop", "Touchpoint"
+  - Subject endings with "Meeting" or "Call"
+  - Structured content (TL;DR, Key Outcomes, Next Steps)
+- ⚡ **Email Patterns**: Identifies true email threads (Re:, Fwd:, conversations)
+
+#### Enhanced Gmail Sync (Section 11.5 Step 1)
+- 🚨 **Mandatory Classification**: All Gmail results now pass through content classification
+- ✅ **Smart Routing**: Meeting notes → `meeting-notes/`, emails → `emails/`
+- 📝 **Template Application**: Meeting notes use Meeting Notes Template (Section 2.1)
+
+#### Enhanced Google Drive Sync (Section 11.5 Step 3-4)
+- 🚨 **Mandatory Classification**: Drive documents classified before saving
+- 🆕 **Meeting Transcript Extraction (Step 4)**:
+  - Searches `Will SE - Opportunities/[merchant]/` folder for transcripts
+  - Identifies by filename patterns (YYYY-MM-DD, "transcript", "notes", "meeting")
+  - Reads full content, applies Meeting Notes Template
+  - Extracts TL;DR, sentiment, key outcomes, next steps
+  - Prevents duplication (skips if already exists in `meeting-notes/`)
+
+**Files Modified:**
+- `.cursor/rules/account-manager.mdc` - Added Section 11.5.0, updated Steps 1, 3, 4
+- `CHANGELOG.md` - v8.12.0 release notes
+
+**User Impact:**
+- ✅ **Accurate File Organization**: Meeting notes now correctly saved to `meeting-notes/` folder
+- ✅ **Better Context Access**: Transcripts extracted and formatted consistently
+- ✅ **No Manual Cleanup**: Classification happens automatically during sync
+- ✅ **Backward Compatible**: Existing files not affected, only new syncs use classification
+
+**Migration:** No action required - classification applies automatically to new syncs. Existing misclassified files can be manually moved if desired.
+
+---
+
 ## v8.10.0 - December 4, 2025
 
 ### Email Drafting Enhancements, Work Hours Configuration & Salesforce Formatting Architecture

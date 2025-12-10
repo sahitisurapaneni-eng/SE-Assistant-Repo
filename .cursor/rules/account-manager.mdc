@@ -651,6 +651,51 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 ### 11.5. MCP Execution Workflow
 **CRITICAL:** This must execute in Cursor with MCP access
 
+#### 11.5.0. Content Classification Protocol (MANDATORY)
+
+**Purpose:** Route content to correct `raw-files/` subfolder based on actual content type, not source.
+
+**Classification Rules:**
+
+| Content Type | Target Folder | Detection Patterns |
+|--------------|---------------|-------------------|
+| **Meeting Notes/Transcripts** | `meeting-notes/` | "Meeting Notes", "Gemini Notes", "Transcript", "Call Summary", "Discovery Call", "Demo", "Workshop", "[type] Meeting" in subject/body |
+| **Email Threads** | `emails/` | Conversational back-and-forth, "Re:", "Fwd:", no meeting indicators |
+| **Meeting Invites** | `emails/` | Calendar invites, "You're invited", agenda-only (no transcript) |
+| **Documents** | `documents/` | Technical assessments, proposals, presentations, shared docs |
+
+**Detection Algorithm (Apply to ALL Gmail results):**
+
+```
+FOR each email/item:
+  IF subject OR body contains meeting_note_patterns:
+    → Save to meeting-notes/YYYY-MM-DD-[meeting-type].md
+    → Use Meeting Notes Template (Section 2.1)
+  ELSE IF is calendar_invite without transcript:
+    → Save to emails/YYYY-MM-DD-[subject].md (reference only)
+  ELSE:
+    → Save to emails/YYYY-MM-DD-[subject].md
+    → Use Email Template
+```
+
+**Meeting Note Patterns (Case-Insensitive):**
+- "meeting notes", "meeting summary", "call notes", "call summary"
+- "gemini notes", "otter notes", "fireflies", "fathom", "transcript"
+- "discovery call", "demo call", "workshop", "touchpoint", "sync"
+- "shopify - [merchant]" + contains outcomes/action items
+- Subject ends with "Meeting" or "Call"
+- Contains "TL;DR", "Key Outcomes", "Next Steps" structure
+
+**Email Patterns:**
+- Subject starts with "Re:", "Fwd:", "FW:"
+- Back-and-forth conversation thread
+- No meeting transcript indicators
+- Pure information exchange
+
+**CRITICAL:** Source (Gmail MCP) does NOT determine destination folder. CONTENT determines destination.
+
+---
+
 **Execution Sequence:**
 
 For each merchant:
@@ -664,7 +709,10 @@ For each merchant:
    - **INCREMENTAL SYNC:**
      - Targeted query: 3-5 day lookback, max_results: 50
      - No adaptive expansion
-   - Save to `{merchant}/raw-files/emails/{date}-{subject}-{id}.md`
+   - **🚨 APPLY CONTENT CLASSIFICATION (Section 11.5.0):**
+     - Analyze each result for meeting note patterns
+     - Route meeting notes → `{merchant}/raw-files/meeting-notes/{date}-{type}.md`
+     - Route email threads → `{merchant}/raw-files/emails/{date}-{subject}.md`
    - Format: Markdown with metadata (From, Date, Subject, Body)
 
 2. **Slack Search Execution:**
@@ -692,10 +740,23 @@ For each merchant:
      - Targeted search: `fullText contains "{merchant}" and modifiedTime > "{date}"`
      - Read only new/modified documents (typically 0-3 documents)
    - Apply Document Content Reading to read discovered documents
-   - Save to `{merchant}/raw-files/documents/{date}-{name}-{id}.md`
+   - **🚨 APPLY CONTENT CLASSIFICATION (Section 11.5.0):**
+     - Route meeting transcripts → `meeting-notes/YYYY-MM-DD-[type].md`
+     - Route other documents → `documents/YYYY-MM-DD-[name].md`
    - Format: Full document content in markdown
 
-4. **Apply SE-NTRAL prompt**
+4. **Meeting Transcript Extraction (NEW - Drive Folders):**
+   - **Search Pattern:** `name contains '[merchant]' and mimeType = 'application/vnd.google-apps.document'`
+   - **Folder Search:** Check `Will SE - Opportunities/[merchant]/` folder for meeting transcripts
+   - **Transcript Indicators:** Filename contains date pattern (YYYY-MM-DD), "transcript", "notes", "meeting"
+   - **Processing:**
+     - Read full transcript content using `mcp_gworkspace-mcp_read_file`
+     - Apply Meeting Notes Template (Section 2.1)
+     - Extract: TL;DR, sentiment, key outcomes, next steps, transcript
+     - Save to `meeting-notes/YYYY-MM-DD-[meeting-type].md`
+   - **Skip if:** Already exists in `meeting-notes/` (prevent duplication)
+
+5. **Apply SE-NTRAL prompt**
 
 **Adaptive Logic Summary:**
 - **New opportunity**: Start with smart defaults (12 months, higher limits), expand automatically if needed
