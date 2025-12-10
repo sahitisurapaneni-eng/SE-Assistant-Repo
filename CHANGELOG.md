@@ -1,5 +1,45 @@
 # SE Assistant - Changelog
 
+## v8.12.1 - December 10, 2025
+
+### Full Transcript Extraction from Gemini Notes Emails
+
+**Summary:** Enhanced meeting notes capture to fetch full transcripts from linked Google Docs, not just the email summary. Gemini/Otter/Fireflies emails contain only summaries - the actual transcript lives in a linked document.
+
+**Problem Identified:**
+- Gemini Notes emails contain summary overview only (truncated)
+- Full meeting transcript exists in linked Google Doc
+- Sync was capturing email body (summary) instead of full transcript content
+
+**Changes:**
+
+#### New Transcript Extraction Protocol (Section 11.5.0.1)
+- 🆕 **Link Detection**: Scans meeting note emails for Google Doc/Drive transcript links
+- 📄 **Document Fetch**: Extracts doc ID and fetches full transcript via `mcp_gworkspace-mcp_read_file`
+- ✅ **Complete Content**: Appends full transcript under `## Full Transcript/Notes` section
+- ⚠️ **Fallback Handling**: Uses email body with flag if transcript fetch fails
+
+**Transcript Link Patterns Detected:**
+- `docs.google.com/document/d/[DOC_ID]`
+- `drive.google.com/file/d/[FILE_ID]`
+- "View the full transcript" links
+- "Notes by Gemini" with accompanying doc link
+
+**Enhanced Gmail Sync (Section 11.5 Step 1):**
+- 🚨 **Mandatory Transcript Extraction**: For all meeting note emails with doc links
+- 📋 **Structured Output**: TL;DR + Key Outcomes + Full Transcript (not summary)
+- 🔗 **Source Attribution**: Documents original email + transcript document URL
+
+**Files Modified:**
+- `.cursor/rules/account-manager.mdc` - Added Section 11.5.0.1, updated Step 1
+
+**User Impact:**
+- ✅ **Complete Meeting Context**: Full transcripts captured, not just summaries
+- ✅ **Better AI Analysis**: More content for insights extraction
+- ✅ **Audit Trail**: Clear attribution of email summary vs full transcript source
+
+---
+
 ## v8.12.0 - December 10, 2025
 
 ### Content Classification & Meeting Transcript Extraction

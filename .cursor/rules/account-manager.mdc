@@ -686,6 +686,57 @@ FOR each email/item:
 - Subject ends with "Meeting" or "Call"
 - Contains "TL;DR", "Key Outcomes", "Next Steps" structure
 
+#### 11.5.0.1. Full Transcript Extraction (CRITICAL)
+
+**Problem:** Gemini/Otter/Fireflies emails contain SUMMARY ONLY. Full transcript is in linked Google Doc.
+
+**Solution:** When meeting note email detected, extract and fetch linked transcript document.
+
+**Transcript Link Detection Patterns:**
+- `docs.google.com/document/d/[DOC_ID]` in email body
+- "View the full transcript" or "Full notes" link
+- "Notes by Gemini" with accompanying doc link
+- `drive.google.com/file/d/[FILE_ID]` links to transcript files
+
+**Extraction Workflow:**
+```
+FOR each classified meeting_note email:
+  1. SCAN email body for Google Doc/Drive links
+  2. IF link found matching transcript patterns:
+     a. EXTRACT document ID from URL
+     b. CALL mcp_gworkspace-mcp_read_file(file_id=DOC_ID, format="markdown")
+     c. EXTRACT full transcript content
+     d. APPEND to meeting notes file under "## Full Transcript/Notes" section
+  3. IF no link found:
+     a. USE email body as primary content
+     b. FLAG in file: "Note: Full transcript not available - summary only"
+```
+
+**Output Structure (Meeting Notes with Transcript):**
+```markdown
+# [YYYY-MM-DD] - [Meeting Type] - [Merchant Name]
+
+**TL;DR:** [2-3 sentence summary]  
+**Sentiment:** [✅/➖/⚠️/🔄]  
+**SE Next Steps Entry:** DD/MM/YYYY: [Brief summary]
+
+## Key Outcomes
+- [Decision/requirement/timeline extracted from transcript]
+
+## Next Steps (Living - Replace When Complete)
+- [Action item with owner]
+
+## Full Transcript/Notes
+[COMPLETE transcript from linked Google Doc - not just summary]
+
+---
+*Source: Gemini Notes email + linked transcript document*  
+*Transcript Document: [Google Doc URL]*  
+*[INTERNAL-ONLY]*
+```
+
+**CRITICAL:** The `## Full Transcript/Notes` section MUST contain the actual transcript, not just the email summary. If transcript fetch fails, document the failure and use email body as fallback.
+
 **Email Patterns:**
 - Subject starts with "Re:", "Fwd:", "FW:"
 - Back-and-forth conversation thread
@@ -713,7 +764,14 @@ For each merchant:
      - Analyze each result for meeting note patterns
      - Route meeting notes → `{merchant}/raw-files/meeting-notes/{date}-{type}.md`
      - Route email threads → `{merchant}/raw-files/emails/{date}-{subject}.md`
-   - Format: Markdown with metadata (From, Date, Subject, Body)
+   - **🚨 TRANSCRIPT EXTRACTION (Section 11.5.0.1 - For Meeting Notes ONLY):**
+     - IF email classified as meeting_note AND contains Google Doc/Drive link:
+       1. Extract document ID from URL pattern `docs.google.com/document/d/([^/]+)`
+       2. Fetch full transcript: `mcp_gworkspace-mcp_read_file(file_id=DOC_ID, format="markdown")`
+       3. Parse transcript for: TL;DR, Key Outcomes, Action Items, Full Notes
+       4. Save complete meeting notes with transcript to `meeting-notes/` folder
+     - IF no transcript link found: Use email body, flag as "summary only"
+   - Format: Markdown with metadata (From, Date, Subject, Body) + Full Transcript when available
 
 2. **Slack Search Execution:**
    - Tool: `mcp_playground-slack-mcp_slack_search`
