@@ -1,5 +1,19 @@
 # SE Assistant - Changelog
 
+## v8.11.0 - December 10, 2025
+
+### Troubleshooting Branch Preparation
+
+**Summary:** Version bump for troubleshooting improvements branch. Preparing enhanced MCP debugging workflows.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.9.0 → v8.11.0)
+- `.cursor/rules/troubleshooting.mdc` (v8.10.1 → v8.11.0)
+- `README.md` - Version reference update
+- `CHANGELOG.md` - v8.11.0 release notes
+
+---
+
 ## v8.10.1 - December 5, 2025
 
 ### Troubleshooting Agent Major Update - Back to Basics Protocol
