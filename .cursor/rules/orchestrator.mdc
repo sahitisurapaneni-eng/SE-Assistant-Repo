@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.7.5
+# Orchestrator v8.9.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -262,10 +262,12 @@ alwaysApply: true
 4. Appends note to current-w-priorities.md
 5. Generates lean briefing in chat (CEO-style: focus + actions only)
 
-**Calendar Filtering Rules:**
-- **Include:** responseStatus = "accepted" OR "tentative" OR organizer.self = true
-- **Exclude:** responseStatus = "declined" OR "needsAction" (unless you're the organizer)
-- **Rationale:** Focus only on meetings you're attending or organizing to avoid cluttering briefings with irrelevant invites
+**Calendar Filtering:**
+- **Accepted meetings:** Include in briefings
+- **Tentative meetings:** Include (user is considering attending)
+- **Organized by you:** Include (you're the organizer)
+- **Declined meetings:** Exclude
+- **Not yet responded:** Exclude (avoids clutter from mass invites)
 
 **Output Format (CEO-style):**
 ```markdown
@@ -415,19 +417,19 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 ### 0.4. MCP Prerequisites & Environment
 
-**Core Shopify MCPs:**
-- **`support-core`**: **PRIMARY SOURCE** - Public/internal Shopify help docs, Zendesk tickets (*internal must be flagged [INTERNAL-ONLY]*)
-- **`shopify-dev`**: Shopify Developer documentation, API docs, GraphQL validation
-- **`vault-mcp`**: Internal Vault knowledge base, project data, team info  
-- **`gworkspace-mcp`**: **PRIMARY SOURCE** - Google Workspace integration for documents, presentations, competitive intelligence
-- **`revenue-mcp`**: **PRIMARY SOURCE** - Account/shop data, Salesforce integration, document generation
+**Core MCPs:**
+- **`gworkspace-mcp`**: **PRIMARY SOURCE** - Google Workspace integration for documents, presentations, account files, competitive intelligence
+- **`revenue-mcp`**: **PRIMARY SOURCE** - Account/shop data, Salesforce and Salesloft integration, Opportunity and Case data
 - **`playground-slack-mcp`**: **PRIMARY SOURCE** - Slack integration for team context
-- **`gumloop-mcp-tools`**: Salesforce write operations via webhook (SE Next Steps updates)
+- **`se-ntral`**: **COLLABORATIVE INTELLIGENCE** - Cross-SE merchant context, similar use cases, architecture patterns, shared learning
 
-**Advanced MCPs (Internal Access Required):**
+**Advanced MCPs:**
+- **`gumloop-mcp-tools`**: Salesforce write operations via webhooks
+- **`support-core`**: Public/internal Shopify help docs, Zendesk tickets
+- **`vault-mcp`**: Internal Vault knowledge base, project data, team info 
 - **`data-portal-mcp`**: Internal quantitative data and analytics
 - **`scout`**: Merchant feedback (frustrations, support, sales conversations)
-- **`observe-mcp`**: Store-specific telemetry and observability data
+- **`shopify-dev`**: Shopify Developer documentation, API docs, GraphQL validation
 
 **MCP Error Handling & Web Research:**
 - **MCP failures are normal** - Auth issues, timeouts, connection errors happen; don't block on them
@@ -518,29 +520,14 @@ When MCP errors persist after verifying configuration:
 - **No circular dependencies** - Clean hierarchy (orchestrator → agents)
 - **Core principles** available to all agents (Section 0 always in context)
 
-**Cross-Agent Access:**
-- **SE Coach**: READ-only merchant folders (briefing, discovery, meeting notes)
-- **Solutions Architect**: READ/WRITE merchant folders (owns technical-assessment.md)
-- **Editor Shoppy**: READ-only merchant folders; REVIEW-only for SA/Coach outputs (values guardian)
-- **Account Manager**: Owns merchant folders, coordinates all updates
+**Cross-Agent Collaboration:**
+- **Account Manager**: Manages merchant folders and context sync
+- **Solutions Architect**: Creates technical assessments and architecture
+- **SE Coach**: References merchant context for coaching
+- **Editor Shoppy**: Reviews content for values alignment
 
 **File Access Details:** See individual agent files for specific file patterns and collaboration workflows
 
-### Error Handling
-
-**If agent file not found:**
-- Report error to user: "Agent file not found: [path]"
-- Attempt basic handling using orchestrator knowledge
-- Suggest user verify file exists
-
-**If routing unclear:**
-- Ask user to clarify intent
-- Provide options: "Would you like me to [option A] or [option B]?"
-- Default to Account Manager if no preference
-
-**If multiple agents needed:**
-- Handle sequentially: Complete Agent 1 → Load Agent 2 → Complete Agent 2
-- Inform user: "I'll handle this in two steps: [step 1] then [step 2]"
 
 ---
 

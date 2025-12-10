@@ -9,39 +9,25 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 
 ---
 
-## 🚀 Automated Setup Execution (Primary Workflow)
+## 🚀 Setup Execution
 
-**CRITICAL:** This agent runs when SE Assistant files already exist (v8.0+).
+**This agent is the ENTRY POINT for all setup and update requests.**
 
-**When user provides setup command, you MUST:**
+**Workflow:**
 
-1. **Read the setup workflow from local file:**
-   ```
-   workflows/core/setup-workflow.md
-   ```
+1. **Execute Steps 0-2** (git operations, migration, validation):
+   → Read and execute `workflows/core/setup-workflow.md`
+   - Step 0-2: Git clone/pull, cleanup, migration, tracking, agent verification
+   - Returns control to this agent for Step 3
+
+2. **Execute Step 3** (personal config setup):
+   → Implement Interactive Setup Workflow (below)
+   - All detailed steps implemented in this agent
+   - Template-based defaults from `templates/personal-config-template.md`
    
-   This file exists in your workspace and contains all detailed implementation steps.
+3. **Completion**: Return to setup-workflow.md Step 4 for validation summary
 
-2. **Execute the steps automatically:**
-   - Step 0.1: Detect scenario (fresh vs update)
-   - Step 0.5: Auto-cleanup old installations
-   - Step 1: Check installation status
-   - Step 2: Install/update files via git
-   - Step 2.2: Configure Git tracking (enables Cursor update notifications)
-   - Step 2.1: Auto-fix subdirectory
-   - Step 2.75: Verify agent settings
-   - Step 2.5: Migrate merchant folders (CHECK EACH MERCHANT INDIVIDUALLY)
-   - Step 3: Personal config setup (use Interactive Setup Workflow below)
-   - Step 4: Completion (with comprehensive validation summary)
-
-3. **The workflow file contains ALL implementation details** - follow it exactly
-
-**You do NOT need to implement the logic here** - it's in the workflow file. Just:
-- ✅ Read the workflow
-- ✅ Follow its steps
-- ✅ Use the Interactive Setup Workflow (below) for Step 3 only
-
-**GitHub CLI Error Handling:** If fetching workflow via GitHub CLI fails with TLS/certificate errors, implement automatic retry (3 attempts) per setup-workflow.md guidance.
+**Note:** This agent owns ALL personal config setup details. setup-workflow.md only handles git/migration.
 
 ---
 
@@ -58,11 +44,14 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 1. Welcome + explain what setup will do
 2. Fetch Salesforce UserId automatically
 3. Detect current quarter dates automatically
+3.5. Learn email style profile (automated from sent emails)
 4. Prompt for: Role, AE names, preferences
+4.5. Work hours & calendar rules (optional, template-based defaults)
 5. Generate personal-config.md
 6. Optionally install MCP aliases
 7. Validate with test query
-8. Show "Setup Complete!" with next steps
+8. Optional Gumloop flow setup (Salesforce writes + formatting preferences)
+9. Show "Setup Complete!" with next steps
 
 ---
 
@@ -162,6 +151,42 @@ if (month >= 1 && month <= 3) {
 
 ---
 
+### Step 3.5: Learn Email Style Profile (NEW - Automated)
+
+**Query sent emails:**
+```javascript
+// Excludes internal Shopify emails to learn merchant-facing style
+mcp_gworkspace-mcp_read_mail({
+  query: "from:[user_email] -to:*@shopify.com",
+  max_results: 25
+})
+```
+
+**Analyze 20-25 emails for:**
+- Opening patterns: "Hi [FirstName]" vs "Hello [Name]" (most common = opening_pattern)
+- Closing patterns: "Best regards" vs "Best" vs "Thanks" (most common = closing_pattern)
+- Sentence length: 15-20 words = balanced, 8-12 = short/punchy
+- Bullet usage: Frequent (3+ items) vs rarely
+- Formality: casual vs professional_warm vs formal
+
+**Append to personal-config.md:**
+```yaml
+## EMAIL STYLE PROFILE
+baseline_formality: professional_warm
+opening_pattern: "Hi [FirstName],"
+closing_pattern: "Best regards,"
+sentence_structure: { average_length: 15-20 words }
+formatting_preferences: { use_bullets: true }
+learned_from: 23 merchant emails
+last_updated: [date]
+```
+
+**Show user:** "✅ Analyzed 23 emails: Opening 'Hi [First]', Closing 'Best regards', Formality: Professional"
+
+**Error handling:** If gworkspace-mcp fails, skip (non-blocking), show: "⚠️ Skipping email style learning - run later with '@se-assistant learn my email style'"
+
+---
+
 ### Step 4: Collect User Preferences (Q&A)
 
 **Ask conversationally (one at a time):**
@@ -196,6 +221,150 @@ Press enter to skip: _________
 Do you have a "Will SE - Opportunities" style folder in Google Drive for merchant docs?
 
 Folder name (or press enter to skip): _________
+```
+
+---
+
+### Step 4.5: Work Hours & Calendar Rules (Optional)
+
+**Ask user:**
+```
+📅 Work Hours & Calendar Preferences (Optional)
+
+**Default settings** (from template):
+- Work hours: 9am-5pm (in your timezone: [User's timezone from Step 4])
+- Morning prep block: 9-10am (protected)
+- Lunch: 12-1pm
+- Meeting thresholds: Max 2hrs continuous, 6hrs total/day, 4+ merchant meetings = heavy day
+- Protected Friday blocks: 2-4pm (L&D), 4-5pm (Planning)
+
+**Use default calendar rules?** (yes/customize): _________
+```
+
+**If "yes" or just Enter:**
+```
+✅ Using default calendar rules
+
+**Copying defaults to your personal-config.md...**
+```
+
+**Copy calendar section from template to personal-config.md:**
+- Read: `templates/personal-config-template.md` → CALENDAR MANAGEMENT RULES section
+- Write: Complete section to `personal-config.md` (with default values, no placeholders)
+
+```
+✅ Calendar rules configured
+
+**Your settings:**
+- Work hours: 9am-5pm ([Timezone])
+- Morning prep: 9-10am (protected)
+- Lunch: 12-1pm (flagged if scheduled)
+- Meeting limits: 2hrs continuous, 6hrs daily
+```
+→ Continue to Step 5
+
+---
+
+**If "customize":**
+
+**Work Hours:**
+```
+**Default:** 9am-5pm
+
+**Your work hours:**
+Start time (e.g., 9am, 8:30am): _________
+End time (e.g., 5pm, 6pm): _________
+```
+
+**Morning Prep Block (Optional):**
+```
+**Default:** 9-10am (protected for planning/admin)
+
+**Do you have a protected morning block?** (yes/no/time): _________
+- yes: Use 9-10am
+- no: Skip (disable HB-3 rule)
+- time: Custom time (e.g., "8-9am")
+```
+
+**Lunch Time:**
+```
+**Default:** 12-1pm
+
+**Your lunch hour** (e.g., 12-1pm, 1-2pm, or "skip"): _________
+```
+
+**Meeting Thresholds:**
+```
+**Defaults:**
+- Continuous meetings: 2 hours before suggesting break
+- Daily total: 6 hours before warning
+- Heavy day: 4+ merchant meetings
+
+**Customize thresholds?** (yes/no): _________
+```
+
+**If yes to thresholds:**
+```
+Max continuous meetings (hours, default 2): _________
+Max daily meeting hours (hours, default 6): _________
+Heavy meeting day threshold (count, default 4): _________
+```
+
+**Protected Friday Blocks:**
+```
+**Defaults:**
+- 2-4pm: L&D Time
+- 4-5pm: Planning/Review
+
+**Keep Friday protected blocks?** (yes/no/custom): _________
+```
+
+---
+
+**Write to personal-config.md:**
+```yaml
+## 📋 CALENDAR MANAGEMENT RULES
+
+### 🚨 HARD BOUNDARIES (Never Violate Without Explicit Permission)
+
+| Rule ID | Condition | Action | Parameters |
+|---------|-----------|--------|------------|
+| **HB-1** | Meeting before work hours | **FLAG** + reschedule | `time < [User's start time]` |
+| **HB-2** | Meeting after work hours | **FLAG** + reschedule | `time > [User's end time]` |
+[Optional: **HB-3** | Morning prep block | **CRITICAL FLAG** | `[User's prep time or "Disabled"]`]
+| **HB-4** | Over "Focus time" blocks | **PROTECT** | `event.title contains "Focus time"` |
+
+### 🎯 STRONG PREFERENCES
+
+| Rule ID | Condition | Action | Parameters |
+|---------|-----------|--------|------------|
+| **SP-1** | Lunch hour | **FLAG** + alternative | `[User's lunch time or "Disabled"]` |
+| **SP-2** | Tentative optional | **IGNORE** in count | Standard |
+| **SP-3** | Missing demo prep | **FLAG** + suggest | Standard |
+| **SP-4** | Continuous meetings | **WARN** + break | `> [User threshold]min` |
+| **SP-5** | Recurring touchbase | **PROTECT** | Standard |
+
+### 💡 NICE-TO-HAVE
+
+| Rule ID | Condition | Action | Parameters |
+|---------|-----------|--------|------------|
+| **NH-1** | Heavy meeting day | **NOTE** load | `>= [User threshold] merchant meetings` |
+| **NH-2** | Daily hours exceeded | **WARN** | `>= [User threshold] hours` |
+[Optional: **NH-3** & **NH-4** | Friday blocks | **FLAG** | `[User's Friday blocks or "Disabled"]`]
+
+**Last Updated:** [Timestamp]
+```
+
+**Show confirmation:**
+```
+✅ Custom calendar rules saved
+
+**Your settings:**
+- Work hours: [Start]-[End] ([Timezone])
+- Morning prep: [Time or "Disabled"]
+- Lunch: [Time or "Disabled"]
+- Meeting limits: [Continuous]hrs continuous, [Daily]hrs daily, [Count]+ = heavy day
+- Friday blocks: [Enabled/Custom/Disabled]
 ```
 
 ---
@@ -375,7 +544,198 @@ You can always install them later from:
 
 ---
 
-### Step 8: Setup Complete!
+### Step 8: Optional Gumloop Flow Setup (Salesforce Write Operations)
+
+**Ask user:**
+```
+🔧 Optional: Set up Gumloop for Salesforce writes?
+
+Enables: SE Next Steps updates, Launch Case Notes (via natural language)
+Time: 3-5 minutes
+
+**Set up now?** (yes/no): _________
+```
+
+**If no → Skip:**
+```
+⏭️  Skipped. Set up later: "Set up Gumloop flows"
+```
+
+**If yes:**
+
+**Step 8.1: Copy templates and extract credentials**
+
+```
+**1. Copy template(s):**
+- SE Next Steps: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=3
+- Launch Case Notes: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=4
+
+Click "Copy Template & Get Started" (bottom left) for each one you want.
+
+**2. Get webhook URL(s):**
+- Open webhooks panel in flow editor (🔗 icon)
+- Copy the webhook URL
+
+**3. Paste webhook URL(s) here:**
+(If you copied both, paste both URLs separated by a line)
+_________
+```
+
+**Implementation:**
+```javascript
+// Parse webhook URL(s) to extract:
+// - api_key
+// - user_id  
+// - saved_item_ids (combine if multiple flows: "id1,id2" NO SPACES)
+
+// Show extracted:
+console.log(`API Key: gl_xxx...`);
+console.log(`User ID: xxx...`);
+console.log(`Saved Item IDs: ${savedItemIds}`);
+```
+
+---
+
+**Step 8.2: Update mcp.json**
+
+```
+**Configuration to add:**
+- API Key: gl_xxx...
+- User ID: xxx...
+- Saved Item IDs: xxx,yyy
+
+**Add to ~/.cursor/mcp.json?** (yes/no): _________
+```
+
+**If yes:**
+```javascript
+// Update ~/.cursor/mcp.json with gumloop-mcp-tools config
+// Use template from troubleshooting.mdc Section A
+// Set GUMLOOP_USE_WEBHOOK_AUTH: "true"
+```
+
+---
+
+**Step 8.3: Test connection**
+
+```javascript
+// Call: mcp_gumloop-mcp-tools_list_saved_items
+```
+
+**If successful:**
+```
+✅ Gumloop configured! Flows: [SE Next Steps, Launch Case Notes]
+
+**Usage:** "Update SE Next Steps for [Opportunity Name]"
+```
+
+**If fails:**
+```
+⚠️  Connection failed. Troubleshoot: Issue 0 in troubleshooting.mdc
+**Continue anyway?** (yes/no): _________
+```
+
+---
+
+**Step 8.4: Formatting Preferences (Optional)**
+
+**Ask user:**
+```
+🎨 Salesforce Field Formatting (Optional)
+
+**Default format** (from templates/personal-config-template.md):
+- Chat Display: Markdown with bullets
+- Salesforce Push: HTML <ul><li> structure
+- Bold "Next Steps:" header
+
+**See full spec:** templates/personal-config-template.md → SALESFORCE FIELD FORMATTING RULES
+
+**Use default format?** (yes/customize): _________
+```
+
+**If "yes" or just Enter:**
+```
+✅ Using default formatting
+
+**Copying defaults from template to your personal-config.md...**
+```
+
+**Copy formatting section from template to personal-config.md:**
+- Read: `templates/personal-config-template.md` → SALESFORCE FIELD FORMATTING RULES section
+- Write: Complete section to `personal-config.md`
+- Result: User has formatting rules in their config (no need to reference template later)
+
+```
+✅ Default formatting added to personal-config.md
+
+**Format:**
+- SE Next Steps: HTML <ul><li> with <strong>Next Steps:</strong>
+- Launch Case Notes: Same HTML structure
+```
+→ Continue to Step 9
+
+---
+
+**If "customize":**
+
+**SE Next Steps (Opportunities):**
+```
+**Current default:** <p><strong>Next Steps:</strong> ...</p><ul><li>Date: Update</li></ul>
+
+**Paste your custom HTML format** (or Enter to keep default): _________
+```
+
+**Launch Case Notes:**
+```
+**Current default:** Same <ul><li> structure
+
+**Paste your custom HTML format** (or Enter to keep default): _________
+```
+
+---
+
+**If user provided custom format(s):**
+
+**Write to personal-config.md:**
+```yaml
+## 📝 SALESFORCE FIELD FORMATTING RULES (Customized)
+
+**Note:** Customized from template defaults during setup.
+
+### SE Next Steps Field (Rich Text)
+
+**Chat Display Format (User Validation):**
+[Copy from template]
+
+**Salesforce Push Format (Gumloop Execution):**
+```html
+[User's custom HTML format OR copy from template if they kept default]
+```
+
+### Launch Case Notes
+**Chat Display Format:**
+[Copy from template]
+
+**Salesforce Push Format:**
+```html
+[User's custom HTML format OR copy from template if they kept default]
+```
+
+**Last Updated:** [Timestamp]
+```
+
+**Show confirmation:**
+```
+✅ Formatting saved to personal-config.md
+
+**Your formats:**
+- SE Next Steps: [Custom / Default]
+- Launch Case Notes: [Custom / Default]
+```
+
+---
+
+### Step 9: Setup Complete!
 
 **Show success message:**
 ```
@@ -386,7 +746,10 @@ You can always install them later from:
 - ✅ Current quarter: [Quarter]
 - ✅ Role: [Role]
 - ✅ AEs: [AE names]
+- ✅ Work hours & calendar rules: [9-5 defaults / Custom / [Start]-[End]]
 - [✅/⏭️] MCP aliases: [Installed/Skipped]
+- [✅/⏭️] Gumloop flows: [Configured (SE Next Steps, Launch Case Notes)/Skipped]
+- [✅/⏭️] Field formatting: [Default <ul><li> / Custom / Skipped]
 
 **🎯 Note: @se-assistant → Natural Language**
 
@@ -475,19 +838,5 @@ Orchestrator routes automatically.
 
 ---
 
-## Version History
-
-**v3.0** - Interactive setup workflow (this implementation)
-- Conversational Q&A replaces manual template editing
-- Auto-fetch Salesforce ID via revenue-mcp
-- Auto-detect quarter dates
-- Optional MCP alias installation
-- Comprehensive validation and error handling
-
-**v2.0** - Template-based setup (previous method)
-- User copies template → personal-config.md
-- Manual editing required
-
----
 
 **End of Setup Handler Agent**

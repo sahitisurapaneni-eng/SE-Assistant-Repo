@@ -1,5 +1,158 @@
 # SE Assistant - Changelog
 
+## v8.10.0 - December 4, 2025
+
+### Email Drafting Enhancements, Work Hours Configuration & Salesforce Formatting Architecture
+
+**Summary:** Refined email drafting workflow with copy-paste ready format, pre-draft validation to prevent over-engineering, aggressive MDC file condensing for faster agent loading, optional work hours and calendar rules setup, and simplified Salesforce formatting architecture.
+
+**Changes:**
+
+#### Email Drafting Refinements (Editor Shoppy)
+- 🔧 **Copy-Paste Ready Format**: Removed HTML/plain text contradictions
+  - Unified terminology: "copy-paste ready format" throughout
+  - Clear ending guidance: ALWAYS end after closing pattern (e.g., "Best,")
+  - **CRITICAL**: Never include user's name/signature - Gmail adds signatures automatically
+  - Added closing pattern examples (casual/professional/formal)
+  - Learn opening/closing patterns from EMAIL STYLE PROFILE
+- ✅ **Template Updates**: Fixed all example emails to demonstrate proper ending (4 examples updated)
+- 📝 **User Experience**: Emails end cleanly at closing - no signature bloat, ready to paste into Gmail
+
+#### Pre-Draft Validation (Editor Shoppy)
+- 🚨 **Mandatory Merchant Context Check**: Before drafting technical content, MUST read merchant folder
+  - Auto-detect merchant name from request
+  - Read briefing-document.md, discovery-assessment.md, technical-assessment.md
+  - Challenge premise: Does solution solve actual merchant problem? Is there simpler alternative?
+  - Flag inappropriate solutions BEFORE drafting
+- 💡 **Example**: "Draft reply to Sean about Hydrogen" → Read UVU context → Challenge if no validated need
+- ✅ **Result**: Prevents over-engineering by validating against merchant's actual requirements
+
+#### MDC File Condensing (Performance)
+- ⚡ **Account Manager Section 11.13**: Condensed Gmail thread context protocol to essentials only
+  - Removed redundant examples and verbose explanations
+  - Kept critical workflow: search → extract → format → return
+  - ~40% reduction in section size
+- ⚡ **Setup Handler Updates**: Minor refinements for clarity
+- 🎯 **Impact**: Faster agent loading when Email/Account Manager agents invoked together
+
+#### Work Hours & Calendar Rules Setup (NEW)
+- ✨ **New Optional Step 4.5**: Ask user for work hours and calendar preferences during setup
+- 📅 **Sensible Defaults**: 9-5 work hours, 12-1pm lunch, 2hrs continuous meetings max, 6hrs daily max, 4+ merchant meetings = heavy day
+- 🎯 **Template-Based**: Defaults in `templates/personal-config-template.md` with real values (no placeholders)
+- ⚙️ **Customizable**: User can accept defaults or customize each rule (work hours, morning prep, lunch, thresholds, Friday blocks)
+- ✅ **Always Complete**: Every user gets usable calendar rules in personal-config.md (no manual editing needed)
+- 🌍 **Timezone-Aware**: Uses timezone from Step 4 for all time-based rules
+- 🚫 **Optional Rules**: Can disable morning prep block, lunch hour, or Friday blocks if not applicable
+- **Calendar Rule Categories:**
+  - **Hard Boundaries**: Work hours (9-5 default), morning prep block (9-10am optional), focus time blocks
+  - **Strong Preferences**: Lunch hour (12-1pm), continuous meeting threshold (2hrs), recurring touchbase protection
+  - **Nice-to-Have**: Heavy meeting day threshold (4+ merchants), daily hours limit (6hrs), Friday protected blocks (L&D 2-4pm, Planning 4-5pm)
+
+#### Salesforce Formatting Architecture Simplification (NEW)
+- 🏗️ **Architecture Change**: Only `setup-handler.mdc` references `templates/personal-config-template.md`
+- 📋 **Setup Flow**: Handler reads template → Writes to personal-config.md (whether default or custom)
+- 🎯 **Agent Simplification**: All other agents only read `personal-config.md` (no template references, no fallback logic)
+- ✅ **Result**: personal-config.md ALWAYS has formatting rules after setup
+- 🧹 **Cleaner**: Agents don't need to know about template location or fallback patterns
+
+#### MDC File Cleanup (NEW)
+- 🧹 **Lean MDC Files**: Removed version history sections from all MDC files
+- 📋 **Single Source of Truth**: All version tracking now ONLY in CHANGELOG.md
+- ⚡ **Reduced Bloat**: setup-handler.mdc (~40 lines removed), troubleshooting.mdc (~17 lines removed)
+- 🎯 **Focus**: MDC files stay operational, not historical
+
+**Files Modified:**
+- `.cursor/rules/editor-shoppy.mdc` - Email format refinements, pre-draft validation
+- `.cursor/rules/account-manager.mdc` - Section 11.13 condensing, Salesforce formatting references simplified
+- `.cursor/rules/setup-handler.mdc` - Added Step 4.5 (calendar rules), simplified template architecture, removed version history
+- `.cursor/rules/troubleshooting.mdc` - Salesforce formatting references simplified, removed version history
+- `templates/personal-config-template.md` - Added complete calendar rules with sensible defaults (no placeholders)
+- `CHANGELOG.md` - v8.10.0 release notes
+
+**User Impact:**
+- ✅ **Cleaner emails**: No more accidental signature duplication in Gmail
+- ✅ **Better recommendations**: Pre-draft validation prevents over-engineering solutions
+- ✅ **Faster responses**: MDC condensing reduces agent loading time
+- ✅ **Clear patterns**: Learn and apply user's preferred closing style
+- ✅ **Complete Setup**: Users get work hours, calendar rules, and Salesforce formatting during onboarding
+- ✅ **No Placeholders**: Calendar rules have real values (9-5, 12-1pm, etc.) ready to use
+- ✅ **Easy Customization**: Can accept defaults or customize each rule individually
+- ✅ **Simpler Agents**: Cleaner code, faster loading (no template fallback logic)
+- ✅ **Lean MDC Files**: Version history removed from operational files
+
+**Migration:** No action required - improvements apply automatically to all workflows and new setups
+
+---
+
+## v8.9.0 - November 28, 2025
+
+### SE-NTRAL MCP Collaborative Intelligence Integration
+
+**Summary:** Integrated se-ntral MCP to enable cross-SE merchant intelligence, collaborative learning, and architecture pattern sharing. Solutions Engineers can now search for similar merchants, reference proven solutions, and consult with peers on complex requirements.
+
+**Version Note:** Bumped to v8.9.0 (Will's v8.8.0 = Fellow MCP, v8.8.1 = Launch Case Notes Gumloop)
+
+**Changes:**
+
+#### New MCP Integration: se-ntral
+- ✨ **Added**: `se-ntral` MCP to core Shopify MCPs list
+- 🎯 **Purpose**: Cross-reference merchant requirements, architecture, and tech stacks across all SEs
+- 🔍 **Capabilities**:
+  - Similar merchant discovery by tech stack, requirements, or industry
+  - Architecture precedent lookup (how other SEs solved similar challenges)
+  - Pattern recognition across merchant segments
+  - SE consultation identification for complex use cases
+
+#### Orchestrator Updates (v8.9.0)
+- 📋 **Section 0.4**: Added `se-ntral` to Core Shopify MCPs list
+- 🔒 **Classification**: All se-ntral results marked `[INTERNAL-ONLY]`
+- 📐 **Design Pattern**: Maintains consistency - no dedicated subsection for se-ntral (like other MCPs, detailed usage lives in agent files)
+
+#### Solutions Architect Updates
+- ✅ **MANDATORY Collaborative Intelligence Check**: Added to research process (Section 6.2)
+  - Before proposing custom solutions, ALWAYS search se-ntral for similar merchants
+  - Query examples: tech stack, requirements, integrations
+  - Prevents reinventing solutions, enables SE-to-SE consultation
+- 🏗️ **Solution Hierarchy Enhancement** (Platform Limitation Research):
+  - Step 3: **NEW** - SE-NTRAL Precedent Check (mandatory before custom development)
+  - Query similar merchants, review SE solutions, consult peers, reuse patterns
+  - Reordered: Native → App → SE-NTRAL → Primitives → Roadmap → Custom
+- 📚 **Information Sources Update** (Section 5):
+  - Added se-ntral to Tier 2 Internal Resources
+  - Simple routing: "Similar merchants/architectures?" → se-ntral
+  - MCP Quick Reference: se-ntral entry with search, usage, output format
+- 🔧 **Framework Enhancement**: Updated creative solution proposal framework
+  - Step 2: Check se-ntral precedents (MANDATORY) before proposing custom
+  - Include precedent findings in architecture recommendations
+  - Document consultation suggestions when complex solutions found
+
+#### Key Features
+- **Proactive Search**: Solutions Architect automatically searches se-ntral when designing architecture
+- **User-Triggered**: Account Manager can search on user request or during new opportunities
+- **Search Strategies**:
+  - By tech stack: "Find merchants using [SAP/NetSuite/Deposco]"
+  - By requirement: "Find merchants with [serial tracking/warranty/B2B pricing]"
+  - By industry: "Find [retail/fashion] merchants with [requirement]"
+  - By integration: "Find merchants integrating [system] with Shopify"
+- **Output Format**: Merchant name, SE owner, similarity reason, SE-NTRAL link, consultation suggestion
+- **Collaboration**: Direct links to merchant pages: `https://se-ntral.quick.shopify.io/merchants/[merchant-slug]`
+
+**User Impact:**
+- ✅ **Accelerated Solution Design**: Reference proven patterns instead of starting from scratch
+- ✅ **SE-to-SE Collaboration**: Easy identification of subject matter experts for consultation
+- ✅ **Reduced Rework**: Prevent proposing solutions that other SEs already built
+- ✅ **Knowledge Sharing**: Collective SE team intelligence accessible across all merchants
+- ✅ **Better Recommendations**: Data-driven architecture decisions based on similar merchant precedents
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.9.0 - added se-ntral integration)
+- `.cursor/rules/solutions-architect.mdc` (added se-ntral to workflow, sources, solution hierarchy)
+- `CHANGELOG.md` (v8.9.0 release notes)
+
+**Note:** se-ntral MCP is already configured in `~/.cursor/mcp.json` via Quick command.
+
+---
+
 ## v8.7.5 - November 21, 2025
 
 ### Critical Setup Workflow Bug Fixes

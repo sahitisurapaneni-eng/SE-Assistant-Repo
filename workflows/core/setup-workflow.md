@@ -441,18 +441,26 @@ merchants/[merchant]/
 
 ## Step 3: Run Personal Config Setup
 
-**Trigger setup-handler agent** by following its workflow in `.cursor/rules/setup-handler.mdc`:
+**This step is implemented by setup-handler.mdc agent (which is executing this workflow).**
 
-1. Welcome user
-2. Auto-fetch Salesforce UserId via revenue-mcp
-3. Auto-detect current quarter dates
-4. Ask conversational questions (role, AE names, timezone, Drive folder)
-5. Generate `personal-config.md`
-6. Optional: Install MCP aliases
-7. Validate with test query
-8. Show completion message
+**Control returns to setup-handler agent for interactive setup (Steps 1-9):**
 
-**See setup-handler.mdc for detailed implementation of each step.**
+1. **Welcome & Context** - Explain setup process and get user confirmation
+2. **Auto-Fetch Salesforce ID** - Use revenue-mcp to get User ID automatically
+3. **Auto-Detect Quarter Dates** - Calculate current quarter start/end dates
+3.5. **Learn Email Style Profile** - Analyze sent emails for writing patterns (automated)
+4. **Collect User Preferences** - Ask for role, AE names, timezone, Drive folder
+4.5. **Work Hours & Calendar Rules** - Optional: Set work hours (9-5 default), lunch, meeting thresholds
+5. **Generate personal-config.md** - Create user's configuration file with all collected data
+6. **Optional MCP Aliases** - Install shell shortcuts for MCP troubleshooting
+7. **Validate Setup** - Test revenue-mcp connection and Salesforce queries
+8. **Optional Gumloop Setup** - Configure Salesforce write operations (SE Next Steps, Launch Case Notes)
+   - Includes Salesforce field formatting preferences (template-based defaults)
+9. **Setup Complete** - Show comprehensive summary with next steps
+
+**All detailed implementation and user prompts are in `.cursor/rules/setup-handler.mdc`.**
+
+After Step 3 (Steps 1-9) completes, control returns here for Step 4 (Completion).
 
 ---
 
