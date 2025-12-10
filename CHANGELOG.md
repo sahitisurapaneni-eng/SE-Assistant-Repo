@@ -1,5 +1,24 @@
 # SE Assistant - Changelog
 
+## v8.11.1 - December 10, 2025
+
+### Gumloop + Salesforce Troubleshooting
+
+**Summary:** Added critical troubleshooting step for Gumloop flows that involve Salesforce operations. Salesforce must be authenticated within Gumloop itself (separate from MCP config).
+
+**Changes:**
+- ✨ **Issue 6a (NEW)**: Gumloop + Salesforce Authentication - check this FIRST when Salesforce operations fail
+- 📋 **Key Insight**: MCP config handles Cursor ↔ Gumloop; Gumloop integrations handle Gumloop ↔ Salesforce
+- 🔧 **Workspace**: Use `banff` as the Salesforce workspace in Gumloop
+- 📊 **Quick Reference**: Added to table for fast lookup
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.11.0 → v8.11.1)
+- `.cursor/rules/troubleshooting.mdc` (v8.11.0 → v8.11.1)
+- `CHANGELOG.md` - v8.11.1 release notes
+
+---
+
 ## v8.11.0 - December 10, 2025
 
 ### Troubleshooting Branch Preparation

@@ -2,7 +2,7 @@
 alwaysApply: false
 description: Handles MCP server troubleshooting, authentication issues, and configuration validation. Proactively validates and repairs ~/.cursor/mcp.json using JSON templates for all relevant MCPs. Auto-fixes common issues (auth failures, connection errors, missing credentials, URL-decoded cookies). Provides diagnostic procedures for PII permissions, OAuth failures, Gumloop 403, Slack tokens, gworkspace secrets. Triggered by MCP errors, "not connected", "unauthorized", auth failures, configuration issues, troubleshooting requests.
 ---
-# MCP Troubleshooting Agent v8.11.0
+# MCP Troubleshooting Agent v8.11.1
 
 **Agent Type:** Diagnostic & Validation Procedures  
 **Triggers:** MCP errors, auth failures, "not connected", configuration issues  
@@ -467,6 +467,27 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 
 ---
 
+### Issue 6a: Gumloop + Salesforce Authentication (CHECK FIRST!)
+
+**⚠️ If your Gumloop flow involves Salesforce operations (reading/writing records), check this FIRST before debugging MCP config.**
+
+**Symptom:** Gumloop flow runs but Salesforce operations fail silently or return errors
+
+**Root Cause:** Salesforce is not authenticated within Gumloop itself (separate from MCP config)
+
+**Solution:**
+1. Go to [Gumloop](https://gumloop.com) and log in
+2. Navigate to **Settings** → **Integrations** or **Credentials**
+3. Add Salesforce credentials:
+   - **Workspace:** `banff` (CRITICAL - use this workspace name)
+   - Complete OAuth flow for Salesforce
+4. Verify authentication shows as connected
+5. Re-run your Gumloop flow
+
+**Key Insight:** MCP config (mcp.json) handles Cursor ↔ Gumloop connection. Gumloop's internal integrations handle Gumloop ↔ Salesforce connection. Both must be configured.
+
+---
+
 ### Issue 7: Slack Cookie Encoding (CRITICAL)
 
 **Symptom:** Auth failures with playground-slack-mcp
@@ -568,6 +589,7 @@ uvx --reinstall shopify-mcp-bridge
 | PII permission errors | Wait 5 min + `mcp-refresh` | 5 min |
 | Stale cache | `mcp-full` alias or full kill command | 15 sec |
 | Gumloop 403 | Check credentials in mcp.json | 1 min |
+| Gumloop + Salesforce fails | Add SF credentials in Gumloop (workspace: banff) | 2 min |
 | Slack cookie encoding | Keep URL-encoded | 1 min |
 | gworkspace secrets | Download + place file | 2 min |
 | GitHub Error 128 | Configure SSO for orgs | 2 min |
