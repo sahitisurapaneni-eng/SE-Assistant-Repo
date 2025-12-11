@@ -1,5 +1,38 @@
 # SE Assistant - Changelog
 
+## v8.13.0 - December 11, 2025
+
+### SA Lightweight Research Protocol & Context Engineering Guide
+
+**Summary:** Added lightweight research protocol to Solutions Architect agent to prevent hallucinations in technical recommendations. Also added comprehensive documentation for agent architecture and context engineering.
+
+**Changes:**
+
+#### Solutions Architect Research Protocol
+- 🔍 **Research-First Approach**: SA agent now verifies capabilities via MCP before making technical recommendations
+- ⚠️ **Anti-Hallucination**: Explicit instruction to cite sources and avoid unsupported technical claims
+- 📋 **Query Type Recognition**: New section distinguishing simple lookups from complex analysis work
+- 🎯 **Evidence-Based**: All architecture recommendations backed by documentation or MCP research
+
+#### Context Engineering Documentation (.claude/ folder)
+- 📄 **context-engineering-guide.md**: Comprehensive guide explaining agent architecture, MDC file editing principles, and context optimization strategies
+- 🐛 **known-issues.md**: Documented common issues with Claude behavior on this codebase and mitigation strategies
+- 🎓 **Agent Loading Explained**: "Apply Intelligently" uses LLM reasoning, not simple keyword matching
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.12.1 → v8.13.0)
+- `.cursor/rules/solutions-architect.mdc` - Added research protocol section
+- `.claude/context-engineering-guide.md` - New documentation file
+- `.claude/known-issues.md` - New troubleshooting reference
+- `CHANGELOG.md` - v8.13.0 release notes
+
+**User Impact:**
+- ✅ **More Reliable Technical Recommendations**: SA agent explicitly researches before answering
+- ✅ **Better Documentation**: Clear guide for maintaining lean agent context
+- ✅ **Reduced Hallucinations**: Research protocol catches unsupported claims early
+
+---
+
 ## v8.12.1 - December 10, 2025
 
 ### Full Transcript Extraction from Gemini Notes Emails

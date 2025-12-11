@@ -4,7 +4,7 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.8-v8.11.0:** SE-NTRAL MCP integration (find similar merchants, reference proven solutions), email drafting enhancements (copy-paste ready, no signature duplication), pre-draft validation (prevents over-engineering), launch case notes tracking, calendar filtering improvements, faster agent loading.
+**✨ New in v8.10-v8.13.0:** Content classification for sync (meeting notes vs emails), full transcript extraction from Gemini Notes, SA research protocol (anti-hallucination), context engineering guide, troubleshooting agent v2.0 with "Back to Basics" protocol.
 
 ---
 
