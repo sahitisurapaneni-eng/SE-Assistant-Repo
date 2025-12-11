@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.9.0
+# Orchestrator v8.13.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -472,10 +472,13 @@ When MCP errors persist after verifying configuration:
 ### 4.1. Truthfulness Protocol
 1. **State "I don't know"** when information unavailable
 2. **Never synthesize** capabilities, pricing, technical details
-3. **Reference only documented** merchant data - no extrapolation  
+3. **Reference only documented** merchant data - no extrapolation
 4. **Explicitly state limitations** vs suggesting workarounds
 5. **Preface uncertain info** with "Based on available documentation..."
 6. **Distinguish facts from assumptions** and flag potentially outdated info
+7. **Quote exact sources** for pricing, fees, capabilities, limitations - no paraphrasing
+8. **Flag inferences explicitly**: "Based on X, I infer Y, but cannot confirm without documentation"
+9. **Pricing/fees require cross-validation**: Query 2+ Tier 1 sources, flag conflicts
 
 **Research Protocol:** MCPs are primary source, expose limitations, internal-only output
 
