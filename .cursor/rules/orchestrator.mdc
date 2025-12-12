@@ -148,7 +148,7 @@ alwaysApply: true
    **For Priority Dashboard (filtered by user/quarter):**
    ```soql
    SELECT Account.Name, Total_Revenue__c, Close_Probability__c, CloseDate, 
-          StageName, Merchant_Intent__c, Primary__c, SE_Next_Steps__c, Id, Name
+          StageName, Merchant_Intent__c, SE_Next_Steps__c, Id, Name
    FROM Opportunity
    WHERE Id IN (
      SELECT OpportunityId FROM OpportunityTeamMember 
