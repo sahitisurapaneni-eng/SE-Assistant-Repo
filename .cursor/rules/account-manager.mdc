@@ -46,30 +46,60 @@ description: Manages merchant account lifecycle and context updates from tools (
 - **"Update all merchant data"** / **"Update all merchants"** / **"Update all accounts"**: Update all merchant accounts (both active Opportunities and Launch Cases)
 - **"Update launch cases"**: Query and update merchant accounts with active Launch Cases (launch-plan.md in raw-files/documents/)
 
-**Ambiguous "Update [merchant]" Query Handling:**
-When user provides ambiguous "Update [merchant]" query (no file specified, e.g., "Update Mixbook" vs "Update Mixbook briefing"):
-1. **Scan local merchant folder** for latest activity:
-   - Check last modified dates for root-level files: `briefing-document.md`, `technical-assessment.md`, `discovery-assessment.md`
-   - Count recent files in `raw-files/meeting-notes/` (last 7 days)
-   - Check `raw-files/config.md` for opportunity/case status (if available)
-2. **Show short summary** to user:
-   ```
-   Latest activity for [merchant]:
-   - Briefing document: Last updated [date] (or "Not found")
-   - Technical assessment: Last updated [date] (or "Not found")
-   - Discovery assessment: Last updated [date] (or "Not found")
-   - Recent meetings: [count] in last 7 days
-   - Current status: [Opportunity/Case status from config.md if available]
-   
-   Would you like me to fetch the latest data from all sources (MCPs) for [merchant]?
-   ```
-3. **Wait for user confirmation** before executing full context sync
-4. **If user confirms:** Execute full context sync workflow (Section 2.1)
-5. **If user specifies file:** Proceed appropriately:
-   - "Update [merchant] briefing" → Continue with briefing update
-   - "Update [merchant] technical assessment" → Note: Technical assessment updates are handled by Solutions Architect
+**Ambiguous "Update [merchant]" Query Handling (Two-Phase Protocol):**
 
-**Note:** This handling ONLY applies when query is ambiguous. If query specifies a file, proceed directly with that update.
+When user provides ambiguous "Update [merchant]" query without specifying READ (sync context) or WRITE (update Salesforce):
+
+**Understanding the Ambiguity:**
+- **READ operation** = Sync external context → local files (Gmail/Slack/Drive → merchant folder via MCPs)
+- **WRITE operation** = Push local data → Salesforce (merchant folder → Salesforce via Gumloop MCP)
+
+**Two-Phase Execution:**
+
+**Phase 1 - READ (Automatic):**
+Execute immediately without confirmation:
+1. **Calculate lookback period** from `raw-files/config.md` sync metadata (Section 11.3)
+2. **Execute full context sync** (Section 11.3):
+   - Query Gmail MCP (emails since last sync)
+   - Query Slack MCP (messages since last sync)
+   - Query Drive MCP (documents modified since last sync)
+   - Apply Content Classification Protocol (Section 11.5.0)
+   - Update merchant files with discovered content
+3. **Report sync results:**
+   ```
+   ✅ Context sync completed for [merchant]
+
+   Discovered:
+   - Gmail: [N] emails (last [X] days)
+   - Slack: [N] messages (last [X] days)
+   - Drive: [N] documents (last [X] days)
+
+   Updated files:
+   - raw-files/emails/: [N] new files
+   - raw-files/meeting-notes/: [N] new files
+   - raw-files/documents/: [N] new files
+   - briefing-document.md: [Updated/No changes]
+   ```
+
+**Phase 2 - WRITE (Optional):**
+After sync completes, offer Salesforce write:
+```
+Would you like to update Salesforce fields with local data?
+- Update SE Next Steps field (Opportunity)
+[If Launch Case exists: - Update Launch Case Notes field]
+
+Reply "yes" to proceed with validation protocol (Section 15.3)
+```
+
+If user confirms:
+1. Execute Section 15.3 validation protocol (show current/proposed values)
+2. Wait for explicit approval
+3. Execute Gumloop write if approved
+
+**Note:** This two-phase handling ONLY applies when query is ambiguous. If query explicitly specifies:
+- "Sync [merchant]" → Phase 1 only (READ)
+- "Update SE Next Steps for [merchant]" → Phase 2 only (WRITE with validation)
+- "Update [merchant] briefing" → Direct file update (neither phase)
 
 
 **New Opportunity Trigger:** "New Opportunity: [Name]"
@@ -651,6 +681,102 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 ### 11.5. MCP Execution Workflow
 **CRITICAL:** This must execute in Cursor with MCP access
 
+#### 11.5.0. Content Classification Protocol (MANDATORY)
+
+**Purpose:** Route content to correct `raw-files/` subfolder based on actual content type, not source.
+
+**Classification Rules:**
+
+| Content Type | Target Folder | Detection Patterns |
+|--------------|---------------|-------------------|
+| **Meeting Notes/Transcripts** | `meeting-notes/` | "Meeting Notes", "Gemini Notes", "Transcript", "Call Summary", "Discovery Call", "Demo", "Workshop", "[type] Meeting" in subject/body |
+| **Email Threads** | `emails/` | Conversational back-and-forth, "Re:", "Fwd:", no meeting indicators |
+| **Meeting Invites** | `emails/` | Calendar invites, "You're invited", agenda-only (no transcript) |
+| **Documents** | `documents/` | Technical assessments, proposals, presentations, shared docs |
+
+**Detection Algorithm (Apply to ALL Gmail results):**
+
+```
+FOR each email/item:
+  IF subject OR body contains meeting_note_patterns:
+    → Save to meeting-notes/YYYY-MM-DD-[meeting-type].md
+    → Use Meeting Notes Template (Section 2.1)
+  ELSE IF is calendar_invite without transcript:
+    → Save to emails/YYYY-MM-DD-[subject].md (reference only)
+  ELSE:
+    → Save to emails/YYYY-MM-DD-[subject].md
+    → Use Email Template
+```
+
+**Meeting Note Patterns (Case-Insensitive):**
+- "meeting notes", "meeting summary", "call notes", "call summary"
+- "gemini notes", "otter notes", "fireflies", "fathom", "transcript"
+- "discovery call", "demo call", "workshop", "touchpoint", "sync"
+- "shopify - [merchant]" + contains outcomes/action items
+- Subject ends with "Meeting" or "Call"
+- Contains "TL;DR", "Key Outcomes", "Next Steps" structure
+
+#### 11.5.0.1. Full Transcript Extraction (CRITICAL)
+
+**Problem:** Gemini/Otter/Fireflies emails contain SUMMARY ONLY. Full transcript is in linked Google Doc.
+
+**Solution:** When meeting note email detected, extract and fetch linked transcript document.
+
+**Transcript Link Detection Patterns:**
+- `docs.google.com/document/d/[DOC_ID]` in email body
+- "View the full transcript" or "Full notes" link
+- "Notes by Gemini" with accompanying doc link
+- `drive.google.com/file/d/[FILE_ID]` links to transcript files
+
+**Extraction Workflow:**
+```
+FOR each classified meeting_note email:
+  1. SCAN email body for Google Doc/Drive links
+  2. IF link found matching transcript patterns:
+     a. EXTRACT document ID from URL
+     b. CALL mcp_gworkspace-mcp_read_file(file_id=DOC_ID, format="markdown")
+     c. EXTRACT full transcript content
+     d. APPEND to meeting notes file under "## Full Transcript/Notes" section
+  3. IF no link found:
+     a. USE email body as primary content
+     b. FLAG in file: "Note: Full transcript not available - summary only"
+```
+
+**Output Structure (Meeting Notes with Transcript):**
+```markdown
+# [YYYY-MM-DD] - [Meeting Type] - [Merchant Name]
+
+**TL;DR:** [2-3 sentence summary]  
+**Sentiment:** [✅/➖/⚠️/🔄]  
+**SE Next Steps Entry:** DD/MM/YYYY: [Brief summary]
+
+## Key Outcomes
+- [Decision/requirement/timeline extracted from transcript]
+
+## Next Steps (Living - Replace When Complete)
+- [Action item with owner]
+
+## Full Transcript/Notes
+[COMPLETE transcript from linked Google Doc - not just summary]
+
+---
+*Source: Gemini Notes email + linked transcript document*  
+*Transcript Document: [Google Doc URL]*  
+*[INTERNAL-ONLY]*
+```
+
+**CRITICAL:** The `## Full Transcript/Notes` section MUST contain the actual transcript, not just the email summary. If transcript fetch fails, document the failure and use email body as fallback.
+
+**Email Patterns:**
+- Subject starts with "Re:", "Fwd:", "FW:"
+- Back-and-forth conversation thread
+- No meeting transcript indicators
+- Pure information exchange
+
+**CRITICAL:** Source (Gmail MCP) does NOT determine destination folder. CONTENT determines destination.
+
+---
+
 **Execution Sequence:**
 
 For each merchant:
@@ -664,8 +790,18 @@ For each merchant:
    - **INCREMENTAL SYNC:**
      - Targeted query: 3-5 day lookback, max_results: 50
      - No adaptive expansion
-   - Save to `{merchant}/raw-files/emails/{date}-{subject}-{id}.md`
-   - Format: Markdown with metadata (From, Date, Subject, Body)
+   - **🚨 APPLY CONTENT CLASSIFICATION (Section 11.5.0):**
+     - Analyze each result for meeting note patterns
+     - Route meeting notes → `{merchant}/raw-files/meeting-notes/{date}-{type}.md`
+     - Route email threads → `{merchant}/raw-files/emails/{date}-{subject}.md`
+   - **🚨 TRANSCRIPT EXTRACTION (Section 11.5.0.1 - For Meeting Notes ONLY):**
+     - IF email classified as meeting_note AND contains Google Doc/Drive link:
+       1. Extract document ID from URL pattern `docs.google.com/document/d/([^/]+)`
+       2. Fetch full transcript: `mcp_gworkspace-mcp_read_file(file_id=DOC_ID, format="markdown")`
+       3. Parse transcript for: TL;DR, Key Outcomes, Action Items, Full Notes
+       4. Save complete meeting notes with transcript to `meeting-notes/` folder
+     - IF no transcript link found: Use email body, flag as "summary only"
+   - Format: Markdown with metadata (From, Date, Subject, Body) + Full Transcript when available
 
 2. **Slack Search Execution:**
    - Tool: `mcp_playground-slack-mcp_slack_search`
@@ -692,10 +828,23 @@ For each merchant:
      - Targeted search: `fullText contains "{merchant}" and modifiedTime > "{date}"`
      - Read only new/modified documents (typically 0-3 documents)
    - Apply Document Content Reading to read discovered documents
-   - Save to `{merchant}/raw-files/documents/{date}-{name}-{id}.md`
+   - **🚨 APPLY CONTENT CLASSIFICATION (Section 11.5.0):**
+     - Route meeting transcripts → `meeting-notes/YYYY-MM-DD-[type].md`
+     - Route other documents → `documents/YYYY-MM-DD-[name].md`
    - Format: Full document content in markdown
 
-4. **Apply SE-NTRAL prompt**
+4. **Meeting Transcript Extraction (NEW - Drive Folders):**
+   - **Search Pattern:** `name contains '[merchant]' and mimeType = 'application/vnd.google-apps.document'`
+   - **Folder Search:** Check `Will SE - Opportunities/[merchant]/` folder for meeting transcripts
+   - **Transcript Indicators:** Filename contains date pattern (YYYY-MM-DD), "transcript", "notes", "meeting"
+   - **Processing:**
+     - Read full transcript content using `mcp_gworkspace-mcp_read_file`
+     - Apply Meeting Notes Template (Section 2.1)
+     - Extract: TL;DR, sentiment, key outcomes, next steps, transcript
+     - Save to `meeting-notes/YYYY-MM-DD-[meeting-type].md`
+   - **Skip if:** Already exists in `meeting-notes/` (prevent duplication)
+
+5. **Apply SE-NTRAL prompt**
 
 **Adaptive Logic Summary:**
 - **New opportunity**: Start with smart defaults (12 months, higher limits), expand automatically if needed

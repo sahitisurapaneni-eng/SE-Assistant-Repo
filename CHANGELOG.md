@@ -1,5 +1,228 @@
 # SE Assistant - Changelog
 
+## v8.13.0 - December 11, 2025
+
+### SA Lightweight Research Protocol & Agent Routing Improvements
+
+**Summary:** Added lightweight research protocol to Solutions Architect agent to prevent hallucinations in technical recommendations. Improved orchestrator routing to better delegate to specialized agents. Removed `.claude/` development files from git tracking (kept locally for development).
+
+**Changes:**
+
+#### Solutions Architect Research Protocol
+- 🔍 **Research-First Approach**: SA agent now verifies capabilities via MCP before making technical recommendations
+- ⚠️ **Anti-Hallucination**: Explicit instruction to cite sources and avoid unsupported technical claims
+- 📋 **Query Type Recognition**: Distinguishing simple lookups from complex analysis work
+- 🎯 **Evidence-Based**: All architecture recommendations backed by documentation or MCP research
+
+#### Orchestrator Routing Improvements
+- 🎯 **Better Agent Delegation**: Improved routing rules to load specialized agents for domain-specific queries
+- 📋 **Clarified Agent Scopes**: Updated agent collaboration section with clearer responsibility definitions
+- 🔄 **Agent Loading Policy**: Default to loading agents even for simple queries in their domain
+
+#### Context Engineering Documentation (Local Development Only)
+- 📄 **context-engineering-guide.md**: Comprehensive guide for agent architecture and MDC editing (kept locally in `.claude/`)
+- 🐛 **known-issues.md**: Documented common issues and mitigation strategies (kept locally in `.claude/`)
+- 🔒 **`.claude/` now gitignored**: Development context files stay local, not shared in repo
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.12.1 → v8.13.0) - Routing improvements, agent scope clarifications
+- `.cursor/rules/solutions-architect.mdc` - Compressed research section, clarified platform expertise scope
+- `.gitignore` - Added `.claude/` to prevent tracking development context
+- `CHANGELOG.md` - v8.13.0 release notes
+- `README.md` - Version reference update
+
+**User Impact:**
+- ✅ **More Reliable Technical Recommendations**: SA agent explicitly researches before answering
+- ✅ **Better Agent Loading**: Specialized agents load more consistently for domain-specific questions
+- ✅ **Reduced Hallucinations**: Research protocol catches unsupported claims early
+- ✅ **Cleaner Repo**: Development context stays local, production agents stay lean
+
+---
+
+## v8.12.1 - December 10, 2025
+
+### Full Transcript Extraction from Gemini Notes Emails
+
+**Summary:** Enhanced meeting notes capture to fetch full transcripts from linked Google Docs, not just the email summary. Gemini/Otter/Fireflies emails contain only summaries - the actual transcript lives in a linked document.
+
+**Problem Identified:**
+- Gemini Notes emails contain summary overview only (truncated)
+- Full meeting transcript exists in linked Google Doc
+- Sync was capturing email body (summary) instead of full transcript content
+
+**Changes:**
+
+#### New Transcript Extraction Protocol (Section 11.5.0.1)
+- 🆕 **Link Detection**: Scans meeting note emails for Google Doc/Drive transcript links
+- 📄 **Document Fetch**: Extracts doc ID and fetches full transcript via `mcp_gworkspace-mcp_read_file`
+- ✅ **Complete Content**: Appends full transcript under `## Full Transcript/Notes` section
+- ⚠️ **Fallback Handling**: Uses email body with flag if transcript fetch fails
+
+**Transcript Link Patterns Detected:**
+- `docs.google.com/document/d/[DOC_ID]`
+- `drive.google.com/file/d/[FILE_ID]`
+- "View the full transcript" links
+- "Notes by Gemini" with accompanying doc link
+
+**Enhanced Gmail Sync (Section 11.5 Step 1):**
+- 🚨 **Mandatory Transcript Extraction**: For all meeting note emails with doc links
+- 📋 **Structured Output**: TL;DR + Key Outcomes + Full Transcript (not summary)
+- 🔗 **Source Attribution**: Documents original email + transcript document URL
+
+**Files Modified:**
+- `.cursor/rules/account-manager.mdc` - Added Section 11.5.0.1, updated Step 1
+
+**User Impact:**
+- ✅ **Complete Meeting Context**: Full transcripts captured, not just summaries
+- ✅ **Better AI Analysis**: More content for insights extraction
+- ✅ **Audit Trail**: Clear attribution of email summary vs full transcript source
+
+---
+
+## v8.12.0 - December 10, 2025
+
+### Content Classification & Meeting Transcript Extraction
+
+**Summary:** Fixed critical sync issue where meeting notes were being incorrectly categorized as emails. Added intelligent content classification that routes content to the correct `raw-files/` subfolder based on actual content type, not source. Added explicit meeting transcript extraction from Google Drive folders.
+
+**Problem Identified:**
+- Meeting notes from Gemini, Otter, Fathom, etc. were being saved to `emails/` folder
+- Content classification was based on source (Gmail MCP) rather than content type
+- Meeting transcripts in Google Drive weren't being systematically extracted
+
+**Changes:**
+
+#### New Content Classification Protocol (Section 11.5.0)
+- 🆕 **Content-Based Routing**: Routes content to correct folder based on actual content, not source MCP
+- 📋 **Classification Table**: Clear mapping of content types to destination folders
+  - Meeting Notes/Transcripts → `meeting-notes/`
+  - Email Threads → `emails/`
+  - Meeting Invites (agenda-only) → `emails/`
+  - Documents → `documents/`
+- 🔍 **Detection Algorithm**: Pattern matching for meeting note indicators
+  - "Meeting Notes", "Gemini Notes", "Transcript", "Call Summary"
+  - "Discovery Call", "Demo", "Workshop", "Touchpoint"
+  - Subject endings with "Meeting" or "Call"
+  - Structured content (TL;DR, Key Outcomes, Next Steps)
+- ⚡ **Email Patterns**: Identifies true email threads (Re:, Fwd:, conversations)
+
+#### Enhanced Gmail Sync (Section 11.5 Step 1)
+- 🚨 **Mandatory Classification**: All Gmail results now pass through content classification
+- ✅ **Smart Routing**: Meeting notes → `meeting-notes/`, emails → `emails/`
+- 📝 **Template Application**: Meeting notes use Meeting Notes Template (Section 2.1)
+
+#### Enhanced Google Drive Sync (Section 11.5 Step 3-4)
+- 🚨 **Mandatory Classification**: Drive documents classified before saving
+- 🆕 **Meeting Transcript Extraction (Step 4)**:
+  - Searches `Will SE - Opportunities/[merchant]/` folder for transcripts
+  - Identifies by filename patterns (YYYY-MM-DD, "transcript", "notes", "meeting")
+  - Reads full content, applies Meeting Notes Template
+  - Extracts TL;DR, sentiment, key outcomes, next steps
+  - Prevents duplication (skips if already exists in `meeting-notes/`)
+
+**Files Modified:**
+- `.cursor/rules/account-manager.mdc` - Added Section 11.5.0, updated Steps 1, 3, 4
+- `CHANGELOG.md` - v8.12.0 release notes
+
+**User Impact:**
+- ✅ **Accurate File Organization**: Meeting notes now correctly saved to `meeting-notes/` folder
+- ✅ **Better Context Access**: Transcripts extracted and formatted consistently
+- ✅ **No Manual Cleanup**: Classification happens automatically during sync
+- ✅ **Backward Compatible**: Existing files not affected, only new syncs use classification
+
+**Migration:** No action required - classification applies automatically to new syncs. Existing misclassified files can be manually moved if desired.
+
+---
+
+## v8.11.1 - December 10, 2025
+
+### Gumloop + Salesforce Troubleshooting
+
+**Summary:** Added critical troubleshooting step for Gumloop flows that involve Salesforce operations. Salesforce must be authenticated within Gumloop itself (separate from MCP config).
+
+**Changes:**
+- ✨ **Issue 6a (NEW)**: Gumloop + Salesforce Authentication - check this FIRST when Salesforce operations fail
+- 📋 **Key Insight**: MCP config handles Cursor ↔ Gumloop; Gumloop integrations handle Gumloop ↔ Salesforce
+- 🔧 **Workspace**: Use `banff` as the Salesforce workspace in Gumloop
+- 📊 **Quick Reference**: Added to table for fast lookup
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.11.0 → v8.11.1)
+- `.cursor/rules/troubleshooting.mdc` (v8.11.0 → v8.11.1)
+- `CHANGELOG.md` - v8.11.1 release notes
+
+---
+
+## v8.11.0 - December 10, 2025
+
+### Troubleshooting Branch Preparation
+
+**Summary:** Version bump for troubleshooting improvements branch. Preparing enhanced MCP debugging workflows.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.9.0 → v8.11.0)
+- `.cursor/rules/troubleshooting.mdc` (v8.10.1 → v8.11.0)
+- `README.md` - Version reference update
+- `CHANGELOG.md` - v8.11.0 release notes
+
+---
+
+## v8.10.1 - December 5, 2025
+
+### Troubleshooting Agent Major Update - Back to Basics Protocol
+
+**Summary:** Complete overhaul of the Troubleshooting agent with "Back to Basics" protocol to prevent rabbit holes during MCP setup and debugging. Added new MCPs, updated configurations from Vault research, and incorporated common issues discovered from Slack channel analysis.
+
+**Changes:**
+
+#### Back to Basics Protocol (Anti-Rabbit-Hole)
+- 🚨 **30-Second Reset**: New first step that solves 80% of issues (`pkill` + restart Cursor)
+- ✅ **DO/DON'T Rules**: Clear guidelines to prevent over-engineering fixes
+- 🎯 **Simple First**: "If your fix involves more than editing mcp.json or running a simple terminal command, STOP"
+- 📋 **Validation Hierarchy**: 4-level systematic approach (JSON → Fields → Auth → Prerequisites)
+
+#### New MCPs Added
+- `se-ntral` - Cross-SE merchant context (uses `quick mcp se-ntral`)
+- `observe-mcp` - Observe AI for debugging (uses `shopify-mcp-bridge`)
+- `vault-set-search` - Vault document search (uses internal npm registry)
+
+#### Updated Configurations (from Vault Research)
+- `playground-slack-mcp`: Updated to use internal npm registry (`--registry=https://npm.shopify.io/node/`)
+- `shopify-dev`: Added npx alternative for users without `dev` command installed
+- Added popularity metrics (users count) for each MCP from Vault
+- Added support channel references for escalation
+
+#### New Common Issues (from Slack Research)
+- **Issue 9**: GitHub Error 128 (Slack MCP SSO authorization required)
+- **Issue 10**: "command not found: npx/uvx" path fixes
+- **Issue 11**: ModuleNotFoundError packaging (shopify-mcp-bridge pip install)
+- **Issue 12**: Loading timeout troubleshooting
+- **Issue 5**: "No Tools or Prompts" error (very common - usually auth or JSON issues)
+
+#### Escalation Guidance
+- When to escalate to human help vs continue troubleshooting
+- Specific Slack channels: #model-context-protocol, #ai-centaurs, #se-assistant, #revenue-ai-usecases
+- MCP-specific support contacts
+
+**Research Sources:**
+- Slack channels: #revenue-ai-usecases, #ai-centaurs, #se-assistant, #model-context-protocol
+- Vault MCP documentation and setup guides
+- User's working `~/.cursor/mcp.json` configuration
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (v1.0 → v8.10.1) - Complete rewrite
+- `CHANGELOG.md` - v8.10.1 release notes
+
+**User Impact:**
+- ✅ **Faster resolution**: 30-second reset solves most issues
+- ✅ **No rabbit holes**: Clear DO/DON'T rules prevent over-engineering
+- ✅ **Better coverage**: New MCPs and common issues documented
+- ✅ **Easy escalation**: Clear guidance on when and where to get help
+
+**Note:** `sage-mcp` intentionally excluded (not ready for production use).
+
+---
+
 ## v8.10.0 - December 4, 2025
 
 ### Email Drafting Enhancements, Work Hours Configuration & Salesforce Formatting Architecture
