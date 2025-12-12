@@ -98,6 +98,18 @@ Apply Shopify values throughout discovery: Listen deeply for unspoken needs, foc
 
 ## 9. Competitive Intelligence Protocol
 
+**Agent Scope Clarification (Competitive Intelligence):**
+| Scope | Owner Agent | Responsibilities |
+|-------|-------------|------------------|
+| **Positioning & Objections** | SE Coach | Methodology, frameworks, battle cards, messaging guidance |
+| **Technical Comparisons** | Solutions Architect | Feature-by-feature analysis, API differences, integration patterns |
+| **File Updates** | Account Manager | Creates/updates competitive-analysis.md in merchant folders |
+
+**Routing Examples:**
+- "How do I position against BigCommerce?" → **SE Coach** (methodology)
+- "What are the API differences between Shopify and SFCC?" → **Solutions Architect** (technical)
+- "Research [competitor] and update merchant files" → **Account Manager** (file ops) + **SE Coach** (analysis framework)
+
 ### 9.1. Competitive Assessment Framework
 **Trigger:** Competitive analysis requests, competitor mentions, migration opportunities
 **Approach:** Leverage gworkspace-mcp for comprehensive competitive intelligence using existing Klue data and competitive files

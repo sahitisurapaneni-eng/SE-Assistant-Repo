@@ -1,5 +1,62 @@
 # SE Assistant - Changelog
 
+## v8.14.0 - December 12, 2025
+
+### Sidekick/AI Positioning, Editions Awareness & Agent Scope Clarifications
+
+**Summary:** Added protocols for positioning Shopify AI capabilities (Sidekick, Shopify Magic) with merchants. Enhanced awareness of Editions product releases to avoid proposing workarounds for newly-solved problems. Clarified agent responsibilities for common cross-agent workflows (email drafting, competitive intelligence).
+
+**Changes:**
+
+#### Sidekick & AI Positioning Protocol (Orchestrator 0.1.2, Solutions Architect 2.0)
+- 🤖 **Sidekick Positioning**: Framework for discussing AI capabilities with merchants (Sidekick vs Shopify Magic vs Custom AI)
+- 🎯 **Solution Design Routing**: Clear handoff between general AI questions (Orchestrator) and custom AI architecture (Solutions Architect)
+- 💬 **Competitive AI Conversations**: Guidance on integration depth, data security, and continuous improvement messaging
+- 🔧 **Technical AI Integration**: Solutions Architect handles custom AI/ML architecture (third-party AI services, data pipelines)
+
+#### Editions Awareness Protocol (Orchestrator, Solutions Architect 2.1)
+- 📦 **Release Awareness**: Check recent Editions announcements before proposing workarounds
+- ✅ **GA Status Verification**: Flag features announced but not yet generally available
+- 🔄 **Solution Hierarchy Integration**: Native → Recent Editions → App → Primitives → Custom
+- 📅 **Daily Briefing Integration**: Flag new capabilities relevant to active merchant conversations
+
+#### Batch Processing Enhancement (Orchestrator)
+- ⚡ **Workflow-Specific Patterns**: Detailed parallel MCP patterns for Morning Briefing, Merchant Sync, Technical Research, Priority Dashboard
+- 📋 **Clear Sequencing**: Table format showing which MCPs can run in parallel vs sequential per workflow
+
+#### Agent Scope Clarifications
+- 📧 **Email Drafting Workflow** (Account Manager 11.13, Editor Shoppy):
+  - Account Manager: Retrieves email threads from Gmail MCP
+  - Editor Shoppy: Drafts/composes emails with tone and values alignment
+  - Clear workflow table with step-by-step agent responsibilities
+
+- 🏆 **Competitive Intelligence Scope** (SE Coach 9.0):
+  - SE Coach: Positioning frameworks, objection handling, battle cards
+  - Solutions Architect: Technical feature comparisons, API differences
+  - Account Manager: File updates in merchant folders
+  - Routing examples for common competitive queries
+
+#### SE-NTRAL Query Triggers (Orchestrator)
+- 🔗 **Mandatory SE-NTRAL Checks**: Defined trigger scenarios for querying SE-NTRAL before proposing custom solutions
+- 📝 **Query Patterns**: Example queries for complex integrations, multi-market architectures, B2B customizations
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.13.0 → v8.14.0) - Sidekick protocol, Editions awareness, batch processing, SE-NTRAL triggers
+- `.cursor/rules/solutions-architect.mdc` - Sidekick routing, Editions awareness protocol
+- `.cursor/rules/account-manager.mdc` - Email drafting scope clarification (Section 11.13)
+- `.cursor/rules/se-coach.mdc` - Competitive intelligence scope clarification (Section 9.0)
+- `.cursor/rules/editor-shoppy.mdc` - Email drafting ownership clarification
+- `CHANGELOG.md` - v8.14.0 release notes
+
+**User Impact:**
+- ✅ **Better AI Conversations**: Clear framework for positioning Shopify AI capabilities
+- ✅ **Reduced Redundant Workarounds**: Editions awareness prevents proposing solutions for solved problems
+- ✅ **Clearer Agent Responsibilities**: No confusion about which agent handles email drafting or competitive analysis
+- ✅ **Faster Workflows**: Enhanced batch processing patterns reduce latency
+- ✅ **Leveraged Team Knowledge**: SE-NTRAL triggers ensure cross-SE consultation for complex solutions
+
+---
+
 ## v8.13.0 - December 11, 2025
 
 ### SA Lightweight Research Protocol & Agent Routing Improvements

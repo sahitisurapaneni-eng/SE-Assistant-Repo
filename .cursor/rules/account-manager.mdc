@@ -1018,6 +1018,18 @@ Top Updates:
 
 ### 11.13. Email Thread Retrieval for Editor Shoppy
 
+**Agent Scope Clarification (Email Handling):**
+| Action | Owner Agent | Responsibilities |
+|--------|-------------|------------------|
+| **Retrieve emails** | Account Manager | Query Gmail MCP, sync to merchant folders, provide context |
+| **Draft/compose emails** | Editor Shoppy | Apply tone, values alignment, format for send |
+| **Technical email content** | Solutions Architect → Editor Shoppy | SA provides technical accuracy, Editor Shoppy formats |
+
+**Workflow:** User says "Draft reply to [merchant]" →
+1. **Context Freshness Check** (Orchestrator 0.6): Is merchant context stale? If yes, Account Manager syncs first
+2. **Account Manager**: Retrieves email thread from Gmail MCP (this section)
+3. **Editor Shoppy**: Drafts reply applying tone preferences and values alignment
+
 **When Editor Shoppy requests:** "Get latest email from [merchant]"
 
 **Execute:**
