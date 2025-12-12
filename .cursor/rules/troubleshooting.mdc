@@ -635,7 +635,7 @@ Then reload: `source ~/.zshrc`
 - Added "Back to Basics" protocol to prevent rabbit holes
 - Added Anti-Rabbit-Hole Rules section
 - Updated playground-slack-mcp config (internal npm registry)
-- Added new MCPs: se-ntral, observe-mcp, vault-set-search, sage-mcp
+- Added new MCPs: se-ntral, observe-mcp, vault-set-search
 - Added Issue 9: GitHub Error 128
 - Added Issue 10: command not found fixes
 - Added Issue 11: packaging module error
