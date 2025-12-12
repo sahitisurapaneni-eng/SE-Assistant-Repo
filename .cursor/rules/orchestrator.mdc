@@ -424,7 +424,6 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 **Key Positioning Points:**
 - **Sidekick** = Merchant-facing AI assistant (admin tasks, insights, recommendations)
-- **Shopify Magic** = AI-powered features throughout the platform (product descriptions, image editing, etc.)
 - **Shop App AI** = Consumer-facing AI for product discovery and shopping assistance
 
 **When Merchants Ask About AI:**
@@ -575,9 +574,14 @@ Account Manager's Two-Phase Protocol (READ operation) executes: Gmail + Slack + 
 **File path:** `.cursor/rules/account-manager.mdc`
 
 ### SE Coach (se-coach.mdc)
-**Responsibilities:** Discovery frameworks, demo methodology, craft coaching, competitive intelligence
+**Responsibilities:** Discovery frameworks, demo methodology, craft coaching, Shopify cultural principles
 **File path:** `.cursor/rules/se-coach.mdc`
-**Collaboration:** Can READ merchant folders from Account Manager (one-way access)
+**Collaboration:** Can READ merchant folders from Account Manager (one-way access); offers coaching **only when requested**
+
+### Competebot (competebot.mdc)
+**Responsibilities:** Competitive intelligence, positioning, objection handling when other platforms are in play
+**File path:** `.cursor/rules/competebot.mdc`
+**Collaboration:** Can READ merchant folders; provides positioning to Solutions Architect for technical designs
 
 ### Solutions Architect (solutions-architect.mdc)
 **Responsibilities:** Shopify platform expertise (features, capabilities, limitations, pricing, APIs, apps, integrations), technical solution design (architecture, feasibility analysis, assessments)
@@ -598,7 +602,8 @@ Account Manager's Two-Phase Protocol (READ operation) executes: Gmail + Slack + 
 **Cross-Agent Collaboration:**
 - **Account Manager**: Manages merchant folders and context sync
 - **Solutions Architect**: Creates technical assessments and architecture
-- **SE Coach**: References merchant context for coaching
+- **Competebot**: Provides competitive positioning and objection handling
+- **SE Coach**: References merchant context for coaching (only when requested)
 - **Editor Shoppy**: Reviews content for values alignment
 
 **Multi-Agent Task Execution:**

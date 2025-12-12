@@ -2,17 +2,31 @@
 
 ## v8.14.0 - December 12, 2025
 
-### Sidekick/AI Positioning, Editions Awareness & Agent Scope Clarifications
+### Sidekick/AI Positioning, Editions Awareness, Competebot Agent & Agent Scope Clarifications
 
-**Summary:** Added protocols for positioning Shopify AI capabilities (Sidekick, Shopify Magic) with merchants. Enhanced awareness of Editions product releases to avoid proposing workarounds for newly-solved problems. Clarified agent responsibilities for common cross-agent workflows (email drafting, competitive intelligence).
+**Summary:** Added Competebot as a dedicated competitive intelligence agent (spun off from SE Coach). Added protocols for positioning Shopify AI capabilities (Sidekick, Shop App AI) with merchants. Enhanced awareness of Editions product releases. Clarified agent responsibilities - SE Coach now focuses purely on coaching (offers feedback only when requested).
 
 **Changes:**
 
+#### 🆕 Competebot Agent (NEW)
+- 🏆 **New Dedicated Agent**: Competitive intelligence spun off from SE Coach into focused agent
+- 🎯 **Trigger Scenarios**: Competitor mentioned, migration opportunity, competitive eval, objection handling
+- 📊 **Positioning Philosophy**: Lead with Shopify strengths, acknowledge competitor capabilities, merchant-outcome focused
+- 🔗 **Agent Collaboration**: Works with Solutions Architect for technical designs, provides positioning highlights
+- 📋 **Playbooks**: Competitor-specific guidance (Enterprise, Mid-Market, Open-Source, Adjacent platforms)
+- 🛡️ **Objection Handling**: S.T.A.R. method framework (Situation, Truth, Advantage, Reference)
+
+#### SE Coach Refinement
+- 🎓 **Coaching-Only Focus**: Removed competitive intelligence (now in Competebot)
+- 💬 **Consent-Based Coaching**: SE Coach now offers feedback only when requested - e.g., *"I noticed something - would you like feedback?"*
+- 🤝 **Competebot Handoff**: When competitors detected, SE Coach offers to involve Competebot
+
 #### Sidekick & AI Positioning Protocol (Orchestrator 0.1.2, Solutions Architect 2.0)
-- 🤖 **Sidekick Positioning**: Framework for discussing AI capabilities with merchants (Sidekick vs Shopify Magic vs Custom AI)
+- 🤖 **Sidekick Positioning**: Framework for discussing AI capabilities with merchants (Sidekick vs Shop App AI vs Custom AI)
 - 🎯 **Solution Design Routing**: Clear handoff between general AI questions (Orchestrator) and custom AI architecture (Solutions Architect)
-- 💬 **Competitive AI Conversations**: Guidance on integration depth, data security, and continuous improvement messaging
+- 💬 **Competitive AI Conversations**: Routed to Competebot for positioning against competitor AI capabilities
 - 🔧 **Technical AI Integration**: Solutions Architect handles custom AI/ML architecture (third-party AI services, data pipelines)
+- ❌ **Removed "Shopify Magic"**: No longer using this terminology
 
 #### Editions Awareness Protocol (Orchestrator, Solutions Architect 2.1)
 - 📦 **Release Awareness**: Check recent Editions announcements before proposing workarounds
@@ -30,28 +44,25 @@
   - Editor Shoppy: Drafts/composes emails with tone and values alignment
   - Clear workflow table with step-by-step agent responsibilities
 
-- 🏆 **Competitive Intelligence Scope** (SE Coach 9.0):
-  - SE Coach: Positioning frameworks, objection handling, battle cards
-  - Solutions Architect: Technical feature comparisons, API differences
-  - Account Manager: File updates in merchant folders
-  - Routing examples for common competitive queries
-
 #### SE-NTRAL Query Triggers (Orchestrator)
 - 🔗 **Mandatory SE-NTRAL Checks**: Defined trigger scenarios for querying SE-NTRAL before proposing custom solutions
 - 📝 **Query Patterns**: Example queries for complex integrations, multi-market architectures, B2B customizations
 
 **Files Modified:**
-- `.cursor/rules/orchestrator.mdc` (v8.13.0 → v8.14.0) - Sidekick protocol, Editions awareness, batch processing, SE-NTRAL triggers
-- `.cursor/rules/solutions-architect.mdc` - Sidekick routing, Editions awareness protocol
+- `.cursor/rules/competebot.mdc` (NEW) - Dedicated competitive intelligence agent
+- `.cursor/rules/orchestrator.mdc` (v8.13.0 → v8.14.0) - Sidekick protocol, Editions awareness, batch processing, SE-NTRAL triggers, Competebot routing
+- `.cursor/rules/solutions-architect.mdc` - Sidekick routing, Editions awareness protocol, Competebot collaboration
 - `.cursor/rules/account-manager.mdc` - Email drafting scope clarification (Section 11.13)
-- `.cursor/rules/se-coach.mdc` - Competitive intelligence scope clarification (Section 9.0)
+- `.cursor/rules/se-coach.mdc` - Removed competitive intelligence, added consent-based coaching philosophy
 - `.cursor/rules/editor-shoppy.mdc` - Email drafting ownership clarification
 - `CHANGELOG.md` - v8.14.0 release notes
 
 **User Impact:**
+- ✅ **Better Competitive Support**: Dedicated Competebot agent for positioning and objection handling
+- ✅ **Focused Coaching**: SE Coach now purely coaching-focused, offers feedback only when requested
 - ✅ **Better AI Conversations**: Clear framework for positioning Shopify AI capabilities
 - ✅ **Reduced Redundant Workarounds**: Editions awareness prevents proposing solutions for solved problems
-- ✅ **Clearer Agent Responsibilities**: No confusion about which agent handles email drafting or competitive analysis
+- ✅ **Clearer Agent Responsibilities**: 6 agents with distinct, non-overlapping responsibilities
 - ✅ **Faster Workflows**: Enhanced batch processing patterns reduce latency
 - ✅ **Leveraged Team Knowledge**: SE-NTRAL triggers ensure cross-SE consultation for complex solutions
 

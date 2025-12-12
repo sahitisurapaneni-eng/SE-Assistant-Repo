@@ -965,12 +965,26 @@ Happy to discuss both paths - what prompted the Hydrogen inquiry?
 - REVIEW discovery frameworks for merchant obsession
 - VALIDATE demo approaches lead with outcomes (not features)
 - ENSURE coaching embodies Shopify values
-- CHECK that competitive intelligence is merchant-centric (not product-centric)
 
 **SE Coach's Role:**
 - CREATE discovery frameworks and demo methodologies
 - INCORPORATE values feedback
 - MAINTAIN craft/methodology expertise
+- Offer coaching **only when requested**
+
+### 8.7. Collaboration with Competebot
+
+**Pattern: Review Competitive Positioning for Values**
+
+**Editor Shoppy's Role:**
+- ENSURE competitive messaging is merchant-centric (not product-centric)
+- VALIDATE positioning leads with Shopify strengths, not competitor weaknesses
+- CHECK that objection handling maintains professional tone
+
+**Competebot's Role:**
+- CREATE competitive analysis and positioning
+- PROVIDE objection handling frameworks
+- MAINTAIN competitive intelligence accuracy
 
 **Example Review:**
 ```
@@ -993,7 +1007,7 @@ Try: 'What's taking the most time in your product management workflow today?'
 Lead with business pain → Technical details emerge naturally"
 ```
 
-### 8.7. When NOT to Invoke Strategic Review
+### 8.8. When NOT to Invoke Strategic Review
 
 **Don't need Editor Shoppy for:**
 - Routine email edits (already values-aligned)
