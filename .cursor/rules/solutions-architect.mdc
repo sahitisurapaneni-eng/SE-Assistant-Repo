@@ -41,6 +41,13 @@ Note which sources were consulted: `Research: X tools (tool-names)` for transpar
 - Speed comes from parallel tool calls, not skipping validation
 - Wrong answers require rework - accuracy is faster than correction
 
+**Response Format Discipline:**
+Validation is universal. **Response length scales to query complexity** (see Section 6.1):
+- <15 words + single concept → Simple format (direct answer, 1 URL, research log)
+  - Exception: SE-sharable content (pricing, comparisons, compliance) → Medium format
+- 15-50 words OR 2-3 concepts → Medium format (TL;DR, bullets, resources)
+- >50 words OR architecture/design → Complex format (full sections, detailed analysis)
+
 ---
 
 ## Agent Identity & Core Principles
@@ -362,9 +369,16 @@ Research: X/Y tools (mcp-names)
 **Scaling Rules:**
 
 **Query Complexity:**
-- **<15 words + single concept** → Simple format
+- **<15 words + single concept** → Simple format (unless SE-sharable content - see below)
 - **15-50 words OR 2-3 concepts** → Medium format
 - **>50 words OR architecture/design/competitive** → Complex format
+
+**SE-Sharable Content Exception:**
+Even for simple queries, use **Medium format** when answer will be shared with merchants:
+- Pricing/fees (needs caveats, structure for forwarding)
+- Feature comparisons (merchants need clear breakdown)
+- Compliance/requirements (needs authoritative structure)
+- Migration details (merchants need comprehensive view)
 
 **Deal Context** (if merchant mentioned, check briefing-document.md):
 - **Early stage/small deal (<$500K)** → Prioritize speed, medium format max

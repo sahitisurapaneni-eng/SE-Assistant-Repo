@@ -46,30 +46,60 @@ description: Manages merchant account lifecycle and context updates from tools (
 - **"Update all merchant data"** / **"Update all merchants"** / **"Update all accounts"**: Update all merchant accounts (both active Opportunities and Launch Cases)
 - **"Update launch cases"**: Query and update merchant accounts with active Launch Cases (launch-plan.md in raw-files/documents/)
 
-**Ambiguous "Update [merchant]" Query Handling:**
-When user provides ambiguous "Update [merchant]" query (no file specified, e.g., "Update Mixbook" vs "Update Mixbook briefing"):
-1. **Scan local merchant folder** for latest activity:
-   - Check last modified dates for root-level files: `briefing-document.md`, `technical-assessment.md`, `discovery-assessment.md`
-   - Count recent files in `raw-files/meeting-notes/` (last 7 days)
-   - Check `raw-files/config.md` for opportunity/case status (if available)
-2. **Show short summary** to user:
-   ```
-   Latest activity for [merchant]:
-   - Briefing document: Last updated [date] (or "Not found")
-   - Technical assessment: Last updated [date] (or "Not found")
-   - Discovery assessment: Last updated [date] (or "Not found")
-   - Recent meetings: [count] in last 7 days
-   - Current status: [Opportunity/Case status from config.md if available]
-   
-   Would you like me to fetch the latest data from all sources (MCPs) for [merchant]?
-   ```
-3. **Wait for user confirmation** before executing full context sync
-4. **If user confirms:** Execute full context sync workflow (Section 2.1)
-5. **If user specifies file:** Proceed appropriately:
-   - "Update [merchant] briefing" → Continue with briefing update
-   - "Update [merchant] technical assessment" → Note: Technical assessment updates are handled by Solutions Architect
+**Ambiguous "Update [merchant]" Query Handling (Two-Phase Protocol):**
 
-**Note:** This handling ONLY applies when query is ambiguous. If query specifies a file, proceed directly with that update.
+When user provides ambiguous "Update [merchant]" query without specifying READ (sync context) or WRITE (update Salesforce):
+
+**Understanding the Ambiguity:**
+- **READ operation** = Sync external context → local files (Gmail/Slack/Drive → merchant folder via MCPs)
+- **WRITE operation** = Push local data → Salesforce (merchant folder → Salesforce via Gumloop MCP)
+
+**Two-Phase Execution:**
+
+**Phase 1 - READ (Automatic):**
+Execute immediately without confirmation:
+1. **Calculate lookback period** from `raw-files/config.md` sync metadata (Section 11.3)
+2. **Execute full context sync** (Section 11.3):
+   - Query Gmail MCP (emails since last sync)
+   - Query Slack MCP (messages since last sync)
+   - Query Drive MCP (documents modified since last sync)
+   - Apply Content Classification Protocol (Section 11.5.0)
+   - Update merchant files with discovered content
+3. **Report sync results:**
+   ```
+   ✅ Context sync completed for [merchant]
+
+   Discovered:
+   - Gmail: [N] emails (last [X] days)
+   - Slack: [N] messages (last [X] days)
+   - Drive: [N] documents (last [X] days)
+
+   Updated files:
+   - raw-files/emails/: [N] new files
+   - raw-files/meeting-notes/: [N] new files
+   - raw-files/documents/: [N] new files
+   - briefing-document.md: [Updated/No changes]
+   ```
+
+**Phase 2 - WRITE (Optional):**
+After sync completes, offer Salesforce write:
+```
+Would you like to update Salesforce fields with local data?
+- Update SE Next Steps field (Opportunity)
+[If Launch Case exists: - Update Launch Case Notes field]
+
+Reply "yes" to proceed with validation protocol (Section 15.3)
+```
+
+If user confirms:
+1. Execute Section 15.3 validation protocol (show current/proposed values)
+2. Wait for explicit approval
+3. Execute Gumloop write if approved
+
+**Note:** This two-phase handling ONLY applies when query is ambiguous. If query explicitly specifies:
+- "Sync [merchant]" → Phase 1 only (READ)
+- "Update SE Next Steps for [merchant]" → Phase 2 only (WRITE with validation)
+- "Update [merchant] briefing" → Direct file update (neither phase)
 
 
 **New Opportunity Trigger:** "New Opportunity: [Name]"

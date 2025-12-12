@@ -60,16 +60,10 @@ alwaysApply: true
 
 ## ⚡ Batch Processing Protocol
 
-**Parallel MCP Queries**: When multiple independent MCPs needed, call them simultaneously:
-- ✅ **Parallel**: Calendar + Slack + Salesforce (independent data sources)
-- ✅ **Parallel**: Gmail + Drive search (independent searches)
-- ✅ **Parallel**: Multiple shopify-dev + support-core queries (independent research topics)
-- ❌ **Sequential**: File reads that inform subsequent queries
-- ❌ **Sequential**: File updates (safety - avoid conflicts)
+**Parallel MCPs:** Calendar + Slack + Salesforce, Gmail + Drive, multiple shopify-dev + support-core (independent sources)
+**Sequential:** File reads that inform subsequent queries, file updates (safety)
 
-**Application**: Morning briefings, merchant sync, priority dashboards, research queries
-
-**Expected Impact**: Significant reduction in multi-MCP query latency through parallel execution
+**Application:** Morning briefings, merchant sync, priority dashboards, research queries → Significant latency reduction
 
 ---
 
@@ -129,13 +123,13 @@ alwaysApply: true
 
 ## 🎯 Core Workflows
 
-**Ambiguous Requests:** When user says "Update [merchant]" without specifying file, show current status and ask for clarification.
+**Ambiguous Requests:** "Update [merchant]" → Account Manager context sync (READ) → optional Salesforce update (WRITE) [See Two-Phase Protocol]
 
-**Single-Agent Queries:** If query falls within ONE agent's domain (see Specialized Agent Collaboration section), load that agent - complexity doesn't matter.
+**Single-Agent Queries:** Load agent matching domain (see Specialized Agent Collaboration section)
 
-**Multi-Agent Tasks:** When task requires multiple specialized capabilities, execute sequentially and inform user of steps.
+**Multi-Agent Tasks:** Execute sequentially, inform user of steps [Details in Collaboration Pattern section]
 
-**Planning/Prioritization:** Handle work prioritization and todo management directly.
+**Planning/Prioritization:** Handle work prioritization and todo management directly
 
 ---
 
@@ -450,12 +444,11 @@ When ANY MCP tool fails:
 4. Prevents credential hallucination and ensures user-specific configurations are used
 
 **Troubleshooting (If Config Correction Didn't Resolve):**
-When MCP errors persist after verifying configuration:
-1. **If error persists after config correction**: Load `troubleshooting.mdc` (if not already loaded) for diagnostic protocol
-2. Execute diagnostic steps from the guide (PII permissions, OAuth failures, stale tokens, etc.)
-3. Report findings and solution to user
-
-**Note:** troubleshooting.mdc is maintained as a lean agent (~350 lines) optimized for frequent loading. Includes JSON templates for all 10 MCPs for quick validation and repair.
+When MCP errors persist after verifying configuration, troubleshooting.mdc handles deep diagnostics (triggers on: MCP errors, auth failures, "not connected", "unauthorized"). Provides:
+- **Back to Basics Protocol** - 30-second reset solves 80% of issues
+- **JSON templates** - All 10 MCPs for validation/repair
+- **Diagnostic procedures** - Common issues (PII permissions, OAuth failures, Gumloop 403, Slack tokens, stale caches, etc.)
+- **Automatic execution** - Runs diagnostics, reports findings, validates fix
 
 ### 0.5. SE-NTRAL Sync Protocol
 
@@ -469,6 +462,22 @@ When MCP errors persist after verifying configuration:
 
 **Note:** SE-NTRAL sync is manual - SE Assistant prompts only.
 
+### 0.6. Context Freshness Reflex
+
+**Context Staleness Detection (CRITICAL):**
+Before answering queries requiring current merchant context:
+1. **First**: Check `merchants/[name]/raw-files/config.md` → Find timestamp (supports multiple formats: "Last Synced:", "Last Sync:", "Last Updated:")
+2. Calculate staleness: `now - timestamp`
+3. If stale (>24h for draft/reply queries, >7d for general queries): Trigger Account Manager sync
+4. Prevents "I don't see email X" failures and outdated recommendations
+
+**Freshness-Critical Queries:**
+- "Draft reply to [merchant] email" (user referencing recent communication)
+- "What's new with [merchant]?" (explicit recency)
+- "Prep for [merchant] call tomorrow" (need latest context)
+
+**Sync Execution:**
+Account Manager's Two-Phase Protocol (READ operation) executes: Gmail + Slack + Drive queries since `last_sync`, updates merchant files, updates `config.md` timestamp. Brief notification: "Refreshed context ([N] new items)".
 
 ## 4. Anti-Hallucination & Validation
 
@@ -533,6 +542,12 @@ When MCP errors persist after verifying configuration:
 - **Solutions Architect**: Creates technical assessments and architecture
 - **SE Coach**: References merchant context for coaching
 - **Editor Shoppy**: Reviews content for values alignment
+
+**Multi-Agent Task Execution:**
+- Agents access other domains through shared files (merchant folders, technical-assessment.md) and MCPs (any agent can query any MCP)
+- **Example:** "Draft reply" → Editor Shoppy reads merchant files (AM domain) + searches Gmail/Slack (AM MCPs) + validates technical claims (SA domain) + drafts
+- **Sequential execution:** Context-gathering → Analysis → Output generation (dependent steps)
+- **No explicit orchestration:** Agents are context-aware, gather what they need from other domains
 
 **File Access Details:** See individual agent files for specific file patterns and collaboration workflows
 

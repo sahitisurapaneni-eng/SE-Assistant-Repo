@@ -2,34 +2,40 @@
 
 ## v8.13.0 - December 11, 2025
 
-### SA Lightweight Research Protocol & Context Engineering Guide
+### SA Lightweight Research Protocol & Agent Routing Improvements
 
-**Summary:** Added lightweight research protocol to Solutions Architect agent to prevent hallucinations in technical recommendations. Also added comprehensive documentation for agent architecture and context engineering.
+**Summary:** Added lightweight research protocol to Solutions Architect agent to prevent hallucinations in technical recommendations. Improved orchestrator routing to better delegate to specialized agents. Removed `.claude/` development files from git tracking (kept locally for development).
 
 **Changes:**
 
 #### Solutions Architect Research Protocol
 - 🔍 **Research-First Approach**: SA agent now verifies capabilities via MCP before making technical recommendations
 - ⚠️ **Anti-Hallucination**: Explicit instruction to cite sources and avoid unsupported technical claims
-- 📋 **Query Type Recognition**: New section distinguishing simple lookups from complex analysis work
+- 📋 **Query Type Recognition**: Distinguishing simple lookups from complex analysis work
 - 🎯 **Evidence-Based**: All architecture recommendations backed by documentation or MCP research
 
-#### Context Engineering Documentation (.claude/ folder)
-- 📄 **context-engineering-guide.md**: Comprehensive guide explaining agent architecture, MDC file editing principles, and context optimization strategies
-- 🐛 **known-issues.md**: Documented common issues with Claude behavior on this codebase and mitigation strategies
-- 🎓 **Agent Loading Explained**: "Apply Intelligently" uses LLM reasoning, not simple keyword matching
+#### Orchestrator Routing Improvements
+- 🎯 **Better Agent Delegation**: Improved routing rules to load specialized agents for domain-specific queries
+- 📋 **Clarified Agent Scopes**: Updated agent collaboration section with clearer responsibility definitions
+- 🔄 **Agent Loading Policy**: Default to loading agents even for simple queries in their domain
+
+#### Context Engineering Documentation (Local Development Only)
+- 📄 **context-engineering-guide.md**: Comprehensive guide for agent architecture and MDC editing (kept locally in `.claude/`)
+- 🐛 **known-issues.md**: Documented common issues and mitigation strategies (kept locally in `.claude/`)
+- 🔒 **`.claude/` now gitignored**: Development context files stay local, not shared in repo
 
 **Files Modified:**
-- `.cursor/rules/orchestrator.mdc` (v8.12.1 → v8.13.0)
-- `.cursor/rules/solutions-architect.mdc` - Added research protocol section
-- `.claude/context-engineering-guide.md` - New documentation file
-- `.claude/known-issues.md` - New troubleshooting reference
+- `.cursor/rules/orchestrator.mdc` (v8.12.1 → v8.13.0) - Routing improvements, agent scope clarifications
+- `.cursor/rules/solutions-architect.mdc` - Compressed research section, clarified platform expertise scope
+- `.gitignore` - Added `.claude/` to prevent tracking development context
 - `CHANGELOG.md` - v8.13.0 release notes
+- `README.md` - Version reference update
 
 **User Impact:**
 - ✅ **More Reliable Technical Recommendations**: SA agent explicitly researches before answering
-- ✅ **Better Documentation**: Clear guide for maintaining lean agent context
+- ✅ **Better Agent Loading**: Specialized agents load more consistently for domain-specific questions
 - ✅ **Reduced Hallucinations**: Research protocol catches unsupported claims early
+- ✅ **Cleaner Repo**: Development context stays local, production agents stay lean
 
 ---
 
