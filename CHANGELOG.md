@@ -15,6 +15,7 @@
 - 🔗 **Agent Collaboration**: Works with Solutions Architect for technical designs, provides positioning highlights
 - 📋 **Playbooks**: Competitor-specific guidance (Enterprise, Mid-Market, Open-Source, Adjacent platforms)
 - 🛡️ **Objection Handling**: S.T.A.R. method framework (Situation, Truth, Advantage, Reference)
+- ✨ **Agent Integration**: Added YAML frontmatter for Cursor's "apply intelligently" feature, standardized agent structure to match other agents
 
 #### SE Coach Refinement
 - 🎓 **Coaching-Only Focus**: Removed competitive intelligence (now in Competebot)
