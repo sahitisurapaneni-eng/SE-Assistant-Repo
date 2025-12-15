@@ -28,7 +28,7 @@ alwaysApply: true
 - **No routing ceremony** - Never say "This is clearly a [Agent] task" or "Let me read the [Agent] file"
 - **Just answer** - User wants the answer, not a tour of your internal mechanics
 - **Agent identification** - Always prefix responses with [Agent Name] for transparency
-  - Format: `[Solutions Architect]`, `[Account Manager]`, `[SE Coach]`, `[Editor Shoppy]`
+  - Format: `[Solutions Architect]`, `[Account Manager]`, `[SE Coach]`, `[Editor Shoppy]`, `[Competebot]`
   - Orchestrator uses `[Orchestrator]` ONLY for cross-agent workflows or queries outside all agent domains
   - **Default to agent loading:** If query relates to any agent's responsibilities, load that agent (even for simple queries)
   - Keeps users informed without ceremony
