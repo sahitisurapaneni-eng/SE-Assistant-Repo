@@ -4,7 +4,7 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.14.0:** Competebot agent for competitive intelligence and positioning, Sidekick/AI positioning protocol, Editions awareness, agent scope clarifications (SE Coach now coaching-only).
+**✨ New in v8.16.0:** Setup now runs an MCP preflight (requires `revenue-mcp` + `gworkspace-mcp`) and routes you through troubleshooting before asking for Salesforce/UserID details (prevents setup failures when MCPs are missing).
 
 ---
 

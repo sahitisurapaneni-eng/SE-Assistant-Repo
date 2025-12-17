@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.14.0
+# Orchestrator v8.16.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -291,9 +291,10 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 **What happens:**
 1. Pulls calendar (accepted/tentative/organized events only)
 2. Queries Slack, Revenue MCP, Salesforce
-3. Updates merchant briefing docs + current-q-priorities.md
-4. Appends note to current-w-priorities.md
-5. Generates lean briefing in chat (CEO-style: focus + actions only)
+3. Applies calendar rules from `personal-config.md` and **suggests** improvements (prep blocks, breaks, boundary flags) — **no auto-booking**
+4. Updates merchant briefing docs + current-q-priorities.md
+5. Appends note to current-w-priorities.md
+6. Generates lean briefing in chat (CEO-style: focus + actions only)
 
 **Calendar Filtering:**
 - **Accepted meetings:** Include in briefings
@@ -301,6 +302,10 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 - **Organized by you:** Include (you're the organizer)
 - **Declined meetings:** Exclude
 - **Not yet responded:** Exclude (avoids clutter from mass invites)
+
+**Calendar Health Suggestions (No Auto-Booking):**
+- Apply rules from `personal-config.md` (work hours, lunch, focus time, missing demo prep, back-to-back thresholds)
+- Output as suggestions only (e.g., “Add a 30min prep block before X”, “Consider a 15min break after Y”)
 
 **Output Format (CEO-style):**
 ```markdown
@@ -449,7 +454,7 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 3. **Document Content Reading:** Discovery ≠ Reading - Always complete both:
    - Search for documents using MCPs
-   - Read full contents with `mcp_gworkspace-mcp_read_file`
+   - Read full contents with `mcp_gworkspace_read_file`
    - Don't just record document IDs - extract and integrate insights
 
 4. **SE-NTRAL Sync Prompts:** After significant updates, prompt: `⚡ Remember to sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html with this new context.`
