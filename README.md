@@ -4,7 +4,7 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.15.0:** Restored single source of truth for merchant sync (`workflows/core/merchant-sync-protocol.md`), calendar health suggestions (no auto-booking), meeting-notes → briefing **Executive Summary** update bullets, and competitive analysis write-back hooks.
+**✨ New in v8.16.0:** Setup now runs an MCP preflight (requires `revenue-mcp` + `gworkspace-mcp`) and routes you through troubleshooting before asking for Salesforce/UserID details (prevents setup failures when MCPs are missing).
 
 ---
 

@@ -1,5 +1,22 @@
 # SE Assistant - Changelog
 
+## v8.16.0 - December 17, 2025
+
+### Setup MCP Preflight (Prevents Missing MCP Failures)
+
+**Summary:** Setup now performs an MCP preflight before attempting Salesforce identity fetches. If required MCPs are missing or disconnected, the workflow stops early and routes users through troubleshooting first (instead of failing mid-setup).
+
+**Changes:**
+- ✅ **MCP preflight gate**: Setup verifies `revenue-mcp` + `gworkspace-mcp` are installed/connected before continuing.
+- ✅ **Troubleshooting-first flow**: Missing MCPs block setup and point to `.cursor/rules/troubleshooting.mdc` (templates + 30-second reset).
+- ✅ **Version/docs bump**: Updated visible version strings to v8.16.0.
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` - added Step 1.5 MCP preflight and aligned step numbering
+- `.cursor/rules/orchestrator.mdc` (v8.15.0 → v8.16.0)
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.16.0 release notes
+
 ## v8.15.0 - December 16, 2025
 
 ### Merchant Sync Protocol Restoration, Post-Meeting Exec Summary Updates, Calendar Suggestions, and Competitive Write-Back
