@@ -42,16 +42,17 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 
 **Workflow Overview:**
 1. Welcome + explain what setup will do
-2. Fetch Salesforce UserId automatically
-3. Detect current quarter dates automatically
-3.5. Learn email style profile (automated from sent emails)
-4. Prompt for: Role, AE names, preferences
-4.5. Work hours & calendar rules (optional, template-based defaults)
-5. Generate personal-config.md
-6. Optionally install MCP aliases
-7. Validate with test query
-8. Optional Gumloop flow setup (Salesforce writes + formatting preferences)
-9. Show "Setup Complete!" with next steps
+2. MCP preflight (required): verify `revenue-mcp` + `gworkspace-mcp` are installed/connected (route to troubleshooting if not)
+3. Fetch Salesforce UserId automatically
+4. Detect current quarter dates automatically
+4.5. Learn email style profile (automated from sent emails)
+5. Prompt for: Role, AE names, preferences
+5.5. Work hours & calendar rules (optional, template-based defaults)
+6. Generate personal-config.md
+7. Optionally install MCP aliases
+8. Validate with test query
+9. Optional Gumloop flow setup (Salesforce writes + formatting preferences)
+10. Show "Setup Complete!" with next steps
 
 ---
 
@@ -66,11 +67,12 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 I'll help you set up your personal configuration in about 2 minutes.
 
 **What I'll do:**
-1. ✅ Auto-fetch your Salesforce User ID (via revenue-mcp)
-2. ✅ Auto-detect current quarter dates
-3. ❓ Ask you a few quick questions (role, AE names, preferences)
-4. ✅ Create your `personal-config.md` file (gitignored)
-5. 🎯 (Optional) Install MCP troubleshooting aliases to your shell
+1. ✅ Check your MCPs are installed/connected (required: `revenue-mcp`, `gworkspace-mcp`)
+2. ✅ Auto-fetch your Salesforce User ID (via `revenue-mcp`)
+3. ✅ Auto-detect current quarter dates
+4. ❓ Ask you a few quick questions (role, AE names, preferences)
+5. ✅ Create your `personal-config.md` file (gitignored)
+6. 🎯 (Optional) Install MCP troubleshooting aliases to your shell
 
 **Ready to start?** (Type "yes" or just hit enter)
 ```
@@ -79,7 +81,36 @@ I'll help you set up your personal configuration in about 2 minutes.
 
 ---
 
-### Step 2: Auto-Fetch Salesforce ID
+### Step 1.5: MCP Preflight (Required)
+
+**Goal:** Ensure required MCPs are present before we attempt Salesforce/Gmail automation. Missing MCPs should be fixed *first* (otherwise setup will fail later).
+
+**Required MCPs for onboarding:**
+- `revenue-mcp` (Salesforce identity + data)
+- `gworkspace-mcp` (email-style learning, Drive/Calendar)
+
+**Recommended MCPs (non-blocking for onboarding):**
+- `playground-slack-mcp`
+- `vault-mcp`
+
+**Check #1 (fast): Verify MCPs exist in Cursor Settings**
+1. Open Cursor Settings (Cmd+,)
+2. Go to: Features → Model Context Protocol
+3. Confirm `revenue-mcp` and `gworkspace-mcp` are present and enabled
+
+**Check #2 (optional): Verify `~/.cursor/mcp.json` includes the MCP entries**
+```bash
+cat ~/.cursor/mcp.json | grep -E '"revenue-mcp"|"gworkspace-mcp"|"playground-slack-mcp"|"vault-mcp"' || true
+```
+
+**If either required MCP is missing or errors:**
+- Stop the setup wizard here.
+- Route the user through MCP troubleshooting (use `.cursor/rules/troubleshooting.mdc` as source of truth, especially templates + “30-second reset”).
+- After fixing MCPs: restart Cursor, re-run setup from the beginning.
+
+---
+
+### Step 3: Auto-Fetch Salesforce ID
 
 **Use revenue-mcp to get user's Salesforce ID:**
 
@@ -110,7 +141,7 @@ Let me guide you through manual lookup instead:
 
 ---
 
-### Step 3: Auto-Detect Quarter Dates
+### Step 4: Auto-Detect Quarter Dates
 
 **Calculate current fiscal quarter automatically:**
 
@@ -151,12 +182,12 @@ if (month >= 1 && month <= 3) {
 
 ---
 
-### Step 3.5: Learn Email Style Profile (NEW - Automated)
+### Step 4.5: Learn Email Style Profile (NEW - Automated)
 
 **Query sent emails:**
 ```javascript
 // Excludes internal Shopify emails to learn merchant-facing style
-mcp_gworkspace-mcp_read_mail({
+mcp_gworkspace_read_mail({
   query: "from:[user_email] -to:*@shopify.com",
   max_results: 25
 })
@@ -187,7 +218,7 @@ last_updated: [date]
 
 ---
 
-### Step 4: Collect User Preferences (Q&A)
+### Step 5: Collect User Preferences (Q&A)
 
 **Ask conversationally (one at a time):**
 
@@ -225,7 +256,7 @@ Folder name (or press enter to skip): _________
 
 ---
 
-### Step 4.5: Work Hours & Calendar Rules (Optional)
+### Step 5.5: Work Hours & Calendar Rules (Optional)
 
 **Ask user:**
 ```
@@ -369,7 +400,7 @@ Heavy meeting day threshold (count, default 4): _________
 
 ---
 
-### Step 5: Generate personal-config.md
+### Step 6: Generate personal-config.md
 
 **Create file with collected data:**
 
@@ -445,7 +476,7 @@ folder_id: "[Will be fetched on first sync, or 'N/A']"
 
 ---
 
-### Step 6: Optional MCP Alias Installation
+### Step 7: Optional MCP Alias Installation
 
 **Ask user:**
 ```
@@ -514,7 +545,7 @@ You can always install them later from:
 
 ---
 
-### Step 7: Validate Setup
+### Step 8: Validate Setup
 
 **Run test query:**
 ```javascript
@@ -544,7 +575,7 @@ You can always install them later from:
 
 ---
 
-### Step 8: Optional Gumloop Flow Setup (Salesforce Write Operations)
+### Step 9: Optional Gumloop Flow Setup (Salesforce Write Operations)
 
 **Ask user:**
 ```
@@ -735,7 +766,7 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 
 ---
 
-### Step 9: Setup Complete!
+### Step 10: Setup Complete!
 
 **Show success message:**
 ```

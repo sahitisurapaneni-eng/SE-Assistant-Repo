@@ -1,5 +1,45 @@
 # SE Assistant - Changelog
 
+## v8.16.0 - December 17, 2025
+
+### Setup MCP Preflight (Prevents Missing MCP Failures)
+
+**Summary:** Setup now performs an MCP preflight before attempting Salesforce identity fetches. If required MCPs are missing or disconnected, the workflow stops early and routes users through troubleshooting first (instead of failing mid-setup).
+
+**Changes:**
+- ✅ **MCP preflight gate**: Setup verifies `revenue-mcp` + `gworkspace-mcp` are installed/connected before continuing.
+- ✅ **Troubleshooting-first flow**: Missing MCPs block setup and point to `.cursor/rules/troubleshooting.mdc` (templates + 30-second reset).
+- ✅ **Version/docs bump**: Updated visible version strings to v8.16.0.
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` - added Step 1.5 MCP preflight and aligned step numbering
+- `.cursor/rules/orchestrator.mdc` (v8.15.0 → v8.16.0)
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.16.0 release notes
+
+## v8.15.0 - December 16, 2025
+
+### Merchant Sync Protocol Restoration, Post-Meeting Exec Summary Updates, Calendar Suggestions, and Competitive Write-Back
+
+**Summary:** Restored the missing merchant sync protocol as a single source of truth, corrected remaining MCP tool-name drift in rules/docs, added a lightweight post-meeting automation to update briefing **Executive Summary** “Latest Updates” bullets, added calendar health suggestions (no auto-booking), and added a competitive analysis write-back path (via Account Manager).
+
+**Changes:**
+- ✅ **Restored sync protocol**: Added `workflows/core/merchant-sync-protocol.md` and aligned references.
+- ✅ **Tool-name correctness**: Updated rules/docs to use the correct MCP tool names (not legacy `*-mcp_*` forms).
+- ✅ **Post-meeting automation (scoped)**: Meeting notes can now drive **Executive Summary** update bullets (no extra artifacts).
+- ✅ **Calendar improvements (suggestions only)**: Morning Briefing can suggest prep blocks, breaks, and boundary flags using `personal-config.md` rules.
+- ✅ **Competitive write-back**: Added guidance for persisting competitive analysis to `raw-files/additional-context/competitive-analysis.md` via Account Manager.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.14.0 → v8.15.0) - calendar suggestion step + tool name correction
+- `.cursor/rules/account-manager.mdc` - exec summary bullets step, tool name corrections, competitive write-back section
+- `.cursor/rules/setup-handler.mdc` - tool name correction for email-style learning
+- `.cursor/rules/competebot.mdc` - competitive write-back handoff guidance
+- `workflows/core/SYNC-QUICK-REFERENCE.md` - corrected Slack search tool reference
+- `workflows/core/merchant-sync-protocol.md` (NEW) - single source of truth for sync execution
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.15.0 release notes
+
 ## v8.14.0 - December 12, 2025
 
 ### Sidekick/AI Positioning, Editions Awareness, Competebot Agent & Agent Scope Clarifications
@@ -123,7 +163,7 @@
 
 #### New Transcript Extraction Protocol (Section 11.5.0.1)
 - 🆕 **Link Detection**: Scans meeting note emails for Google Doc/Drive transcript links
-- 📄 **Document Fetch**: Extracts doc ID and fetches full transcript via `mcp_gworkspace-mcp_read_file`
+- 📄 **Document Fetch**: Extracts doc ID and fetches full transcript via `mcp_gworkspace_read_file`
 - ✅ **Complete Content**: Appends full transcript under `## Full Transcript/Notes` section
 - ⚠️ **Fallback Handling**: Uses email body with flag if transcript fetch fails
 

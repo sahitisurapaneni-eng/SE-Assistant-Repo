@@ -181,6 +181,17 @@ For rapid-fire competitive questions, use condensed format:
 - Architecture diagrams: Highlight Shopify-native capabilities
 - Feature recommendations: Note where Shopify excels vs alternatives
 
+### 5.1 Competitive Analysis Write-Back (via Account Manager)
+
+**Purpose:** Persist competitive context into the merchant folder so it’s reusable for solutioning, exec prep, and RFP work.
+
+**Rule:** Competebot does **not** write files directly. When persistence is requested, hand off to Account Manager.
+
+**Target file:** `merchants/[merchant]/raw-files/additional-context/competitive-analysis.md` (`[INTERNAL-ONLY]`)
+
+**Suggested prompt to user:**
+> "Want me to save this into the merchant folder as `raw-files/additional-context/competitive-analysis.md`?"
+
 ---
 
 ## 6. Objection Handling Library
