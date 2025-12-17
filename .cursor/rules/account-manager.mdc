@@ -117,7 +117,7 @@ If user confirms:
   - Subfolders: `raw-files/` → `meeting-notes/`, `emails/`, `key-resources/`, `additional-context/`, `documents/`
 3. **Execute MCP Context Scraping** (discover AND READ):
   - **Slack MCP**: Search merchant conversations
-  - **Google Workspace MCP**: Search and read documents (CRITICAL: use `mcp_gworkspace-mcp_read_file`)
+  - **Google Workspace MCP**: Search and read documents (CRITICAL: use `mcp_gworkspace_read_file`)
     - **MANDATORY**: Search for technical assessments (search: "technical assessment [merchant name]")
     - Consolidate all TAs into single `technical-assessment.md` at root level
   - **Gmail MCP**: Search emails (enhanced strategy: company name, stakeholder addresses, domains, cross-team comms)
@@ -290,8 +290,9 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 **Post-Meeting Auto-Processing:**
 1. Save transcript to `raw-files/meeting-notes/[YYYY-MM-DD]-[type].md` using template above
 2. Auto-generate: TL;DR, sentiment assessment, key outcomes extraction
-3. Update `briefing-document.md` Timelines section with meeting date and outcome
-4. Draft SE Next Steps chronological entry for user approval before Salesforce sync
+3. Update `briefing-document.md` **Executive Summary** with 2–4 **Latest Updates** bullets derived from the meeting note (TL;DR + Key Outcomes + Next Steps). **No speculation**.
+4. Update `briefing-document.md` Timelines section with meeting date and outcome
+5. Draft SE Next Steps chronological entry for user approval before Salesforce sync
 
 
 ### 2.2. Comprehensive Update Protocol
@@ -578,7 +579,7 @@ When user says ANY of these phrases, execute sync IMMEDIATELY (no clarification 
 
 **CRITICAL - Correct MCP Tool Names:**
 - Gmail: `mcp_gworkspace_read_mail` (NOT mcp_gworkspace-mcp_read_mail)
-- Slack: `mcp_slack-mcp_slack_search` (NOT mcp_playground-slack-mcp_slack_search)
+- Slack: `mcp_slack-mcp_get_messages` (action: `"search"`) (NOT mcp_playground-slack-mcp_slack_search)
 - Drive: `mcp_gworkspace_search_drive`
 
 **CRITICAL - Sync History Check:**
@@ -734,7 +735,7 @@ FOR each classified meeting_note email:
   1. SCAN email body for Google Doc/Drive links
   2. IF link found matching transcript patterns:
      a. EXTRACT document ID from URL
-     b. CALL mcp_gworkspace-mcp_read_file(file_id=DOC_ID, format="markdown")
+     b. CALL mcp_gworkspace_read_file(file_id=DOC_ID, format="markdown")
      c. EXTRACT full transcript content
      d. APPEND to meeting notes file under "## Full Transcript/Notes" section
   3. IF no link found:
@@ -782,7 +783,7 @@ FOR each classified meeting_note email:
 For each merchant:
 
 1. **Gmail Search Execution:**
-   - Tool: `mcp_gworkspace-mcp_read_mail`
+   - Tool: `mcp_gworkspace_read_mail`
    - Search for merchant-related emails with date filters
    - **NEW OPPORTUNITY CREATION:**
      - Initial query: 12-month lookback, max_results: 75
@@ -797,14 +798,14 @@ For each merchant:
    - **🚨 TRANSCRIPT EXTRACTION (Section 11.5.0.1 - For Meeting Notes ONLY):**
      - IF email classified as meeting_note AND contains Google Doc/Drive link:
        1. Extract document ID from URL pattern `docs.google.com/document/d/([^/]+)`
-       2. Fetch full transcript: `mcp_gworkspace-mcp_read_file(file_id=DOC_ID, format="markdown")`
+      2. Fetch full transcript: `mcp_gworkspace_read_file(file_id=DOC_ID, format="markdown")`
        3. Parse transcript for: TL;DR, Key Outcomes, Action Items, Full Notes
        4. Save complete meeting notes with transcript to `meeting-notes/` folder
      - IF no transcript link found: Use email body, flag as "summary only"
    - Format: Markdown with metadata (From, Date, Subject, Body) + Full Transcript when available
 
 2. **Slack Search Execution:**
-   - Tool: `mcp_playground-slack-mcp_slack_search`
+   - Tool: `mcp_slack-mcp_get_messages` (action: `"search"`)
    - Search for merchant mentions with date filters
    - **NEW OPPORTUNITY CREATION:**
      - Initial query: 12-month lookback, count: 150
@@ -816,12 +817,12 @@ For each merchant:
    - Format: Markdown with message metadata and thread context
 
 3. **Google Drive Search Execution:**
-   - Tool: `mcp_gworkspace-mcp_search_drive`
+   - Tool: `mcp_gworkspace_search_drive`
    - Search for merchant-related documents by name/content with modification date filters
    - **NEW OPPORTUNITY CREATION:**
      - Broad search: `fullText contains "{merchant}"`
      - **Priority identification**: Scan results, identify top 5-8 priority documents
-     - **READ ALL priority documents** using `mcp_gworkspace-mcp_read_file` (parallel batch)
+     - **READ ALL priority documents** using `mcp_gworkspace_read_file` (parallel batch)
      - Extract meeting notes to `meeting-notes/YYYY-MM-DD-topic.md`
      - Reference ALL documents in `config.md` with Drive file IDs
    - **INCREMENTAL SYNC:**
@@ -838,7 +839,7 @@ For each merchant:
    - **Folder Search:** Check `Will SE - Opportunities/[merchant]/` folder for meeting transcripts
    - **Transcript Indicators:** Filename contains date pattern (YYYY-MM-DD), "transcript", "notes", "meeting"
    - **Processing:**
-     - Read full transcript content using `mcp_gworkspace-mcp_read_file`
+     - Read full transcript content using `mcp_gworkspace_read_file`
      - Apply Meeting Notes Template (Section 2.1)
      - Extract: TL;DR, sentiment, key outcomes, next steps, transcript
      - Save to `meeting-notes/YYYY-MM-DD-[meeting-type].md`
@@ -1018,14 +1019,61 @@ Top Updates:
 
 ### 11.13. Email Thread Retrieval for Editor Shoppy
 
+**Agent Scope Clarification (Email Handling):**
+| Action | Owner Agent | Responsibilities |
+|--------|-------------|------------------|
+| **Retrieve emails** | Account Manager | Query Gmail MCP, sync to merchant folders, provide context |
+| **Draft/compose emails** | Editor Shoppy | Apply tone, values alignment, format for send |
+| **Technical email content** | Solutions Architect → Editor Shoppy | SA provides technical accuracy, Editor Shoppy formats |
+
+**Workflow:** User says "Draft reply to [merchant]" →
+1. **Context Freshness Check** (Orchestrator 0.6): Is merchant context stale? If yes, Account Manager syncs first
+2. **Account Manager**: Retrieves email thread from Gmail MCP (this section)
+3. **Editor Shoppy**: Drafts reply applying tone preferences and values alignment
+
 **When Editor Shoppy requests:** "Get latest email from [merchant]"
 
 **Execute:**
 ```javascript
-mcp_gworkspace-mcp_read_mail({
+mcp_gworkspace_read_mail({
   query: "from:[merchant-domain] OR to:[merchant-domain]",
   max_results: 5
 })
+```
+
+### 11.14. Competitive Analysis Write-Back (from Competebot)
+
+**Trigger phrases:** "save competitive analysis", "persist competitive analysis", "write competitive analysis to folder", "add competitive notes to [merchant]"
+
+**Purpose:** Persist competitive intelligence into the merchant folder for reuse (Solutioning, RFP, exec prep).
+
+**Target file:** `merchants/[merchant]/raw-files/additional-context/competitive-analysis.md`
+
+**Rules:**
+- Only write what was produced by Competebot (no new claims).
+- Mark `[INTERNAL-ONLY]` and include source references (Drive/Vault/SE‑NTRAL URLs if present).
+- Append as a dated section; do not overwrite older competitor entries.
+
+**Preferred structure:**
+```markdown
+## [YYYY-MM-DD] - Competitive Context: [Competitor]
+
+### TL;DR
+- ...
+
+### Shopify Advantages to Lead With
+- ...
+
+### Competitor Strengths to Acknowledge
+- ...
+
+### Objections & Reframes (S.T.A.R.)
+- **Claim**: "..."
+  - **Reframe**: ...
+  - **Evidence**: ...
+
+### Sources
+- [INTERNAL-ONLY] [Drive/Vault/SE‑NTRAL links]
 ```
 
 **Return format:**

@@ -241,7 +241,7 @@ ORDER BY
 
 ### Calendar Query Template
 ```javascript
-mcp_gworkspace-mcp_calendar_events({
+mcp_gworkspace_calendar_events({
   calendar_id: "primary",
   time_min: "YYYY-MM-DDT00:00:00Z",
   time_max: "YYYY-MM-DDT23:59:59Z",

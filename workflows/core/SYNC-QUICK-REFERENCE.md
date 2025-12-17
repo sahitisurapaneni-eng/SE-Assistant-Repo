@@ -31,7 +31,7 @@ User says "run the sync" → Scan timestamps → Calculate lookback → Execute 
 mcp_gworkspace_read_mail
 
 // Slack  
-mcp_slack-mcp_slack_search
+mcp_slack-mcp_get_messages   // action: "search"
 
 // Drive
 mcp_gworkspace_search_drive
@@ -40,6 +40,7 @@ mcp_gworkspace_search_drive
 **Common Mistakes:**
 - ❌ `mcp_gworkspace-mcp_read_mail`
 - ❌ `mcp_playground-slack-mcp_slack_search`
+- ❌ `mcp_slack-mcp_slack_search`
 
 ---
 

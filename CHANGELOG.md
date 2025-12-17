@@ -1,5 +1,114 @@
 # SE Assistant - Changelog
 
+## v8.16.0 - December 17, 2025
+
+### Setup MCP Preflight (Prevents Missing MCP Failures)
+
+**Summary:** Setup now performs an MCP preflight before attempting Salesforce identity fetches. If required MCPs are missing or disconnected, the workflow stops early and routes users through troubleshooting first (instead of failing mid-setup).
+
+**Changes:**
+- ✅ **MCP preflight gate**: Setup verifies `revenue-mcp` + `gworkspace-mcp` are installed/connected before continuing.
+- ✅ **Troubleshooting-first flow**: Missing MCPs block setup and point to `.cursor/rules/troubleshooting.mdc` (templates + 30-second reset).
+- ✅ **Version/docs bump**: Updated visible version strings to v8.16.0.
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` - added Step 1.5 MCP preflight and aligned step numbering
+- `.cursor/rules/orchestrator.mdc` (v8.15.0 → v8.16.0)
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.16.0 release notes
+
+## v8.15.0 - December 16, 2025
+
+### Merchant Sync Protocol Restoration, Post-Meeting Exec Summary Updates, Calendar Suggestions, and Competitive Write-Back
+
+**Summary:** Restored the missing merchant sync protocol as a single source of truth, corrected remaining MCP tool-name drift in rules/docs, added a lightweight post-meeting automation to update briefing **Executive Summary** “Latest Updates” bullets, added calendar health suggestions (no auto-booking), and added a competitive analysis write-back path (via Account Manager).
+
+**Changes:**
+- ✅ **Restored sync protocol**: Added `workflows/core/merchant-sync-protocol.md` and aligned references.
+- ✅ **Tool-name correctness**: Updated rules/docs to use the correct MCP tool names (not legacy `*-mcp_*` forms).
+- ✅ **Post-meeting automation (scoped)**: Meeting notes can now drive **Executive Summary** update bullets (no extra artifacts).
+- ✅ **Calendar improvements (suggestions only)**: Morning Briefing can suggest prep blocks, breaks, and boundary flags using `personal-config.md` rules.
+- ✅ **Competitive write-back**: Added guidance for persisting competitive analysis to `raw-files/additional-context/competitive-analysis.md` via Account Manager.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.14.0 → v8.15.0) - calendar suggestion step + tool name correction
+- `.cursor/rules/account-manager.mdc` - exec summary bullets step, tool name corrections, competitive write-back section
+- `.cursor/rules/setup-handler.mdc` - tool name correction for email-style learning
+- `.cursor/rules/competebot.mdc` - competitive write-back handoff guidance
+- `workflows/core/SYNC-QUICK-REFERENCE.md` - corrected Slack search tool reference
+- `workflows/core/merchant-sync-protocol.md` (NEW) - single source of truth for sync execution
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.15.0 release notes
+
+## v8.14.0 - December 12, 2025
+
+### Sidekick/AI Positioning, Editions Awareness, Competebot Agent & Agent Scope Clarifications
+
+**Summary:** Added Competebot as a dedicated competitive intelligence agent (spun off from SE Coach). Added protocols for positioning Shopify AI capabilities (Sidekick, Shop App AI) with merchants. Enhanced awareness of Editions product releases. Clarified agent responsibilities - SE Coach now focuses purely on coaching (offers feedback only when requested).
+
+**Changes:**
+
+#### 🆕 Competebot Agent (NEW)
+- 🏆 **New Dedicated Agent**: Competitive intelligence spun off from SE Coach into focused agent
+- 🎯 **Trigger Scenarios**: Competitor mentioned, migration opportunity, competitive eval, objection handling
+- 📊 **Positioning Philosophy**: Lead with Shopify strengths, acknowledge competitor capabilities, merchant-outcome focused
+- 🔗 **Agent Collaboration**: Works with Solutions Architect for technical designs, provides positioning highlights
+- 📋 **Playbooks**: Competitor-specific guidance (Enterprise, Mid-Market, Open-Source, Adjacent platforms)
+- 🛡️ **Objection Handling**: S.T.A.R. method framework (Situation, Truth, Advantage, Reference)
+- ✨ **Agent Integration**: Added YAML frontmatter for Cursor's "apply intelligently" feature, standardized agent structure to match other agents
+
+#### SE Coach Refinement
+- 🎓 **Coaching-Only Focus**: Removed competitive intelligence (now in Competebot)
+- 💬 **Consent-Based Coaching**: SE Coach now offers feedback only when requested - e.g., *"I noticed something - would you like feedback?"*
+- 🤝 **Competebot Handoff**: When competitors detected, SE Coach offers to involve Competebot
+
+#### Sidekick & AI Positioning Protocol (Orchestrator 0.1.2, Solutions Architect 2.0)
+- 🤖 **Sidekick Positioning**: Framework for discussing AI capabilities with merchants (Sidekick vs Shop App AI vs Custom AI)
+- 🎯 **Solution Design Routing**: Clear handoff between general AI questions (Orchestrator) and custom AI architecture (Solutions Architect)
+- 💬 **Competitive AI Conversations**: Routed to Competebot for positioning against competitor AI capabilities
+- 🔧 **Technical AI Integration**: Solutions Architect handles custom AI/ML architecture (third-party AI services, data pipelines)
+- ❌ **Removed "Shopify Magic"**: No longer using this terminology
+
+#### Editions Awareness Protocol (Orchestrator, Solutions Architect 2.1)
+- 📦 **Release Awareness**: Check recent Editions announcements before proposing workarounds
+- ✅ **GA Status Verification**: Flag features announced but not yet generally available
+- 🔄 **Solution Hierarchy Integration**: Native → Recent Editions → App → Primitives → Custom
+- 📅 **Daily Briefing Integration**: Flag new capabilities relevant to active merchant conversations
+
+#### Batch Processing Enhancement (Orchestrator)
+- ⚡ **Workflow-Specific Patterns**: Detailed parallel MCP patterns for Morning Briefing, Merchant Sync, Technical Research, Priority Dashboard
+- 📋 **Clear Sequencing**: Table format showing which MCPs can run in parallel vs sequential per workflow
+
+#### Agent Scope Clarifications
+- 📧 **Email Drafting Workflow** (Account Manager 11.13, Editor Shoppy):
+  - Account Manager: Retrieves email threads from Gmail MCP
+  - Editor Shoppy: Drafts/composes emails with tone and values alignment
+  - Clear workflow table with step-by-step agent responsibilities
+
+#### SE-NTRAL Query Triggers (Orchestrator)
+- 🔗 **Mandatory SE-NTRAL Checks**: Defined trigger scenarios for querying SE-NTRAL before proposing custom solutions
+- 📝 **Query Patterns**: Example queries for complex integrations, multi-market architectures, B2B customizations
+
+**Files Modified:**
+- `.cursor/rules/competebot.mdc` (NEW) - Dedicated competitive intelligence agent
+- `.cursor/rules/orchestrator.mdc` (v8.13.0 → v8.14.0) - Sidekick protocol, Editions awareness, batch processing, SE-NTRAL triggers, Competebot routing
+- `.cursor/rules/solutions-architect.mdc` - Sidekick routing, Editions awareness protocol, Competebot collaboration
+- `.cursor/rules/account-manager.mdc` - Email drafting scope clarification (Section 11.13)
+- `.cursor/rules/se-coach.mdc` - Removed competitive intelligence, added consent-based coaching philosophy
+- `.cursor/rules/editor-shoppy.mdc` - Email drafting ownership clarification
+- `CHANGELOG.md` - v8.14.0 release notes
+
+**User Impact:**
+- ✅ **Better Competitive Support**: Dedicated Competebot agent for positioning and objection handling
+- ✅ **Focused Coaching**: SE Coach now purely coaching-focused, offers feedback only when requested
+- ✅ **Better AI Conversations**: Clear framework for positioning Shopify AI capabilities
+- ✅ **Reduced Redundant Workarounds**: Editions awareness prevents proposing solutions for solved problems
+- ✅ **Clearer Agent Responsibilities**: 6 agents with distinct, non-overlapping responsibilities
+- ✅ **Faster Workflows**: Enhanced batch processing patterns reduce latency
+- ✅ **Leveraged Team Knowledge**: SE-NTRAL triggers ensure cross-SE consultation for complex solutions
+
+---
+
 ## v8.13.0 - December 11, 2025
 
 ### SA Lightweight Research Protocol & Agent Routing Improvements
@@ -54,7 +163,7 @@
 
 #### New Transcript Extraction Protocol (Section 11.5.0.1)
 - 🆕 **Link Detection**: Scans meeting note emails for Google Doc/Drive transcript links
-- 📄 **Document Fetch**: Extracts doc ID and fetches full transcript via `mcp_gworkspace-mcp_read_file`
+- 📄 **Document Fetch**: Extracts doc ID and fetches full transcript via `mcp_gworkspace_read_file`
 - ✅ **Complete Content**: Appends full transcript under `## Full Transcript/Notes` section
 - ⚠️ **Fallback Handling**: Uses email body with flag if transcript fetch fails
 

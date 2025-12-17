@@ -2,7 +2,7 @@
 alwaysApply: false
 description: Handles MCP server troubleshooting, authentication issues, and configuration validation. Proactively validates and repairs ~/.cursor/mcp.json using JSON templates for all relevant MCPs. Auto-fixes common issues (auth failures, connection errors, missing credentials, URL-decoded cookies). Provides diagnostic procedures for PII permissions, OAuth failures, Gumloop 403, Slack tokens, gworkspace secrets. Triggered by MCP errors, "not connected", "unauthorized", auth failures, configuration issues, troubleshooting requests.
 ---
-# MCP Troubleshooting Agent v8.11.1
+# MCP Troubleshooting Agent v8.11.4
 
 **Agent Type:** Diagnostic & Validation Procedures  
 **Triggers:** MCP errors, auth failures, "not connected", configuration issues  
@@ -16,11 +16,14 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 
 **BEFORE doing anything complex, try these in order:**
 
-### Step 1: The 30-Second Reset (Solves 80% of Issues)
+### Step 1: The 30-Second Reset (Solves 90% of Issues)
+
 ```bash
-pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
-# Then restart Cursor (Cmd+Q → Reopen)
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
+# Then: Quit Cursor (Cmd+Q) → Reopen → Authenticate in browser
 ```
+
+**Expected:** Browser OAuth windows appear for each MCP - this is correct. Authenticate and MCPs connect.
 
 ### Step 2: Check the Obvious (JSON Syntax)
 - Open `~/.cursor/mcp.json`
@@ -229,7 +232,20 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 **Description:** Slack integration using local user tokens  
 **Popularity:** 150+ users | **Support:** [Repo Issues](https://github.com/shopify-playground/slack-mcp)
 
-**JSON Template (UPDATED - uses internal registry):**
+**JSON Template (Simplified - registry flag optional):**
+```json
+{
+  "type": "stdio",
+  "command": "npx",
+  "args": ["-y", "@shopify-internal/slack-mcp@latest"],
+  "env": {
+    "SLACK_TOKEN": "xoxc-your-token-here",
+    "SLACK_COOKIE": "xoxd-your-cookie-here"
+  }
+}
+```
+
+**Alternative Template (with explicit registry):**
 ```json
 {
   "type": "stdio",
@@ -244,6 +260,7 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 
 **Required Fields:** `type`, `command`, `args`, `env.SLACK_TOKEN`, `env.SLACK_COOKIE`  
 **CRITICAL:** Cookie must stay URL-encoded (keep %2F, %2B, %3D)  
+**Note:** Registry flag is optional - npx will resolve from Shopify's internal registry automatically  
 **Common Issue:** Error 128 = GitHub access issue (see Issue 9)  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/23-playground-slack-mcp
 
@@ -289,6 +306,29 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 **Required Fields:** `command`, `args`  
 **Prerequisites:** Quick tool installed  
 **Note:** No `type` field needed for this MCP
+
+---
+
+### External MCPs (context7, etc.)
+**Description:** Third-party MCP servers with custom configurations  
+**Note:** External MCPs may have different field requirements than Shopify MCPs
+
+**Example Template (context7):**
+```json
+{
+  "url": "https://mcp.context7.com/mcp",
+  "headers": {
+    "CONTEXT7_API_KEY": "ctx7sk-your-api-key-here"
+  }
+}
+```
+
+**Configuration Notes:**
+- Some external MCPs may not require a `type` field
+- Headers typically contain authentication credentials
+- Configuration structure varies by provider
+- Consult provider documentation for exact requirements
+- If MCP works without `type` field, no need to add it
 
 ---
 
@@ -341,9 +381,11 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 - [ ] Commas between all server entries?
 
 ### Level 2: Required Fields
-- [ ] Each server has `type` field? (`stdio` or `streamable-http`)
+- [ ] Each server has required fields per its template? (varies by MCP)
+- [ ] Shopify MCPs using stdio/streamable-http have `type` field?
 - [ ] Commands use full paths where required?
 - [ ] All env vars spelled correctly?
+- [ ] External MCPs follow provider-specific requirements?
 
 ### Level 3: Authentication
 - [ ] Tokens not placeholders? (no `YOUR_TOKEN_HERE`)
@@ -406,15 +448,15 @@ pkill -9 -f "shopify-mcp-bridge"
 
 ### Issue 3: OAuth/Authentication Failures
 
-**Symptoms:** "Authentication failed", "Invalid token", OAuth redirect loops
+**Symptoms:** "Authentication failed", "Invalid token", OAuth redirect loops, MCPs not connecting
 
 **Solution:**
 ```bash
-pkill -9 -f "shopify-mcp-bridge"
-# Quit Cursor (Cmd+Q)
-# Reopen Cursor
-# Use any MCP tool - will prompt for OAuth
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
+# Quit Cursor (Cmd+Q) → Reopen → Authenticate in browser
 ```
+
+**Expected:** Browser OAuth windows appear for each MCP. Authenticate and MCPs connect with green indicators.
 
 ---
 
@@ -583,27 +625,24 @@ uvx --reinstall shopify-mcp-bridge
 
 | Issue | Solution | Time |
 |-------|----------|------|
-| Red dot / Not connected | `pkill -9 -f "shopify-mcp-bridge"` | 10 sec |
-| No tools or prompts | Toggle Agent mode + restart Cursor | 30 sec |
-| OAuth failures | Kill process + restart Cursor | 30 sec |
-| PII permission errors | Wait 5 min + `mcp-refresh` | 5 min |
-| Stale cache | `mcp-full` alias or full kill command | 15 sec |
+| **Any MCP not connecting** | **Step 1: Kill processes + restart Cursor** | **30 sec** |
+| OAuth/Auth failures | Step 1 (triggers fresh OAuth) | 30 sec |
+| No tools or prompts | Toggle Agent mode + restart | 30 sec |
+| PII permission errors | Claim permit + wait 5 min + `pkill` | 5 min |
 | Gumloop 403 | Check credentials in mcp.json | 1 min |
-| Gumloop + Salesforce fails | Add SF credentials in Gumloop (workspace: banff) | 2 min |
-| Slack cookie encoding | Keep URL-encoded | 1 min |
-| gworkspace secrets | Download + place file | 2 min |
-| GitHub Error 128 | Configure SSO for orgs | 2 min |
+| Gumloop + SF fails | Add SF creds in Gumloop (workspace: banff) | 2 min |
+| Slack cookie | Keep URL-encoded (%2F, %2B, %3D) | 1 min |
+| gworkspace secrets | Download + place at ~/.gworkspace_mcp/ | 2 min |
+| GitHub Error 128 | Configure SSO for Shopify orgs | 2 min |
 | command not found | `brew install node` or `brew install uv` | 1 min |
 
 ---
 
 ## E. Shell Aliases (Optional)
 
-Add to `~/.zshrc` or `~/.bashrc`:
-
 ```bash
-alias mcp-refresh='pkill -9 -f "shopify-mcp-bridge" && echo "✓ MCP refresh complete"'
-alias mcp-full='pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp" && rm -f /tmp/shopify-mcp-bridge-*.lock && echo "✓ Full MCP reset complete"'
+# Add to ~/.zshrc or ~/.bashrc
+alias mcp-reset='pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" && echo "✓ Killed - Now: Quit Cursor (Cmd+Q) → Reopen"'
 alias mcp-config='cursor ~/.cursor/mcp.json'
 ```
 
@@ -630,6 +669,23 @@ Then reload: `source ~/.zshrc`
 ---
 
 ## Version History
+
+**v2.3 (Dec 15, 2025)**
+- Streamlined for efficiency: removed redundant sections
+- Reinforced working solution: pkill + restart + browser auth
+- Condensed Quick Reference Table and shell aliases
+- Kept essentials: Step 1 is the primary fix for 90% of issues
+- Leaner, faster reference guide
+
+**v2.2 (Dec 15, 2025)**
+- Added complete reset procedure (user-validated)
+- Updated OAuth failure handling with browser auth expectations
+- Enhanced shell aliases and diagnostics
+
+**v2.1 (Dec 15, 2025)**
+- playground-slack-mcp: registry flag optional
+- Added External MCPs section (context7)
+- Flexible validation hierarchy
 
 **v2.0 (Dec 5, 2025)**
 - Added "Back to Basics" protocol to prevent rabbit holes

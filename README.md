@@ -4,7 +4,7 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.10-v8.13.0:** Content classification for sync (meeting notes vs emails), full transcript extraction from Gemini Notes, SA research protocol (anti-hallucination), orchestrator routing improvements, troubleshooting agent v2.0 with "Back to Basics" protocol.
+**✨ New in v8.16.0:** Setup now runs an MCP preflight (requires `revenue-mcp` + `gworkspace-mcp`) and routes you through troubleshooting before asking for Salesforce/UserID details (prevents setup failures when MCPs are missing).
 
 ---
 
@@ -67,7 +67,7 @@ Your workspace tracks the team repo automatically. When updates are available:
 
 ## Essential Commands
 
-**Note:** Orchestrator routes requests automatically - no @ tag needed. For specialized agents, you can optionally use `@account-manager`, `@solutions-architect`, `@se-coach`, or `@editor-shoppy` to force specific routing (useful if Cursor's auto-routing picks the wrong agent).
+**Note:** Orchestrator routes requests automatically - no @ tag needed. For specialized agents, you can optionally use `@account-manager`, `@solutions-architect`, `@se-coach`, `@competebot`, or `@editor-shoppy` to force specific routing (useful if Cursor's auto-routing picks the wrong agent).
 
 **Daily Work:**
 - `"start my day"` - Morning briefing (calendar, Slack, priorities)
@@ -100,12 +100,13 @@ Your workspace tracks the team repo automatically. When updates are available:
 | **Orchestrator** | Routes requests to specialized agents, holds core rules, orchestrates cross-agent workflows (daily briefings, priority dashboards) | Always loaded - coordinates everything. |
 | **Account Manager** | Manages merchant account context, updates account data from all sources & tools (Gmail, Slack, Drive, Salesforce), creates/syncs merchant folders, executes Salesforce writes | "New opportunity", "sync merchant X", "update merchant X from all sources", "update SE Next Steps in Salesforce" |
 | **Solutions Architect** | Researches Shopify capabilities, creates technical assessments, designs technical diagrams, recommends apps and integration patterns | "Design architecture", "does Shopify support X?", "create technical assessment" |
-| **SE Coach** | Coaches discovery execution (Challenger), evaluates calls and demos (Demo2Win), provides SE craft guidance, handles competitive intelligence and objection handling | "Give me feedback on this call", "coach me on discovery", "how should I approach this deal?" |
+| **SE Coach** | Coaches discovery execution (Challenger), evaluates calls and demos (Demo2Win), provides SE craft guidance | "Give me feedback on this call", "coach me on discovery", "how should I approach this deal?" |
+| **Competebot** | Competitive intelligence, positioning, and objection handling when other platforms are in play | Competitor mentioned, migration opportunity, competitive evaluation, "how do I position against [competitor]?" |
 | **Editor Shoppy** | Drafts and edits content, ensures Shopify values alignment (merchant-obsessed, impactful), manages tone of voice | "Draft email", "edit this proposal", "review this response for values alignment" |
 | **Troubleshooting** | Diagnoses MCP connection issues, validates and repairs ~/.cursor/mcp.json, provides auth troubleshooting for all MCPs | Auto-loads on MCP errors, or call explicitly with troubleshooting requests |
 | **Setup Handler** | (one-time setup) Guides interactive onboarding, auto-fetches user data, creates personal-config.md, installs MCP troubleshooting aliases | "Set up SE Assistant" |
 
-**Just ask naturally** - Orchestrator routes to the right agent automatically. You don't need to @ tag agents unless you want to be specific (then use `@account-manager`, `@se-coach`, `@solutions-architect`, or `@editor-shoppy` to force specific routing).
+**Just ask naturally** - Orchestrator routes to the right agent automatically. You don't need to @ tag agents unless you want to be specific (then use `@account-manager`, `@se-coach`, `@solutions-architect`, `@competebot`, or `@editor-shoppy` to force specific routing).
 
 ---
 
