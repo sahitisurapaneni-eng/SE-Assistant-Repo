@@ -155,7 +155,7 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 
 ---
 
-### shopify-dev (dev-mcp)
+### dev-mcp
 **Description:** Shopify Developer documentation, API docs, GraphQL validation  
 **Popularity:** High | **Support:** [#dev-help](https://shopify.slack.com/archives/dev-help)
 
@@ -288,24 +288,6 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 **Required Fields:** `type`, `command`, `args`, `env.GUMLOOP_API_KEY`, `env.GUMLOOP_USER_ID`, `env.GUMLOOP_SAVED_ITEM_IDS`  
 **Multiple Flow IDs:** Comma-separated list (NO spaces)  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/43-gumloop-mcp-tools
-
----
-
-### se-ntral
-**Description:** Cross-SE merchant context, shared learning  
-**Popularity:** SE Team | **Support:** [#se-assistant](https://shopify.slack.com/archives/C09A6RQ218X)
-
-**JSON Template:**
-```json
-{
-  "command": "quick",
-  "args": ["mcp", "se-ntral"]
-}
-```
-
-**Required Fields:** `command`, `args`  
-**Prerequisites:** Quick tool installed  
-**Note:** No `type` field needed for this MCP
 
 ---
 
@@ -691,7 +673,7 @@ Then reload: `source ~/.zshrc`
 - Added "Back to Basics" protocol to prevent rabbit holes
 - Added Anti-Rabbit-Hole Rules section
 - Updated playground-slack-mcp config (internal npm registry)
-- Added new MCPs: se-ntral, observe-mcp, vault-set-search
+- Added new MCPs: observe-mcp, vault-set-search
 - Added Issue 9: GitHub Error 128
 - Added Issue 10: command not found fixes
 - Added Issue 11: packaging module error
@@ -699,7 +681,7 @@ Then reload: `source ~/.zshrc`
 - Added validation hierarchy (work through in order)
 - Added popularity and support channels from Vault
 - Added "No Tools or Prompts" as common issue
-- Updated shopify-dev template with npx alternative
+- Updated dev-mcp template with npx alternative
 - Added escalation guidance section
 - Streamlined diagnostics for faster resolution
 

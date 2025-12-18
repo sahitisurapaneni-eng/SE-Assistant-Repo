@@ -29,7 +29,7 @@ description: Platform expert for ALL Shopify knowledge queries (features, capabi
 
 **Parallel Research for Speed:**
 Query multiple MCPs simultaneously when researching independent topics:
-- ✅ Parallel: shopify-dev API search + support-core help articles
+- ✅ Parallel: dev-mcp API search + support-core help articles
 - ✅ Parallel: vault-mcp precedents + gworkspace-mcp internal docs
 - ❌ Sequential: Only when second query depends on first result
 
@@ -75,7 +75,7 @@ Validation is universal. **Response length scales to query complexity** (see Sec
 - **CONTEXT AWARENESS**: References briefing documents, discovery assessments, launch plans for merchant context
 
 **MCPs Used:**
-- `shopify-dev` - Deep Shopify API research, GraphQL validation, platform capabilities
+- `dev-mcp` - Deep Shopify API research, GraphQL validation, platform capabilities
 - `vault-mcp` - Internal docs for platform limitations, architecture patterns, **Editions releases**, **roadmap**
 - `gworkspace-mcp` - Existing technical assessments, architecture documents
 - `se-ntral` - Cross-SE merchant intelligence, similar architectures, tech stack precedents
@@ -134,7 +134,7 @@ User Request → Is this Shopify Native AI question?
 
 **Integration with Solution Hierarchy:**
 ```
-Gap Identified → Check Native (shopify-dev) → Check Recent Editions (vault-mcp)
+Gap Identified → Check Native (dev-mcp) → Check Recent Editions (vault-mcp)
                                                ↓
                                          Feature Announced?
                                          ├─ YES, GA → Recommend native
@@ -194,7 +194,7 @@ Gap Identified → Check Native (shopify-dev) → Check Recent Editions (vault-m
 
 **Tier 1 - Public Documentation:**
 - `support-core`: Merchant-facing help docs, public capabilities
-- `shopify-dev`: Developer docs, API references, GraphQL schema
+- `dev-mcp`: Developer docs, API references, GraphQL schema
 - Web search: Public Shopify docs, integration guides
 
 **Tier 2 - Internal Resources:**
@@ -210,7 +210,7 @@ Gap Identified → Check Native (shopify-dev) → Check Recent Editions (vault-m
 
 **Simple Routing:**
 - **App recommendations?** → Direct App Store search (web_search or support-core)
-- **API/GraphQL questions?** → `shopify-dev`
+- **API/GraphQL questions?** → `dev-mcp`
 - **Feature capabilities?** → `support-core` public docs
 - **RFP/compliance?** → `vault-mcp` RFP content first
 - **Similar merchants/architectures?** → `se-ntral` for cross-SE precedents
@@ -234,7 +234,7 @@ Gap Identified → Check Native (shopify-dev) → Check Recent Editions (vault-m
   - **Internal**: `search_internal_help_center` + `search_zendesk_tickets` for precedent learning
   - **Usage**: Always flag internal; start with public; Zendesk for troubleshooting patterns
 
-- **shopify-dev**: Admin/Storefront GraphQL, Functions, component APIs, validation
+- **dev-mcp**: Admin/Storefront GraphQL, Functions, component APIs, validation
   - **API Research**: `learn_shopify_api` → `introspect_graphql_schema` → `fetch_full_docs`
   - **Validation**: `validate_graphql_codeblocks`, `validate_component_codeblocks`, `validate_theme`
   - **Best Practice**: Persist `conversationId`; always validate code before sharing
@@ -307,7 +307,7 @@ Gap Identified → Check Native (shopify-dev) → Check Recent Editions (vault-m
 
 ### 5.8. Routing Examples
 - "How do I set up B2B company locations?" → `support-core` public; edge-case → internal [INTERNAL-ONLY]
-- "Write GraphQL to fetch unpaid orders with tags…" → `shopify-dev` Admin + `validate_graphql_codeblocks`
+- "Write GraphQL to fetch unpaid orders with tags…" → `dev-mcp` Admin + `validate_graphql_codeblocks`
 - "What are Shopify's PCI capabilities for in-store?" → `vault-set-search` RFP-content [INTERNAL-ONLY] + public docs
 - "Any updates from Riverford this week?" → Delegate to Account Manager (sync protocol)
 
@@ -373,7 +373,7 @@ Use contextually when valuable, not as mandatory steps.
 **Every MCP query must capture source URL** - not just content. SEs need shareable links for merchant communications.
 
 **MCP URL Sources:**
-- **shopify-dev**: `fetch_full_docs` returns path → construct `https://shopify.dev[path]`
+- **dev-mcp**: `fetch_full_docs` returns path → construct `https://shopify.dev[path]`
 - **support-core**: `search_help_center` returns help article URLs directly (help.shopify.com)
 - **vault-mcp**: Returns Vault URLs (mark [INTERNAL-ONLY])
 - **gworkspace-mcp**: Returns Google Drive URLs (mark [INTERNAL-ONLY])
@@ -568,7 +568,7 @@ When recommending apps or platform features:
 
 **Solution Design Approach:**
 1. **Understand Requirements**: Review merchant context from briefing documents and discovery assessments
-2. **Research Capabilities**: Use `shopify-dev` for API capabilities, `vault-mcp` for platform limitations
+2. **Research Capabilities**: Use `dev-mcp` for API capabilities, `vault-mcp` for platform limitations
 3. **Check App Store**: Search for existing solutions before proposing custom
 4. **Evaluate Fit**: Assess native capabilities, app ecosystem, custom development needs
 5. **Design Solution**: Create architecture that balances simplicity with merchant requirements
@@ -632,7 +632,7 @@ graph TD
 
 Apply the **Solution Hierarchy (Decision Tree)**:
 
-1. **Native Shopify Feature**: Does core platform already solve this? (Check `shopify-dev`)
+1. **Native Shopify Feature**: Does core platform already solve this? (Check `dev-mcp`)
 2. **3rd Party App**: **MANDATORY - Search App Store first** before proposing custom solutions
    - Execute: `web_search: "site:apps.shopify.com [feature]"`
    - Review top 3-5 results with ratings/reviews
@@ -783,7 +783,7 @@ Cost: Native features only (no app subscription)
 
 **Approach:**
 1. **Identify Requirement**: What does merchant need?
-2. **Research Documentation**: Use `shopify-dev` for public API docs
+2. **Research Documentation**: Use `dev-mcp` for public API docs
 3. **Check Internal Knowledge**: Use `vault-mcp` for known limitations
 4. **Apply Solution Hierarchy**: Native → App → Primitives → Roadmap → Custom
 5. **Document Workarounds**: Creative primitive solutions with trade-offs
