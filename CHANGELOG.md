@@ -1,5 +1,21 @@
 # SE Assistant - Changelog
 
+## v8.17.1 - December 18, 2025
+
+### Setup Hardening (Continued): Clickable External Links in Setup
+
+**Summary:** Setup output now uses **clickable links** for external URLs (e.g., CloudDo permit claim + Gumloop template links) to reduce friction during onboarding.
+
+**Changes:**
+- ✅ **Clickable setup links**: Converted setup-step URLs (CloudDo + Gumloop templates) into markdown links so users can click directly.
+- ✅ **Version/docs bump**: Updated visible version strings to v8.17.1.
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` - clickable external URLs in setup prompts
+- `.cursor/rules/orchestrator.mdc` (v8.17.0 → v8.17.1)
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.17.1 release notes
+
 ## v8.17.0 - December 18, 2025
 
 ### v7 Merchant Folder Migration into `merchants/` (Setup Hardening)
