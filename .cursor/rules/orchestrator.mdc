@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.16.0
+# Orchestrator v8.17.0
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -51,7 +51,7 @@ alwaysApply: true
 - [ ] SE-NTRAL sync prompted? (after major updates)
 
 **When using MCPs:**
-- [ ] Correct MCP names? (match mcp.json: playground-slack-mcp, shopify-dev, etc.)
+- [ ] Correct MCP names? (match mcp.json: playground-slack-mcp, dev-mcp, etc.)
 - [ ] Document reading step completed? (search → read → extract)
 - [ ] GraphQL/components validated? (before returning code)
 - [ ] Gumloop validation completed? (MANDATORY: show current value → show proposed value → get user confirmation → execute → wait 10s → validate)
@@ -60,7 +60,7 @@ alwaysApply: true
 
 ## ⚡ Batch Processing Protocol
 
-**Parallel MCPs:** Calendar + Slack + Salesforce, Gmail + Drive, multiple shopify-dev + support-core (independent sources)
+**Parallel MCPs:** Calendar + Slack + Salesforce, Gmail + Drive, multiple dev-mcp + support-core (independent sources)
 **Sequential:** File reads that inform subsequent queries, file updates (safety)
 
 **Application:** Morning briefings, merchant sync, priority dashboards, research queries → Significant latency reduction
@@ -70,7 +70,7 @@ alwaysApply: true
 |----------|------------------|------------------|------------|
 | Morning Briefing | Calendar + Slack + Salesforce | - | File updates |
 | Merchant Sync | Gmail + Slack + Drive | Salesforce | File updates |
-| Technical Research | shopify-dev + support-core + vault | se-ntral | Response synthesis |
+| Technical Research | dev-mcp + support-core + vault | se-ntral | Response synthesis |
 | Priority Dashboard | Salesforce (Opps + Cases) | Calendar | Score calculation |
 
 ---
@@ -488,13 +488,13 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 - **`vault-mcp`**: Internal Vault knowledge base, project data, team info 
 - **`data-portal-mcp`**: Internal quantitative data and analytics
 - **`scout`**: Merchant feedback (frustrations, support, sales conversations)
-- **`shopify-dev`**: Shopify Developer documentation, API docs, GraphQL validation
+- **`dev-mcp`**: Shopify Developer documentation, API docs, GraphQL validation
 
 **MCP Error Handling & Web Research:**
 - **MCP failures are normal** - Auth issues, timeouts, connection errors happen; don't block on them
 - **Communicate clearly**: `Note: [MCP] unavailable - using web research` or `[INTERNAL-ONLY data unavailable]`
 - **Web search is a peer tool** - Use freely for public Shopify docs, competitor info, integration patterns; not just fallback
-- **Critical MCP alternatives**: `shopify-dev` down → web search shopify.dev; `support-core` down → web search help.shopify.com
+- **Critical MCP alternatives**: `dev-mcp` down → web search shopify.dev; `support-core` down → web search help.shopify.com
 - **Optional MCP failures**: `vault-mcp`, `gworkspace-mcp`, `scout`, `observe-mcp` down → Skip, note limitation, continue with available tools
 - **Same citation standards**: Web search URLs must be included like MCP sources
 

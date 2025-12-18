@@ -319,12 +319,87 @@ Then updates will appear in Cursor's bottom-left corner.
 
 ## Step 2.5: Migrate Merchant Folders (Automatic - Existing Users Only)
 
-**Only run this if merchants/ folder exists. This step is fully automatic - execute without asking permission.**
+**Run this for existing users whenever you detect ANY merchant data, even if `merchants/` doesn’t exist yet. This step is fully automatic - execute without asking permission.**
+
+### Step 2.5.0: Normalize Merchant Folder Location (v7 → v8+)
+
+**Goal:** Ensure all merchant folders live under `merchants/` at workspace root before doing any per-merchant structure checks.
+
+**Correct location:**
+- `merchants/` at workspace root
+
+**Common legacy locations (especially v7.x and earlier):**
+- `.cursor/merchants/`
+- `pre-sales/<merchant>/` and/or `post-sales/<merchant>/` at workspace root
+- Merchant folders directly at workspace root (mixed alongside `templates/`, `workflows/`, etc.)
+
+**Rules:**
+- Never move non-merchant directories like: `.cursor/`, `templates/`, `workflows/`, `tmp/`, `.git/`, `node_modules/`
+- Only move directories that look like merchant folders (e.g., contain `raw-files/` OR `briefing-document.md` OR `discovery-assessment.md` OR `technical-assessment.md` OR legacy `pre-sales/`/`post-sales/` structures)
+- Be idempotent: if everything is already under `merchants/`, do nothing
+
+#### Case A: `.cursor/merchants/` exists
+
+**If `merchants/` does not exist yet:**
+```bash
+mv .cursor/merchants ./merchants
+```
+
+**If both `.cursor/merchants/` and `merchants/` exist:**
+```bash
+rsync -a .cursor/merchants/ merchants/
+rm -rf .cursor/merchants
+```
+
+#### Case B: v7-style `pre-sales/` and/or `post-sales/` exists at workspace root
+
+**Move per-merchant folders into `merchants/<merchant>/pre-sales` and `merchants/<merchant>/post-sales`:**
+```bash
+mkdir -p merchants
+
+if [ -d "pre-sales" ]; then
+  find "pre-sales" -mindepth 1 -maxdepth 1 -type d -print0 | while IFS= read -r -d '' d; do
+    merchant="$(basename "$d")"
+    mkdir -p "merchants/$merchant"
+    mv "$d" "merchants/$merchant/pre-sales"
+  done
+  rmdir "pre-sales" 2>/dev/null || true
+fi
+
+if [ -d "post-sales" ]; then
+  find "post-sales" -mindepth 1 -maxdepth 1 -type d -print0 | while IFS= read -r -d '' d; do
+    merchant="$(basename "$d")"
+    mkdir -p "merchants/$merchant"
+    mv "$d" "merchants/$merchant/post-sales"
+  done
+  rmdir "post-sales" 2>/dev/null || true
+fi
+```
+
+#### Case C: Merchant folders exist directly at workspace root
+
+**If you see merchant-looking folders at workspace root (not already under `merchants/`), move them into `merchants/`:**
+```bash
+mkdir -p merchants
+
+for d in */ ; do
+  # Skip known non-merchant directories
+  case "$d" in
+    ".cursor/"|"merchants/"|"templates/"|"workflows/"|"tmp/"|".git/"|"node_modules/" ) continue ;;
+  esac
+
+  # Treat as merchant folder only if it contains known merchant markers
+  if [ -d "${d}raw-files" ] || [ -f "${d}briefing-document.md" ] || [ -f "${d}discovery-assessment.md" ] || [ -f "${d}technical-assessment.md" ]; then
+    merchant="${d%/}"
+    mv "$merchant" "merchants/$merchant"
+  fi
+done
+```
 
 **Check merchant folder location:**
 - Correct: `merchants/` at workspace root
-- Incorrect: `.cursor/merchants/` or other location
-- If incorrect → Move to workspace root
+- Legacy: `.cursor/merchants/`, `pre-sales/`, `post-sales/`, or merchant folders at workspace root
+- If legacy found → Normalize into `merchants/` using Step 2.5.0, then continue
 
 **For each merchant folder, check structure:**
 
@@ -530,7 +605,7 @@ All workflows available via natural language - just ask!
 - Step 2.2: ✅ **Configure Git tracking**
 - Step 2.1: Auto-fix if needed
 - Step 2.75: Verify agent settings
-- Step 2.5: ✅ **Migrate merchants from pre-sales/ structure**
+- Step 2.5: ✅ **Normalize merchant folder location into `merchants/`, then migrate structure**
 - Step 3: Run setup wizard (create personal-config.md)
 - Step 4: Complete ✅
 

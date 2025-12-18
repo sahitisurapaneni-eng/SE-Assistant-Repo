@@ -1,5 +1,25 @@
 # SE Assistant - Changelog
 
+## v8.17.0 - December 18, 2025
+
+### v7 Merchant Folder Migration into `merchants/` (Setup Hardening)
+
+**Summary:** Setup hardening for existing users: (1) migrates legacy v7 folder layouts by **creating/normalizing a `merchants/` root** and moving existing merchant folders into it (when needed), and (2) proactively installs/repairs MCPs so setup can auto-fetch identities and context rather than falling back to manual steps.
+
+**Changes:**
+- ✅ **v7 → v8 location normalization**: Moves merchant folders from legacy locations (`pre-sales/`, `post-sales/`, `.cursor/merchants/`, and root-level merchant folders) into `merchants/` at workspace root.
+- ✅ **MCP auto setup/repair**: Setup now attempts to install/repair the full MCP set up-front (including `revenue-mcp`) before attempting Salesforce identity fetches.
+- ✅ **Idempotent behavior**: If merchant folders are already correctly located, setup makes no changes.
+- ✅ **Setup copy improvements**: Added a clearer one-liner explaining MCP aliases, and clarified Gumloop onboarding wording (“Credentials”, “Recommended” permissions, workbook copy tip).
+- ✅ **Troubleshooting scope**: Removed `se-ntral` references from troubleshooting (kept elsewhere; rollout not universal yet).
+- ✅ **Version/docs bump**: Updated visible version strings to v8.17.0.
+
+**Files Modified:**
+- `workflows/core/setup-workflow.md` - expanded Step 2.5 to normalize legacy folder locations before per-merchant migration
+- `.cursor/rules/orchestrator.mdc` (v8.16.0 → v8.17.0)
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.17.0 release notes
+
 ## v8.16.0 - December 17, 2025
 
 ### Setup MCP Preflight (Prevents Missing MCP Failures)
@@ -297,7 +317,7 @@
 
 #### Updated Configurations (from Vault Research)
 - `playground-slack-mcp`: Updated to use internal npm registry (`--registry=https://npm.shopify.io/node/`)
-- `shopify-dev`: Added npx alternative for users without `dev` command installed
+- `dev-mcp`: Added npx alternative for users without `dev` command installed
 - Added popularity metrics (users count) for each MCP from Vault
 - Added support channel references for escalation
 
@@ -847,7 +867,7 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 
 #### New Troubleshooting Agent
 - 🆕 **troubleshooting.mdc**: Lean intelligent agent for MCP diagnostics (~350 lines)
-- **MCP Quick Reference**: JSON templates + basic descriptions for all 10 MCPs (revenue-mcp, gworkspace-mcp, support-core, vault-mcp, shopify-dev, scout, data-portal-mcp, playground-slack-mcp, gumloop-mcp-tools)
+- **MCP Quick Reference**: JSON templates + basic descriptions for all 10 MCPs (revenue-mcp, gworkspace-mcp, support-core, vault-mcp, dev-mcp, scout, data-portal-mcp, playground-slack-mcp, gumloop-mcp-tools)
 - **Proactive Validation**: Auto-validates and repairs `~/.cursor/mcp.json` using templates
 - **Auto-Fix Logic**: Identifies common issues (missing fields, wrong paths, typos, placeholder tokens, URL-decoded cookies)
 - **8 Diagnostic Issues**: PII permissions, "not connected", OAuth failures, stale tokens, merchant sync, Gumloop 403, Slack cookie encoding, gworkspace secrets
@@ -966,11 +986,11 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 - 🆕 **PARALLEL MCP QUERIES**: Protocol for executing independent MCPs simultaneously
 - ✅ Parallel: Calendar + Slack + Salesforce (independent data sources)
 - ✅ Parallel: Gmail + Drive search (independent searches)
-- ✅ Parallel: Multiple shopify-dev + support-core queries (independent research topics)
+- ✅ Parallel: Multiple dev-mcp + support-core queries (independent research topics)
 - ❌ Sequential: File reads that inform subsequent queries, file updates (safety)
 - Updated morning/EOD workflows for parallel Calendar + Slack + Salesforce queries
 - Updated Account Manager sync for parallel context gathering (Gmail + Slack + Drive + Salesforce)
-- Updated Solutions Architect for parallel research queries (shopify-dev + support-core + vault-mcp)
+- Updated Solutions Architect for parallel research queries (dev-mcp + support-core + vault-mcp)
 - **Expected impact**: 60s complex queries → 20-30s with parallel execution
 
 **Files Changed:**
@@ -1070,7 +1090,7 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 
 #### 4. Mandatory Inline Citation & URL Collection System (NEW - Transparency & Shareability)
 - **URL collection protocol** - Every MCP query must capture source URL
-- **MCP URL sources:** shopify-dev → construct docs URLs, support-core → help article URLs
+- **MCP URL sources:** dev-mcp → construct docs URLs, support-core → help article URLs
 - **Inline citations** - Every claim has hyperlinked source: `[claim](https://source-url)`
 - **Shareable Resources section (MANDATORY)** - Copy-paste ready URLs for merchants/proposals
 - **Internal Resources section** - SE team knowledge (Google Drive), Vault, Scout marked `[INTERNAL-ONLY]`
