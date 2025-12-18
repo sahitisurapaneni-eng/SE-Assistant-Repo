@@ -16,10 +16,9 @@
 
 **Files Modified:**
 - `.cursor/rules/setup-handler.mdc` - clickable external URLs in setup prompts
-- `.cursor/rules/orchestrator.mdc` - standardized SE‑NTRAL reminder format (clickable link)
+- `.cursor/rules/orchestrator.mdc` - standardized SE‑NTRAL reminder format (clickable link) (v8.17.0 → v8.17.1)
 - `workflows/core/setup-workflow.md` - updated completion message header + SE-NTRAL sync reminder
 - `workflows/core/merchant-sync-protocol.md` - standardized SE‑NTRAL reminder format (clickable link)
-- `.cursor/rules/orchestrator.mdc` (v8.17.0 → v8.17.1)
 - `README.md` - updated “New in” version callout
 - `CHANGELOG.md` - v8.17.1 release notes
 
