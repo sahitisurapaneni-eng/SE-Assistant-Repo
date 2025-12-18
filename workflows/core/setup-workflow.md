@@ -546,11 +546,14 @@ After Step 3 (Steps 1-9) completes, control returns here for Step 4 (Completion)
 DETECTED_VERSION=$(grep "^# Orchestrator v" .cursor/rules/orchestrator.mdc | sed 's/# Orchestrator v//')
 ```
 
-**Show comprehensive completion message:**
+**Completion messaging (avoid duplication):**
+
+**Canonical user-facing completion message lives in** `.cursor/rules/setup-handler.mdc` → **Step 10: Setup Complete!**
+- Includes: celebration banner, next-step options (bulk merchant creation prompt), suggested commands, and SE‑NTRAL reminder
+
+**In Step 4 here, ONLY show (or append) this validation summary addendum:**
 
 ```
-✅ SE Assistant setup complete!
-
 **Validation Summary:**
 - Version: v[DETECTED_VERSION] ([latest/outdated - compare with origin/main]) ✅
 - Git tracking: [Configured/Already configured] to origin/main ✅
@@ -564,19 +567,6 @@ DETECTED_VERSION=$(grep "^# Orchestrator v" .cursor/rules/orchestrator.mdc | sed
 
 [If any changes made:]
    - [List specific changes: Git tracking configured, agents fixed, merchants migrated, etc.]
-
-**Getting Updates:**
-Your workspace is now tracking the team repo. Look for update notifications:
-- **Bottom-left status bar**: (↓) indicator when updates available
-- **Click the indicator** to pull latest version
-- **Or just say**: "Set up SE Assistant" (same command works for updates)
-
-**Try These Commands:**
-- "What should I focus on?" - Priority dashboard
-- "New Opportunity: [Company]" - Create merchant folder
-- "start my day" - Morning briefing
-
-All workflows available via natural language - just ask!
 ```
 
 **Note:** This completion message should accurately reflect what was validated vs what was changed, preventing confusion about whether setup "did anything".

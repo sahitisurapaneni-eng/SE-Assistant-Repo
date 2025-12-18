@@ -4,7 +4,7 @@ AI-powered research assistant for Shopify SE work. Automates context gathering f
 
 **Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
 
-**✨ New in v8.17.0:** Setup now (1) normalizes legacy v7 merchant folder layouts (e.g., `pre-sales/`, `post-sales/`, `.cursor/merchants/`) into `merchants/`, and (2) proactively installs/repairs required MCPs so setup can auto-fetch IDs instead of falling back to manual steps.
+**✨ New in v8.17.1:** Setup now (1) normalizes legacy v7 merchant folder layouts (e.g., `pre-sales/`, `post-sales/`, `.cursor/merchants/`) into `merchants/`, and (2) proactively installs/repairs required MCPs so setup can auto-fetch IDs instead of falling back to manual steps.
 
 ---
 

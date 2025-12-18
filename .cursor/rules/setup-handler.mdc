@@ -152,17 +152,15 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" || true
 ```
 
 **If fails:**
-```
 ⚠️  Couldn't auto-fetch your Salesforce ID. This usually means:
-   - Revenue MCP isn't installed/connected yet
-   - CloudDo PII permit not claimed (https://clouddo.shopify.io/permits)
+- Revenue MCP isn't installed/connected yet
+- CloudDo PII permit not claimed: [CloudDo permits](https://clouddo.shopify.io/permits)
 
 Next, I’ll automatically install/repair `revenue-mcp` (and required MCPs) and retry the auto-fetch.
 
 If it still fails after MCP repair + permit check, we’ll do manual lookup:
-1. Run this query in Salesforce: SELECT Id, Email FROM User WHERE Email = '[your_email]'
+1. Run this query in Salesforce: `SELECT Id, Email FROM User WHERE Email = '[your_email]'`
 2. Paste your User ID here: _________
-```
 
 **Wait for manual input if auto-fetch fails.**
 
@@ -590,17 +588,15 @@ You can always install them later from:
 ```
 
 **If fails:**
-```
 ⚠️  Validation failed - but your config is saved.
 
 **Common issues:**
 1. Revenue MCP not connected → Cursor Settings → MCP → Re-auth
-2. CloudDo PII permit not claimed → https://clouddo.shopify.io/permits
-3. Salesforce ID incorrect → Check personal-config.md
+2. CloudDo PII permit not claimed → [CloudDo permits](https://clouddo.shopify.io/permits)
+3. Salesforce ID incorrect → Check `personal-config.md`
 
 **Next step:** Try running test query manually:
-@se-assistant "Get my Salesforce UserId"
-```
+`"Get my Salesforce UserId"`
 
 ---
 
@@ -625,12 +621,11 @@ Time: 3-5 minutes
 
 **Step 8.1: Copy templates and extract credentials**
 
-```
 **1. Copy template(s):**
-- SE Next Steps: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=3
-- Launch Case Notes: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=4
+- **SE Next Steps**: [Open template](https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=3)
+- **Launch Case Notes**: [Open template](https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=4)
 
-Click "Copy Template & Get Started" (bottom left) for each one you want.
+Click **Copy Template & Get Started** (bottom left) for each one you want.
 
 Tip: You can copy the workbook into your personal area (e.g., “My Workbooks”) so you own/manage it going forward.
 
@@ -646,7 +641,6 @@ If Gumloop asks you to connect Salesforce:
 **3. Paste webhook URL(s) here:**
 (If you copied both, paste both URLs separated by a line)
 _________
-```
 
 **Implementation:**
 ```javascript
@@ -806,6 +800,11 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 
 **Show success message:**
 ```
+👏👏👏👏👏👏👏👏
+You did it!
+Welcome to SE Assistant 🚀
+👏👏👏👏👏👏👏👏
+
 ✅ Setup Complete! Your personal-config.md is ready.
 
 **What's been configured:**
@@ -826,10 +825,43 @@ No @ tags needed! Just ask naturally:
 
 Orchestrator routes automatically.
 
+---
+
+**Optional: Create your merchant folders now?**
+
+SE Assistant can create folders (and pull initial context) for:
+- **All opportunities where you are the Primary Solutions Engineer**, and
+- **All Launch Cases you own**
+
+**How we find that list (Salesforce via revenue-mcp):**
+1. **Primary SE Opportunities** (TeamMemberRole + Primary flag):
+   - `OpportunityTeamMember.UserId = [your_salesforce_user_id]`
+   - `OpportunityTeamMember.TeamMemberRole = 'Solutions Engineer'`
+   - `OpportunityTeamMember.Primary__c = true`
+   - `Opportunity.RecordType.Name = 'Sales'` and `Opportunity.IsClosed = false`
+2. **Owned Launch Cases**:
+   - `Case.RecordType.Name = 'Launch'`
+   - `Case.OwnerId = [your_salesforce_user_id]`
+   - `Case.IsClosed = false`
+
+**I can create these merchants:**
+- [Merchant 1]
+- [Merchant 2]
+- ...
+
+**Estimated time:** ~1–2 minutes per merchant → ~[N]–[2N] minutes total.
+
+**What would you like to do?**
+1. **Create all** of the above now (recommended)
+2. **Let me choose** (paste the exact list of merchant names you want)
+3. **Later** (you can always run: "New Opportunity: [Company]" / "New Launch Case: [Company]" / "Sync merchant context for [Company]")
+
 **Try these commands now:**
 - "New Opportunity: [Company Name]" - Create merchant folder with auto-context
 - "What should I focus on?" - See your prioritized deals  
 - "start my day" - Morning briefing with calendar + priorities
+
+⚡ Remember to sync to SE-NTRAL: [https://se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html) with this new context.
 
 **Resources:**
 - README.md - Quick reference
@@ -857,17 +889,15 @@ Orchestrator routes automatically.
 ```
 
 **Scenario: CloudDo permit not claimed**
-```
 ⚠️  You don't have PII access (needed for Salesforce data).
 
 **To fix:**
-1. Visit: https://clouddo.shopify.io/permits
-2. Click "Claim" on "SDP PII Access"
+1. Visit: [CloudDo permits](https://clouddo.shopify.io/permits)
+2. Click **Claim** on **SDP PII Access**
 3. **Wait 5 minutes** (auth cache needs to expire)
-4. Run: mcp-refresh (if you installed aliases) or restart Cursor
+4. Run `mcp-refresh` (if you installed aliases) or restart Cursor
 
 **Then:** Run setup again
-```
 
 **Scenario: Shell alias installation fails**
 ```
