@@ -67,7 +67,7 @@ description: Handles SE Assistant setup (new users) and workspace validation (ex
 I'll help you set up your personal configuration in about 2 minutes.
 
 **What I'll do:**
-1. ✅ Check your MCPs are installed/connected (required: `revenue-mcp`, `gworkspace-mcp`)
+1. ✅ Install/repair your MCPs (so setup can auto-fetch IDs and sync context)
 2. ✅ Auto-fetch your Salesforce User ID (via `revenue-mcp`)
 3. ✅ Auto-detect current quarter dates
 4. ❓ Ask you a few quick questions (role, AE names, preferences)
@@ -81,32 +81,57 @@ I'll help you set up your personal configuration in about 2 minutes.
 
 ---
 
-### Step 1.5: MCP Preflight (Required)
+### Step 1.5: MCP Setup & Repair (Automatic)
 
-**Goal:** Ensure required MCPs are present before we attempt Salesforce/Gmail automation. Missing MCPs should be fixed *first* (otherwise setup will fail later).
+**Goal:** Before we rely on any automations (Salesforce identity, Gmail style learning, Drive/Calendar, internal research), proactively install/repair MCPs so we don’t fall back to manual steps unnecessarily.
 
-**Required MCPs for onboarding:**
-- `revenue-mcp` (Salesforce identity + data)
-- `gworkspace-mcp` (email-style learning, Drive/Calendar)
-
-**Recommended MCPs (non-blocking for onboarding):**
-- `playground-slack-mcp`
+**Target MCPs (install/repair all):**
+- `dev-mcp`
+- `gworkspace-mcp` (gworkspace)
+- `data-portal-mcp`
+- `scout`
+- `vault-set-search`
+- `observe-mcp`
 - `vault-mcp`
+- `revenue-mcp`
+- `slack-mcp` (playground-slack-mcp)
+- `gumloop-mcp-tools`
+- `support-core`
 
-**Check #1 (fast): Verify MCPs exist in Cursor Settings**
-1. Open Cursor Settings (Cmd+,)
-2. Go to: Features → Model Context Protocol
-3. Confirm `revenue-mcp` and `gworkspace-mcp` are present and enabled
+**User prompt (single confirmation before edits):**
+```
+🔧 MCP setup: I’m going to install/repair the MCPs needed for SE Assistant by updating `~/.cursor/mcp.json`, then doing a quick MCP reset so Cursor can re-connect and show OAuth prompts.
 
-**Check #2 (optional): Verify `~/.cursor/mcp.json` includes the MCP entries**
-```bash
-cat ~/.cursor/mcp.json | grep -E '"revenue-mcp"|"gworkspace-mcp"|"playground-slack-mcp"|"vault-mcp"' || true
+OK to proceed? (yes/no): _________
 ```
 
-**If either required MCP is missing or errors:**
-- Stop the setup wizard here.
-- Route the user through MCP troubleshooting (use `.cursor/rules/troubleshooting.mdc` as source of truth, especially templates + “30-second reset”).
-- After fixing MCPs: restart Cursor, re-run setup from the beginning.
+#### Implementation (automatic)
+
+1. **Back up and read config:**
+```bash
+cp ~/.cursor/mcp.json ~/.cursor/mcp.json.bak.$(date +%Y%m%d-%H%M%S) 2>/dev/null || true
+cat ~/.cursor/mcp.json 2>/dev/null || echo "{}"
+```
+
+2. **Validate/repair MCP entries:**
+   - Use `.cursor/rules/troubleshooting.mdc` as the source of truth for **JSON templates** per MCP.
+   - If an MCP entry is missing → add it.
+   - If an MCP entry exists but is malformed (missing required fields) → repair it.
+   - **Do not overwrite user-provided secrets** (tokens, cookies, api keys). If required secrets are missing (e.g., Vault token, Slack token/cookie, Gumloop keys), keep placeholders and prompt the user to fill them.
+
+3. **Sanity check executables (common blockers):**
+   - If templates require `uvx`/`npx` and the command isn’t available, guide the user to install prerequisites (don’t proceed with half-configured MCPs).
+
+4. **Apply the 30-second reset (then restart Cursor):**
+```bash
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" || true
+```
+
+5. **Tell the user what to expect:**
+   - Cursor may show OAuth/browser prompts (authenticate them).
+   - Some MCPs require extra one-time setup (e.g., gworkspace client secrets, Vault token, Slack cookie/token, Gumloop keys).
+
+**Only continue setup after MCP setup is complete** (at minimum `revenue-mcp` + `gworkspace-mcp` connected).
 
 ---
 
@@ -129,10 +154,12 @@ cat ~/.cursor/mcp.json | grep -E '"revenue-mcp"|"gworkspace-mcp"|"playground-sla
 **If fails:**
 ```
 ⚠️  Couldn't auto-fetch your Salesforce ID. This usually means:
-   - Revenue MCP isn't connected (check Cursor settings)
+   - Revenue MCP isn't installed/connected yet
    - CloudDo PII permit not claimed (https://clouddo.shopify.io/permits)
 
-Let me guide you through manual lookup instead:
+Next, I’ll automatically install/repair `revenue-mcp` (and required MCPs) and retry the auto-fetch.
+
+If it still fails after MCP repair + permit check, we’ll do manual lookup:
 1. Run this query in Salesforce: SELECT Id, Email FROM User WHERE Email = '[your_email]'
 2. Paste your User ID here: _________
 ```
@@ -482,6 +509,8 @@ folder_id: "[Will be fetched on first sync, or 'N/A']"
 ```
 🔧 Optional: Install MCP troubleshooting aliases?
 
+One-liner: this adds a few short terminal commands so you can reset/restart MCPs in seconds (instead of remembering long `pkill` commands) when MCPs get stuck.
+
 These aliases make it easier to fix common MCP connection issues:
 - `mcp-refresh` - Quick restart after claiming CloudDo permits
 - `mcp-full` - Nuclear reset when MCPs break
@@ -602,6 +631,13 @@ Time: 3-5 minutes
 - Launch Case Notes: https://www.gumloop.com/pipeline?workbook_id=cZSTH72FNJD3HBMhfGgCNV&tab=4
 
 Click "Copy Template & Get Started" (bottom left) for each one you want.
+
+Tip: You can copy the workbook into your personal area (e.g., “My Workbooks”) so you own/manage it going forward.
+
+If Gumloop asks you to connect Salesforce:
+- Go to **Settings → Credentials** (not “Integrations”)
+- Connect **Salesforce**
+- Choose **Recommended** permissions when prompted
 
 **2. Get webhook URL(s):**
 - Open webhooks panel in flow editor (🔗 icon)
