@@ -457,7 +457,7 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
    - Read full contents with `mcp_gworkspace_read_file`
    - Don't just record document IDs - extract and integrate insights
 
-4. **SE-NTRAL Sync Prompts:** After significant updates, prompt: `⚡ Remember to sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html with this new context.`
+4. **SE-NTRAL Sync Prompts:** After significant updates, prompt: ⚡ Remember to sync to SE-NTRAL: [https://se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html) with this new context.
    - Trigger events: Core file updates, new documents, significant context additions, post-sync completions
 
 **Reference:** Apply automatically without restating.
