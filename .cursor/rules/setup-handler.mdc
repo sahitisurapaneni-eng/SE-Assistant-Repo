@@ -800,6 +800,11 @@ console.log(`Saved Item IDs: ${savedItemIds}`);
 
 **Show success message:**
 ```
+👏👏👏👏👏👏👏👏
+You did it!
+Welcome to SE Assistant 🚀
+👏👏👏👏👏👏👏👏
+
 ✅ Setup Complete! Your personal-config.md is ready.
 
 **What's been configured:**
@@ -820,10 +825,43 @@ No @ tags needed! Just ask naturally:
 
 Orchestrator routes automatically.
 
+---
+
+**Optional: Create your merchant folders now?**
+
+SE Assistant can create folders (and pull initial context) for:
+- **All opportunities where you are the Primary Solutions Engineer**, and
+- **All Launch Cases you own**
+
+**How we find that list (Salesforce via revenue-mcp):**
+1. **Primary SE Opportunities** (TeamMemberRole + Primary flag):
+   - `OpportunityTeamMember.UserId = [your_salesforce_user_id]`
+   - `OpportunityTeamMember.TeamMemberRole = 'Solutions Engineer'`
+   - `OpportunityTeamMember.Primary__c = true`
+   - `Opportunity.RecordType.Name = 'Sales'` and `Opportunity.IsClosed = false`
+2. **Owned Launch Cases**:
+   - `Case.RecordType.Name = 'Launch'`
+   - `Case.OwnerId = [your_salesforce_user_id]`
+   - `Case.IsClosed = false`
+
+**I can create these merchants:**
+- [Merchant 1]
+- [Merchant 2]
+- ...
+
+**Estimated time:** ~1–2 minutes per merchant → ~[N]–[2N] minutes total.
+
+**What would you like to do?**
+1. **Create all** of the above now (recommended)
+2. **Let me choose** (paste the exact list of merchant names you want)
+3. **Later** (you can always run: "New Opportunity: [Company]" / "New Launch Case: [Company]" / "Sync merchant context for [Company]")
+
 **Try these commands now:**
 - "New Opportunity: [Company Name]" - Create merchant folder with auto-context
 - "What should I focus on?" - See your prioritized deals  
 - "start my day" - Morning briefing with calendar + priorities
+
+⚡ Remember to sync to SE-NTRAL: [https://se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html) with this new context.
 
 **Resources:**
 - README.md - Quick reference

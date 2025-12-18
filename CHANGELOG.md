@@ -8,10 +8,14 @@
 
 **Changes:**
 - ✅ **Clickable setup links**: Converted setup-step URLs (CloudDo + Gumloop templates) into markdown links so users can click directly.
+- ✅ **More obvious completion**: Added a distinctive celebration header so it’s immediately clear setup is finished and SE Assistant is ready.
+- ✅ **Bulk merchant creation prompt**: On completion, setup now offers to create merchant folders from Salesforce (Primary SE opportunities + owned Launch Cases), including an estimated time and options (create all / choose list / later).
+- ✅ **SE-NTRAL reminder**: Completion message now includes the standard SE-NTRAL sync reminder with a clickable link.
 - ✅ **Version/docs bump**: Updated visible version strings to v8.17.1.
 
 **Files Modified:**
 - `.cursor/rules/setup-handler.mdc` - clickable external URLs in setup prompts
+- `workflows/core/setup-workflow.md` - updated completion message header + SE-NTRAL sync reminder
 - `.cursor/rules/orchestrator.mdc` (v8.17.0 → v8.17.1)
 - `README.md` - updated “New in” version callout
 - `CHANGELOG.md` - v8.17.1 release notes
