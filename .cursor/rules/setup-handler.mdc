@@ -844,10 +844,12 @@ SE Assistant can create folders (and pull initial context) for:
    - `Case.OwnerId = [your_salesforce_user_id]`
    - `Case.IsClosed = false`
 
-**I can create these merchants:**
-- [Merchant 1]
-- [Merchant 2]
-- ...
+**I can create these merchants (fetched dynamically from Salesforce using the above queries):**
+<!-- IMPLEMENTATION NOTE: At runtime, replace the example list below with the actual merchant names
+     returned from Salesforce via revenue-mcp, based on the Primary SE Opportunities and Launch Cases. -->
+- [Merchant 1]  <!-- example -->
+- [Merchant 2]  <!-- example -->
+- [Merchant 3]  <!-- example; extend list as needed -->
 
 **Estimated time:** ~1–2 minutes per merchant → ~[N]–[2N] minutes total.
 
