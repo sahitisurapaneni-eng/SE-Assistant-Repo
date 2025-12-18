@@ -151,6 +151,6 @@ Provide a single summary block:
 - top 3 merchants with most activity
 - any “stale sync” merchants that required user input
 
-End with: `⚡ Remember to sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html with this new context.`
+End with: ⚡ Remember to sync to SE-NTRAL: [https://se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html) with this new context.
 
 
