@@ -851,7 +851,7 @@ SE Assistant can create folders (and pull initial context) for:
 - [Merchant 2]  <!-- example -->
 - [Merchant 3]  <!-- example; extend list as needed -->
 
-**Estimated time:** ~1–2 minutes per merchant → ~[N]–[2N] minutes total.
+**Estimated time:** ~1–2 minutes per merchant → for X merchants, ~X–2X minutes total (e.g., 5 merchants ≈ 5–10 minutes).
 
 **What would you like to do?**
 1. **Create all** of the above now (recommended)
