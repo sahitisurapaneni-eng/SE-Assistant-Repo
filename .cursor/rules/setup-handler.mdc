@@ -118,18 +118,114 @@ cat ~/.cursor/mcp.json 2>/dev/null || echo "{}"
    - If an MCP entry is missing → add it.
    - If an MCP entry exists but is malformed (missing required fields) → repair it.
    - **Do not overwrite user-provided secrets** (tokens, cookies, api keys). If required secrets are missing (e.g., Vault token, Slack token/cookie, Gumloop keys), keep placeholders and prompt the user to fill them.
+   - **Critical portability rule (prevents “no server found” on Intel Macs / non-default PATH):**
+     - When writing MCP `command` values for `uvx` or `npx`, prefer using the user’s actual installed path from:
+       - `command -v uvx`
+       - `command -v npx`
+     - Do **not** assume `/opt/homebrew/bin/...` exists (it won’t on Intel Macs).
 
-3. **Sanity check executables (common blockers):**
-   - If templates require `uvx`/`npx` and the command isn’t available, guide the user to install prerequisites (don’t proceed with half-configured MCPs).
+3. **VPN / Network Security preflight (common blocker for *internal* MCPs):**
+   - **What this explains:** If **multiple internal MCPs fail at the same time** (often while `dev-mcp` still works), this is frequently a **network security/VPN** issue rather than per-MCP config.
+   - Shopify’s network security uses **Cloudflare WARP** (not a traditional VPN).
+   - Vault references:
+     - `https://vault.shopify.io/docs/technology-and-tools/222-Tools-for-Shopifolk/Cloudflare-WARP-FAQ`
+     - `https://vault.shopify.io/docs/shopifolk-essentials/513-Security-Awareness/14098-Network-Security/11166-Network-Security-for-Home-Office`
 
-4. **Apply the 30-second reset (then restart Cursor):**
+   **Ask the user to confirm in the Cloudflare WARP app:**
+   - WARP is **Connected**
+   - **Zero Trust** is **Connected** (if it says **“partially connected”**, treat that as **not fully connected**)
+   - Mode is **Gateway with WARP** (preferred) or at least **Gateway with DoH**
+
+   **If WARP shows “VPN not connected” or “partially connected”:**
+   - Toggle WARP off/on (or “Pause” then reconnect)
+   - Quit + reopen the Cloudflare WARP app
+   - Restart the device (fastest path when the UI gets stuck)
+   - If they are also running another VPN, try pausing it temporarily (some VPNs require split tunnel mode to coexist)
+   - If still stuck, escalate to `#help-it` (this is typically outside Cursor/MCP configuration)
+
+4. **Prerequisites bootstrap (common blockers) — install what we can immediately:**
+   - **Goal:** Prevent the “all MCPs red / `no server found`” failure mode caused by missing executables (`brew`, `uvx`, `node`/`npx`, `gcloud`).
+   - **Important:** This step **requires manual copy/paste into Terminal** because macOS may prompt for your **admin password**.
+     - You **won’t see any characters** as you type your password (this is normal on macOS).
+     - If you’re not on macOS, skip Homebrew steps and install equivalents for your OS.
+   - **Shopify security/dev env note (relevant for some MCPs):**
+     - Some MCPs are installed via Shopify’s internal npm registry (e.g., `playground-slack-mcp`, `vault-set-search`).
+     - If `npx` errors with auth/registry issues, follow the official Shopify dev tool setup guide: `https://technical-learning.docs.shopify.io/setup/dev`
+
+   **Ask the user to run the following in Terminal (copy/paste):**
+```bash
+# 1) Install Homebrew if missing (macOS)
+if ! command -v brew >/dev/null 2>&1; then
+  echo "Homebrew not found → installing..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+
+# 2) Ensure uv/uvx exists (used by most MCPs via shopify-mcp-bridge)
+if ! command -v uvx >/dev/null 2>&1; then
+  echo "uvx not found → installing uv..."
+  brew install uv
+fi
+
+# 3) Ensure node+npx exists (needed for dev-mcp + slack-mcp when using npx)
+if ! command -v npx >/dev/null 2>&1; then
+  echo "npx not found → installing node..."
+  brew install node
+fi
+
+# 4) Ensure gcloud exists (needed for data-portal-mcp auth)
+if ! command -v gcloud >/dev/null 2>&1; then
+  echo "gcloud not found → installing Google Cloud SDK..."
+  brew install --cask google-cloud-sdk
+fi
+
+# 5) Sanity check
+echo "brew: $(command -v brew || true)"
+echo "uvx:  $(command -v uvx || true)"
+echo "npx:  $(command -v npx || true)"
+echo "gcloud: $(command -v gcloud || true)"
+uvx --version || true
+npx --version || true
+gcloud --version || true
+```
+
+   **Then explicitly tell the user:**
+   - “Reply here once that finishes (or paste any errors) and I’ll continue MCP repair.”
+   - “If you just installed Google Cloud SDK, you may need to restart your Terminal (or open a new one) before `gcloud` is available.”
+
+4. **Google Cloud auth (one-time) — required for data-portal-mcp:**
+   - Data Portal MCP requires Google ADC auth:
+```bash
+gcloud auth application-default login
+```
+   - If the user already ran `gcloud auth login`, still run `gcloud auth application-default login` (it’s the one Data Portal uses).
+
+5. **gworkspace client secrets (one-time) — only if using gworkspace-mcp:**
+   - gworkspace-mcp requires a client secrets JSON at:
+     - `~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json`
+   - **The download link + instructions are in** `README.md` (search for “gworkspace client secrets”).
+   - After download, move it into place (manual Terminal step):
+```bash
+mkdir -p ~/.gworkspace_mcp
+# Replace the filename below with the one you downloaded
+mv ~/Downloads/gworkspace_mcp_client_secrets.json ~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json
+```
+
+7. **Apply the 30-second reset (then restart Cursor):**
 ```bash
 pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" || true
 ```
 
-5. **Tell the user what to expect:**
-   - Cursor may show OAuth/browser prompts (authenticate them).
-   - Some MCPs require extra one-time setup (e.g., gworkspace client secrets, Vault token, Slack cookie/token, Gumloop keys).
+8. **Tell the user what to expect (and what to do if it doesn’t happen):**
+   - **Expected:** After a full quit (Cmd+Q) + reopen, Cursor may show OAuth/browser prompts (authenticate them).
+   - **If OAuth does NOT trigger and MCPs show 🔴 with “no server found”:**
+     - This usually means the MCP `command` isn’t runnable (e.g., `uvx`/`npx` missing, or a bad hard-coded path in `~/.cursor/mcp.json`).
+     - Re-run the prerequisites bootstrap above, then re-open Cursor.
+     - If it still persists: open Cursor Settings → Features → Model Context Protocol and confirm MCPs are enabled, then run the 30-second reset again.
+   - **If internal MCPs show errors like “VPN not connected” / “VPN partially connected”:**
+     - Re-check Cloudflare WARP is fully connected (WARP + Zero Trust), then retry after a full quit + reopen.
+   - **If MCPs fail during install with “npm.shopify.io” auth/registry errors:**
+     - This is usually a Shopify dev environment / internal registry authentication issue (not a Cursor MCP setting).
+     - Follow: `https://technical-learning.docs.shopify.io/setup/dev`, then retry and restart Cursor.
 
 **Only continue setup after MCP setup is complete** (at minimum `revenue-mcp` + `gworkspace-mcp` connected).
 
@@ -154,7 +250,8 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" || true
 **If fails:**
 ⚠️  Couldn't auto-fetch your Salesforce ID. This usually means:
 - Revenue MCP isn't installed/connected yet
-- CloudDo PII permit not claimed: [CloudDo permits](https://clouddo.shopify.io/permits)
+- CloudDo PII permit not active yet (not claimed, or claimed but still pending release): [CloudDo permits](https://clouddo.shopify.io/permits)
+  - **Note:** If you already claimed the permit and it hasn’t been released yet, you don’t need to re-claim it—just wait for it to become active.
 
 Next, I’ll automatically install/repair `revenue-mcp` (and required MCPs) and retry the auto-fetch.
 
@@ -274,7 +371,7 @@ Press enter to skip: _________
 
 **Question 4: Google Drive Folder (optional)**
 ```
-Do you have a "Will SE - Opportunities" style folder in Google Drive for merchant docs?
+Do you have an "Opportunities" style folder in Google Drive for merchant docs?
 
 Folder name (or press enter to skip): _________
 ```
@@ -896,10 +993,24 @@ SE Assistant can create folders (and pull initial context) for:
 **To fix:**
 1. Visit: [CloudDo permits](https://clouddo.shopify.io/permits)
 2. Click **Claim** on **SDP PII Access**
-3. **Wait 5 minutes** (auth cache needs to expire)
+   - If you already claimed it and it’s still pending, **don’t claim again** — just wait for it to become active.
+3. **Wait a few minutes** (auth cache + permit propagation)
 4. Run `mcp-refresh` (if you installed aliases) or restart Cursor
 
 **Then:** Run setup again
+
+**Scenario: MCPs are 🔴 with “no server found” after restart**
+```
+This almost always means Cursor can’t execute the MCP server command (missing `uvx`/`npx`, or a bad path in ~/.cursor/mcp.json).
+
+Fix:
+1) Install prereqs (brew, uv/uvx, node/npx) — see Step 1.5 “Prerequisites bootstrap”
+2) Quit Cursor fully (Cmd+Q) and reopen
+3) Cursor Settings → Features → Model Context Protocol:
+   - confirm MCPs are enabled
+   - reconnect/authenticate if prompted
+4) If still stuck: run the 30-second reset, then restart Cursor again
+```
 
 **Scenario: Shell alias installation fails**
 ```

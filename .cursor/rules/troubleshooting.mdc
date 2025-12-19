@@ -232,16 +232,13 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 **Description:** Slack integration using local user tokens  
 **Popularity:** 150+ users | **Support:** [Repo Issues](https://github.com/shopify-playground/slack-mcp)
 
-**JSON Template (Simplified - registry flag optional):**
+**JSON Template (recommended):**
 ```json
 {
   "type": "stdio",
   "command": "npx",
   "args": ["-y", "@shopify-internal/slack-mcp@latest"],
-  "env": {
-    "SLACK_TOKEN": "xoxc-your-token-here",
-    "SLACK_COOKIE": "xoxd-your-cookie-here"
-  }
+  "env": {}
 }
 ```
 
@@ -251,16 +248,23 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
   "type": "stdio",
   "command": "npx",
   "args": ["--registry=https://npm.shopify.io/node/", "-y", "@shopify-internal/slack-mcp@latest"],
-  "env": {
-    "SLACK_TOKEN": "xoxc-your-token-here",
-    "SLACK_COOKIE": "xoxd-your-cookie-here"
-  }
+  "env": {}
 }
 ```
 
-**Required Fields:** `type`, `command`, `args`, `env.SLACK_TOKEN`, `env.SLACK_COOKIE`  
-**CRITICAL:** Cookie must stay URL-encoded (keep %2F, %2B, %3D)  
-**Note:** Registry flag is optional - npx will resolve from Shopify's internal registry automatically  
+**Required Fields:** `type`, `command`, `args`  
+**Prerequisites (Shopify security/dev environment):**
+- This package is published to Shopify’s internal npm registry and may require Shopify’s **dev tool** to be installed/configured. Follow: `https://technical-learning.docs.shopify.io/setup/dev`
+- Ensure **Cloudflare WARP** is fully connected (see Issue 13) — network security issues can look like install/auth failures.
+
+**What to expect:**
+- On first use, the server may open a browser for Slack/Okta authentication (complete the flow).
+
+**If you’re prompted for Slack credentials anyway (legacy/manual fallback):**
+- Some setups use `SLACK_TOKEN` + `SLACK_COOKIE`.
+- **CRITICAL:** Cookie must stay URL-encoded (keep %2F, %2B, %3D).
+
+**Note:** Registry flag is optional; include it only if `npx` can’t resolve the package.
 **Common Issue:** Error 128 = GitHub access issue (see Issue 9)  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/23-playground-slack-mcp
 
@@ -348,6 +352,10 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
   "env": {}
 }
 ```
+
+**Prerequisites (Shopify security/dev environment):**
+- Uses Shopify’s internal npm registry; if install fails with auth/registry errors, follow dev tool setup: `https://technical-learning.docs.shopify.io/setup/dev`
+- Ensure Cloudflare WARP is fully connected (see Issue 13)
 
 **Required Fields:** `type`, `command`, `args`
 
@@ -458,7 +466,7 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 **Common Causes:**
 1. **Server connected but not initialized** → Restart Cursor
 2. **Agent mode disabled** → Enable Agent mode in Cursor
-3. **Network timeout** → Check internet, disable VPN temporarily
+3. **Network timeout** → Check internet + ensure **Cloudflare WARP (Shopify network security)** is fully connected (don’t disable WARP; if you’re running an additional third-party VPN, try pausing that instead)
 4. **Config error** → Validate mcp.json against templates
 
 **Quick Fix:**
@@ -595,11 +603,83 @@ uvx --reinstall shopify-mcp-bridge
 **Symptoms:** Status stuck on "Loading tools" indefinitely
 
 **Checklist:**
-1. Check VPN - try disabling temporarily
+1. Check Cloudflare WARP / network security:
+   - Ensure WARP is **Connected**
+   - Ensure **Zero Trust** is **Connected** (if it says “partially connected”, treat that as not fully connected)
+   - Mode should be **Gateway with WARP** (preferred) or **Gateway with DoH**
+   - If you’re also running another VPN, try pausing it temporarily (some VPNs need split tunnel mode to coexist with WARP)
 2. Check network connectivity
 3. Restart Cursor
 4. Check Cursor Output logs for specific errors
 5. Validate config against templates
+
+---
+
+### Issue 13: “VPN not connected” / “VPN partially connected” (Internal MCPs fail together)
+
+**Symptoms:**
+- Multiple internal MCPs fail at once (often while `dev-mcp` still works)
+- Errors mention **VPN not connected** or **VPN partially connected**
+- Internal tools (e.g., GitHub/Salesforce) can also fail to load from the same device/network
+
+**Why this happens:**
+- Shopify’s network security uses **Cloudflare WARP**.
+- Some services (notably GitHub + Salesforce) restrict access to approved IPs; WARP must be enabled.
+
+**Fix (fastest path):**
+1. Open the **Cloudflare WARP** app (macOS) and ensure:
+   - WARP is **Connected**
+   - **Zero Trust** is **Connected**
+   - Mode is **Gateway with WARP** (preferred) or **Gateway with DoH**
+2. Toggle off/on (or pause, then reconnect), then retry.
+3. If you’re also using another VPN, pause it temporarily; some VPNs require split tunnel mode to work alongside WARP.
+4. Restart your device if the UI is stuck in a bad state.
+5. If still stuck: ask in `#help-it` (this is usually outside Cursor/MCP configuration).
+
+**Vault references (internal):**
+- `https://vault.shopify.io/docs/technology-and-tools/222-Tools-for-Shopifolk/Cloudflare-WARP-FAQ`
+- `https://vault.shopify.io/docs/shopifolk-essentials/513-Security-Awareness/14098-Network-Security/11166-Network-Security-for-Home-Office`
+
+---
+
+### Issue 14: `pypi.shopify.io` not reachable (DNS/network) → `shopify-mcp-bridge` can’t install/run
+
+**Symptoms:**
+- Errors like: “`pypi.shopify.io` is not reachable”, “DNS issue”, “could not resolve host”
+- Many MCPs fail with **“no server found”** because they depend on `shopify-mcp-bridge` (installed/launched via `uvx`)
+- This often presents as: **`dev-mcp` works** but most other MCPs fail together
+
+**Why this breaks MCPs:**
+- A large portion of internal MCPs are started via **`uvx shopify-mcp-bridge`**
+- If your machine can’t resolve/reach `pypi.shopify.io`, `uvx` cannot fetch/install/update dependencies, and the bridge process won’t start
+
+**Fix checklist (macOS):**
+1. Confirm **Cloudflare WARP** is fully connected (see Issue 13)
+2. In Terminal, run quick DNS + reachability checks:
+
+```bash
+# DNS resolution
+dig +short pypi.shopify.io || true
+
+# HTTPS reachability (should return headers; any “Could not resolve host” indicates DNS failure)
+curl -I https://pypi.shopify.io/ 2>/dev/null | head -n 5 || true
+
+# If you see DNS failures, flush macOS DNS caches:
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+```
+
+3. If you use another VPN (in addition to WARP), pause it temporarily and retry the checks above.
+4. Once `pypi.shopify.io` is reachable, restart MCP processes:
+
+```bash
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" || true
+```
+
+5. If it still can’t resolve, escalate to `#help-it` (this is network/DNS, not Cursor config).
+
+**Notes:**
+- Don’t “disable VPN” if your “VPN” is actually **Cloudflare WARP** — WARP is required for many Shopify services.
 
 ---
 

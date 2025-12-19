@@ -25,6 +25,7 @@ Thumbs.db
 .cursor/workspace/*
 !.cursor/workspace/tasks.json
 !.cursor/workspace/settings.json
+.cursor/tmp-sync-*
 *.swp
 *.swo
 *~
