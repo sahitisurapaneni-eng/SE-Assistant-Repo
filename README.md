@@ -10,7 +10,7 @@ Built to understand the unique challenges of SE work, it helps you research merc
 
 SE Assistant features a multi-agent architecture with specialized AI agents working together seamlessly. The Orchestrator automatically routes your requests to specialized agents – Account Manager handles merchant context, Solutions Architect designs technical solutions, SE Coach provides discovery guidance, and Editor Shoppy crafts perfect messaging. Just ask naturally, no @ tags needed!
 
-**Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
+**Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) ⚡️ for team sharing.**
 
 ---
 
@@ -21,9 +21,7 @@ SE Assistant features a multi-agent architecture with specialized AI agents work
 3. Install Cursor via Okta: [Okta](https://shopify.okta.com/app/UserHome)
 4. Join us on Slack: [#se-assistant](https://shopify.enterprise.slack.com/archives/C09A6RQ218X)
 
-5. Now the fun bit:
-📋 **Open your workspace folder in Cursor, then copy-paste this:**
-
+5. Now the fun bit: **Open your workspace folder in Cursor, then copy-paste this to begin the automated setup flow:**
 ```
 Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d
 ```
