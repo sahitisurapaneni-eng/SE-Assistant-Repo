@@ -17,6 +17,7 @@ SE Assistant features a multi-agent architecture with specialized AI agents work
 ## 🚀 Setup Instructions
 
 1. Claim a clouddo permit (required for the revenue-mcp): [Clouddo Permit](https://clouddo.shopify.io/permits?claim=sdp-pii)
+   - If you’ve already claimed the permit and it hasn’t been released yet, you don’t need to re-claim it — just wait for it to become active.
 2. Request access to Shopify Playground via Okta: [Okta](https://shopify.okta.com/app/UserHome)
 3. Install Cursor on Desktop via Okta: [Okta](https://shopify.okta.com/app/UserHome)
 4. In Cursor, login, then create a new Project, create a new folder, call it "SE Assistant". You can place it wherever you like, this is where your SE Assistant files will save.
@@ -40,6 +41,39 @@ Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assista
 - ✅ Walk you through quick Q&A
 - ✅ Generate your `personal-config.md`
 - ✅ Optionally install MCP aliases
+
+---
+
+## Google Workspace (gworkspace-mcp) client secrets
+
+`gworkspace-mcp` requires a one-time client secrets JSON file at:
+- `~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json`
+
+**Download link + official instructions:**
+- [gworkspace-mcp setup guide](https://vault.shopify.io/ai/mcp_servers/7-gworkspace-mcp)
+
+**After downloading, move the file into place (Terminal):**
+```bash
+mkdir -p ~/.gworkspace_mcp
+# Replace the filename below with the one you downloaded
+mv ~/Downloads/gworkspace_mcp_client_secrets.json ~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json
+```
+
+---
+
+## Data Platform (data-portal-mcp) prerequisites (gcloud)
+
+`data-portal-mcp` requires Google Cloud authentication via `gcloud`.
+
+**Install Google Cloud SDK (macOS):**
+```bash
+brew install --cask google-cloud-sdk
+```
+
+**Authenticate (required):**
+```bash
+gcloud auth application-default login
+```
 
 **Getting Updates:**
 Your workspace tracks the team repo automatically. When updates are available:

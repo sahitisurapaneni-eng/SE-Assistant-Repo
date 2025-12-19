@@ -1,5 +1,30 @@
 # SE Assistant - Changelog
 
+## v8.17.2 - December 19, 2025
+
+### Setup Hardening (Continued): Prereq Bootstrap + MCP “No Server Found” Fix Path
+
+**Summary:** Setup now proactively guides new users through installing missing prerequisites (**Homebrew**, **uv/uvx**, **node/npx**, **gcloud**) *during* setup (instead of deferring), clarifies CloudDo permit state, and adds explicit recovery steps for the common “MCPs red / `no server found`” state after restart. Also adds clearer gworkspace client-secrets guidance (pointing to the official README link) and a mandatory “move the secrets file” step.
+
+**Changes:**
+- ✅ **Prerequisites installed up-front (macOS)**: Setup includes a copy/paste Terminal script to install Homebrew (if missing), then install `uv` (for `uvx`) and `node` (for `npx`), with explicit guidance about admin password entry (not visible while typing).
+- ✅ **Data Portal MCP prerequisite**: Setup now checks for `gcloud` and guides users through installing **Google Cloud SDK** (`brew install --cask google-cloud-sdk`) plus the required auth command: `gcloud auth application-default login`.
+- ✅ **VPN / “partially connected” hardening**: Setup + troubleshooting now call out **Cloudflare WARP (Shopify network security)** as a shared prerequisite for many internal tools/MCPs, and provides a concrete checklist for **“VPN not connected” / “VPN partially connected”** states (WARP + Zero Trust connected, Gateway with WARP/DoH, avoid conflicting third‑party VPNs).
+- ✅ **Internal package / registry hardening (Slack + Vault search MCPs)**: Setup + troubleshooting now explicitly call out Shopify’s internal npm registry requirements for MCPs installed via `npx` (e.g., `playground-slack-mcp`, `vault-set-search`) and point to the official Shopify dev tool setup guide when installs fail due to auth/registry issues.
+- ✅ **shopify-mcp-bridge DNS hardening**: Troubleshooting now includes a dedicated path for when `pypi.shopify.io` is not reachable (DNS/network), which prevents `shopify-mcp-bridge` from installing/running and cascades into “no server found” for many MCPs.
+- ✅ **Drive folder prompt**: Example folder name changed from “Will SE - Opportunities” → **“Opportunities”**.
+- ✅ **CloudDo permit clarity**: Setup copy now clarifies you can skip re-claiming if the permit is already claimed but still pending release.
+- ✅ **gworkspace secrets guidance**: Setup explicitly points users to the README for the download link and includes the next-step file move into `~/.gworkspace_mcp/`.
+- ✅ **MCP red / `no server found` recovery**: Added a dedicated troubleshooting path explaining that this usually indicates a missing/unrunnable MCP command (e.g., `uvx`/`npx`) and how to resolve it.
+- ✅ **Version bump**: Updated orchestrator version string to v8.17.2.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.17.1 → v8.17.2)
+- `.cursor/rules/setup-handler.mdc` - prereq bootstrap + copy updates + MCP red recovery + gworkspace secrets move step
+- `.cursor/rules/troubleshooting.mdc` - clarified VPN/WARP requirements for internal MCP access + “partially connected” checklist
+- `README.md` - CloudDo permit nuance + gworkspace client secrets section
+- `CHANGELOG.md` - v8.17.2 release notes
+
 ## v8.17.1 - December 18, 2025
 
 ### Setup Hardening (Continued): Clickable External Links in Setup
