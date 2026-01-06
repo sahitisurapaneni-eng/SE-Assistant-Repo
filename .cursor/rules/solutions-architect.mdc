@@ -819,7 +819,8 @@ Reference: `https://vault.shopify.io/docs/craft/18772-Commercial/Revenue%20and%2
    - Sort by `LastModifiedDate DESC`, limit 25–50.
 3. **Assess similarity** quickly (keyword match on the gap/workaround + product family/category):
    - If likely duplicate, show the top 1–3 matches (PF number, date, short snippet) and ask:
-     - “Looks like this feedback may already exist. Do you want to **update the existing entry**, **add a distinct new entry**, or **skip**?”
+     - “This feedback already exists for the merchant. Do you want to **update the existing entry** (recommended), or **skip**?”
+     - Only offer **add a new entry** if the SE confirms this is **materially distinct** and not captured (different gap/outcome/product area), and explain why it’s not a duplicate.
 
 **If YES (draft + refine loop):**
 1. **Fill gaps quickly** (ask only what’s missing):
