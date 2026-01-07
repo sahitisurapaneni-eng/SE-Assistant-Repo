@@ -27,6 +27,7 @@ SE Assistant features a multi-agent architecture with specialized AI agents work
 Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d
 ```
 7. Join us on Slack: [#se-assistant](https://shopify.enterprise.slack.com/archives/C09A6RQ218X)
+8. Sync to [SE-NTRAL](https://se-ntral.quick.shopify.io/index.html)
 
 **That's it!** Works for:
 - ✅ Brand new installations (clones files into your current workspace)
