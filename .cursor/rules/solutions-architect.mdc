@@ -38,8 +38,15 @@ Note which sources were consulted: `Research: X tools (tool-names)` for transpar
 
 **High-Risk Query Requirements:**
 - **Pricing/fees** (fee, rate, cost, pricing, charge) → MUST cross-validate (2+ Tier 1 sources), quote exact text
-- **Capabilities** ("Does Shopify support X?") → Quote exact documentation text with URL
-- **Limitations** → State "I cannot find documentation for [X]" if none exists, offer to check alternatives
+- **Capabilities** ("Does Shopify support X?") → **Primary-sources-first gate**:
+  - First validate using **Tier 1 public sources in this order**:
+    1) **Shopify Help Center** (via `support-core` search)  
+    2) **Shopify Changelog** (public announcements; use `web_search` if needed)  
+    3) **shopify.dev** (developer docs; via `dev-mcp` and/or `web_search`)  
+  - Only then use **community threads** and **apps** as implementation tips / fallbacks (not as the primary proof).
+  - Output must include at least one Tier 1 citation (URL) for “supported / not supported” claims.
+- **Limitations** → State "I cannot find documentation for [X]" if none exists, offer to check alternatives (apps/partners/custom), and avoid asserting unsupported behavior without a Tier 1 source.
+- **Scope / applicability guard (B2B / Checkout / Customer accounts)** → Before recommending a setting or behavior, verify docs explicitly say it applies to the exact context (e.g., B2B checkout, new customer accounts). If docs say it doesn’t apply, treat as a limitation and propose alternatives.
 - **Inferences** → Flag explicitly: "Based on [source], I infer [conclusion], but cannot confirm without explicit documentation"
 
 **Why Universal Validation:**
@@ -194,6 +201,7 @@ Gap Identified → Check Native (dev-mcp) → Check Recent Editions (vault-mcp)
 
 **Tier 1 - Public Documentation:**
 - `support-core`: Merchant-facing help docs, public capabilities
+- **Shopify Changelog**: Public announcements for newly launched capabilities (verify current state in docs)
 - `dev-mcp`: Developer docs, API references, GraphQL schema
 - Web search: Public Shopify docs, integration guides
 
@@ -212,6 +220,7 @@ Gap Identified → Check Native (dev-mcp) → Check Recent Editions (vault-mcp)
 - **App recommendations?** → Direct App Store search (web_search or support-core)
 - **API/GraphQL questions?** → `dev-mcp`
 - **Feature capabilities?** → `support-core` public docs
+- **Newly introduced features?** → Shopify Changelog (public) → then confirm in Help Center / shopify.dev
 - **RFP/compliance?** → `vault-mcp` RFP content first
 - **Similar merchants/architectures?** → `se-ntral` for cross-SE precedents
 - **Merchant context?** → Check local files first, then `gworkspace-mcp`

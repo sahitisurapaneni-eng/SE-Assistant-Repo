@@ -384,6 +384,7 @@ Before finalising edited content:
 - [ ] No hallucinated capabilities?
 - [ ] Realistic timelines/expectations?
 - [ ] Appropriate caveats included?
+- [ ] If the email includes “is this supported?” claims, include at least one **Tier 1 public** reference (Help Center / Shopify Changelog / shopify.dev). If not available, request Solutions Architect validation or clearly label as unverified.
 
 ---
 
@@ -1048,6 +1049,9 @@ Lead with business pain → Technical details emerge naturally"
 1. Flag to user: "The content references [technical claim]. I recommend validating this with Solutions Architect before sending"
 2. Offer to route to Solutions Architect for verification
 3. Don't edit out potentially accurate technical details - seek clarification instead
+
+**If writing merchant-facing “capability/limitation” statements:**
+- Prefer **official public sources first** (Help Center + Shopify Changelog + shopify.dev). Use community/app listings only as secondary implementation/supporting material.
 
 ---
 

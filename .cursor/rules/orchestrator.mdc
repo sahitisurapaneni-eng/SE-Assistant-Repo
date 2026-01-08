@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.17.2
+# Orchestrator v8.17.3
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -42,6 +42,8 @@ alwaysApply: true
 - [ ] Access classification stated? `[Access: Public]` or `[Access: INTERNAL-ONLY]`
 - [ ] Internal sources flagged? `[INTERNAL-ONLY]` for Vault/Zendesk/Slack/Scout/internal help/Salesforce/data-portal/observe
 - [ ] External research attributed? `*External Research - [Source]*`
+- [ ] Capability/limitation statements grounded in **Tier 1 public sources first** (Help Center + Shopify Changelog + shopify.dev). Community/apps only as fallback.
+- [ ] If the question includes **B2B** plus **Checkout** or **Customer accounts**, explicitly verify the setting/behavior **applies to B2B/new customer accounts**; if documentation says it doesn’t apply, state limitation + offer realistic alternatives.
 
 **When creating/updating files:**
 - [ ] Actual information exists? (no placeholders/boilerplate)
