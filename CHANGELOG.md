@@ -1,5 +1,22 @@
 # SE Assistant - Changelog
 
+## v8.17.3 - January 8, 2026
+
+### Public Sources First + B2B Applicability Guards (Capability Answers)
+
+**Summary:** Hardened the assistant’s decision logic so capability answers are grounded in **primary public sources first** (Help Center + Shopify Changelog + shopify.dev), and added explicit **B2B/Checkout/Customer Accounts applicability checks** to prevent recommending settings that don’t apply in B2B contexts.
+
+**Changes:**
+- ✅ **Primary-sources-first gate** for “Does Shopify support X?” style questions (public docs/announcements first; community/apps second).
+- ✅ **B2B applicability guard**: when B2B + Checkout/Customer accounts are in scope, verify the recommendation applies to B2B/new customer accounts; otherwise treat as limitation and propose alternatives.
+- ✅ **Email drafting safeguard**: merchant-facing capability statements should include Tier 1 public references or be explicitly labeled unverified pending validation.
+- ✅ **Version bump**: Orchestrator header bumped to v8.17.3.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.17.2 → v8.17.3)
+- `.cursor/rules/solutions-architect.mdc` - primary-sources-first gate + B2B applicability guard
+- `.cursor/rules/editor-shoppy.mdc` - Tier 1 public reference requirement for merchant-facing capability statements
+- `CHANGELOG.md` - v8.17.3 release notes
 ## v8.17.2 - December 19, 2025
 
 ### Setup Hardening (Continued): Prereq Bootstrap + MCP “No Server Found” Fix Path
