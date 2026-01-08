@@ -182,6 +182,8 @@ merchants/[Company Name]/
 
 **Questions?** [#se-assistant](https://shopify.enterprise.slack.com/archives/C09A6RQ218X)
 
+**Built by SEs** [William Bedard](https://shopify.enterprise.slack.com/archives/D05QHHQRV34), [Stephen Brook](https://shopify.enterprise.slack.com/archives/D03P0FG3NGJ) and [Ben Homer](https://shopify.enterprise.slack.com/archives/D03NGJUMM19) **for SEs.**
+
 ---
 
 
