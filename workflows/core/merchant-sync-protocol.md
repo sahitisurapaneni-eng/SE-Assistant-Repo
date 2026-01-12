@@ -1,11 +1,22 @@
 # Merchant Sync Protocol (Single Source of Truth)
-**Version:** 1.0  
-**Last Updated:** December 16, 2025  
+**Version:** 1.1  
+**Last Updated:** January 12, 2026  
 
 ---
 
 ## TL;DR
 User says **"run the sync"** → determine per-merchant lookback from `raw-files/config.md` → query Gmail + Slack + Drive → classify + save items → update key merchant files → update sync metadata → report summary.
+
+---
+
+## 0) v8.18 Sync Hardening (What Changed)
+This protocol was hardened in **v8.18** to reduce sync latency and reduce noisy/slow queries.
+
+**Key improvements:**
+- **Normalized Sync History formatting**: avoid “format quirks” that break lookback parsing (see `workflows/core/normalize-sync-history.py`).
+- **Drive query strategy hardened**: default incremental sync is **scoped Drive** only (folder-based) to avoid huge global `fullText` result sets.
+- **Fast vs Audit mode**: default behavior favors speed and minimal file writes.
+- **Protected file awareness**: treat `raw-files/config.md` as “high friction” to edit; prefer a dedicated sync metadata file going forward.
 
 ---
 
@@ -41,8 +52,11 @@ mcp_gworkspace_read_file
 
 ## 3) Lookback Determination (Per Merchant)
 
-### Primary (preferred): `raw-files/config.md` → `## Sync History`
+### Primary (preferred): `raw-files/sync-history.md` → `## Sync History`
 Use the most recent `**Last Sync:**` timestamp and set lookback to “after that date”.
+
+### Secondary (legacy): `raw-files/config.md` → `## Sync History`
+Supported for legacy merchants, but **not preferred** (format quirks and file-protection friction are more common).
 
 ### Fallback: file scan (legacy merchants)
 Find the most recent timestamp across:
@@ -79,11 +93,31 @@ mcp_slack-mcp_get_messages({
 })
 ```
 
-### 4.3 Drive: search for modified docs since lookback
+### 4.3 Drive: search for modified docs since lookback (Hardened)
+
+**Problem (v8.17 and earlier):**
+Global Drive searches like `fullText contains "{merchant_name}"` can return **thousands** of results, many unrelated (slow + noisy).
+
+**Default (v8.18):** **Scoped Drive only** for incremental sync:
+- If merchant has a known Drive folder ID, query within that folder.
+- If no folder ID exists, **skip Drive** in fast mode and record `Drive: skipped (unscoped)` in the sync summary.
+
+#### 4.3.1 Preferred: folder-scoped Drive query (fast, accurate)
+Store a folder id in the merchant’s tooling config (see “Sync Inputs” below), then query:
 
 ```javascript
 mcp_gworkspace_search_drive({
-  query: "fullText contains \"{merchant_name}\"",
+  query: "'{drive_folder_id}' in parents and modifiedTime > '{YYYY-MM-DD}T00:00:00Z'",
+  exclude_images: true
+})
+```
+
+#### 4.3.2 Legacy fallback (slow): global `fullText` query (audit only)
+Only use when explicitly requested (“deep Drive scan”) or for NEW merchant creation.
+
+```javascript
+mcp_gworkspace_search_drive({
+  query: "fullText contains \"{merchant_name}\" and modifiedTime > '{YYYY-MM-DD}T00:00:00Z'",
   exclude_images: true
 })
 ```
@@ -119,12 +153,24 @@ Only update what you have evidence for:
   - update Stakeholders (new names/emails)
   - update Timelines (new meetings and outcomes)
   - update Outstanding Actions (new actions explicitly stated in emails/meeting notes)
-- **`raw-files/config.md`**: add new internal links and update `## Sync History`
+- **`raw-files/config.md`**: add new internal links (avoid frequent edits where possible)
+- **`raw-files/sync-history.md`**: update `## Sync History` (preferred)
 
 ---
 
-## 7) Sync History Update (Mandatory)
-Always update `merchants/{name}/raw-files/config.md` even if 0 results:
+## 7) Sync Metadata + Modes (Fast vs Audit)
+
+### 7.1 Fast mode (default)
+Optimized for speed and minimal file writes:
+- Update `raw-files/sync-history.md` **only** for merchants where we actually saved new artifacts.
+- Do **not** touch other merchants’ files if no activity is found.
+
+### 7.2 Audit mode (optional)
+Optimized for traceability:
+- Update `raw-files/sync-history.md` for **every** merchant processed, even if 0 results.
+
+### 7.3 Sync History file (preferred destination)
+Create/maintain `merchants/{name}/raw-files/sync-history.md`:
 
 ```markdown
 ## Sync History
@@ -139,6 +185,19 @@ Always update `merchants/{name}/raw-files/config.md` even if 0 results:
 
 **Lookback Period:** {start_date} to {end_date}  
 **Next sync will look for activity after {YYYY-MM-DD}**
+```
+
+---
+
+## 9) Sync Inputs (Recommended to add per merchant)
+To make sync faster and reduce false negatives, capture structured inputs in `raw-files/config.md` (static metadata), e.g.:
+
+```markdown
+## Sync Inputs
+
+**Merchant Name Variants:** Heal's, Heals, Heals Plc  
+**Domains:** heals.co.uk, digitaljuggler.com  
+**Drive Folder ID:** <folder_id_here>
 ```
 
 ---
