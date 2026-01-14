@@ -52,8 +52,14 @@ def _parse_sync_history(block: str) -> SyncHistory:
     block = block.replace("## Sync History**Last Sync:**", "## Sync History\n\n**Last Sync:**")
 
     def pick_line(prefix: str) -> Optional[str]:
-        m = re.search(rf"^\*\*{re.escape(prefix)}\*\*:\s*(.+?)\s*$", block, flags=re.M)
-        return f"**{prefix}**: {m.group(1).rstrip()}  " if m else None
+        # Support both legacy and normalized forms:
+        # - "**Last Sync:** 2026-01-09 09:34 GMT"
+        # - "**Last Sync**: 2026-01-09 09:34 GMT"
+        m = re.search(rf"^\*\*{re.escape(prefix)}:\*\*\s*(.+?)\s*$", block, flags=re.M)
+        if not m:
+            m = re.search(rf"^\*\*{re.escape(prefix)}\*\*:\s*(.+?)\s*$", block, flags=re.M)
+        # Normalize to the preferred format (colon inside the bold)
+        return f"**{prefix}:** {m.group(1).rstrip()}  " if m else None
 
     last_sync = pick_line("Last Sync")
     sync_type = pick_line("Sync Type")

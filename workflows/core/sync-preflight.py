@@ -32,14 +32,20 @@ class PreflightRow:
 
 
 LAST_SYNC_RE = re.compile(r"^\*\*Last Sync:\*\*\s*([0-9]{4}-[0-9]{2}-[0-9]{2})(?:\s+([0-9]{2}:[0-9]{2}))?", re.M)
+LAST_SYNC_RE_ALT = re.compile(r"^\*\*Last Sync\*\*:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})(?:\s+([0-9]{2}:[0-9]{2}))?", re.M)
 DRIVE_FOLDER_RE = re.compile(r"^\*\*Drive Folder ID:\*\*\s*(.+?)\s*$", re.M)
 
 
 def parse_last_sync(text: str) -> Optional[datetime]:
     m = LAST_SYNC_RE.search(text)
     if not m:
+        m = LAST_SYNC_RE_ALT.search(text)
+    if not m:
         # Handle the legacy formatting quirk: '## Sync History**Last Sync:** ...'
         m = re.search(r"Sync History\*\*Last Sync:\*\*\s*([0-9]{4}-[0-9]{2}-[0-9]{2})(?:\s+([0-9]{2}:[0-9]{2}))?", text, re.M)
+    if not m:
+        # Handle the legacy formatting quirk with the alt style: '## Sync History**Last Sync**: ...'
+        m = re.search(r"Sync History\*\*Last Sync\*\*:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})(?:\s+([0-9]{2}:[0-9]{2}))?", text, re.M)
     if not m:
         return None
     date = m.group(1)
