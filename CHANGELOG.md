@@ -20,6 +20,7 @@
 - `workflows/core/SYNC-QUICK-REFERENCE.md` (v1.0 → v1.1)
 - `workflows/core/normalize-sync-history.py` (NEW)
 - `workflows/core/sync-preflight.py` (NEW)
+- `workflows/core/recover-sync-history.py` (NEW)
 - `.cursor/workspace/tasks.json` - added local sync tasks
 - `.cursor/workspace/settings.json` - workspace-level auto-apply guardrail for agent/composer
 - `CHANGELOG.md` - v8.18 release notes
