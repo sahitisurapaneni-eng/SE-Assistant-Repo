@@ -7,6 +7,10 @@
   
   // Show git status in status bar (bottom-left ↓ indicator)
   "git.decorations.enabled": true,
+
+  // Cursor agent/composer auto-apply (workspace-level guardrail)
+  "cursor.composer.autoApplyEdits": true,
+  "cursor.agent.autoApplyEdits": true,
   
   // Task settings
   "task.autoDetect": "on",

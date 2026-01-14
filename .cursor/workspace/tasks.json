@@ -26,6 +26,32 @@
         "showReuseMessage": false
       },
       "detail": "Check if updates are available from shopify-playground/main"
+    },
+    {
+      "label": "🔎 Sync Preflight (Local)",
+      "type": "shell",
+      "command": "python3 workflows/core/sync-preflight.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "showReuseMessage": false
+      },
+      "detail": "Local-only preflight (no MCP calls): shows last sync + stale buckets + whether Drive is scoped"
+    },
+    {
+      "label": "🧹 Normalize Sync History",
+      "type": "shell",
+      "command": "python3 workflows/core/normalize-sync-history.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "showReuseMessage": false
+      },
+      "detail": "Normalize Sync History formatting in merchants/*/raw-files/config.md for reliable parsing"
     }
   ]
 }
