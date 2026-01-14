@@ -1,5 +1,30 @@
 # SE Assistant - Changelog
 
+## v8.18 - January 12, 2026
+
+### Sync Hardening: Faster “Run the sync”, Less Drive Noise, Better Preflight
+
+**Summary:** Hardened the merchant sync workflow to reduce latency and false positives. The biggest practical win is avoiding large, noisy Google Drive searches by default and improving lookback reliability via normalization + preflight tooling.
+
+**Changes:**
+- ✅ **Drive strategy hardening (incremental sync)**: Default to **folder-scoped Drive queries** (skip Drive when unscoped) to avoid thousands of irrelevant results from global `fullText` searches.
+- ✅ **Sync metadata hardening**: Protocol now prefers a dedicated `raw-files/sync-history.md` as the source of truth for lookback (legacy `config.md` still supported).
+- ✅ **Normalization utility**: Added `workflows/core/normalize-sync-history.py` to normalize legacy “Sync History” formatting for reliable parsing.
+- ✅ **Local preflight utility**: Added `workflows/core/sync-preflight.py` to show last-sync staleness buckets and Drive scoping before doing any MCP calls.
+- ✅ **Workspace tasks**: Added tasks for “Sync Preflight (Local)” and “Normalize Sync History”.
+- ✅ **Version bump**: Orchestrator header bumped to v8.18.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.17.3 → v8.18)
+- `workflows/core/merchant-sync-protocol.md` (v1.0 → v1.1)
+- `workflows/core/SYNC-QUICK-REFERENCE.md` (v1.0 → v1.1)
+- `workflows/core/normalize-sync-history.py` (NEW)
+- `workflows/core/sync-preflight.py` (NEW)
+- `workflows/core/recover-sync-history.py` (NEW)
+- `.cursor/workspace/tasks.json` - added local sync tasks
+- `.cursor/workspace/settings.json` - workspace-level auto-apply guardrail for agent/composer
+- `CHANGELOG.md` - v8.18 release notes
+
 ## v8.17.3 - January 8, 2026
 
 ### Public Sources First + B2B Applicability Guards (Capability Answers)
