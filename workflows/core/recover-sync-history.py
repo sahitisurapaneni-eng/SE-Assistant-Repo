@@ -224,6 +224,8 @@ def main() -> None:
                     skipped += 1
                     continue
             except Exception:
+                # If sync-history.md cannot be read or parsed, ignore the error
+                # and fall back to inferring sync history from config.md instead.
                 pass
 
         if not os.path.isfile(config_path):
