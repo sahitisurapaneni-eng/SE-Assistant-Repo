@@ -173,6 +173,24 @@ Then run setup again - it will use the local files.
 
 **CRITICAL:** `[workspace_directory]` = The current Cursor workspace path. Do NOT assume this is Desktop or any other specific location. Use the actual workspace root from Cursor's environment.
 
+### ✅ GitHub Authentication (Preferred: HTTPS + browser OAuth)
+
+**Goal:** Avoid “classic token” flows. Prefer GitHub HTTPS auth that opens a browser login.
+
+**If `git clone` / `git pull` prompts for credentials or fails (e.g., error 128):**
+```bash
+# Install GitHub CLI (macOS)
+brew install gh
+
+# Authenticate via browser and configure Git credential helper
+gh auth login
+# Choose: GitHub.com → HTTPS → Login with browser
+gh auth setup-git
+
+# Verify
+gh auth status
+```
+
 **Path A: Files don't exist (New User)**
 
 Execute git clone:
