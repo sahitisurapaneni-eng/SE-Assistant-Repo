@@ -548,20 +548,31 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 
 **Symptom:** Error 128 when setting up Slack MCP
 
-**Root Cause:** GitHub access issue - missing org authorization
+**Root Cause (most common):** Git is not authenticated to GitHub (or lacks org access), so dependency fetches fail during MCP install/run.
 
-**Solution:**
-1. Go to https://github.com/settings/tokens
-2. Check token type - use **classic** token (not fine-grained)
-3. Click "Configure SSO" → Authorize for:
-   - Shopify
-   - Shop
-   - Shopify-playground
-4. Retry setup
+**Preferred Solution (HTTPS + browser auth, no classic tokens):**
+1. Ensure GitHub CLI is installed:
+```bash
+brew install gh
+```
+2. Authenticate via browser and set Git to use the GH credential helper:
+```bash
+gh auth login
+# Choose: GitHub.com → HTTPS → Login with browser
+gh auth setup-git
+```
+3. Verify auth:
+```bash
+gh auth status
+```
+4. Retry the MCP setup.
 
-**Keychain Issues:**
-- If asked for keychain password: use your Mac login password
-- If Keychain loop: `Cmd+Space → Keychain Access → delete Slack entries → restart`
+**If you still see org/SSO access errors:**
+- Confirm your GitHub account is authorized for the relevant org(s) (e.g., `shopify-playground`) and that SSO is enabled for your session.
+
+**Keychain Notes (macOS):**
+- If prompted for Keychain access, use your Mac login password.
+- If you get stuck in a credential loop, clear GitHub-related credentials in Keychain Access and re-run `gh auth login` + `gh auth setup-git`.
 
 ---
 
