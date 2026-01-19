@@ -1,5 +1,22 @@
 # SE Assistant - Changelog
 
+## v8.18.1 - January 15, 2026
+
+### GitHub Authentication Hardening (Prefer HTTPS + Browser Auth, No Classic Tokens)
+
+**Summary:** Hardened setup + troubleshooting guidance to prefer **GitHub HTTPS authentication via browser OAuth** (via GitHub CLI), moving away from classic Personal Access Tokens as the default path.
+
+**Changes:**
+- ✅ **Troubleshooting update:** Replaced “classic token” guidance for GitHub-related failures with `gh auth login` + `gh auth setup-git` (browser-based OAuth) in `.cursor/rules/troubleshooting.mdc`.
+- ✅ **Setup workflow preflight:** Added a setup note to use GitHub CLI browser auth when `git clone` / `git pull` prompts or fails in `workflows/core/setup-workflow.md`.
+- ✅ **Version bump:** Orchestrator header bumped to v8.18.1.
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc`
+- `workflows/core/setup-workflow.md`
+- `.cursor/rules/orchestrator.mdc`
+- `CHANGELOG.md`
+
 ## v8.18 - January 12, 2026
 
 ### Sync Hardening: Faster “Run the sync”, Less Drive Noise, Better Preflight
