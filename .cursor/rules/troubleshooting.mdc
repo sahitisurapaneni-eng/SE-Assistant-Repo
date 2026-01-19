@@ -568,7 +568,16 @@ gh auth status
 4. Retry the MCP setup.
 
 **If you still see org/SSO access errors:**
-- Confirm your GitHub account is authorized for the relevant org(s) (e.g., `shopify-playground`) and that SSO is enabled for your session.
+1. Visit your GitHub SSO settings: https://github.com/settings/connections/applications/{GitHub_CLI_ID}
+   - Or navigate to: Settings → Applications → Authorized OAuth Apps → "GitHub CLI"
+2. Find the required organization (e.g., `shopify-playground`) in the list
+3. Click "Grant" or "Authorize" next to the organization name
+4. Complete the SSO authorization flow if prompted
+5. Refresh your auth token with org scope:
+   ```bash
+   gh auth refresh -h github.com -s read:org
+   ```
+6. Retry the MCP setup
 
 **Keychain Notes (macOS):**
 - If prompted for Keychain access, use your Mac login password.
