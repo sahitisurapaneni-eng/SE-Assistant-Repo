@@ -32,6 +32,17 @@ This protocol was hardened in **v8.18** to reduce sync latency and reduce noisy/
 
 ---
 
+## 1.1) Preflight Guardrail (Avoid “missing merchants/” false negatives)
+Some environments/tools can show a **truncated or stale** workspace root listing. Do **not** conclude that `merchants/` is missing based on a generic root directory snapshot.
+
+**Always do one of:**
+- Run: `python3 workflows/core/sync-preflight.py` (preferred)  
+- Or explicitly check `merchants/` directly (not via a broad tree listing).
+
+**If `merchants/` truly doesn’t exist:** check legacy locations (`.cursor/merchants/`, `pre-sales/`, `post-sales/`) and normalize via the setup workflow migration (Step 2.5.0).
+
+---
+
 ## 2) Correct MCP Tool Names (Do Not Deviate)
 
 ```javascript
@@ -153,6 +164,9 @@ Only update what you have evidence for:
   - update Stakeholders (new names/emails)
   - update Timelines (new meetings and outcomes)
   - update Outstanding Actions (new actions explicitly stated in emails/meeting notes)
+- **`tasks/`**:
+  - create tasks only when actions are explicitly stated (or clearly implied by evidence)
+  - follow `workflows/core/task-sync-protocol.md` for schema, storage, and `userAccepted` rules
 - **`raw-files/config.md`**: add new internal links (avoid frequent edits where possible)
 - **`raw-files/sync-history.md`**: update `## Sync History` (preferred)
 

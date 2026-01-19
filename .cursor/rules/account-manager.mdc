@@ -26,7 +26,38 @@ description: Manages merchant account lifecycle and context updates from tools (
 - `revenue-mcp` - Salesforce account/opportunity/case data
 - `gworkspace-mcp` - Google Workspace (Gmail, Drive, Calendar)
 - `playground-slack-mcp` - Slack search and context
+- `se-ntral` - SE‑NTRAL Quick DB (tasks + shared context read during sync)
 - `gumloop-mcp-tools` - Salesforce write operations via webhook
+
+---
+
+## Task Management (File-Based)
+
+**Purpose:** When syncing or reviewing artifacts, capture actionable work as tasks stored under the repo’s top-level `tasks/` folder.
+
+**Canonical spec:** `tasks/README.md` and `workflows/core/task-sync-protocol.md`
+
+**Creation rules:**
+- If the assistant infers/detects a task (sync findings, transcript action items, etc.) → `userAccepted: false`
+- If the user explicitly asks to create a task → `userAccepted: true`
+
+**Runtime bootstrap (for older installs):**
+- If the assistant is about to create/update a task file and `tasks/` doesn’t exist, **create it on-demand**:
+  - `tasks/active/`
+  - `tasks/archive/`
+
+**Sync considerations:**
+- SE‑NTRAL may update `status` and/or accept tasks (`userAccepted → true`)
+- During a sync, reconcile SE‑NTRAL task updates into local task files (see `workflows/core/task-sync-protocol.md`)
+
+**Merchant awareness (recommended behavior):**
+- When operating within a specific merchant context (e.g., “Update [merchant]”, “Prep for [merchant]”, transcript review, briefing update):
+  - scan local **active tasks** and surface those where `merchant` matches the merchant name (or known variants)
+  - prioritize task recommendations by:
+    - overdue `due_date`
+    - `status` (`blocked` first, then `in-progress`, then `todo`)
+    - `priority` (`P1` → `P4`)
+- If relevant tasks exist, include them prominently in output as “Outstanding tasks for [merchant]” and recommend next steps based on them.
 
 ---
 
@@ -605,6 +636,16 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 2. DO NOT request clarification
 3. IMMEDIATELY execute merchant-sync-protocol.md workflow
 4. Report results when complete
+
+### 11.2.1 Preflight Guardrail (Do not trust truncated root listings)
+**Problem:** Some tooling/UI snapshots can omit `merchants/` even when it exists (truncated/stale root listing).
+
+**Rule:** Never conclude “no merchant folders” from a workspace root listing alone.
+
+**Do instead (in order):**
+1. Explicitly check `merchants/` at repo root (direct path)
+2. Prefer running `python3 workflows/core/sync-preflight.py` to enumerate merchants + lookback
+3. If `merchants/` truly missing, check legacy locations (`.cursor/merchants/`, `pre-sales/`, `post-sales/`) and normalize via setup workflow Step 2.5.0
 
 **Contextual Triggers:**
 - "What's new with [merchant]?" → Suggest sync before responding

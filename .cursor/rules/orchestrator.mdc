@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.18
+# Orchestrator v9.2
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -169,6 +169,12 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 
 **Planning/Prioritization:** Handle work prioritization and todo management directly
 
+**Task Management (file-based):**
+- Store tasks under top-level `tasks/` (one JSON file per task; see `tasks/README.md`)
+- Assistant-detected tasks → `userAccepted: false`
+- User-requested task creation → `userAccepted: true`
+- During sync, reconcile task state with SE‑NTRAL updates (see `workflows/core/task-sync-protocol.md`)
+
 ---
 
 ## 🎯 Work Prioritization (Pre-Sales + Post-Sales)
@@ -293,6 +299,7 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 **What happens:**
 1. Pulls calendar (accepted/tentative/organized events only)
 2. Queries Slack, Revenue MCP, Salesforce
+2.5. Loads **active tasks** from `tasks/active/` (and reconciled SE‑NTRAL task updates if a sync was run recently)
 3. Applies calendar rules from `personal-config.md` and **suggests** improvements (prep blocks, breaks, boundary flags) — **no auto-booking**
 4. Updates merchant briefing docs + current-q-priorities.md
 5. Appends note to current-w-priorities.md
@@ -326,6 +333,9 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 - [ ] [Action 1]
 - [ ] [Action 2]
 - [ ] [Action 3]
+
+## Tasks (Upcoming / Overdue)
+- [ ] [Task title] (Merchant) — [status] — due [date/none]
 ```
 
 **That's it.** 30 seconds to read.
@@ -338,6 +348,7 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 1. Updates all relevant opportunities from all sources
 2. Recaps changes in merchant folders
 3. Summarizes meetings from processed transcript files (in `Will SE - Opportunities/[merchant]/`)
+3.5. Reviews **active tasks** (newly created today + status changes) and highlights what’s overdue / due next
 4. **Day Detection:** Checks if today is Friday or Monday-Thursday
 5. **Mon-Thu:** Looks at tomorrow's accepted calendar events
 6. **Friday:** Looks at next week's calendar (Monday-Friday) for preview
@@ -370,6 +381,11 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 
 ## Action Items Before EOD
 - [ ] [Action if needed]
+
+## Tasks
+- **Created today:** [N]
+- **Completed today:** [N]
+- **Overdue / due next:** [Top 3]
 ```
 
 **Friday Format:**

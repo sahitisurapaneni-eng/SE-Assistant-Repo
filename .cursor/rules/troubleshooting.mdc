@@ -295,6 +295,28 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 
 ---
 
+### se-ntral
+**Description:** SE‑NTRAL Quick DB access (tasks, shared context)  
+**Note:** This MCP typically runs via the `quick` CLI.
+
+**JSON Template (matches common local installs):**
+```json
+{
+  "command": "quick",
+  "args": ["mcp", "se-ntral"]
+}
+```
+
+**Required Fields:** `command`, `args`  
+**Common Issue:** `quick` not found on PATH → install/configure Quick CLI (Shopify internal tooling)
+
+**Task read workflow (guardrail: read-only unless explicitly asked):**
+- Discover collections: `user-se-ntral-list_collections` → confirm `user_tasks`
+- Fetch: `user-se-ntral-query_collection` with `collection: "user_tasks"`, sort by `-updated` (fallback `-created`/`-created_at`), paginate with offsets
+- Filter client-side by `owner === "<target_email>"`
+- Deep dive: `user-se-ntral-get_object` for a specific `id`
+- Be aware of timestamp naming differences: `created` (Kanban) vs `created_at` (Dashboard widget)
+
 ### External MCPs (context7, etc.)
 **Description:** Third-party MCP servers with custom configurations  
 **Note:** External MCPs may have different field requirements than Shopify MCPs

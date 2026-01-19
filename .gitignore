@@ -5,6 +5,11 @@ personal-config.md
 local-commands.md
 sync-sandbox.sh
 
+# Local task instances (personal; syncs to SE‑NTRAL)
+# Keep docs + schema tracked, ignore per-task JSON files.
+tasks/**/*.json
+!tasks/schema.json
+
 # Presentation materials
 presentation/
 

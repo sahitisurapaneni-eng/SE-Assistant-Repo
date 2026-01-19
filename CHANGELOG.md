@@ -1,5 +1,31 @@
 # SE Assistant - Changelog
 
+## v9.2 - January 19, 2026
+
+### Task Manager Foundations (File-Based Tasks + SE‑NTRAL Task Reconciliation)
+
+**Summary:** Introduced a first-class, file-based task system under a new top-level `tasks/` folder that mirrors SE‑NTRAL task attributes (plus `userAccepted`). Added a documented reconciliation protocol for syncing task state from SE‑NTRAL and updated setup/troubleshooting guidance to include the `se-ntral` MCP.
+
+**Changes:**
+- ✅ **Task storage added**: new `tasks/` folder with a **one-file-per-task** JSON format and archive layout for scale.
+- ✅ **Schema + docs**: added a canonical JSON schema and task field mapping (including `userAccepted`).
+- ✅ **Sync semantics**: documented merge/reconciliation rules for SE‑NTRAL ↔ Cursor task updates.
+- ✅ **Agent updates**: Setup + Troubleshooting now explicitly include `se-ntral` and task querying guidance.
+- ✅ **Version bump**: Orchestrator header bumped to v9.2.
+
+**Files Added/Modified:**
+- `tasks/README.md` (NEW)
+- `tasks/schema.json` (NEW)
+- `tasks/active/README.md` (NEW)
+- `tasks/archive/README.md` (NEW)
+- `workflows/core/task-sync-protocol.md` (NEW)
+- `workflows/core/merchant-sync-protocol.md` (task creation pointer)
+- `.cursor/rules/setup-handler.mdc` (add `se-ntral` to MCP set)
+- `.cursor/rules/troubleshooting.mdc` (add `se-ntral` template + task read workflow)
+- `.cursor/rules/account-manager.mdc` (task creation + sync reconciliation notes)
+- `.cursor/rules/orchestrator.mdc` (v9.2 + task workflow)
+- `CHANGELOG.md` (this entry)
+
 ## v8.18 - January 12, 2026
 
 ### Sync Hardening: Faster “Run the sync”, Less Drive Noise, Better Preflight
