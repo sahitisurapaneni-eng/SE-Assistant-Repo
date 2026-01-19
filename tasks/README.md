@@ -56,8 +56,8 @@ Required / expected fields (some may be null or absent depending on origin):
 
 ### “User Accepted” semantics
 
-- **`userAccepted: false`**: assistant-detected tasks (anything inferred/assumed).
-- **`userAccepted: true`**: tasks explicitly created by the user (you told the assistant to create it).
+- **`userAccepted: false`**: newly created tasks from SE Assistant (default for all task creation).
+- **`userAccepted: true`**: tasks the user has accepted in SE‑NTRAL.
 
 SE‑NTRAL actions that may update this:
 - Moving a task’s `status`

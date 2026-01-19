@@ -27,10 +27,12 @@ Canonical schema: `tasks/schema.json`
 
 ### Task creation rules
 
-- If the assistant detects a task implicitly (during sync, transcript review, research, etc.), create the task with:
+- Whenever the SE Assistant creates a task (for any reason, including explicit user requests), create the task with:
   - `userAccepted: false`
-- If the user explicitly asks “create a task …”, create the task with:
-  - `userAccepted: true`
+
+**Acceptance flow:**
+- Users accept tasks in **SE‑NTRAL** (which sets `userAccepted → true`) and may also update task status/details there.
+- During a sync, SE Assistant reconciles local task files from SE‑NTRAL (see “Reconciliation / merge rules” below).
 
 ### SE‑NTRAL MCP usage notes (read-only guardrail)
 

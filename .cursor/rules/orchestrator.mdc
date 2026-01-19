@@ -184,8 +184,7 @@ Whenever deciding to use the `se-ntral` MCP, you MUST first reference and follow
 
 **Task Management (file-based):**
 - Store tasks under top-level `tasks/` (one JSON file per task; see `tasks/README.md`)
-- Assistant-detected tasks → `userAccepted: false`
-- User-requested task creation → `userAccepted: true`
+- Whenever the SE Assistant creates a task → `userAccepted: false`
 - During sync, reconcile task state with SE‑NTRAL updates (see `workflows/core/task-sync-protocol.md`)
 
 ---

@@ -166,7 +166,7 @@ Only update what you have evidence for:
   - update Outstanding Actions (new actions explicitly stated in emails/meeting notes)
 - **`tasks/`**:
   - create tasks only when actions are explicitly stated (or clearly implied by evidence)
-  - follow `workflows/core/task-sync-protocol.md` for schema, storage, and `userAccepted` rules
+  - follow `workflows/core/task-sync-protocol.md` for schema, storage, and `userAccepted` rules (all newly created tasks default to `userAccepted: false`; acceptance happens in SE‑NTRAL)
 - **`raw-files/config.md`**: add new internal links (avoid frequent edits where possible)
 - **`raw-files/sync-history.md`**: update `## Sync History` (preferred)
 
