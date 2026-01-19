@@ -105,6 +105,19 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 
 ---
 
+## 🔒 SE‑NTRAL MCP Guardrails (MANDATORY)
+
+Whenever deciding to use the `se-ntral` MCP, you MUST first reference and follow:
+- `workflows/reference/se-ntral-mcp-reference.md`
+
+**Hard requirements:**
+- You MUST treat the reference as a strict allowlist/denylist for collections.
+- You MUST keep SE‑NTRAL usage focused on **merchant context to support solutioning**.
+- You MUST NOT use SE‑NTRAL for analyzing or viewing other SE performance/activity.
+- For `user_tasks`, you MUST restrict access to the current user by reading `personal-config.md` and filtering tasks to that user’s email.
+
+---
+
 ## 🚀 Onboarding Setup
 
 **If user says: "Set up SE Assistant" / provides setup workflow URL / "Help me set up" / "Configure SE Assistant" / "Onboard me":**
