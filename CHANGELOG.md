@@ -1,5 +1,616 @@
 # SE Assistant - Changelog
 
+## v8.18.1 - January 15, 2026
+
+### GitHub Authentication Hardening (Prefer HTTPS + Browser Auth, No Classic Tokens)
+
+**Summary:** Hardened setup + troubleshooting guidance to prefer **GitHub HTTPS authentication via browser OAuth** (via GitHub CLI), moving away from classic Personal Access Tokens as the default path.
+
+**Changes:**
+- ✅ **Troubleshooting update:** Replaced “classic token” guidance for GitHub-related failures with `gh auth login` + `gh auth setup-git` (browser-based OAuth) in `.cursor/rules/troubleshooting.mdc`.
+- ✅ **Setup workflow preflight:** Added a setup note to use GitHub CLI browser auth when `git clone` / `git pull` prompts or fails in `workflows/core/setup-workflow.md`.
+- ✅ **Version bump:** Orchestrator header bumped to v8.18.1.
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc`
+- `workflows/core/setup-workflow.md`
+- `.cursor/rules/orchestrator.mdc`
+- `CHANGELOG.md`
+
+## v8.18 - January 12, 2026
+
+### Sync Hardening: Faster “Run the sync”, Less Drive Noise, Better Preflight
+
+**Summary:** Hardened the merchant sync workflow to reduce latency and false positives. The biggest practical win is avoiding large, noisy Google Drive searches by default and improving lookback reliability via normalization + preflight tooling.
+
+**Changes:**
+- ✅ **Drive strategy hardening (incremental sync)**: Default to **folder-scoped Drive queries** (skip Drive when unscoped) to avoid thousands of irrelevant results from global `fullText` searches.
+- ✅ **Sync metadata hardening**: Protocol now prefers a dedicated `raw-files/sync-history.md` as the source of truth for lookback (legacy `config.md` still supported).
+- ✅ **Normalization utility**: Added `workflows/core/normalize-sync-history.py` to normalize legacy “Sync History” formatting for reliable parsing.
+- ✅ **Local preflight utility**: Added `workflows/core/sync-preflight.py` to show last-sync staleness buckets and Drive scoping before doing any MCP calls.
+- ✅ **Workspace tasks**: Added tasks for “Sync Preflight (Local)” and “Normalize Sync History”.
+- ✅ **Version bump**: Orchestrator header bumped to v8.18.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.17.3 → v8.18)
+- `workflows/core/merchant-sync-protocol.md` (v1.0 → v1.1)
+- `workflows/core/SYNC-QUICK-REFERENCE.md` (v1.0 → v1.1)
+- `workflows/core/normalize-sync-history.py` (NEW)
+- `workflows/core/sync-preflight.py` (NEW)
+- `workflows/core/recover-sync-history.py` (NEW)
+- `.cursor/workspace/tasks.json` - added local sync tasks
+- `.cursor/workspace/settings.json` - workspace-level auto-apply guardrail for agent/composer
+- `CHANGELOG.md` - v8.18 release notes
+
+## v8.17.3 - January 8, 2026
+
+### Public Sources First + B2B Applicability Guards (Capability Answers)
+
+**Summary:** Hardened the assistant’s decision logic so capability answers are grounded in **primary public sources first** (Help Center + Shopify Changelog + shopify.dev), and added explicit **B2B/Checkout/Customer Accounts applicability checks** to prevent recommending settings that don’t apply in B2B contexts.
+
+**Changes:**
+- ✅ **Primary-sources-first gate** for “Does Shopify support X?” style questions (public docs/announcements first; community/apps second).
+- ✅ **B2B applicability guard**: when B2B + Checkout/Customer accounts are in scope, verify the recommendation applies to B2B/new customer accounts; otherwise treat as limitation and propose alternatives.
+- ✅ **Email drafting safeguard**: merchant-facing capability statements should include Tier 1 public references or be explicitly labeled unverified pending validation.
+- ✅ **Version bump**: Orchestrator header bumped to v8.17.3.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.17.2 → v8.17.3)
+- `.cursor/rules/solutions-architect.mdc` - primary-sources-first gate + B2B applicability guard
+- `.cursor/rules/editor-shoppy.mdc` - Tier 1 public reference requirement for merchant-facing capability statements
+- `CHANGELOG.md` - v8.17.3 release notes
+## v8.17.2 - December 19, 2025
+
+### Setup Hardening (Continued): Prereq Bootstrap + MCP “No Server Found” Fix Path
+
+**Summary:** Setup now proactively guides new users through installing missing prerequisites (**Homebrew**, **uv/uvx**, **node/npx**, **gcloud**) *during* setup (instead of deferring), clarifies CloudDo permit state, and adds explicit recovery steps for the common “MCPs red / `no server found`” state after restart. Also adds clearer gworkspace client-secrets guidance (pointing to the official README link) and a mandatory “move the secrets file” step.
+
+**Changes:**
+- ✅ **Prerequisites installed up-front (macOS)**: Setup includes a copy/paste Terminal script to install Homebrew (if missing), then install `uv` (for `uvx`) and `node` (for `npx`), with explicit guidance about admin password entry (not visible while typing).
+- ✅ **Data Portal MCP prerequisite**: Setup now checks for `gcloud` and guides users through installing **Google Cloud SDK** (`brew install --cask google-cloud-sdk`) plus the required auth command: `gcloud auth application-default login`.
+- ✅ **VPN / “partially connected” hardening**: Setup + troubleshooting now call out **Cloudflare WARP (Shopify network security)** as a shared prerequisite for many internal tools/MCPs, and provides a concrete checklist for **“VPN not connected” / “VPN partially connected”** states (WARP + Zero Trust connected, Gateway with WARP/DoH, avoid conflicting third‑party VPNs).
+- ✅ **Internal package / registry hardening (Slack + Vault search MCPs)**: Setup + troubleshooting now explicitly call out Shopify’s internal npm registry requirements for MCPs installed via `npx` (e.g., `playground-slack-mcp`, `vault-set-search`) and point to the official Shopify dev tool setup guide when installs fail due to auth/registry issues.
+- ✅ **shopify-mcp-bridge DNS hardening**: Troubleshooting now includes a dedicated path for when `pypi.shopify.io` is not reachable (DNS/network), which prevents `shopify-mcp-bridge` from installing/running and cascades into “no server found” for many MCPs.
+- ✅ **Drive folder prompt**: Example folder name changed from “Will SE - Opportunities” → **“Opportunities”**.
+- ✅ **CloudDo permit clarity**: Setup copy now clarifies you can skip re-claiming if the permit is already claimed but still pending release.
+- ✅ **gworkspace secrets guidance**: Setup explicitly points users to the README for the download link and includes the next-step file move into `~/.gworkspace_mcp/`.
+- ✅ **MCP red / `no server found` recovery**: Added a dedicated troubleshooting path explaining that this usually indicates a missing/unrunnable MCP command (e.g., `uvx`/`npx`) and how to resolve it.
+- ✅ **Version bump**: Updated orchestrator version string to v8.17.2.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.17.1 → v8.17.2)
+- `.cursor/rules/setup-handler.mdc` - prereq bootstrap + copy updates + MCP red recovery + gworkspace secrets move step
+- `.cursor/rules/troubleshooting.mdc` - clarified VPN/WARP requirements for internal MCP access + “partially connected” checklist
+- `README.md` - CloudDo permit nuance + gworkspace client secrets section
+- `CHANGELOG.md` - v8.17.2 release notes
+
+## v8.17.1 - December 18, 2025
+
+### Setup Hardening (Continued): Clickable External Links in Setup
+
+**Summary:** Setup output now uses **clickable links** for external URLs (e.g., CloudDo permit claim + Gumloop template links) to reduce friction during onboarding.
+
+**Changes:**
+- ✅ **Clickable setup links**: Converted setup-step URLs (CloudDo + Gumloop templates) into markdown links so users can click directly.
+- ✅ **More obvious completion**: Added a distinctive celebration header so it’s immediately clear setup is finished and SE Assistant is ready.
+- ✅ **Bulk merchant creation prompt**: On completion, setup now offers to create merchant folders from Salesforce (Primary SE opportunities + owned Launch Cases), including an estimated time and options (create all / choose list / later).
+- ✅ **SE-NTRAL reminder**: Standardized the SE‑NTRAL sync reminder to always use a **clickable** markdown link (setup completion, update flows, and sync protocol output).
+- ✅ **De-duplicated completion copy**: `setup-workflow.md` Step 4 now only adds a “Validation Summary” addendum; the canonical user-facing completion message lives in `setup-handler.mdc` Step 10.
+- ✅ **Version/docs bump**: Updated visible version strings to v8.17.1.
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` - clickable external URLs in setup prompts
+- `.cursor/rules/orchestrator.mdc` - standardized SE‑NTRAL reminder format (clickable link) (v8.17.0 → v8.17.1)
+- `workflows/core/setup-workflow.md` - updated completion message header + SE-NTRAL sync reminder
+- `workflows/core/merchant-sync-protocol.md` - standardized SE‑NTRAL reminder format (clickable link)
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.17.1 release notes
+
+## v8.17.0 - December 18, 2025
+
+### v7 Merchant Folder Migration into `merchants/` (Setup Hardening)
+
+**Summary:** Setup hardening for existing users: (1) migrates legacy v7 folder layouts by **creating/normalizing a `merchants/` root** and moving existing merchant folders into it (when needed), and (2) proactively installs/repairs MCPs so setup can auto-fetch identities and context rather than falling back to manual steps.
+
+**Changes:**
+- ✅ **v7 → v8 location normalization**: Moves merchant folders from legacy locations (`pre-sales/`, `post-sales/`, `.cursor/merchants/`, and root-level merchant folders) into `merchants/` at workspace root.
+- ✅ **MCP auto setup/repair**: Setup now attempts to install/repair the full MCP set up-front (including `revenue-mcp`) before attempting Salesforce identity fetches.
+- ✅ **Idempotent behavior**: If merchant folders are already correctly located, setup makes no changes.
+- ✅ **Setup copy improvements**: Added a clearer one-liner explaining MCP aliases, and clarified Gumloop onboarding wording (“Credentials”, “Recommended” permissions, workbook copy tip).
+- ✅ **Troubleshooting scope**: Removed `se-ntral` references from troubleshooting (kept elsewhere; rollout not universal yet).
+- ✅ **Version/docs bump**: Updated visible version strings to v8.17.0.
+
+**Files Modified:**
+- `workflows/core/setup-workflow.md` - expanded Step 2.5 to normalize legacy folder locations before per-merchant migration
+- `.cursor/rules/orchestrator.mdc` (v8.16.0 → v8.17.0)
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.17.0 release notes
+
+## v8.16.0 - December 17, 2025
+
+### Setup MCP Preflight (Prevents Missing MCP Failures)
+
+**Summary:** Setup now performs an MCP preflight before attempting Salesforce identity fetches. If required MCPs are missing or disconnected, the workflow stops early and routes users through troubleshooting first (instead of failing mid-setup).
+
+**Changes:**
+- ✅ **MCP preflight gate**: Setup verifies `revenue-mcp` + `gworkspace-mcp` are installed/connected before continuing.
+- ✅ **Troubleshooting-first flow**: Missing MCPs block setup and point to `.cursor/rules/troubleshooting.mdc` (templates + 30-second reset).
+- ✅ **Version/docs bump**: Updated visible version strings to v8.16.0.
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` - added Step 1.5 MCP preflight and aligned step numbering
+- `.cursor/rules/orchestrator.mdc` (v8.15.0 → v8.16.0)
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.16.0 release notes
+
+## v8.15.0 - December 16, 2025
+
+### Merchant Sync Protocol Restoration, Post-Meeting Exec Summary Updates, Calendar Suggestions, and Competitive Write-Back
+
+**Summary:** Restored the missing merchant sync protocol as a single source of truth, corrected remaining MCP tool-name drift in rules/docs, added a lightweight post-meeting automation to update briefing **Executive Summary** “Latest Updates” bullets, added calendar health suggestions (no auto-booking), and added a competitive analysis write-back path (via Account Manager).
+
+**Changes:**
+- ✅ **Restored sync protocol**: Added `workflows/core/merchant-sync-protocol.md` and aligned references.
+- ✅ **Tool-name correctness**: Updated rules/docs to use the correct MCP tool names (not legacy `*-mcp_*` forms).
+- ✅ **Post-meeting automation (scoped)**: Meeting notes can now drive **Executive Summary** update bullets (no extra artifacts).
+- ✅ **Calendar improvements (suggestions only)**: Morning Briefing can suggest prep blocks, breaks, and boundary flags using `personal-config.md` rules.
+- ✅ **Competitive write-back**: Added guidance for persisting competitive analysis to `raw-files/additional-context/competitive-analysis.md` via Account Manager.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.14.0 → v8.15.0) - calendar suggestion step + tool name correction
+- `.cursor/rules/account-manager.mdc` - exec summary bullets step, tool name corrections, competitive write-back section
+- `.cursor/rules/setup-handler.mdc` - tool name correction for email-style learning
+- `.cursor/rules/competebot.mdc` - competitive write-back handoff guidance
+- `workflows/core/SYNC-QUICK-REFERENCE.md` - corrected Slack search tool reference
+- `workflows/core/merchant-sync-protocol.md` (NEW) - single source of truth for sync execution
+- `README.md` - updated “New in” version callout
+- `CHANGELOG.md` - v8.15.0 release notes
+
+## v8.14.0 - December 12, 2025
+
+### Sidekick/AI Positioning, Editions Awareness, Competebot Agent & Agent Scope Clarifications
+
+**Summary:** Added Competebot as a dedicated competitive intelligence agent (spun off from SE Coach). Added protocols for positioning Shopify AI capabilities (Sidekick, Shop App AI) with merchants. Enhanced awareness of Editions product releases. Clarified agent responsibilities - SE Coach now focuses purely on coaching (offers feedback only when requested).
+
+**Changes:**
+
+#### 🆕 Competebot Agent (NEW)
+- 🏆 **New Dedicated Agent**: Competitive intelligence spun off from SE Coach into focused agent
+- 🎯 **Trigger Scenarios**: Competitor mentioned, migration opportunity, competitive eval, objection handling
+- 📊 **Positioning Philosophy**: Lead with Shopify strengths, acknowledge competitor capabilities, merchant-outcome focused
+- 🔗 **Agent Collaboration**: Works with Solutions Architect for technical designs, provides positioning highlights
+- 📋 **Playbooks**: Competitor-specific guidance (Enterprise, Mid-Market, Open-Source, Adjacent platforms)
+- 🛡️ **Objection Handling**: S.T.A.R. method framework (Situation, Truth, Advantage, Reference)
+- ✨ **Agent Integration**: Added YAML frontmatter for Cursor's "apply intelligently" feature, standardized agent structure to match other agents
+
+#### SE Coach Refinement
+- 🎓 **Coaching-Only Focus**: Removed competitive intelligence (now in Competebot)
+- 💬 **Consent-Based Coaching**: SE Coach now offers feedback only when requested - e.g., *"I noticed something - would you like feedback?"*
+- 🤝 **Competebot Handoff**: When competitors detected, SE Coach offers to involve Competebot
+
+#### Sidekick & AI Positioning Protocol (Orchestrator 0.1.2, Solutions Architect 2.0)
+- 🤖 **Sidekick Positioning**: Framework for discussing AI capabilities with merchants (Sidekick vs Shop App AI vs Custom AI)
+- 🎯 **Solution Design Routing**: Clear handoff between general AI questions (Orchestrator) and custom AI architecture (Solutions Architect)
+- 💬 **Competitive AI Conversations**: Routed to Competebot for positioning against competitor AI capabilities
+- 🔧 **Technical AI Integration**: Solutions Architect handles custom AI/ML architecture (third-party AI services, data pipelines)
+- ❌ **Removed "Shopify Magic"**: No longer using this terminology
+
+#### Editions Awareness Protocol (Orchestrator, Solutions Architect 2.1)
+- 📦 **Release Awareness**: Check recent Editions announcements before proposing workarounds
+- ✅ **GA Status Verification**: Flag features announced but not yet generally available
+- 🔄 **Solution Hierarchy Integration**: Native → Recent Editions → App → Primitives → Custom
+- 📅 **Daily Briefing Integration**: Flag new capabilities relevant to active merchant conversations
+
+#### Batch Processing Enhancement (Orchestrator)
+- ⚡ **Workflow-Specific Patterns**: Detailed parallel MCP patterns for Morning Briefing, Merchant Sync, Technical Research, Priority Dashboard
+- 📋 **Clear Sequencing**: Table format showing which MCPs can run in parallel vs sequential per workflow
+
+#### Agent Scope Clarifications
+- 📧 **Email Drafting Workflow** (Account Manager 11.13, Editor Shoppy):
+  - Account Manager: Retrieves email threads from Gmail MCP
+  - Editor Shoppy: Drafts/composes emails with tone and values alignment
+  - Clear workflow table with step-by-step agent responsibilities
+
+#### SE-NTRAL Query Triggers (Orchestrator)
+- 🔗 **Mandatory SE-NTRAL Checks**: Defined trigger scenarios for querying SE-NTRAL before proposing custom solutions
+- 📝 **Query Patterns**: Example queries for complex integrations, multi-market architectures, B2B customizations
+
+**Files Modified:**
+- `.cursor/rules/competebot.mdc` (NEW) - Dedicated competitive intelligence agent
+- `.cursor/rules/orchestrator.mdc` (v8.13.0 → v8.14.0) - Sidekick protocol, Editions awareness, batch processing, SE-NTRAL triggers, Competebot routing
+- `.cursor/rules/solutions-architect.mdc` - Sidekick routing, Editions awareness protocol, Competebot collaboration
+- `.cursor/rules/account-manager.mdc` - Email drafting scope clarification (Section 11.13)
+- `.cursor/rules/se-coach.mdc` - Removed competitive intelligence, added consent-based coaching philosophy
+- `.cursor/rules/editor-shoppy.mdc` - Email drafting ownership clarification
+- `CHANGELOG.md` - v8.14.0 release notes
+
+**User Impact:**
+- ✅ **Better Competitive Support**: Dedicated Competebot agent for positioning and objection handling
+- ✅ **Focused Coaching**: SE Coach now purely coaching-focused, offers feedback only when requested
+- ✅ **Better AI Conversations**: Clear framework for positioning Shopify AI capabilities
+- ✅ **Reduced Redundant Workarounds**: Editions awareness prevents proposing solutions for solved problems
+- ✅ **Clearer Agent Responsibilities**: 6 agents with distinct, non-overlapping responsibilities
+- ✅ **Faster Workflows**: Enhanced batch processing patterns reduce latency
+- ✅ **Leveraged Team Knowledge**: SE-NTRAL triggers ensure cross-SE consultation for complex solutions
+
+---
+
+## v8.13.0 - December 11, 2025
+
+### SA Lightweight Research Protocol & Agent Routing Improvements
+
+**Summary:** Added lightweight research protocol to Solutions Architect agent to prevent hallucinations in technical recommendations. Improved orchestrator routing to better delegate to specialized agents. Removed `.claude/` development files from git tracking (kept locally for development).
+
+**Changes:**
+
+#### Solutions Architect Research Protocol
+- 🔍 **Research-First Approach**: SA agent now verifies capabilities via MCP before making technical recommendations
+- ⚠️ **Anti-Hallucination**: Explicit instruction to cite sources and avoid unsupported technical claims
+- 📋 **Query Type Recognition**: Distinguishing simple lookups from complex analysis work
+- 🎯 **Evidence-Based**: All architecture recommendations backed by documentation or MCP research
+
+#### Orchestrator Routing Improvements
+- 🎯 **Better Agent Delegation**: Improved routing rules to load specialized agents for domain-specific queries
+- 📋 **Clarified Agent Scopes**: Updated agent collaboration section with clearer responsibility definitions
+- 🔄 **Agent Loading Policy**: Default to loading agents even for simple queries in their domain
+
+#### Context Engineering Documentation (Local Development Only)
+- 📄 **context-engineering-guide.md**: Comprehensive guide for agent architecture and MDC editing (kept locally in `.claude/`)
+- 🐛 **known-issues.md**: Documented common issues and mitigation strategies (kept locally in `.claude/`)
+- 🔒 **`.claude/` now gitignored**: Development context files stay local, not shared in repo
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.12.1 → v8.13.0) - Routing improvements, agent scope clarifications
+- `.cursor/rules/solutions-architect.mdc` - Compressed research section, clarified platform expertise scope
+- `.gitignore` - Added `.claude/` to prevent tracking development context
+- `CHANGELOG.md` - v8.13.0 release notes
+- `README.md` - Version reference update
+
+**User Impact:**
+- ✅ **More Reliable Technical Recommendations**: SA agent explicitly researches before answering
+- ✅ **Better Agent Loading**: Specialized agents load more consistently for domain-specific questions
+- ✅ **Reduced Hallucinations**: Research protocol catches unsupported claims early
+- ✅ **Cleaner Repo**: Development context stays local, production agents stay lean
+
+---
+
+## v8.12.1 - December 10, 2025
+
+### Full Transcript Extraction from Gemini Notes Emails
+
+**Summary:** Enhanced meeting notes capture to fetch full transcripts from linked Google Docs, not just the email summary. Gemini/Otter/Fireflies emails contain only summaries - the actual transcript lives in a linked document.
+
+**Problem Identified:**
+- Gemini Notes emails contain summary overview only (truncated)
+- Full meeting transcript exists in linked Google Doc
+- Sync was capturing email body (summary) instead of full transcript content
+
+**Changes:**
+
+#### New Transcript Extraction Protocol (Section 11.5.0.1)
+- 🆕 **Link Detection**: Scans meeting note emails for Google Doc/Drive transcript links
+- 📄 **Document Fetch**: Extracts doc ID and fetches full transcript via `mcp_gworkspace_read_file`
+- ✅ **Complete Content**: Appends full transcript under `## Full Transcript/Notes` section
+- ⚠️ **Fallback Handling**: Uses email body with flag if transcript fetch fails
+
+**Transcript Link Patterns Detected:**
+- `docs.google.com/document/d/[DOC_ID]`
+- `drive.google.com/file/d/[FILE_ID]`
+- "View the full transcript" links
+- "Notes by Gemini" with accompanying doc link
+
+**Enhanced Gmail Sync (Section 11.5 Step 1):**
+- 🚨 **Mandatory Transcript Extraction**: For all meeting note emails with doc links
+- 📋 **Structured Output**: TL;DR + Key Outcomes + Full Transcript (not summary)
+- 🔗 **Source Attribution**: Documents original email + transcript document URL
+
+**Files Modified:**
+- `.cursor/rules/account-manager.mdc` - Added Section 11.5.0.1, updated Step 1
+
+**User Impact:**
+- ✅ **Complete Meeting Context**: Full transcripts captured, not just summaries
+- ✅ **Better AI Analysis**: More content for insights extraction
+- ✅ **Audit Trail**: Clear attribution of email summary vs full transcript source
+
+---
+
+## v8.12.0 - December 10, 2025
+
+### Content Classification & Meeting Transcript Extraction
+
+**Summary:** Fixed critical sync issue where meeting notes were being incorrectly categorized as emails. Added intelligent content classification that routes content to the correct `raw-files/` subfolder based on actual content type, not source. Added explicit meeting transcript extraction from Google Drive folders.
+
+**Problem Identified:**
+- Meeting notes from Gemini, Otter, Fathom, etc. were being saved to `emails/` folder
+- Content classification was based on source (Gmail MCP) rather than content type
+- Meeting transcripts in Google Drive weren't being systematically extracted
+
+**Changes:**
+
+#### New Content Classification Protocol (Section 11.5.0)
+- 🆕 **Content-Based Routing**: Routes content to correct folder based on actual content, not source MCP
+- 📋 **Classification Table**: Clear mapping of content types to destination folders
+  - Meeting Notes/Transcripts → `meeting-notes/`
+  - Email Threads → `emails/`
+  - Meeting Invites (agenda-only) → `emails/`
+  - Documents → `documents/`
+- 🔍 **Detection Algorithm**: Pattern matching for meeting note indicators
+  - "Meeting Notes", "Gemini Notes", "Transcript", "Call Summary"
+  - "Discovery Call", "Demo", "Workshop", "Touchpoint"
+  - Subject endings with "Meeting" or "Call"
+  - Structured content (TL;DR, Key Outcomes, Next Steps)
+- ⚡ **Email Patterns**: Identifies true email threads (Re:, Fwd:, conversations)
+
+#### Enhanced Gmail Sync (Section 11.5 Step 1)
+- 🚨 **Mandatory Classification**: All Gmail results now pass through content classification
+- ✅ **Smart Routing**: Meeting notes → `meeting-notes/`, emails → `emails/`
+- 📝 **Template Application**: Meeting notes use Meeting Notes Template (Section 2.1)
+
+#### Enhanced Google Drive Sync (Section 11.5 Step 3-4)
+- 🚨 **Mandatory Classification**: Drive documents classified before saving
+- 🆕 **Meeting Transcript Extraction (Step 4)**:
+  - Searches `Will SE - Opportunities/[merchant]/` folder for transcripts
+  - Identifies by filename patterns (YYYY-MM-DD, "transcript", "notes", "meeting")
+  - Reads full content, applies Meeting Notes Template
+  - Extracts TL;DR, sentiment, key outcomes, next steps
+  - Prevents duplication (skips if already exists in `meeting-notes/`)
+
+**Files Modified:**
+- `.cursor/rules/account-manager.mdc` - Added Section 11.5.0, updated Steps 1, 3, 4
+- `CHANGELOG.md` - v8.12.0 release notes
+
+**User Impact:**
+- ✅ **Accurate File Organization**: Meeting notes now correctly saved to `meeting-notes/` folder
+- ✅ **Better Context Access**: Transcripts extracted and formatted consistently
+- ✅ **No Manual Cleanup**: Classification happens automatically during sync
+- ✅ **Backward Compatible**: Existing files not affected, only new syncs use classification
+
+**Migration:** No action required - classification applies automatically to new syncs. Existing misclassified files can be manually moved if desired.
+
+---
+
+## v8.11.1 - December 10, 2025
+
+### Gumloop + Salesforce Troubleshooting
+
+**Summary:** Added critical troubleshooting step for Gumloop flows that involve Salesforce operations. Salesforce must be authenticated within Gumloop itself (separate from MCP config).
+
+**Changes:**
+- ✨ **Issue 6a (NEW)**: Gumloop + Salesforce Authentication - check this FIRST when Salesforce operations fail
+- 📋 **Key Insight**: MCP config handles Cursor ↔ Gumloop; Gumloop integrations handle Gumloop ↔ Salesforce
+- 🔧 **Workspace**: Use `banff` as the Salesforce workspace in Gumloop
+- 📊 **Quick Reference**: Added to table for fast lookup
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.11.0 → v8.11.1)
+- `.cursor/rules/troubleshooting.mdc` (v8.11.0 → v8.11.1)
+- `CHANGELOG.md` - v8.11.1 release notes
+
+---
+
+## v8.11.0 - December 10, 2025
+
+### Troubleshooting Branch Preparation
+
+**Summary:** Version bump for troubleshooting improvements branch. Preparing enhanced MCP debugging workflows.
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.9.0 → v8.11.0)
+- `.cursor/rules/troubleshooting.mdc` (v8.10.1 → v8.11.0)
+- `README.md` - Version reference update
+- `CHANGELOG.md` - v8.11.0 release notes
+
+---
+
+## v8.10.1 - December 5, 2025
+
+### Troubleshooting Agent Major Update - Back to Basics Protocol
+
+**Summary:** Complete overhaul of the Troubleshooting agent with "Back to Basics" protocol to prevent rabbit holes during MCP setup and debugging. Added new MCPs, updated configurations from Vault research, and incorporated common issues discovered from Slack channel analysis.
+
+**Changes:**
+
+#### Back to Basics Protocol (Anti-Rabbit-Hole)
+- 🚨 **30-Second Reset**: New first step that solves 80% of issues (`pkill` + restart Cursor)
+- ✅ **DO/DON'T Rules**: Clear guidelines to prevent over-engineering fixes
+- 🎯 **Simple First**: "If your fix involves more than editing mcp.json or running a simple terminal command, STOP"
+- 📋 **Validation Hierarchy**: 4-level systematic approach (JSON → Fields → Auth → Prerequisites)
+
+#### New MCPs Added
+- `se-ntral` - Cross-SE merchant context (uses `quick mcp se-ntral`)
+- `observe-mcp` - Observe AI for debugging (uses `shopify-mcp-bridge`)
+- `vault-set-search` - Vault document search (uses internal npm registry)
+
+#### Updated Configurations (from Vault Research)
+- `playground-slack-mcp`: Updated to use internal npm registry (`--registry=https://npm.shopify.io/node/`)
+- `dev-mcp`: Added npx alternative for users without `dev` command installed
+- Added popularity metrics (users count) for each MCP from Vault
+- Added support channel references for escalation
+
+#### New Common Issues (from Slack Research)
+- **Issue 9**: GitHub Error 128 (Slack MCP SSO authorization required)
+- **Issue 10**: "command not found: npx/uvx" path fixes
+- **Issue 11**: ModuleNotFoundError packaging (shopify-mcp-bridge pip install)
+- **Issue 12**: Loading timeout troubleshooting
+- **Issue 5**: "No Tools or Prompts" error (very common - usually auth or JSON issues)
+
+#### Escalation Guidance
+- When to escalate to human help vs continue troubleshooting
+- Specific Slack channels: #model-context-protocol, #ai-centaurs, #se-assistant, #revenue-ai-usecases
+- MCP-specific support contacts
+
+**Research Sources:**
+- Slack channels: #revenue-ai-usecases, #ai-centaurs, #se-assistant, #model-context-protocol
+- Vault MCP documentation and setup guides
+- User's working `~/.cursor/mcp.json` configuration
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (v1.0 → v8.10.1) - Complete rewrite
+- `CHANGELOG.md` - v8.10.1 release notes
+
+**User Impact:**
+- ✅ **Faster resolution**: 30-second reset solves most issues
+- ✅ **No rabbit holes**: Clear DO/DON'T rules prevent over-engineering
+- ✅ **Better coverage**: New MCPs and common issues documented
+- ✅ **Easy escalation**: Clear guidance on when and where to get help
+
+**Note:** `sage-mcp` intentionally excluded (not ready for production use).
+
+---
+
+## v8.10.0 - December 4, 2025
+
+### Email Drafting Enhancements, Work Hours Configuration & Salesforce Formatting Architecture
+
+**Summary:** Refined email drafting workflow with copy-paste ready format, pre-draft validation to prevent over-engineering, aggressive MDC file condensing for faster agent loading, optional work hours and calendar rules setup, and simplified Salesforce formatting architecture.
+
+**Changes:**
+
+#### Email Drafting Refinements (Editor Shoppy)
+- 🔧 **Copy-Paste Ready Format**: Removed HTML/plain text contradictions
+  - Unified terminology: "copy-paste ready format" throughout
+  - Clear ending guidance: ALWAYS end after closing pattern (e.g., "Best,")
+  - **CRITICAL**: Never include user's name/signature - Gmail adds signatures automatically
+  - Added closing pattern examples (casual/professional/formal)
+  - Learn opening/closing patterns from EMAIL STYLE PROFILE
+- ✅ **Template Updates**: Fixed all example emails to demonstrate proper ending (4 examples updated)
+- 📝 **User Experience**: Emails end cleanly at closing - no signature bloat, ready to paste into Gmail
+
+#### Pre-Draft Validation (Editor Shoppy)
+- 🚨 **Mandatory Merchant Context Check**: Before drafting technical content, MUST read merchant folder
+  - Auto-detect merchant name from request
+  - Read briefing-document.md, discovery-assessment.md, technical-assessment.md
+  - Challenge premise: Does solution solve actual merchant problem? Is there simpler alternative?
+  - Flag inappropriate solutions BEFORE drafting
+- 💡 **Example**: "Draft reply to Sean about Hydrogen" → Read UVU context → Challenge if no validated need
+- ✅ **Result**: Prevents over-engineering by validating against merchant's actual requirements
+
+#### MDC File Condensing (Performance)
+- ⚡ **Account Manager Section 11.13**: Condensed Gmail thread context protocol to essentials only
+  - Removed redundant examples and verbose explanations
+  - Kept critical workflow: search → extract → format → return
+  - ~40% reduction in section size
+- ⚡ **Setup Handler Updates**: Minor refinements for clarity
+- 🎯 **Impact**: Faster agent loading when Email/Account Manager agents invoked together
+
+#### Work Hours & Calendar Rules Setup (NEW)
+- ✨ **New Optional Step 4.5**: Ask user for work hours and calendar preferences during setup
+- 📅 **Sensible Defaults**: 9-5 work hours, 12-1pm lunch, 2hrs continuous meetings max, 6hrs daily max, 4+ merchant meetings = heavy day
+- 🎯 **Template-Based**: Defaults in `templates/personal-config-template.md` with real values (no placeholders)
+- ⚙️ **Customizable**: User can accept defaults or customize each rule (work hours, morning prep, lunch, thresholds, Friday blocks)
+- ✅ **Always Complete**: Every user gets usable calendar rules in personal-config.md (no manual editing needed)
+- 🌍 **Timezone-Aware**: Uses timezone from Step 4 for all time-based rules
+- 🚫 **Optional Rules**: Can disable morning prep block, lunch hour, or Friday blocks if not applicable
+- **Calendar Rule Categories:**
+  - **Hard Boundaries**: Work hours (9-5 default), morning prep block (9-10am optional), focus time blocks
+  - **Strong Preferences**: Lunch hour (12-1pm), continuous meeting threshold (2hrs), recurring touchbase protection
+  - **Nice-to-Have**: Heavy meeting day threshold (4+ merchants), daily hours limit (6hrs), Friday protected blocks (L&D 2-4pm, Planning 4-5pm)
+
+#### Salesforce Formatting Architecture Simplification (NEW)
+- 🏗️ **Architecture Change**: Only `setup-handler.mdc` references `templates/personal-config-template.md`
+- 📋 **Setup Flow**: Handler reads template → Writes to personal-config.md (whether default or custom)
+- 🎯 **Agent Simplification**: All other agents only read `personal-config.md` (no template references, no fallback logic)
+- ✅ **Result**: personal-config.md ALWAYS has formatting rules after setup
+- 🧹 **Cleaner**: Agents don't need to know about template location or fallback patterns
+
+#### MDC File Cleanup (NEW)
+- 🧹 **Lean MDC Files**: Removed version history sections from all MDC files
+- 📋 **Single Source of Truth**: All version tracking now ONLY in CHANGELOG.md
+- ⚡ **Reduced Bloat**: setup-handler.mdc (~40 lines removed), troubleshooting.mdc (~17 lines removed)
+- 🎯 **Focus**: MDC files stay operational, not historical
+
+**Files Modified:**
+- `.cursor/rules/editor-shoppy.mdc` - Email format refinements, pre-draft validation
+- `.cursor/rules/account-manager.mdc` - Section 11.13 condensing, Salesforce formatting references simplified
+- `.cursor/rules/setup-handler.mdc` - Added Step 4.5 (calendar rules), simplified template architecture, removed version history
+- `.cursor/rules/troubleshooting.mdc` - Salesforce formatting references simplified, removed version history
+- `templates/personal-config-template.md` - Added complete calendar rules with sensible defaults (no placeholders)
+- `CHANGELOG.md` - v8.10.0 release notes
+
+**User Impact:**
+- ✅ **Cleaner emails**: No more accidental signature duplication in Gmail
+- ✅ **Better recommendations**: Pre-draft validation prevents over-engineering solutions
+- ✅ **Faster responses**: MDC condensing reduces agent loading time
+- ✅ **Clear patterns**: Learn and apply user's preferred closing style
+- ✅ **Complete Setup**: Users get work hours, calendar rules, and Salesforce formatting during onboarding
+- ✅ **No Placeholders**: Calendar rules have real values (9-5, 12-1pm, etc.) ready to use
+- ✅ **Easy Customization**: Can accept defaults or customize each rule individually
+- ✅ **Simpler Agents**: Cleaner code, faster loading (no template fallback logic)
+- ✅ **Lean MDC Files**: Version history removed from operational files
+
+**Migration:** No action required - improvements apply automatically to all workflows and new setups
+
+---
+
+## v8.9.0 - November 28, 2025
+
+### SE-NTRAL MCP Collaborative Intelligence Integration
+
+**Summary:** Integrated se-ntral MCP to enable cross-SE merchant intelligence, collaborative learning, and architecture pattern sharing. Solutions Engineers can now search for similar merchants, reference proven solutions, and consult with peers on complex requirements.
+
+**Version Note:** Bumped to v8.9.0 (Will's v8.8.0 = Fellow MCP, v8.8.1 = Launch Case Notes Gumloop)
+
+**Changes:**
+
+#### New MCP Integration: se-ntral
+- ✨ **Added**: `se-ntral` MCP to core Shopify MCPs list
+- 🎯 **Purpose**: Cross-reference merchant requirements, architecture, and tech stacks across all SEs
+- 🔍 **Capabilities**:
+  - Similar merchant discovery by tech stack, requirements, or industry
+  - Architecture precedent lookup (how other SEs solved similar challenges)
+  - Pattern recognition across merchant segments
+  - SE consultation identification for complex use cases
+
+#### Orchestrator Updates (v8.9.0)
+- 📋 **Section 0.4**: Added `se-ntral` to Core Shopify MCPs list
+- 🔒 **Classification**: All se-ntral results marked `[INTERNAL-ONLY]`
+- 📐 **Design Pattern**: Maintains consistency - no dedicated subsection for se-ntral (like other MCPs, detailed usage lives in agent files)
+
+#### Solutions Architect Updates
+- ✅ **MANDATORY Collaborative Intelligence Check**: Added to research process (Section 6.2)
+  - Before proposing custom solutions, ALWAYS search se-ntral for similar merchants
+  - Query examples: tech stack, requirements, integrations
+  - Prevents reinventing solutions, enables SE-to-SE consultation
+- 🏗️ **Solution Hierarchy Enhancement** (Platform Limitation Research):
+  - Step 3: **NEW** - SE-NTRAL Precedent Check (mandatory before custom development)
+  - Query similar merchants, review SE solutions, consult peers, reuse patterns
+  - Reordered: Native → App → SE-NTRAL → Primitives → Roadmap → Custom
+- 📚 **Information Sources Update** (Section 5):
+  - Added se-ntral to Tier 2 Internal Resources
+  - Simple routing: "Similar merchants/architectures?" → se-ntral
+  - MCP Quick Reference: se-ntral entry with search, usage, output format
+- 🔧 **Framework Enhancement**: Updated creative solution proposal framework
+  - Step 2: Check se-ntral precedents (MANDATORY) before proposing custom
+  - Include precedent findings in architecture recommendations
+  - Document consultation suggestions when complex solutions found
+
+#### Key Features
+- **Proactive Search**: Solutions Architect automatically searches se-ntral when designing architecture
+- **User-Triggered**: Account Manager can search on user request or during new opportunities
+- **Search Strategies**:
+  - By tech stack: "Find merchants using [SAP/NetSuite/Deposco]"
+  - By requirement: "Find merchants with [serial tracking/warranty/B2B pricing]"
+  - By industry: "Find [retail/fashion] merchants with [requirement]"
+  - By integration: "Find merchants integrating [system] with Shopify"
+- **Output Format**: Merchant name, SE owner, similarity reason, SE-NTRAL link, consultation suggestion
+- **Collaboration**: Direct links to merchant pages: `https://se-ntral.quick.shopify.io/merchants/[merchant-slug]`
+
+**User Impact:**
+- ✅ **Accelerated Solution Design**: Reference proven patterns instead of starting from scratch
+- ✅ **SE-to-SE Collaboration**: Easy identification of subject matter experts for consultation
+- ✅ **Reduced Rework**: Prevent proposing solutions that other SEs already built
+- ✅ **Knowledge Sharing**: Collective SE team intelligence accessible across all merchants
+- ✅ **Better Recommendations**: Data-driven architecture decisions based on similar merchant precedents
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (v8.9.0 - added se-ntral integration)
+- `.cursor/rules/solutions-architect.mdc` (added se-ntral to workflow, sources, solution hierarchy)
+- `CHANGELOG.md` (v8.9.0 release notes)
+
+**Note:** se-ntral MCP is already configured in `~/.cursor/mcp.json` via Quick command.
+
+---
+
 ## v8.7.5 - November 21, 2025
 
 ### Critical Setup Workflow Bug Fixes
@@ -362,7 +973,7 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 
 #### New Troubleshooting Agent
 - 🆕 **troubleshooting.mdc**: Lean intelligent agent for MCP diagnostics (~350 lines)
-- **MCP Quick Reference**: JSON templates + basic descriptions for all 10 MCPs (revenue-mcp, gworkspace-mcp, support-core, vault-mcp, shopify-dev, scout, data-portal-mcp, playground-slack-mcp, gumloop-mcp-tools)
+- **MCP Quick Reference**: JSON templates + basic descriptions for all 10 MCPs (revenue-mcp, gworkspace-mcp, support-core, vault-mcp, dev-mcp, scout, data-portal-mcp, playground-slack-mcp, gumloop-mcp-tools)
 - **Proactive Validation**: Auto-validates and repairs `~/.cursor/mcp.json` using templates
 - **Auto-Fix Logic**: Identifies common issues (missing fields, wrong paths, typos, placeholder tokens, URL-decoded cookies)
 - **8 Diagnostic Issues**: PII permissions, "not connected", OAuth failures, stale tokens, merchant sync, Gumloop 403, Slack cookie encoding, gworkspace secrets
@@ -481,11 +1092,11 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 - 🆕 **PARALLEL MCP QUERIES**: Protocol for executing independent MCPs simultaneously
 - ✅ Parallel: Calendar + Slack + Salesforce (independent data sources)
 - ✅ Parallel: Gmail + Drive search (independent searches)
-- ✅ Parallel: Multiple shopify-dev + support-core queries (independent research topics)
+- ✅ Parallel: Multiple dev-mcp + support-core queries (independent research topics)
 - ❌ Sequential: File reads that inform subsequent queries, file updates (safety)
 - Updated morning/EOD workflows for parallel Calendar + Slack + Salesforce queries
 - Updated Account Manager sync for parallel context gathering (Gmail + Slack + Drive + Salesforce)
-- Updated Solutions Architect for parallel research queries (shopify-dev + support-core + vault-mcp)
+- Updated Solutions Architect for parallel research queries (dev-mcp + support-core + vault-mcp)
 - **Expected impact**: 60s complex queries → 20-30s with parallel execution
 
 **Files Changed:**
@@ -585,7 +1196,7 @@ https://github.com/shopify-playground/se-assistant/blob/main/workflows/core/setu
 
 #### 4. Mandatory Inline Citation & URL Collection System (NEW - Transparency & Shareability)
 - **URL collection protocol** - Every MCP query must capture source URL
-- **MCP URL sources:** shopify-dev → construct docs URLs, support-core → help article URLs
+- **MCP URL sources:** dev-mcp → construct docs URLs, support-core → help article URLs
 - **Inline citations** - Every claim has hyperlinked source: `[claim](https://source-url)`
 - **Shareable Resources section (MANDATORY)** - Copy-paste ready URLs for merchants/proposals
 - **Internal Resources section** - SE team knowledge (Google Drive), Vault, Scout marked `[INTERNAL-ONLY]`

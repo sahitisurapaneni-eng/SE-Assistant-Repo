@@ -53,21 +53,21 @@ work_location: [e.g., Home (Monday-Friday), Hybrid, Office]
 
 ---
 
-## 📋 CALENDAR MANAGEMENT RULES (Actions)
+## 📋 CALENDAR MANAGEMENT RULES (Default Settings)
+
+**Note:** These are RECOMMENDED defaults. Customize during setup or update later if needed.
 
 ### 🚨 HARD BOUNDARIES (Never Violate Without Explicit Permission)
 
 | Rule ID | Condition | Action | Parameters |
 |---------|-----------|--------|------------|
-| **HB-1** | Meeting scheduled before work hours | **FLAG** as boundary violation + suggest reschedule | `time < [YOUR_START_TIME]` |
-| **HB-2** | Meeting scheduled after work hours | **FLAG** as boundary violation + suggest reschedule | `time > [YOUR_END_TIME]` |
-| **HB-3** | Meeting scheduled over morning planning block (optional) | **FLAG** as critical violation + **NEVER** suggest this time | `[YOUR_MORNING_BLOCK_TIME, if you have one]` |
+| **HB-1** | Meeting scheduled before work hours | **FLAG** as boundary violation + suggest reschedule | `time < 09:00` |
+| **HB-2** | Meeting scheduled after work hours | **FLAG** as boundary violation + suggest reschedule | `time > 17:00` |
+| **HB-3** | Meeting scheduled over morning prep block | **FLAG** as critical violation + **NEVER** suggest this time | `09:00-10:00 every weekday` |
 | **HB-4** | Attempting to schedule over "Focus time" blocks | **PROTECT** + treat as unavailable time | `event.title contains "Focus time"` |
 
-**Example values to fill in:**
-- `[YOUR_START_TIME]`: e.g., `09:00`
-- `[YOUR_END_TIME]`: e.g., `16:00` or `17:00`
-- `[YOUR_MORNING_BLOCK_TIME]`: e.g., `09:00-10:00 every weekday` (optional - remove HB-3 if not applicable)
+**Default Work Hours:** 9am-5pm  
+**Default Morning Prep Block:** 9-10am (optional - can be disabled)
 
 ---
 
@@ -75,11 +75,14 @@ work_location: [e.g., Home (Monday-Friday), Hybrid, Office]
 
 | Rule ID | Condition | Action | Parameters |
 |---------|-----------|--------|------------|
-| **SP-1** | Meeting during lunch hour | **FLAG** as suboptimal + suggest alternative | `[YOUR_LUNCH_TIME, e.g., 12:00-13:00]` |
+| **SP-1** | Meeting during lunch hour | **FLAG** as suboptimal + suggest alternative | `12:00-13:00` |
 | **SP-2** | Tentative optional meeting | **IGNORE** in meeting count + assume NOT attending | `event.responseStatus == "tentative" AND event.title contains ["L&L", "Office Hours", "Optional"]` |
 | **SP-3** | Missing prep block before critical demo | **FLAG** + suggest adding prep block | If `demo_duration >= 60min` and no buffer >= 30min before |
-| **SP-4** | Back-to-back meetings exceeding threshold | **WARN** + suggest break | If continuous meetings > [YOUR_THRESHOLD, e.g., 120min] |
+| **SP-4** | Back-to-back meetings exceeding threshold | **WARN** + suggest break | If continuous meetings > 120min |
 | **SP-5** | Recurring merchant touchbase | **PROTECT** + never suggest rescheduling | `event.summary contains ["Weekly Touch base", "Weekly sync", etc.]` |
+
+**Default Lunch:** 12-1pm  
+**Default Meeting Threshold:** 2 hours continuous
 
 ---
 
@@ -87,15 +90,21 @@ work_location: [e.g., Home (Monday-Friday), Hybrid, Office]
 
 | Rule ID | Condition | Action | Parameters |
 |---------|-----------|--------|------------|
-| **NH-1** | Multiple merchant meetings in one day | **NOTE** heavy meeting load | Count meetings with external attendees >= [YOUR_LIMIT, e.g., 4] |
-| **NH-2** | Total meeting hours exceeds threshold | **WARN** + suggest declining optional meetings | Sum meeting duration >= [YOUR_LIMIT, e.g., 360min] |
-| **NH-3** | Protected recurring block has meetings | **FLAG** as flex-but-suboptimal + suggest alternatives | `day == [YOUR_DAY] AND time == [YOUR_BLOCK]` |
-| **NH-4** | Weekly ritual disrupted | **FLAG** + note disrupts important routine | `day == [YOUR_DAY] AND time == [YOUR_RITUAL_TIME]` |
+| **NH-1** | Multiple merchant meetings in one day | **NOTE** heavy meeting load | Count meetings with external attendees >= 4 |
+| **NH-2** | Total meeting hours exceeds threshold | **WARN** + suggest declining optional meetings | Sum meeting duration >= 360min (6 hours) |
+| **NH-3** | Protected recurring block has meetings | **FLAG** as flex-but-suboptimal + suggest alternatives | `day == "Friday" AND time == 14:00-16:00` (L&D Time) |
+| **NH-4** | Weekly ritual disrupted | **FLAG** + note disrupts important routine | `day == "Friday" AND time == 16:00-17:00` (Planning) |
 
-**Customize these rules based on your work style:**
-- Adjust meeting thresholds based on your capacity
-- Add/remove rules as needed for your scheduling preferences
-- Make rules stricter (move to STRONG PREFERENCES) if they're critical for you
+**Default Thresholds:**
+- Heavy meeting day: 4+ merchant meetings
+- Maximum meeting hours: 6 hours/day
+- Protected Friday blocks: 2-4pm (L&D), 4-5pm (Planning)
+
+**Customization Notes:**
+- All times are in your local timezone (set in Work Schedule section)
+- Adjust thresholds based on your capacity and role
+- Remove optional rules (HB-3, NH-3, NH-4) if not applicable
+- Add your own protected time blocks as needed
 
 ---
 
@@ -232,7 +241,7 @@ ORDER BY
 
 ### Calendar Query Template
 ```javascript
-mcp_gworkspace-mcp_calendar_events({
+mcp_gworkspace_calendar_events({
   calendar_id: "primary",
   time_min: "YYYY-MM-DDT00:00:00Z",
   time_max: "YYYY-MM-DDT23:59:59Z",
@@ -345,46 +354,113 @@ ELSE IF ambiguous:
 
 ---
 
-## 📝 SALESFORCE FIELD FORMATTING RULES
+## 📝 SALESFORCE FIELD FORMATTING RULES (Default)
+
+**Note:** These are the DEFAULT formats used by SE Assistant. Customize during setup or update later if needed.
 
 ### SE Next Steps Field (Rich Text)
 
 **Field Type:** Rich Text  
 **Field Name:** SE_Next_Steps__c
 
-**Formatting Requirements:**
-1. Each date entry must have a line return (new line)
-2. Add an empty line between "Next Steps" header and the first historical date
-3. Most recent updates go at the top (reverse chronological order)
+**CRITICAL:** Salesforce rich text fields require HTML formatting for proper display and persistence.
 
-**Format Template:**
-```
-Next Steps
+---
 
-[Date] - [Action/Update text]
-[Date] - [Action/Update text]
-[Date] - [Action/Update text]
+#### Chat Display Format (User Validation)
+
+**Use markdown for readability when showing to user:**
+```markdown
+**Next Steps:** [Current actionable items]
+
+- Nov 3, 2025: [Most recent merchant interaction]
+- Oct 29, 2025: [Previous interaction]
+- Oct 22, 2025: [Earlier interaction]
 ```
 
 **Example:**
-```
-Next Steps
+```markdown
+**Next Steps:** Anatoli to ship API docs first week of Nov; SDG to deliver SOW within 24-48hrs
 
-Nov 3, 2025 - Completed technical deep-dive, working on custom integration requirements doc
-Oct 28, 2025 - Discovery call scheduled for Oct 30
-Oct 25, 2025 - Initial outreach, merchant interested in POS Pro
+- Nov 3, 2025: Weekly touchbase cancelled by O'Neal. Chris (CTO) back from paternity leave
+- Oct 29, 2025: Weekly touchbase - discussed resource constraints and timeline adjustments
+- Oct 22, 2025: Meeting conflicts due to executive team peak priorities
 ```
 
-**Implementation Notes:**
-- Use `\n\n` for empty line between header and dates
-- Use `\n` for line return between each date entry
+---
+
+#### Salesforce Push Format (Gumloop Execution)
+
+**Convert to HTML before sending to Gumloop (single continuous string, no newlines):**
+```html
+<p><strong>Next Steps:</strong> [Current actionable items]</p>
+<ul>
+<li>MMM D, YYYY: [Most recent merchant interaction]</li>
+<li>MMM D, YYYY: [Previous interaction]</li>
+<li>MMM D, YYYY: [Earlier interaction]</li>
+</ul>
+```
+
+**Example:**
+```html
+<p><strong>Next Steps:</strong> Anatoli to ship API docs first week of Nov; SDG to deliver SOW within 24-48hrs</p>
+<ul>
+<li>Nov 3, 2025: Weekly touchbase cancelled by O'Neal. Chris (CTO) back from paternity leave</li>
+<li>Oct 29, 2025: Weekly touchbase - discussed resource constraints and timeline adjustments</li>
+<li>Oct 22, 2025: Meeting conflicts due to executive team peak priorities</li>
+</ul>
+```
+
+**HTML Structure Details:**
+- `<p><strong>Next Steps:</strong> ...</p>` - Header with current action items (bold "Next Steps:")
+- `<ul>` - Unordered list wrapper for chronological entries
+- `<li>MMM D, YYYY: Update text</li>` - Individual date entries as list items
+- Most recent entries at top (reverse chronological)
 - Date format: `MMM D, YYYY` (e.g., Nov 3, 2025)
-- Each entry format: `[Date] - [Brief action/update]`
 
-**Customization:**
-- Adjust date format if your region uses different conventions
-- Modify entry format to match your communication style
-- Keep formatting consistent with Salesforce rich text requirements
+---
+
+### Launch Case Notes (Case Description Field)
+
+**Field Type:** Rich Text  
+**Field Name:** Description (on Case object)
+
+**Same HTML structure as SE Next Steps:**
+
+**Chat Display:**
+```markdown
+**Expected Launch Date:** MMM D, YYYY
+
+**Launch Updates:**
+- Nov 3, 2025: Migration status update
+- Oct 29, 2025: Implementation progress
+```
+
+**Salesforce Push:**
+```html
+<p><strong>Expected Launch Date:</strong> MMM D, YYYY</p>
+<p><strong>Launch Updates:</strong></p>
+<ul>
+<li>Nov 3, 2025: Migration status update</li>
+<li>Oct 29, 2025: Implementation progress</li>
+</ul>
+```
+
+**Content Focus:**
+- Launch implementation progress (migration, partner work, go-live prep)
+- Platform guidance provided to partners/merchants
+- Blockers and resolutions
+- Expected Launch Date changes
+
+---
+
+### Customization Notes
+
+**If you want different formatting:**
+- Customize during setup (Step 8.4)
+- Or update later: Copy this section to your personal-config.md and modify
+- Keep HTML structure valid for Salesforce rich text fields
+- Maintain consistency between Chat Display and Salesforce Push formats
 
 ---
 
@@ -396,8 +472,13 @@ Oct 25, 2025 - Initial outreach, merchant interested in POS Pro
 # Current config from mcp.json:
 api_key: [Your Gumloop API Key]
 user_id: [Your Gumloop User ID]
-saved_item_id: [Your Flow ID]  # SE Next Steps updater
+saved_item_ids: [Flow ID 1, Flow ID 2]  # Comma-separated list
 use_webhook_auth: true
+
+# Flow mapping:
+gumloop_flows:
+  se_next_steps: "6XyrReHhKyXrvLDaaTPNcF"  # Opportunity updates (index 0)
+  launch_case_notes: "<NEW_FLOW_ID>"        # Launch Case updates (index 1)
 ```
 
 **Verify current credentials:**

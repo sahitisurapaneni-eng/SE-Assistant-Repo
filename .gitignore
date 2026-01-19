@@ -2,7 +2,7 @@
 personal-config.md
 
 # Personal workflow files (only tracked on will-se-sandbox branch)
-.local-commands.md
+local-commands.md
 sync-sandbox.sh
 
 # Presentation materials
@@ -25,6 +25,7 @@ Thumbs.db
 .cursor/workspace/*
 !.cursor/workspace/tasks.json
 !.cursor/workspace/settings.json
+.cursor/tmp-sync-*
 *.swp
 *.swo
 *~
@@ -55,4 +56,5 @@ yarn.lock
 # Environment files
 .env
 .env.local
+.claude/
 

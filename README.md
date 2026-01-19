@@ -1,31 +1,40 @@
 # SE Assistant
 
-AI-powered research assistant for Shopify SE work. Automates context gathering from Gmail, Slack, Drive, and Salesforce to help you research faster and prioritize smarter.
+It's a cult. A movement. A following of devoted believers who have seen the light and refuse to go back to the dark ages of manual research and context gathering.
 
-**Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) for team sharing.**
+Just joking...
 
-**✨ New in v8.7.5:** Fixed critical setup workflow bugs - improved validation reporting and Git tracking configuration.
+The SE Assistant is a Cursor-based AI assistant specifically designed for Solutions Engineers. It's been described as "the best f* resource I've ever had for my work" – and for good reason.
+
+Built to understand the unique challenges of SE work, it helps you research merchants, prepare for calls, analyze technical requirements, and craft solutions faster than ever before. Think of it as your tireless research partner who never sleeps and always has the answers ready.
+
+SE Assistant features a multi-agent architecture with specialized AI agents working together seamlessly. The Orchestrator automatically routes your requests to specialized agents – Account Manager handles merchant context, Solutions Architect designs technical solutions, SE Coach provides discovery guidance, and Editor Shoppy crafts perfect messaging. Just ask naturally, no @ tags needed!
+
+**Built for SEs. Syncs to [SE-NTRAL](https://se-ntral.quick.shopify.io/) ⚡️ for team sharing.**
 
 ---
 
 ## 🚀 Setup Instructions
 
-📋 **Open your workspace folder in Cursor, then copy-paste this:**
-
+1. Claim a clouddo permit (required for the revenue-mcp): [Clouddo Permit](https://clouddo.shopify.io/permits?claim=sdp-pii)
+   - If you’ve already claimed the permit and it hasn’t been released yet, you don’t need to re-claim it — just wait for it to become active.
+   - Once you click the link, you're done. The UI doesn't give you feedback, but if you scroll down, you'll see the required sdp-pii permit has been claimed.
+2. Request access to Github - Shopify Playground via Okta: [Okta](https://shopify.okta.com/app/UserHome)
+3. Install Cursor on Desktop via Okta: [Okta](https://shopify.okta.com/app/UserHome)
+   - You will need to navigate to the Cursor homepage to get the download link. Alternatively you can access via [Kepler](https://kepler.shopifycloud.com/services/cursor).
+4. In Cursor, login, open a new window, then open a Project, create a new folder, call it "SE Assistant". You can place it wherever you like, this is where your SE Assistant files will save.
+5. In Cursor, open a new chat window, Be sure the view is set to Editor, chat mode is set to Agent, turn off 'Auto', toggle and MAX mode and choose claude-opus-4.5-high.
+6. Now the fun bit: **Open your workspace folder in Cursor, then copy-paste this to begin the automated setup flow.** Follow the prompts and instructions as required.
 ```
 Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d
 ```
+7. Join us on Slack: [#se-assistant](https://shopify.enterprise.slack.com/archives/C09A6RQ218X)
+8. Sync to [SE-NTRAL](https://se-ntral.quick.shopify.io/index.html)
 
 **That's it!** Works for:
 - ✅ Brand new installations (clones files into your current workspace)
 - ✅ v7 and below upgrades (migrates your merchant folders)
 - ✅ v8+ updates (pulls latest changes)
-
-**Requires GitHub CLI:**
-- Install: `brew install gh` (macOS) or [platform equivalent](https://cli.github.com/)
-- Authenticate: `gh auth login` (if not already done)
-- Repository access: Must have access to `shopify-playground/se-assistant`
-- **Note**: If you see TLS/certificate errors, simply retry the command - it usually succeeds on second attempt
 
 **The setup workflow will:**
 - ✅ Install/update SE Assistant files (git clone or git pull)
@@ -36,6 +45,39 @@ Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assista
 - ✅ Generate your `personal-config.md`
 - ✅ Optionally install MCP aliases
 
+---
+
+## Google Workspace (gworkspace-mcp) client secrets
+
+`gworkspace-mcp` requires a one-time client secrets JSON file at:
+- `~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json`
+
+**Download link + official instructions:**
+- [gworkspace-mcp setup guide](https://vault.shopify.io/ai/mcp_servers/7-gworkspace-mcp)
+
+**After downloading, move the file into place (Terminal):**
+```bash
+mkdir -p ~/.gworkspace_mcp
+# Replace the filename below with the one you downloaded
+mv ~/Downloads/gworkspace_mcp_client_secrets.json ~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json
+```
+
+---
+
+## Data Platform (data-portal-mcp) prerequisites (gcloud)
+
+`data-portal-mcp` requires Google Cloud authentication via `gcloud`.
+
+**Install Google Cloud SDK (macOS):**
+```bash
+brew install --cask google-cloud-sdk
+```
+
+**Authenticate (required):**
+```bash
+gcloud auth application-default login
+```
+
 **Getting Updates:**
 Your workspace tracks the team repo automatically. When updates are available:
 - Look for **(↓)** indicator in Cursor's bottom-left status bar
@@ -44,30 +86,9 @@ Your workspace tracks the team repo automatically. When updates are available:
 
 ---
 
-### Prerequisites
-
-**GitHub CLI required for setup:**
-- Install: `brew install gh` (macOS), `winget install --id GitHub.cli` (Windows), or [other platforms](https://cli.github.com/)
-- Authenticate: `gh auth login` (uses your Shopify GitHub account)
-- Verify access: `gh repo view shopify-playground/se-assistant` (should show repo details)
-
-**MCPs required** - These connect the AI to Shopify's internal tools:
-- Revenue MCP (Salesforce, account data)
-- GWorkspace MCP (Gmail, Drive, Calendar)
-- Slack MCP (team conversations)
-- Vault MCP (internal knowledge)
-
-**Setup guide:** [Shopify MCP Documentation](https://vault.shopify.io/ai/mcp_servers)
-
-**Test MCPs:** `"Get my Salesforce UserId"` (should return your ID)
-
-**Troubleshooting:** See `troubleshooting.mdc` or Vault MCP pages for setup and diagnostics
-
----
-
 ## Essential Commands
 
-**Note:** Orchestrator routes requests automatically - no @ tag needed. For specialized agents, you can optionally use `@account-manager`, `@solutions-architect`, `@se-coach`, or `@editor-shoppy` to force specific routing (useful if Cursor's auto-routing picks the wrong agent).
+**Note:** Orchestrator routes requests automatically - no @ tag needed. For specialized agents, you can optionally use `@account-manager`, `@solutions-architect`, `@se-coach`, `@competebot`, or `@editor-shoppy` to force specific routing (useful if Cursor's auto-routing picks the wrong agent).
 
 **Daily Work:**
 - `"start my day"` - Morning briefing (calendar, Slack, priorities)
@@ -100,12 +121,13 @@ Your workspace tracks the team repo automatically. When updates are available:
 | **Orchestrator** | Routes requests to specialized agents, holds core rules, orchestrates cross-agent workflows (daily briefings, priority dashboards) | Always loaded - coordinates everything. |
 | **Account Manager** | Manages merchant account context, updates account data from all sources & tools (Gmail, Slack, Drive, Salesforce), creates/syncs merchant folders, executes Salesforce writes | "New opportunity", "sync merchant X", "update merchant X from all sources", "update SE Next Steps in Salesforce" |
 | **Solutions Architect** | Researches Shopify capabilities, creates technical assessments, designs technical diagrams, recommends apps and integration patterns | "Design architecture", "does Shopify support X?", "create technical assessment" |
-| **SE Coach** | Coaches discovery execution (Challenger), evaluates calls and demos (Demo2Win), provides SE craft guidance, handles competitive intelligence and objection handling | "Give me feedback on this call", "coach me on discovery", "how should I approach this deal?" |
+| **SE Coach** | Coaches discovery execution (Challenger), evaluates calls and demos (Demo2Win), provides SE craft guidance | "Give me feedback on this call", "coach me on discovery", "how should I approach this deal?" |
+| **Competebot** | Competitive intelligence, positioning, and objection handling when other platforms are in play | Competitor mentioned, migration opportunity, competitive evaluation, "how do I position against [competitor]?" |
 | **Editor Shoppy** | Drafts and edits content, ensures Shopify values alignment (merchant-obsessed, impactful), manages tone of voice | "Draft email", "edit this proposal", "review this response for values alignment" |
 | **Troubleshooting** | Diagnoses MCP connection issues, validates and repairs ~/.cursor/mcp.json, provides auth troubleshooting for all MCPs | Auto-loads on MCP errors, or call explicitly with troubleshooting requests |
 | **Setup Handler** | (one-time setup) Guides interactive onboarding, auto-fetches user data, creates personal-config.md, installs MCP troubleshooting aliases | "Set up SE Assistant" |
 
-**Just ask naturally** - Orchestrator routes to the right agent automatically. You don't need to @ tag agents unless you want to be specific (then use `@account-manager`, `@se-coach`, `@solutions-architect`, or `@editor-shoppy` to force specific routing).
+**Just ask naturally** - Orchestrator routes to the right agent automatically. You don't need to @ tag agents unless you want to be specific (then use `@account-manager`, `@se-coach`, `@solutions-architect`, `@competebot`, or `@editor-shoppy` to force specific routing).
 
 ---
 
@@ -160,12 +182,11 @@ merchants/[Company Name]/
 
 **Version History:** [CHANGELOG.md](CHANGELOG.md)
 
-**Questions?** #se-assistant
+**Questions?** [#se-assistant](https://shopify.enterprise.slack.com/archives/C09A6RQ218X)
+
+**Built by SEs** [William Bedard](https://shopify.enterprise.slack.com/archives/D05QHHQRV34), [Stephen Brook](https://shopify.enterprise.slack.com/archives/D03P0FG3NGJ) and [Ben Homer](https://shopify.enterprise.slack.com/archives/D03NGJUMM19) **for SEs.**
 
 ---
 
-## Team Sharing
-
-Build context locally → Sync to [SE-NTRAL](https://se-ntral.quick.shopify.io/sync.html) for team-wide knowledge sharing.
 
 

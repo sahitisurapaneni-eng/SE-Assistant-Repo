@@ -1,7 +1,7 @@
 # Merchant Sync - Quick Reference Card
 
-**Version:** 1.0  
-**Last Updated:** November 17, 2025
+**Version:** 1.1  
+**Last Updated:** January 12, 2026
 
 ---
 
@@ -31,7 +31,7 @@ User says "run the sync" → Scan timestamps → Calculate lookback → Execute 
 mcp_gworkspace_read_mail
 
 // Slack  
-mcp_slack-mcp_slack_search
+mcp_slack-mcp_get_messages   // action: "search"
 
 // Drive
 mcp_gworkspace_search_drive
@@ -40,6 +40,7 @@ mcp_gworkspace_search_drive
 **Common Mistakes:**
 - ❌ `mcp_gworkspace-mcp_read_mail`
 - ❌ `mcp_playground-slack-mcp_slack_search`
+- ❌ `mcp_slack-mcp_slack_search`
 
 ---
 
@@ -64,11 +65,11 @@ find . -type f \( -name "slack.md" -o -path "*/emails/*" \) -exec ls -lt {} + | 
 
 ## 🚀 EXECUTION STEPS (5-Minute Flow)
 
-**Step 1:** Scan folders → Calculate lookback (30 sec)  
-**Step 2:** Execute batch Gmail/Slack queries (2-3 min)  
-**Step 3:** Filter & save email files (30 sec)  
-**Step 4:** Update briefing documents (1-2 min)  
-**Step 5:** Generate summary (30 sec)
+**Step 1:** Preflight lookback (prefer `raw-files/sync-history.md`) + normalize if needed (30 sec)  
+**Step 2:** Execute batched Gmail + Slack queries (2-3 min)  
+**Step 3:** Save new artifacts (dedupe by Message ID) (30 sec)  
+**Step 4:** Drive (incremental = folder-scoped only; skip if unscoped) (0-60 sec)  
+**Step 5:** Update sync metadata + summary (30 sec)
 
 **Total:** 5 minutes for 27 merchants
 
@@ -106,6 +107,9 @@ Batch 3: Pentland, Indeks, Moda
 
 **No Results:**
 → Normal, log as "No activity", continue to next merchant
+
+**Drive returns thousands of results:**
+→ You used an unscoped `fullText contains` query. In v8.18, incremental sync defaults to folder-scoped Drive only.
 
 **Auth Error:**
 → See `troubleshooting.mdc` for diagnostics

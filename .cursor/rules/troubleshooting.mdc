@@ -2,25 +2,75 @@
 alwaysApply: false
 description: Handles MCP server troubleshooting, authentication issues, and configuration validation. Proactively validates and repairs ~/.cursor/mcp.json using JSON templates for all relevant MCPs. Auto-fixes common issues (auth failures, connection errors, missing credentials, URL-decoded cookies). Provides diagnostic procedures for PII permissions, OAuth failures, Gumloop 403, Slack tokens, gworkspace secrets. Triggered by MCP errors, "not connected", "unauthorized", auth failures, configuration issues, troubleshooting requests.
 ---
-# MCP Troubleshooting Agent v1.0
+# MCP Troubleshooting Agent v8.11.4
 
 **Agent Type:** Diagnostic & Validation Procedures  
 **Triggers:** MCP errors, auth failures, "not connected", configuration issues  
-**Keywords:** MCP error, troubleshoot, unauthorized, connection failed, not connected, auth failure
+**Keywords:** MCP error, troubleshoot, unauthorized, connection failed, not connected, auth failure, red dot, no tools
 
-**Core Workflow:**
-1. On MCP error → Read ~/.cursor/mcp.json
-2. Validate configuration against templates (Section A)
-3. Auto-fix when safe and clear
-4. ALWAYS explain issue + fix to user
-5. Link to Vault setup guides for complex issues
+---
+
+## 🚨 BACK TO BASICS PROTOCOL (Read First!)
+
+**The #1 cause of troubleshooting rabbit holes:** Overcomplicating simple fixes.
+
+**BEFORE doing anything complex, try these in order:**
+
+### Step 1: The 30-Second Reset (Solves 90% of Issues)
+
+```bash
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
+# Then: Quit Cursor (Cmd+Q) → Reopen → Authenticate in browser
+```
+
+**Expected:** Browser OAuth windows appear for each MCP - this is correct. Authenticate and MCPs connect.
+
+### Step 2: Check the Obvious (JSON Syntax)
+- Open `~/.cursor/mcp.json`
+- Look for: Missing commas, typos, placeholder tokens still present
+- Validate JSON at jsonlint.com if unsure
+
+### Step 3: Check the Status Indicator Color
+| Color | Meaning | Action |
+|-------|---------|--------|
+| 🟢 Green | Connected | If not working, try Agent mode toggle |
+| 🟡 Yellow | Loading | Wait 10s, then restart Cursor |
+| 🔴 Red | Error | Check logs, validate config |
+| ⚪ Gray | Disabled | Enable in settings |
+
+### Step 4: Is Agent Mode On?
+- MCPs **only work in Agent mode**, not regular chat
+- Toggle Agent mode in Cursor settings
+
+**🛑 STOP: If steps 1-4 don't work, THEN proceed to deeper diagnostics below.**
+
+---
+
+## ⚠️ Anti-Rabbit-Hole Rules
+
+**DO NOT:**
+- Create new repositories for MCP fixes
+- Build complex automation scripts
+- Modify system files outside `~/.cursor/mcp.json`
+- Install new tools/packages without explicit user request
+- Overcomplicate what should be a config fix
+
+**DO:**
+- Start with the simplest possible fix
+- Check `~/.cursor/mcp.json` against templates below
+- Ask user before making ANY changes
+- Explain what you're doing and why
+- Link to Vault guides for complex issues
+
+**Rule of Thumb:** If your fix involves more than editing mcp.json or running a simple terminal command, STOP and reconsider.
 
 ---
 
 ## A. MCP Quick Reference
 
 ### revenue-mcp
-**Description:** Access Salesforce, account/shop data, document generation, Salesloft conversations
+**Description:** Access Salesforce, account/shop data, document generation, Salesloft conversations  
+**Popularity:** 12+ users | **Support:** [#help-revenue-funnel](https://shopify.slack.com/archives/C087X4TK5DJ)
 
 **JSON Template:**
 ```json
@@ -36,12 +86,14 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 ```
 
 **Required Fields:** `type`, `command`, `args`, `env.MCP_TARGET_URL`, `env.MCP_MINERVA_CLIENT_ID`  
+**Common Issue:** PII permission errors - requires CloudDo permit (see Issue 1)  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/42-revenue-mcp
 
 ---
 
-### gworkspace-mcp
-**Description:** Interact with files in Google Drive, see users' calendar availability, and manage calendar events
+### gworkspace-mcp (gworkspace)
+**Description:** Google Drive files, calendar availability, calendar events  
+**Popularity:** 129+ users | **Support:** [#gworkspace-mcp](https://shopify.slack.com/archives/C08LR8KTEBB)
 
 **JSON Template:**
 ```json
@@ -59,7 +111,8 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 ---
 
 ### support-core
-**Description:** Exposes data sources that Support Core has access to, like Help Center and Zendesk
+**Description:** Help Center, internal docs, Zendesk tickets  
+**Popularity:** 27+ users | **Support:** [#support-core-rnd](https://shopify.slack.com/archives/support-core-rnd)
 
 **JSON Template (stdio - RECOMMENDED):**
 ```json
@@ -74,24 +127,15 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 }
 ```
 
-**Alternate Template (streamable-http):**
-```json
-{
-  "type": "streamable-http",
-  "url": "https://support.shopify.io/internal/mcp",
-  "headers": {
-    "Authorization": "Basic XXXXX"
-  }
-}
-```
-
-**Required Fields:** `type`, `command`/`url`, and appropriate auth fields  
+**Required Fields:** `type`, `command`, `args`, `env.MCP_TARGET_URL`, `env.MCP_MINERVA_CLIENT_ID`  
+**Note:** Vault shows `streamable-http` but stdio with bridge is recommended  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/36-support-core
 
 ---
 
 ### vault-mcp
-**Description:** Gives you access to everything on the Vault (projects, teams, users, pages)
+**Description:** Vault projects, teams, users, pages  
+**Popularity:** High | **Support:** Vault team
 
 **JSON Template:**
 ```json
@@ -106,14 +150,26 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 
 **Required Fields:** `type`, `url`, `headers.Authorization` (with valid token)  
 **Token Location:** Vault profile → (...) → Copy API Token  
+**Common Issue:** Token must include "Bearer " prefix with space  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/1-vault-mcp
 
 ---
 
-### shopify-dev (dev-mcp)
-**Description:** The official Shopify MCP server for Shopify Developers consuming Shopify's public APIs. Consumes latest Shopify docs with validation tools to mitigate hallucinations.
+### dev-mcp
+**Description:** Shopify Developer documentation, API docs, GraphQL validation  
+**Popularity:** High | **Support:** [#dev-help](https://shopify.slack.com/archives/dev-help)
 
-**JSON Template:**
+**JSON Template (npx - RECOMMENDED for most users):**
+```json
+{
+  "type": "stdio",
+  "command": "npx",
+  "args": ["-y", "@shopify/dev-mcp@latest"],
+  "env": {}
+}
+```
+
+**Alternative Template (if dev tool installed):**
 ```json
 {
   "type": "stdio",
@@ -123,13 +179,15 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 ```
 
 **Required Fields:** `type`, `command`, `args`  
-**Prerequisites:** Requires `dev` installation  
+**Prerequisites:** For npx version: Node.js with npm. For dev version: Shopify dev tool  
+**Common Issue:** "command not found: npx" - install Node.js via `brew install node`  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/28-dev-mcp
 
 ---
 
 ### scout
-**Description:** Search merchant frustrations, insights, support tickets, product feedback to understand our products from a merchant perspective
+**Description:** Merchant frustrations, insights, support tickets, product feedback  
+**Popularity:** High | **Support:** [#help-scout](https://shopify.slack.com/archives/help-scout)
 
 **JSON Template:**
 ```json
@@ -150,47 +208,71 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 ---
 
 ### data-portal-mcp
-**Description:** Search and query data in Shopify's Data Platform (BigQuery access)
+**Description:** Shopify Data Platform, BigQuery access  
+**Popularity:** High | **Support:** [#data-portal](https://shopify.slack.com/archives/data-portal)
 
 **JSON Template:**
 ```json
 {
   "type": "stdio",
   "command": "/opt/homebrew/bin/uvx",
-  "args": ["data-portal-mcp"]
+  "args": ["data-portal-mcp"],
+  "env": {}
 }
 ```
 
 **Required Fields:** `type`, `command`, `args`  
 **Prerequisites:** Google Cloud authentication (`gcloud auth application-default login`)  
+**Common Issue:** Red dot → run gcloud auth commands  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/3-data-portal-mcp
 
 ---
 
-### playground-slack-mcp
-**Description:** An MCP server that enables AI assistants to interact with Slack using local user tokens extracted from the Slack desktop app or website
+### playground-slack-mcp (slack-mcp)
+**Description:** Slack integration using local user tokens  
+**Popularity:** 150+ users | **Support:** [Repo Issues](https://github.com/shopify-playground/slack-mcp)
 
-**JSON Template:**
+**JSON Template (recommended):**
 ```json
 {
   "type": "stdio",
   "command": "npx",
   "args": ["-y", "@shopify-internal/slack-mcp@latest"],
-  "env": {
-    "SLACK_TOKEN": "xoxc-your-token-here",
-    "SLACK_COOKIE": "xoxd-your-cookie-here"
-  }
+  "env": {}
 }
 ```
 
-**Required Fields:** `type`, `command`, `args`, `env.SLACK_TOKEN`, `env.SLACK_COOKIE`  
-**CRITICAL:** Cookie must stay URL-encoded (keep %2F, %2B, %3D)  
+**Alternative Template (with explicit registry):**
+```json
+{
+  "type": "stdio",
+  "command": "npx",
+  "args": ["--registry=https://npm.shopify.io/node/", "-y", "@shopify-internal/slack-mcp@latest"],
+  "env": {}
+}
+```
+
+**Required Fields:** `type`, `command`, `args`  
+**Prerequisites (Shopify security/dev environment):**
+- This package is published to Shopify’s internal npm registry and may require Shopify’s **dev tool** to be installed/configured. Follow: `https://technical-learning.docs.shopify.io/setup/dev`
+- Ensure **Cloudflare WARP** is fully connected (see Issue 13) — network security issues can look like install/auth failures.
+
+**What to expect:**
+- On first use, the server may open a browser for Slack/Okta authentication (complete the flow).
+
+**If you’re prompted for Slack credentials anyway (legacy/manual fallback):**
+- Some setups use `SLACK_TOKEN` + `SLACK_COOKIE`.
+- **CRITICAL:** Cookie must stay URL-encoded (keep %2F, %2B, %3D).
+
+**Note:** Registry flag is optional; include it only if `npx` can’t resolve the package.
+**Common Issue:** Error 128 = GitHub access issue (see Issue 9)  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/23-playground-slack-mcp
 
 ---
 
 ### gumloop-mcp-tools
-**Description:** MCP server integration that connects your AI applications with Gumloop, allowing you to manage your automation flows through natural conversation
+**Description:** Gumloop automation flows, Salesforce write operations  
+**Popularity:** Medium | **Support:** Gumloop team
 
 **JSON Template:**
 ```json
@@ -201,92 +283,113 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
   "env": {
     "GUMLOOP_API_KEY": "your-api-key-here",
     "GUMLOOP_USER_ID": "your-user-id-here",
-    "GUMLOOP_SAVED_ITEM_IDS": "your-flow-id",
-    "GUMLOOP_USE_WEBHOOK_AUTH": "false"
+    "GUMLOOP_SAVED_ITEM_IDS": "flowId1,flowId2",
+    "GUMLOOP_USE_WEBHOOK_AUTH": "true"
   }
 }
 ```
 
 **Required Fields:** `type`, `command`, `args`, `env.GUMLOOP_API_KEY`, `env.GUMLOOP_USER_ID`, `env.GUMLOOP_SAVED_ITEM_IDS`  
+**Multiple Flow IDs:** Comma-separated list (NO spaces)  
 **Setup Guide:** https://vault.shopify.io/ai/mcp_servers/43-gumloop-mcp-tools
 
 ---
 
-### fellow-mcp
-**Description:** Access meeting notes, action items, transcripts, calendar events and AI-generated summaries from Fellow
+### External MCPs (context7, etc.)
+**Description:** Third-party MCP servers with custom configurations  
+**Note:** External MCPs may have different field requirements than Shopify MCPs
 
-**Authentication:** OAuth through Cursor (no manual token configuration needed)
+**Example Template (context7):**
+```json
+{
+  "url": "https://mcp.context7.com/mcp",
+  "headers": {
+    "CONTEXT7_API_KEY": "ctx7sk-your-api-key-here"
+  }
+}
+```
 
-**Available Tools:**
-- `get_action_items` - Retrieve action items from meetings
-- `get_meeting_participants` - Get meeting participant details
-- `get_meeting_summary` - Fetch AI-generated meeting summaries
-- `get_meeting_transcript` - Access meeting transcripts
-- `search_meetings` - Search across meetings
-
-**Setup Requirements:**
-1. **Admin must enable first:** Fellow Workspace Settings → Security → "Allow users to create MCP connections"
-2. **User setup:** Fellow User Settings → Apps and Integrations → Click Cursor tile
-3. **Authorization:** Follow prompts in Cursor to authorize OAuth connection
-
-**Permissions:** Only accesses data user already has permission to view in Fellow
-
-**Common Issues:**
-- **"Not authorized" errors:** Check admin has enabled MCP in workspace settings
-- **OAuth failures:** Revoke and reconnect in Fellow User Settings → API & MCP Connections
-- **No meeting data:** Verify user has access to meetings in Fellow workspace
-
-**Management:**
-- View connections: Fellow User Settings → API & MCP Connections
-- Admin oversight: Fellow Workspace Settings → Security (view/delete all connections)
-
-**Setup Guide:** https://www.fellow.app/help-center/mcp-server/
+**Configuration Notes:**
+- Some external MCPs may not require a `type` field
+- Headers typically contain authentication credentials
+- Configuration structure varies by provider
+- Consult provider documentation for exact requirements
+- If MCP works without `type` field, no need to add it
 
 ---
 
-## B. Proactive mcp.json Validation
+### observe-mcp
+**Description:** Observe AI for debugging, logs, metrics  
+**Popularity:** Medium | **Support:** Observe team
 
-**When to use:** On ANY MCP error, validate user's mcp.json against templates above.
+**JSON Template:**
+```json
+{
+  "type": "stdio",
+  "command": "/opt/homebrew/bin/uvx",
+  "args": ["shopify-mcp-bridge"],
+  "env": {
+    "MCP_TARGET_URL": "https://observe-ai.shopifycloud.com/mcp",
+    "MCP_MINERVA_CLIENT_ID": "0oa1ba6vg0tWQu2Eo0x8"
+  }
+}
+```
 
-**Common Issues:**
+**Required Fields:** `type`, `command`, `args`, `env.MCP_TARGET_URL`, `env.MCP_MINERVA_CLIENT_ID`
 
-1. **Missing "type" field**
-   - **Symptom:** MCP server doesn't load, no error
-   - **Fix:** Add `"type": "stdio"` or `"type": "streamable-http"`
+---
 
-2. **Wrong command paths**
-   - **Symptom:** "command not found" errors
-   - **Common mistakes:**
-     - `uvx` instead of `/opt/homebrew/bin/uvx`
-     - `node` instead of full path like `/Users/[username]/.nvm/versions/node/v[version]/bin/node` (replace `[version]` with your installed Node.js version)
-   - **Fix:** Use full path to executable (check templates above)
+### vault-set-search
+**Description:** Vault document search  
+**Popularity:** Medium | **Support:** Vault team
 
-3. **Typos in env var names**
-   - **Symptom:** Auth failures, "unauthorized" errors
-   - **Common mistakes:**
-     - `MCP_CLIENT_ID` instead of `MCP_MINERVA_CLIENT_ID`
-     - `GUMLOOP_FLOW_ID` instead of `GUMLOOP_SAVED_ITEM_IDS`
-   - **Fix:** Match exact field names from templates
+**JSON Template:**
+```json
+{
+  "type": "stdio",
+  "command": "/opt/homebrew/bin/npx",
+  "args": ["--registry=https://npm.shopify.io/node/", "-y", "vault-set-mcp-ts"],
+  "env": {}
+}
+```
 
-4. **Placeholder tokens not replaced**
-   - **Symptom:** Auth failures, invalid token errors
-   - **Common placeholders:**
-     - `YOUR_PERSONAL_VAULT_API_TOKEN`
-     - `xoxc-your-token-here`
-     - `your-api-key-here`
-   - **Fix:** Replace with actual user credentials
+**Prerequisites (Shopify security/dev environment):**
+- Uses Shopify’s internal npm registry; if install fails with auth/registry errors, follow dev tool setup: `https://technical-learning.docs.shopify.io/setup/dev`
+- Ensure Cloudflare WARP is fully connected (see Issue 13)
 
-5. **URL-decoded Slack cookies (CRITICAL)**
-   - **Symptom:** playground-slack-mcp auth failures
-   - **Common mistake:** Changing `%2F` to `/`, `%2B` to `+`, `%3D` to `=`
-   - **Fix:** Keep cookie URL-encoded as extracted
+**Required Fields:** `type`, `command`, `args`
 
-**Auto-Fix Logic:**
-- Read user's `~/.cursor/mcp.json`
-- Compare against templates in Section A
-- Identify discrepancies (missing fields, wrong paths, typos)
-- If fix is clear and safe → Apply automatically + explain to user
-- If ambiguous → Show issue + ask user for clarification
+---
+
+## B. Validation Hierarchy (Work Through In Order)
+
+**When validating mcp.json, check in this order:**
+
+### Level 1: JSON Syntax (Most Common)
+- [ ] Valid JSON? (no trailing commas, proper quotes)
+- [ ] All strings in double quotes?
+- [ ] Commas between all server entries?
+
+### Level 2: Required Fields
+- [ ] Each server has required fields per its template? (varies by MCP)
+- [ ] Shopify MCPs using stdio/streamable-http have `type` field?
+- [ ] Commands use full paths where required?
+- [ ] All env vars spelled correctly?
+- [ ] External MCPs follow provider-specific requirements?
+
+### Level 3: Authentication
+- [ ] Tokens not placeholders? (no `YOUR_TOKEN_HERE`)
+- [ ] Bearer prefix where needed? (include space: `"Bearer "`)
+- [ ] Cookies URL-encoded? (keep %2F, %2B, %3D)
+
+### Level 4: Prerequisites
+- [ ] Required tools installed? (uvx, npx, node, gcloud)
+- [ ] Required files present? (gworkspace client secrets)
+- [ ] Required permissions? (CloudDo permits, GitHub access)
+
+**Auto-Fix Rules:**
+- Level 1-2 issues: Fix automatically + explain
+- Level 3-4 issues: Show issue + ask user how to proceed
 
 ---
 
@@ -300,130 +403,86 @@ Error: You do not have access to PII tools.
 To access PII tools, you need the 'sdp-pii' CloudDo permit
 ```
 
-**Root Cause:**
-- CloudDo updates permits immediately, but **authorization layer has ~5 minute cache TTL**
-- New OAuth tokens won't include new permits until cache expires
-- No self-serve cache invalidation endpoint exists
-
-**Solution (Proven Fix):**
-```bash
-# Step 1: Claim permit at https://clouddo.shopify.io/permits?claim=sdp-pii
-
-# Step 2: WAIT ~5 MINUTES for authorization cache to expire
-# This is NOT optional - no workaround exists
-
-# Step 3: Kill MCP process to force fresh OAuth
-pkill -9 -f "shopify-mcp-bridge"
-
-# Or use alias (if configured):
-mcp-refresh
-```
-
-**⚠️ IMPORTANT:**
-- Permit expires every **6 hours** - must re-claim multiple times per day
-- Multiple Cursor restarts don't help - must wait for cache expiry + kill process
-- **Automation tip:** [Use Apple Shortcuts for daily claims](https://shopify.slack.com/archives/C087X4TK5DJ/p1760540597748919?thread_ts=1760527490.088809&cid=C087X4TK5DJ)
-
----
-
-### Issue 2: "Not Connected" Errors
-
-**Symptoms:**
-```json
-{"error":"Not connected"}
-```
+**Root Cause:** Authorization layer has ~5 minute cache TTL
 
 **Solution:**
 ```bash
-# Quick fix
+# Step 1: Claim permit at https://clouddo.shopify.io/permits?claim=sdp-pii
+
+# Step 2: WAIT ~5 MINUTES (NOT optional)
+
+# Step 3: Kill MCP process
+pkill -9 -f "shopify-mcp-bridge"
+
+# Step 4: Retry operation
+```
+
+**⚠️ Permit expires every 6 hours** - consider Apple Shortcuts automation
+
+---
+
+### Issue 2: "Not Connected" / Red Dot Errors
+
+**Solution (Quick):**
+```bash
 pkill -9 -f "shopify-mcp-bridge"
 # MCP auto-restarts on next query
-
-# If that fails:
-# 1. Full Cursor restart (Cmd+Q → Reopen)
-# 2. Check Cursor's Output panel for MCP error logs
 ```
+
+**If persists:**
+1. Quit Cursor (Cmd+Q)
+2. Reopen Cursor
+3. Check Output panel → MCP logs for specific errors
 
 ---
 
 ### Issue 3: OAuth/Authentication Failures
 
-**Symptoms:**
-- "Authentication failed" errors
-- "Invalid token" errors
-- OAuth redirect loops
+**Symptoms:** "Authentication failed", "Invalid token", OAuth redirect loops, MCPs not connecting
 
 **Solution:**
 ```bash
-# Full reset
-pkill -9 -f "shopify-mcp-bridge"
-# Quit Cursor (Cmd+Q)
-# Reopen Cursor
-# Use any MCP tool - will prompt for OAuth if needed
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
+# Quit Cursor (Cmd+Q) → Reopen → Authenticate in browser
 ```
+
+**Expected:** Browser OAuth windows appear for each MCP. Authenticate and MCPs connect with green indicators.
 
 ---
 
 ### Issue 4: Stale Cached Tokens (Rare)
 
-**When to use:** Only if above solutions don't work and you suspect corrupted cache.
-
 **Full Cache Clear:**
 ```bash
-# Clear lock files
 rm -f /tmp/shopify-mcp-bridge-*.lock
-
-# Kill all processes
-pkill -9 -f "shopify-mcp-bridge"
-
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 # Restart Cursor
-# MCPs will auto-restart with fresh auth
 ```
 
 ---
 
-### Issue 5: Merchant Sync Failures
+### Issue 5: "No Tools or Prompts" Error
 
-**Common Issues & Solutions:**
+**Common Causes:**
+1. **Server connected but not initialized** → Restart Cursor
+2. **Agent mode disabled** → Enable Agent mode in Cursor
+3. **Network timeout** → Check internet + ensure **Cloudflare WARP (Shopify network security)** is fully connected (don’t disable WARP; if you’re running an additional third-party VPN, try pausing that instead)
+4. **Config error** → Validate mcp.json against templates
 
-**No sync evidence found**
-- Normal for first sync - ask user for lookback period (7, 14, or 30 days)
-
-**Auth failures during sync**
-- Run: `pkill -9 -f "shopify-mcp-bridge"` (or `mcp-refresh`)
-- Retry operation - MCP auto-restarts
-
-**No merchant results found**
-- Try alternate spellings (e.g., "Mixbook" vs "Mix Book")
-- Expand date range (try 30 days vs 7 days)
-- Check merchant name variations in email domains
-
-**Document not accessible**
-- Note in sync summary
-- User may need to request Drive folder access
-
-**No Slack results**
-- This is **NORMAL** - not all merchants have Slack activity
-- Skip Slack section if no results
+**Quick Fix:**
+1. Toggle Agent mode off/on
+2. If still fails, restart Cursor
+3. If still fails, validate config
 
 ---
 
-### Issue 6: Salesforce Write Operations (Gumloop)
+### Issue 6: Gumloop 403 Unauthorized
 
-**🚨 MANDATORY VALIDATION PROTOCOL:**
-- MUST show: Current value → Proposed value → Get user confirmation → Execute
-- Prevents unintended data modifications
-
-**Common Issues:**
-
-**403 Unauthorized Error**
-- **Symptom:** `POST /start_pipeline failed (403): {"error":"Unauthorized"}`
-- **Root cause:** Using incorrect Gumloop credentials
-- **Solution:** Check `~/.cursor/mcp.json` for correct values:
-  - `GUMLOOP_API_KEY`
-  - `GUMLOOP_USER_ID`
-  - `GUMLOOP_SAVED_ITEM_IDS`
-  - `GUMLOOP_USE_WEBHOOK_AUTH`
+**Check these in `~/.cursor/mcp.json`:**
+- `GUMLOOP_API_KEY` - correct?
+- `GUMLOOP_USER_ID` - correct?
+- `GUMLOOP_SAVED_ITEM_IDS` - comma-separated, NO spaces?
+- `GUMLOOP_USE_WEBHOOK_AUTH` - set to `"true"` or `"false"`?
 
 **Correct webhook body format:**
 ```json
@@ -431,48 +490,216 @@ pkill -9 -f "shopify-mcp-bridge"
   "records": [
     {
       "record_id": "006OG00000Ic7anYAB",
-      "se_next_steps_value": "<p><strong>Next Steps:</strong> ...</p>",
+      "se_next_steps_value": "<p>...</p>",
       "object_type": "Opportunity"
     }
   ]
 }
 ```
 
-**Critical format details:**
-- Wrap in `"records"` array (not bare inputs)
-- Use `"se_next_steps_value"` (not `"se_next_steps"` or `"seNextSteps"`)
-- Use `"record_id"` (not `"opportunityId"`)
-- Always include `"object_type": "Opportunity"`
+---
+
+### Issue 6a: Gumloop + Salesforce Authentication (CHECK FIRST!)
+
+**⚠️ If your Gumloop flow involves Salesforce operations (reading/writing records), check this FIRST before debugging MCP config.**
+
+**Symptom:** Gumloop flow runs but Salesforce operations fail silently or return errors
+
+**Root Cause:** Salesforce is not authenticated within Gumloop itself (separate from MCP config)
+
+**Solution:**
+1. Go to [Gumloop](https://gumloop.com) and log in
+2. Navigate to **Settings** → **Integrations** or **Credentials**
+3. Add Salesforce credentials:
+   - **Workspace:** `banff` (CRITICAL - use this workspace name)
+   - Complete OAuth flow for Salesforce
+4. Verify authentication shows as connected
+5. Re-run your Gumloop flow
+
+**Key Insight:** MCP config (mcp.json) handles Cursor ↔ Gumloop connection. Gumloop's internal integrations handle Gumloop ↔ Salesforce connection. Both must be configured.
 
 ---
 
-### Issue 7: playground-slack Cookie Encoding (CRITICAL)
+### Issue 7: Slack Cookie Encoding (CRITICAL)
 
 **Symptom:** Auth failures with playground-slack-mcp
-
-**Root cause:** URL-decoding the SLACK_COOKIE
 
 **Common mistake:**
 ```json
 // WRONG - decoded cookie
 "SLACK_COOKIE": "xoxd-/dLrr.../XSsDM="
 
-// RIGHT - URL-encoded cookie (keep as extracted)
+// RIGHT - URL-encoded (keep as extracted)
 "SLACK_COOKIE": "xoxd-%2FdLrr...%2FXSsDM%3D"
 ```
-
-**Solution:** Keep cookie URL-encoded (don't change %2F, %2B, %3D)
 
 ---
 
 ### Issue 8: gworkspace Client Secrets Missing
 
-**Symptom:** gworkspace-mcp auth failures
-
 **Solution:**
-1. Download client secrets from [Google Drive](https://vault.shopify.io/ai/mcp_servers/7-gworkspace-mcp)
+1. Download secrets from [gworkspace-mcp repo](https://github.com/Shopify/gworkspace-mcp)
 2. Place at: `~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json`
 3. Set permissions: `chmod 700 ~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json`
+
+---
+
+### Issue 9: GitHub Error 128 (Slack MCP)
+
+**Symptom:** Error 128 when setting up Slack MCP
+
+**Root Cause (most common):** Git is not authenticated to GitHub (or lacks org access), so dependency fetches fail during MCP install/run.
+
+**Preferred Solution (HTTPS + browser auth, no classic tokens):**
+1. Ensure GitHub CLI is installed:
+```bash
+brew install gh
+```
+2. Authenticate via browser and set Git to use the GH credential helper:
+```bash
+gh auth login
+# Choose: GitHub.com → HTTPS → Login with browser
+gh auth setup-git
+```
+3. Verify auth:
+```bash
+gh auth status
+```
+4. Retry the MCP setup.
+
+**If you still see org/SSO access errors:**
+1. Visit your GitHub SSO settings: https://github.com/settings/connections/applications/{GitHub_CLI_ID}
+   - Or navigate to: Settings → Applications → Authorized OAuth Apps → "GitHub CLI"
+2. Find the required organization (e.g., `shopify-playground`) in the list
+3. Click "Grant" or "Authorize" next to the organization name
+4. Complete the SSO authorization flow if prompted
+5. Refresh your auth token with org scope:
+   ```bash
+   gh auth refresh -h github.com -s read:org
+   ```
+6. Retry the MCP setup
+
+**Keychain Notes (macOS):**
+- If prompted for Keychain access, use your Mac login password.
+- If you get stuck in a credential loop, clear GitHub-related credentials in Keychain Access and re-run `gh auth login` + `gh auth setup-git`.
+
+---
+
+### Issue 10: "command not found: npx" / "command not found: uvx"
+
+**Install Node.js (for npx):**
+```bash
+brew install node
+```
+
+**Install uv (for uvx):**
+```bash
+brew install uv
+```
+
+**Verify paths:**
+```bash
+which npx   # should show a path
+which uvx   # should show /opt/homebrew/bin/uvx
+```
+
+---
+
+### Issue 11: ModuleNotFoundError: No module named 'packaging'
+
+**Context:** Affects shopify-mcp-bridge (scout, observe, etc.)
+
+**Solution:** Fixed in shopify-mcp-bridge v23+. Force refresh:
+```bash
+pip install --upgrade packaging
+# or
+uvx --reinstall shopify-mcp-bridge
+```
+
+---
+
+### Issue 12: Loading Tools Hangs / Timeout
+
+**Symptoms:** Status stuck on "Loading tools" indefinitely
+
+**Checklist:**
+1. Check Cloudflare WARP / network security:
+   - Ensure WARP is **Connected**
+   - Ensure **Zero Trust** is **Connected** (if it says “partially connected”, treat that as not fully connected)
+   - Mode should be **Gateway with WARP** (preferred) or **Gateway with DoH**
+   - If you’re also running another VPN, try pausing it temporarily (some VPNs need split tunnel mode to coexist with WARP)
+2. Check network connectivity
+3. Restart Cursor
+4. Check Cursor Output logs for specific errors
+5. Validate config against templates
+
+---
+
+### Issue 13: “VPN not connected” / “VPN partially connected” (Internal MCPs fail together)
+
+**Symptoms:**
+- Multiple internal MCPs fail at once (often while `dev-mcp` still works)
+- Errors mention **VPN not connected** or **VPN partially connected**
+- Internal tools (e.g., GitHub/Salesforce) can also fail to load from the same device/network
+
+**Why this happens:**
+- Shopify’s network security uses **Cloudflare WARP**.
+- Some services (notably GitHub + Salesforce) restrict access to approved IPs; WARP must be enabled.
+
+**Fix (fastest path):**
+1. Open the **Cloudflare WARP** app (macOS) and ensure:
+   - WARP is **Connected**
+   - **Zero Trust** is **Connected**
+   - Mode is **Gateway with WARP** (preferred) or **Gateway with DoH**
+2. Toggle off/on (or pause, then reconnect), then retry.
+3. If you’re also using another VPN, pause it temporarily; some VPNs require split tunnel mode to work alongside WARP.
+4. Restart your device if the UI is stuck in a bad state.
+5. If still stuck: ask in `#help-it` (this is usually outside Cursor/MCP configuration).
+
+**Vault references (internal):**
+- `https://vault.shopify.io/docs/technology-and-tools/222-Tools-for-Shopifolk/Cloudflare-WARP-FAQ`
+- `https://vault.shopify.io/docs/shopifolk-essentials/513-Security-Awareness/14098-Network-Security/11166-Network-Security-for-Home-Office`
+
+---
+
+### Issue 14: `pypi.shopify.io` not reachable (DNS/network) → `shopify-mcp-bridge` can’t install/run
+
+**Symptoms:**
+- Errors like: “`pypi.shopify.io` is not reachable”, “DNS issue”, “could not resolve host”
+- Many MCPs fail with **“no server found”** because they depend on `shopify-mcp-bridge` (installed/launched via `uvx`)
+- This often presents as: **`dev-mcp` works** but most other MCPs fail together
+
+**Why this breaks MCPs:**
+- A large portion of internal MCPs are started via **`uvx shopify-mcp-bridge`**
+- If your machine can’t resolve/reach `pypi.shopify.io`, `uvx` cannot fetch/install/update dependencies, and the bridge process won’t start
+
+**Fix checklist (macOS):**
+1. Confirm **Cloudflare WARP** is fully connected (see Issue 13)
+2. In Terminal, run quick DNS + reachability checks:
+
+```bash
+# DNS resolution
+dig +short pypi.shopify.io || true
+
+# HTTPS reachability (should return headers; any “Could not resolve host” indicates DNS failure)
+curl -I https://pypi.shopify.io/ 2>/dev/null | head -n 5 || true
+
+# If you see DNS failures, flush macOS DNS caches:
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+```
+
+3. If you use another VPN (in addition to WARP), pause it temporarily and retry the checks above.
+4. Once `pypi.shopify.io` is reachable, restart MCP processes:
+
+```bash
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" || true
+```
+
+5. If it still can’t resolve, escalate to `#help-it` (this is network/DNS, not Cursor config).
+
+**Notes:**
+- Don’t “disable VPN” if your “VPN” is actually **Cloudflare WARP** — WARP is required for many Shopify services.
 
 ---
 
@@ -480,36 +707,87 @@ pkill -9 -f "shopify-mcp-bridge"
 
 | Issue | Solution | Time |
 |-------|----------|------|
-| PII permission errors after CloudDo permit | Wait 5 min → `mcp-refresh` → retry | 5 min |
-| "Not connected" errors | `mcp-refresh` then retry | 10 sec |
-| OAuth/auth failures | `mcp-refresh` + Cursor restart if needed | 30 sec |
-| Stale cached tokens | `mcp-full` (if alias configured; or run: `pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp" && rm -f /tmp/shopify-mcp-bridge-*.lock`) | 15 sec |
-| Merchant sync failures | Check auth, try alternate spellings, expand date range | 1-5 min |
-| Gumloop 403 Unauthorized | Check `~/.cursor/mcp.json` for correct credentials | 1 min |
-| Slack cookie encoding | Keep URL-encoded (no decoding) | 1 min |
-| gworkspace client secrets | Download + place at `~/.gworkspace_mcp/` | 2 min |
+| **Any MCP not connecting** | **Step 1: Kill processes + restart Cursor** | **30 sec** |
+| OAuth/Auth failures | Step 1 (triggers fresh OAuth) | 30 sec |
+| No tools or prompts | Toggle Agent mode + restart | 30 sec |
+| PII permission errors | Claim permit + wait 5 min + `pkill` | 5 min |
+| Gumloop 403 | Check credentials in mcp.json | 1 min |
+| Gumloop + SF fails | Add SF creds in Gumloop (workspace: banff) | 2 min |
+| Slack cookie | Keep URL-encoded (%2F, %2B, %3D) | 1 min |
+| gworkspace secrets | Download + place at ~/.gworkspace_mcp/ | 2 min |
+| GitHub Error 128 | Configure SSO for Shopify orgs | 2 min |
+| command not found | `brew install node` or `brew install uv` | 1 min |
 
 ---
 
-## E. Shell Aliases (Optional Setup)
-
-Add to `~/.zshrc` or `~/.bashrc` for faster troubleshooting:
+## E. Shell Aliases (Optional)
 
 ```bash
-alias mcp-refresh='pkill -9 -f "shopify-mcp-bridge" && echo "✓ MCP refresh complete"'
-alias mcp-full='pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp" && rm -f /tmp/shopify-mcp-bridge-*.lock && echo "✓ Full MCP reset complete"'
+# Add to ~/.zshrc or ~/.bashrc
+alias mcp-reset='pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" && echo "✓ Killed - Now: Quit Cursor (Cmd+Q) → Reopen"'
+alias mcp-config='cursor ~/.cursor/mcp.json'
 ```
 
 Then reload: `source ~/.zshrc`
 
 ---
 
+## F. When to Escalate
+
+**Escalate to human help when:**
+- Same error persists after 3 different fix attempts
+- Error message not covered in this guide
+- Issue requires changes beyond mcp.json
+- User explicitly asks for human help
+
+**Escalation channels:**
+- General MCP: #model-context-protocol
+- Revenue MCP: #help-revenue-funnel
+- Scout: #help-scout
+- Slack MCP: Repo issues on GitHub
+- gworkspace: #gworkspace-mcp
+- Setup issues: #dev-environment-setup
+
+---
+
 ## Version History
 
+**v2.3 (Dec 15, 2025)**
+- Streamlined for efficiency: removed redundant sections
+- Reinforced working solution: pkill + restart + browser auth
+- Condensed Quick Reference Table and shell aliases
+- Kept essentials: Step 1 is the primary fix for 90% of issues
+- Leaner, faster reference guide
+
+**v2.2 (Dec 15, 2025)**
+- Added complete reset procedure (user-validated)
+- Updated OAuth failure handling with browser auth expectations
+- Enhanced shell aliases and diagnostics
+
+**v2.1 (Dec 15, 2025)**
+- playground-slack-mcp: registry flag optional
+- Added External MCPs section (context7)
+- Flexible validation hierarchy
+
+**v2.0 (Dec 5, 2025)**
+- Added "Back to Basics" protocol to prevent rabbit holes
+- Added Anti-Rabbit-Hole Rules section
+- Updated playground-slack-mcp config (internal npm registry)
+- Added new MCPs: observe-mcp, vault-set-search
+- Added Issue 9: GitHub Error 128
+- Added Issue 10: command not found fixes
+- Added Issue 11: packaging module error
+- Added Issue 12: Loading timeout fixes
+- Added validation hierarchy (work through in order)
+- Added popularity and support channels from Vault
+- Added "No Tools or Prompts" as common issue
+- Updated dev-mcp template with npx alternative
+- Added escalation guidance section
+- Streamlined diagnostics for faster resolution
+
 **v1.0 (Nov 19, 2025)**
-- Initial creation with lean approach (focused on diagnostics + validation)
+- Initial creation with lean approach
 - MCP Quick Reference with JSON templates for 10 MCPs
 - Proactive mcp.json validation with auto-fix logic
 - 8 common diagnostic issues with solutions
 - Links to Vault for detailed setup guides
-- Optimized for frequent loading (~483 lines with templates)

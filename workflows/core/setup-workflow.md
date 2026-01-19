@@ -173,6 +173,24 @@ Then run setup again - it will use the local files.
 
 **CRITICAL:** `[workspace_directory]` = The current Cursor workspace path. Do NOT assume this is Desktop or any other specific location. Use the actual workspace root from Cursor's environment.
 
+### ✅ GitHub Authentication (Preferred: HTTPS + browser OAuth)
+
+**Goal:** Avoid “classic token” flows. Prefer GitHub HTTPS auth that opens a browser login.
+
+**If `git clone` / `git pull` prompts for credentials or fails (e.g., error 128):**
+```bash
+# Install GitHub CLI (macOS)
+brew install gh
+
+# Authenticate via browser and configure Git credential helper
+gh auth login
+# Choose: GitHub.com → HTTPS → Login with browser
+gh auth setup-git
+
+# Verify
+gh auth status
+```
+
 **Path A: Files don't exist (New User)**
 
 Execute git clone:
@@ -319,12 +337,87 @@ Then updates will appear in Cursor's bottom-left corner.
 
 ## Step 2.5: Migrate Merchant Folders (Automatic - Existing Users Only)
 
-**Only run this if merchants/ folder exists. This step is fully automatic - execute without asking permission.**
+**Run this for existing users whenever you detect ANY merchant data, even if `merchants/` doesn’t exist yet. This step is fully automatic - execute without asking permission.**
+
+### Step 2.5.0: Normalize Merchant Folder Location (v7 → v8+)
+
+**Goal:** Ensure all merchant folders live under `merchants/` at workspace root before doing any per-merchant structure checks.
+
+**Correct location:**
+- `merchants/` at workspace root
+
+**Common legacy locations (especially v7.x and earlier):**
+- `.cursor/merchants/`
+- `pre-sales/<merchant>/` and/or `post-sales/<merchant>/` at workspace root
+- Merchant folders directly at workspace root (mixed alongside `templates/`, `workflows/`, etc.)
+
+**Rules:**
+- Never move non-merchant directories like: `.cursor/`, `templates/`, `workflows/`, `tmp/`, `.git/`, `node_modules/`
+- Only move directories that look like merchant folders (e.g., contain `raw-files/` OR `briefing-document.md` OR `discovery-assessment.md` OR `technical-assessment.md` OR legacy `pre-sales/`/`post-sales/` structures)
+- Be idempotent: if everything is already under `merchants/`, do nothing
+
+#### Case A: `.cursor/merchants/` exists
+
+**If `merchants/` does not exist yet:**
+```bash
+mv .cursor/merchants ./merchants
+```
+
+**If both `.cursor/merchants/` and `merchants/` exist:**
+```bash
+rsync -a .cursor/merchants/ merchants/
+rm -rf .cursor/merchants
+```
+
+#### Case B: v7-style `pre-sales/` and/or `post-sales/` exists at workspace root
+
+**Move per-merchant folders into `merchants/<merchant>/pre-sales` and `merchants/<merchant>/post-sales`:**
+```bash
+mkdir -p merchants
+
+if [ -d "pre-sales" ]; then
+  find "pre-sales" -mindepth 1 -maxdepth 1 -type d -print0 | while IFS= read -r -d '' d; do
+    merchant="$(basename "$d")"
+    mkdir -p "merchants/$merchant"
+    mv "$d" "merchants/$merchant/pre-sales"
+  done
+  rmdir "pre-sales" 2>/dev/null || true
+fi
+
+if [ -d "post-sales" ]; then
+  find "post-sales" -mindepth 1 -maxdepth 1 -type d -print0 | while IFS= read -r -d '' d; do
+    merchant="$(basename "$d")"
+    mkdir -p "merchants/$merchant"
+    mv "$d" "merchants/$merchant/post-sales"
+  done
+  rmdir "post-sales" 2>/dev/null || true
+fi
+```
+
+#### Case C: Merchant folders exist directly at workspace root
+
+**If you see merchant-looking folders at workspace root (not already under `merchants/`), move them into `merchants/`:**
+```bash
+mkdir -p merchants
+
+for d in */ ; do
+  # Skip known non-merchant directories
+  case "$d" in
+    ".cursor/"|"merchants/"|"templates/"|"workflows/"|"tmp/"|".git/"|"node_modules/" ) continue ;;
+  esac
+
+  # Treat as merchant folder only if it contains known merchant markers
+  if [ -d "${d}raw-files" ] || [ -f "${d}briefing-document.md" ] || [ -f "${d}discovery-assessment.md" ] || [ -f "${d}technical-assessment.md" ]; then
+    merchant="${d%/}"
+    mv "$merchant" "merchants/$merchant"
+  fi
+done
+```
 
 **Check merchant folder location:**
 - Correct: `merchants/` at workspace root
-- Incorrect: `.cursor/merchants/` or other location
-- If incorrect → Move to workspace root
+- Legacy: `.cursor/merchants/`, `pre-sales/`, `post-sales/`, or merchant folders at workspace root
+- If legacy found → Normalize into `merchants/` using Step 2.5.0, then continue
 
 **For each merchant folder, check structure:**
 
@@ -441,18 +534,26 @@ merchants/[merchant]/
 
 ## Step 3: Run Personal Config Setup
 
-**Trigger setup-handler agent** by following its workflow in `.cursor/rules/setup-handler.mdc`:
+**This step is implemented by setup-handler.mdc agent (which is executing this workflow).**
 
-1. Welcome user
-2. Auto-fetch Salesforce UserId via revenue-mcp
-3. Auto-detect current quarter dates
-4. Ask conversational questions (role, AE names, timezone, Drive folder)
-5. Generate `personal-config.md`
-6. Optional: Install MCP aliases
-7. Validate with test query
-8. Show completion message
+**Control returns to setup-handler agent for interactive setup (Steps 1-9):**
 
-**See setup-handler.mdc for detailed implementation of each step.**
+1. **Welcome & Context** - Explain setup process and get user confirmation
+2. **Auto-Fetch Salesforce ID** - Use revenue-mcp to get User ID automatically
+3. **Auto-Detect Quarter Dates** - Calculate current quarter start/end dates
+3.5. **Learn Email Style Profile** - Analyze sent emails for writing patterns (automated)
+4. **Collect User Preferences** - Ask for role, AE names, timezone, Drive folder
+4.5. **Work Hours & Calendar Rules** - Optional: Set work hours (9-5 default), lunch, meeting thresholds
+5. **Generate personal-config.md** - Create user's configuration file with all collected data
+6. **Optional MCP Aliases** - Install shell shortcuts for MCP troubleshooting
+7. **Validate Setup** - Test revenue-mcp connection and Salesforce queries
+8. **Optional Gumloop Setup** - Configure Salesforce write operations (SE Next Steps, Launch Case Notes)
+   - Includes Salesforce field formatting preferences (template-based defaults)
+9. **Setup Complete** - Show comprehensive summary with next steps
+
+**All detailed implementation and user prompts are in `.cursor/rules/setup-handler.mdc`.**
+
+After Step 3 (Steps 1-9) completes, control returns here for Step 4 (Completion).
 
 ---
 
@@ -463,11 +564,14 @@ merchants/[merchant]/
 DETECTED_VERSION=$(grep "^# Orchestrator v" .cursor/rules/orchestrator.mdc | sed 's/# Orchestrator v//')
 ```
 
-**Show comprehensive completion message:**
+**Completion messaging (avoid duplication):**
+
+**Canonical user-facing completion message lives in** `.cursor/rules/setup-handler.mdc` → **Step 10: Setup Complete!**
+- Includes: celebration banner, next-step options (bulk merchant creation prompt), suggested commands, and SE‑NTRAL reminder
+
+**In Step 4 here, ONLY show (or append) this validation summary addendum:**
 
 ```
-✅ SE Assistant setup complete!
-
 **Validation Summary:**
 - Version: v[DETECTED_VERSION] ([latest/outdated - compare with origin/main]) ✅
 - Git tracking: [Configured/Already configured] to origin/main ✅
@@ -481,19 +585,6 @@ DETECTED_VERSION=$(grep "^# Orchestrator v" .cursor/rules/orchestrator.mdc | sed
 
 [If any changes made:]
    - [List specific changes: Git tracking configured, agents fixed, merchants migrated, etc.]
-
-**Getting Updates:**
-Your workspace is now tracking the team repo. Look for update notifications:
-- **Bottom-left status bar**: (↓) indicator when updates available
-- **Click the indicator** to pull latest version
-- **Or just say**: "Set up SE Assistant" (same command works for updates)
-
-**Try These Commands:**
-- "What should I focus on?" - Priority dashboard
-- "New Opportunity: [Company]" - Create merchant folder
-- "start my day" - Morning briefing
-
-All workflows available via natural language - just ask!
 ```
 
 **Note:** This completion message should accurately reflect what was validated vs what was changed, preventing confusion about whether setup "did anything".
@@ -522,7 +613,7 @@ All workflows available via natural language - just ask!
 - Step 2.2: ✅ **Configure Git tracking**
 - Step 2.1: Auto-fix if needed
 - Step 2.75: Verify agent settings
-- Step 2.5: ✅ **Migrate merchants from pre-sales/ structure**
+- Step 2.5: ✅ **Normalize merchant folder location into `merchants/`, then migrate structure**
 - Step 3: Run setup wizard (create personal-config.md)
 - Step 4: Complete ✅
 
