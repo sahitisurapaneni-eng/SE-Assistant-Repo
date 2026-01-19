@@ -18,10 +18,12 @@ SE Assistant features a multi-agent architecture with specialized AI agents work
 
 1. Claim a clouddo permit (required for the revenue-mcp): [Clouddo Permit](https://clouddo.shopify.io/permits?claim=sdp-pii)
    - If you’ve already claimed the permit and it hasn’t been released yet, you don’t need to re-claim it — just wait for it to become active.
-2. Request access to Shopify Playground via Okta: [Okta](https://shopify.okta.com/app/UserHome)
+   - Once you click the link, you're done. The UI doesn't give you feedback, but if you scroll down, you'll see the required sdp-pii permit has been claimed.
+2. Request access to Github - Shopify Playground via Okta: [Okta](https://shopify.okta.com/app/UserHome)
 3. Install Cursor on Desktop via Okta: [Okta](https://shopify.okta.com/app/UserHome)
-4. In Cursor, login, then create a new Project, create a new folder, call it "SE Assistant". You can place it wherever you like, this is where your SE Assistant files will save.
-5. In Cursor, open a new chat window, Be sure the mode is set to Agent, turn off 'Auto', toggle and MAX mode and choose claude-opus-4.5-high.
+   - You will need to navigate to the Cursor homepage to get the download link. Alternatively you can access via [Kepler](https://kepler.shopifycloud.com/services/cursor).
+4. In Cursor, login, open a new window, then open a Project, create a new folder, call it "SE Assistant". You can place it wherever you like, this is where your SE Assistant files will save.
+5. In Cursor, open a new chat window, Be sure the view is set to Editor, chat mode is set to Agent, turn off 'Auto', toggle and MAX mode and choose claude-opus-4.5-high.
 6. Now the fun bit: **Open your workspace folder in Cursor, then copy-paste this to begin the automated setup flow.** Follow the prompts and instructions as required.
 ```
 Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d
