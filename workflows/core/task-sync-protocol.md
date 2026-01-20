@@ -30,6 +30,22 @@ Canonical schema: `tasks/schema.json`
 - Whenever the SE Assistant creates a task (for any reason, including explicit user requests), create the task with:
   - `userAccepted: false`
 
+**Title normalization (required):**
+- **Do not include the merchant name in `title`** — the merchant is captured in the `merchant` field.
+- **Aim for the shortest possible title** while still descriptive:
+  - Prefer a **verb-first action** + key object (keep it to one primary action).
+  - Move secondary actions/context into `description`.
+- **Auto-strip merchant prefixes if the user includes them**:
+  - Remove leading patterns like: `"<merchant>:"`, `"<merchant> -"`, `"<merchant> —"`, `"<merchant> |"`.
+  - Also remove common variants (kebab-case vs spaced/cased), e.g. `vision-healthcare`, `Vision Healthcare`.
+- **Do not change `id` or filenames** as part of title normalization.
+
+**Examples:**
+- Bad: `Monocle: migrate/clean briefing-document content from legacy overview files`
+  - Good: `Migrate briefing content`
+- Bad: `Vision Healthcare: prep checkout customization solutions + review requirements`
+  - Good: `Prep checkout customization options`
+
 **Acceptance flow:**
 - Users accept tasks in **SE‑NTRAL** (which sets `userAccepted → true`) and may also update task status/details there.
 - During a sync, SE Assistant reconciles local task files from SE‑NTRAL (see “Reconciliation / merge rules” below).

@@ -63,6 +63,16 @@ SE‑NTRAL actions that may update this:
 - Moving a task’s `status`
 - Accepting a task (sets `userAccepted` → `true`)
 
+### Title conventions (Task creation)
+
+When creating tasks, the goal is a title that’s **as short as possible** while still descriptive.
+
+- **No merchant name in `title`**: the merchant is captured in the `merchant` field.
+- **Prefer verb-first** titles with one primary action (put additional context into `description`).
+- **Auto-strip merchant prefixes** if the user includes them in the title:
+  - Remove leading `"<merchant>:"`, `"<merchant> -"`, `"<merchant> —"`, `"<merchant> |"` (including common variants like kebab-case vs spaced/cased).
+- **Do not change** task `id` / filename formatting as part of title normalization.
+
 ### Example task file
 
 ```json
