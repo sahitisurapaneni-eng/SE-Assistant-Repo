@@ -352,6 +352,20 @@ Gap Identified → Check Native (dev-mcp) → Check Recent Editions (vault-mcp)
 - Accelerates solution design with proven patterns
 - Builds on collective SE team knowledge
 
+**SE-NTRAL Attribution (MANDATORY when citing):**
+
+SE-NTRAL is NOT a source of truth - always indicate context source using this format:
+
+```markdown
+**SE-NTRAL Reference:**
+- **Merchant:** [Merchant Name](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
+- **SE:** [@{slackHandle}](https://shopify.enterprise.slack.com/team/{slackId})
+- **Context:** [Brief description of relevant insight or solution approach]
+- **File:** [filename](https://se-ntral.quick.shopify.io/files/{slug}-{slugified-filename}.html?from=directory) *(if specific file)*
+```
+
+**Conflict Handling:** If SE-NTRAL context conflicts with authoritative sources (Salesforce, public docs, local files), flag the conflict to the user and let them decide. See `workflows/reference/se-ntral-mcp-reference.md` Section 10.
+
 **Optional Advanced Research:**
 
 When dealing with complex architecture or troubleshooting, consider:

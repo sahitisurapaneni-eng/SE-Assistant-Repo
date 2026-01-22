@@ -77,10 +77,30 @@ description: Competitive intelligence, positioning, and objection handling when 
 4. **Cross-Validation**: Verify findings across multiple documents
 5. **Recency Check**: Note document modification dates for currency
 
-**SE-NTRAL Intelligence:**
-- Query: "How have other SEs won deals against [competitor]?"
-- Query: "What positioning worked for [competitor] migrations?"
-- Query: "What objections come up with [competitor] and how were they addressed?"
+**SE-NTRAL Competitive Intelligence (MANDATORY for competitive scenarios):**
+
+Query SE-NTRAL for how other SEs successfully positioned against the same competitor:
+
+**Query Examples:**
+- "Find merchants competing against [competitor]"
+- "Find successful migrations from [competitor platform]"
+- "Find [competitor] objection handling examples"
+
+**Attribution (MANDATORY when citing SE-NTRAL competitive insights):**
+```markdown
+**SE-NTRAL Reference:**
+- **Merchant:** [Merchant Name](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
+- **SE:** [@{handle}](https://shopify.enterprise.slack.com/team/{slackId})
+- **Context:** [How they positioned against competitor / what worked]
+- **File:** [filename](https://se-ntral.quick.shopify.io/files/{slug}-{slugified-filename}.html?from=directory) *(if specific file)*
+```
+
+**Consultation Recommendation:** For complex competitive scenarios, suggest reaching out to SE who won similar deal:
+```markdown
+Consider consulting [@{SE}](slack-url) who successfully won against [competitor] for [Merchant](merchant-url).
+```
+
+**Note:** SE-NTRAL is supplementary context, not source of truth. Verify current competitor capabilities against latest intelligence.
 
 ---
 

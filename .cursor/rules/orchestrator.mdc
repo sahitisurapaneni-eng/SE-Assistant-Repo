@@ -57,6 +57,11 @@ alwaysApply: true
 - [ ] Document reading step completed? (search → read → extract)
 - [ ] GraphQL/components validated? (before returning code)
 - [ ] Gumloop validation completed? (MANDATORY: show current value → show proposed value → get user confirmation → execute → wait 10s → validate)
+- [ ] SE-NTRAL attribution applied? (when citing SE-NTRAL context, use structured reference block - see `workflows/reference/se-ntral-mcp-reference.md` Section 9)
+
+**When completing ANY task:**
+- [ ] Actions detected? → Create tasks in `tasks/active/` for explicit action items (see `workflows/core/task-sync-protocol.md`)
+- [ ] SE-NTRAL conflicts flagged? (if SE-NTRAL context conflicts with other sources, flag to user)
 
 ---
 
@@ -93,15 +98,28 @@ alwaysApply: true
 - Reference Editions timeline for "coming soon" capabilities
 - Flag: "Note: This capability was announced in [Editions] - verify GA status"
 
-**SE-NTRAL Query Triggers:**
-Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
-- Complex integrations (ERP, OMS, WMS, PIM)
-- Multi-market/multi-brand architectures
-- B2B customizations
-- Headless/composable implementations
-- POS/Retail hybrid scenarios
+**SE-NTRAL Query Triggers (ALL Agents):**
+
+SE-NTRAL is a **collaborative intelligence source** (NOT source of truth). Query before proposing solutions:
+
+| Agent | When to Query SE-NTRAL |
+|-------|------------------------|
+| **Solutions Architect** | Complex integrations (ERP, OMS, WMS, PIM), multi-market architectures, B2B customizations, headless/composable, POS/Retail hybrid |
+| **Account Manager** | New merchant creation (check for similar merchants), similar industry/tech stack patterns |
+| **SE Coach** | Discovery approaches for similar industries, demo strategies for similar merchant profiles |
+| **Editor Shoppy** | Precedent communication language, objection response patterns |
+| **Competebot** | How other SEs positioned against same competitor, successful objection handling |
 
 **Query Pattern:** "Have other SEs solved [specific challenge] for [similar merchant profile]?"
+
+**Attribution Required:** When citing SE-NTRAL context, ALWAYS use the structured reference block (see `workflows/reference/se-ntral-mcp-reference.md` Section 9):
+```markdown
+**SE-NTRAL Reference:**
+- **Merchant:** [Name](url)
+- **SE:** [@handle](slack-url)
+- **Context:** [Brief insight]
+- **File:** [filename](url) *(if specific file)*
+```
 
 ---
 

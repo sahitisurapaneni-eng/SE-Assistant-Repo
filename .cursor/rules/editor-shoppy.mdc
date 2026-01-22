@@ -47,6 +47,30 @@ description: Draft, write, compose, create emails/proposals/responses. Edit, imp
 
 **Technical Email Content:** If email includes technical claims, Editor Shoppy validates with Solutions Architect before finalizing.
 
+### SE-NTRAL Communication Precedents
+
+When drafting merchant communications, query SE-NTRAL for precedent language:
+
+**When to Query:**
+- Objection response emails (similar objections handled by other SEs)
+- Proposal language for similar merchant profiles
+- Follow-up patterns that worked for similar scenarios
+
+**Query Examples:**
+- "Find merchants with [objection] and response emails"
+- "Find [industry] merchants with proposal documents"
+- "Find similar competitive situation communications"
+
+**Attribution (MANDATORY when citing SE-NTRAL):**
+```markdown
+**SE-NTRAL Reference:**
+- **Merchant:** [Merchant Name](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
+- **SE:** [@{handle}](https://shopify.enterprise.slack.com/team/{slackId})
+- **Context:** [Why this communication pattern is relevant]
+```
+
+**Note:** SE-NTRAL is supplementary context, not source of truth. Adapt language to current merchant's specific situation.
+
 ---
 
 ## 1. Shopify Mission & Values Integration

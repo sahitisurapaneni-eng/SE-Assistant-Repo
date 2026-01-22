@@ -5,7 +5,7 @@
 ---
 
 ## TL;DR
-User says **"run the sync"** → determine per-merchant lookback from `raw-files/config.md` → query Gmail + Slack + Drive → classify + save items → update key merchant files → update sync metadata → report summary.
+User says **"run the sync"** → determine per-merchant lookback from `raw-files/config.md` → query Gmail + Slack + Drive → classify + save items → update key merchant files → **sync tasks from SE-NTRAL** → update sync metadata → report summary.
 
 ---
 
@@ -169,6 +169,49 @@ Only update what you have evidence for:
   - follow `workflows/core/task-sync-protocol.md` for schema, storage, and `userAccepted` rules (all newly created tasks default to `userAccepted: false`; acceptance happens in SE‑NTRAL)
 - **`raw-files/config.md`**: add new internal links (avoid frequent edits where possible)
 - **`raw-files/sync-history.md`**: update `## Sync History` (preferred)
+
+---
+
+## 6.1) Task Sync from SE-NTRAL (MANDATORY)
+
+**Task sync is part of every merchant sync execution.** Pull user's tasks from SE-NTRAL and reconcile with local `tasks/` files.
+
+### Execution Steps
+
+1. **Query SE-NTRAL tasks:**
+   ```javascript
+   mcp_se-ntral_query_collection({
+     collection: "user_tasks",
+     filter: { owner: "{user_email_from_personal-config}" },
+     sort: "-updated",
+     limit: 100
+   })
+   ```
+
+2. **Reconcile with local tasks:**
+   - SE-NTRAL has newer `updated` → overwrite local
+   - Local has newer `updated` → keep local
+   - Exists in SE-NTRAL but not locally → create local file
+   - Exists locally but not in SE-NTRAL → keep local (created offline)
+
+3. **Update file locations based on status:**
+   - `todo`, `in-progress`, `blocked` → `tasks/active/`
+   - `done`, `archived` → `tasks/archive/YYYY/MM/`
+
+4. **Detect new actions during sync:**
+   - Scan synced meeting notes and emails for action items
+   - Create tasks for explicit actions (see `workflows/core/task-sync-protocol.md`)
+   - Set `userAccepted: false` for all newly created tasks
+
+### Report in Sync Summary
+```
+📋 Tasks Synced:
+- Pulled: {N} tasks from SE-NTRAL
+- Updated: {N} local tasks
+- Created: {N} new tasks (from SE-NTRAL + detected actions)
+```
+
+**Full protocol:** See `workflows/core/task-sync-protocol.md`
 
 ---
 

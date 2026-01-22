@@ -145,7 +145,21 @@ If user confirms:
 2. **Create Merchant Account Folder & Structure:**
   - Root folder: `[MERCHANT-NAME]/`
   - Subfolders: `raw-files/` → `meeting-notes/`, `emails/`, `key-resources/`, `additional-context/`, `documents/`
-3. **Execute MCP Context Scraping** (discover AND READ):
+3. **SE-NTRAL Similarity Check (MANDATORY for new merchants):**
+  - Query SE-NTRAL `opportunities` collection for similar merchants (by industry, tech stack, or requirements)
+  - Query SE-NTRAL `files` collection for similar briefing patterns
+  - If similar merchants found, add "Similar Merchants in SE-NTRAL" section to `briefing-document.md`:
+    ```markdown
+    ## Similar Merchants in SE-NTRAL
+    
+    **SE-NTRAL Reference:**
+    - **Merchant:** [Similar Merchant](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
+    - **SE:** [@{handle}](https://shopify.enterprise.slack.com/team/{slackId})
+    - **Context:** [Why similar - industry, tech stack, requirements]
+    
+    Consider consulting with SE for insights on approach.
+    ```
+4. **Execute MCP Context Scraping** (discover AND READ):
   - **Slack MCP**: Search merchant conversations
   - **Google Workspace MCP**: Search and read documents (CRITICAL: use `mcp_gworkspace_read_file`)
     - **MANDATORY**: Search for technical assessments (search: "technical assessment [merchant name]")
@@ -154,15 +168,15 @@ If user confirms:
   - **Revenue MCP**: Query Salesforce account/opportunity data
   - **Vault MCP**: Search internal knowledge base
   - Auto-populate files with discovered information, mark sources appropriately
-4. **Complete External Research:**
+5. **Complete External Research:**
   - Web research and company intelligence (Revenue MCP Company Enrichment + web search)
   - Create `raw-files/additional-context/business-intelligence.md`
-5. **Create Core Merchant Files (Root Level):**
+6. **Create Core Merchant Files (Root Level):**
   - **CRITICAL**: `briefing-document.md` MUST include Salesforce Opportunity Name AND Record ID
   - Create `discovery-assessment.md` using discovery-assessment template
   - Create `technical-assessment.md` using technical-assessment-template.md (consolidate across all opportunities)
-6. **Record Initial Sync Metadata:** Update `raw-files/config.md` with sync timestamp (prevents duplication on next "run the sync")
-7. **Prompt SE-NTRAL Sync**
+7. **Record Initial Sync Metadata:** Update `raw-files/config.md` with sync timestamp (prevents duplication on next "run the sync")
+8. **Prompt SE-NTRAL Sync**
 
 **New Launch Case Trigger:** "New Launch Case: [Name]" or when Launch Case assigned
 1. **Check if merchant account directory exists** (if not, create full structure)

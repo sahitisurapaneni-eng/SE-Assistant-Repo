@@ -23,12 +23,55 @@ Canonical schema: `tasks/schema.json`
   - `tasks/archive/`
 - One file per task (JSON): `tasks/active/<task_id>.json`
 - When `status` becomes `done` or `archived`, move the file to: `tasks/archive/YYYY/MM/<task_id>.json`
-- A task’s **canonical identity** is its `id` (file location is non-canonical and may change over time).
+- A task's **canonical identity** is its `id` (file location is non-canonical and may change over time).
 
 ### Task creation rules
 
 - Whenever the SE Assistant creates a task (for any reason, including explicit user requests), create the task with:
   - `userAccepted: false`
+
+### Automatic Task Detection Protocol (MANDATORY)
+
+**During ANY SE Assistant task completion, scan for explicit action items and create tasks automatically.**
+
+#### Detection Patterns (Create task when found)
+- **Explicit assignment:** `"[Name] to [action]"`, `"[Name] will [action]"`, `"Action: [Name] - [action]"`
+- **Deadline mentions:** `"[action] by [date]"`, `"[action] before [milestone]"`
+- **Follow-up indicators:** `"Follow up on [topic]"`, `"Confirm [item] with [person]"`
+- **Blockers:** `"Waiting on [item]"`, `"Blocked by [issue]"`
+- **Commitments:** `"We agreed to [action]"`, `"Next step: [action]"`
+- **Outstanding actions:** Checklist items with `- [ ]` pattern assigned to current user
+
+#### Task Creation from Detected Actions
+1. **Assign to current user** by default (from `personal-config.md`)
+2. **Set `userAccepted: false`** (all new tasks)
+3. **Extract merchant** from context if operating within merchant folder
+4. **Use verb-first, short titles** (move detail to description)
+5. **Include source reference** in description: `"Source: [file:line] or [meeting/email reference]"`
+6. **Set priority** based on urgency indicators:
+   - Contains "urgent", "critical", "ASAP", "today" → P1
+   - Contains "this week", "soon" → P2
+   - Contains "when possible", "eventually" → P4
+   - Default → P3
+
+#### Example Detection
+```
+Input (from meeting notes):
+"Ben to follow up with merchant on NetSuite integration by Friday"
+
+Output task:
+{
+  "id": "task_[timestamp]_[random]",
+  "owner": "ben.homer@shopify.com",
+  "title": "Follow up on NetSuite integration",
+  "description": "Source: merchants/acme/raw-files/meeting-notes/2026-01-21-discovery.md",
+  "merchant": "acme",
+  "status": "todo",
+  "due_date": [Friday epoch ms],
+  "priority": "P2",
+  "userAccepted": false
+}
+```
 
 **Title normalization (required):**
 - **Do not include the merchant name in `title`** — the merchant is captured in the `merchant` field.
@@ -48,7 +91,7 @@ Canonical schema: `tasks/schema.json`
 
 **Acceptance flow:**
 - Users accept tasks in **SE‑NTRAL** (which sets `userAccepted → true`) and may also update task status/details there.
-- During a sync, SE Assistant reconciles local task files from SE‑NTRAL (see “Reconciliation / merge rules” below).
+- During a sync, SE Assistant reconciles local task files from SE‑NTRAL (see "Reconciliation / merge rules" below).
 
 ### SE‑NTRAL MCP usage notes (read-only guardrail)
 
@@ -96,7 +139,49 @@ During sync, SE Assistant should pull SE‑NTRAL tasks and reconcile them with l
   - If `status` in (`todo`, `in-progress`, `blocked`) → ensure file lives under `tasks/active/`
   - If `status` in (`done`, `archived`) → move to `tasks/archive/YYYY/MM/` (bucket by `updated` if present; otherwise by current date)
 
+---
+
+### Integration with Merchant Sync (MANDATORY)
+
+**Task sync is part of the merchant sync workflow.** When user runs "run the sync", task reconciliation happens automatically.
+
+#### Sync Execution Steps
+
+1. **Query SE-NTRAL tasks:**
+   ```javascript
+   mcp_se-ntral_query_collection({
+     collection: "user_tasks",
+     filter: { owner: "{user_email_from_personal-config}" },
+     sort: "-updated",
+     limit: 100
+   })
+   ```
+
+2. **Reconcile each SE-NTRAL task:**
+   - If task exists locally AND SE-NTRAL has newer `updated` → overwrite local with SE-NTRAL
+   - If task exists locally AND local has newer `updated` → keep local (SE-NTRAL will sync on next user action)
+   - If task exists in SE-NTRAL but NOT locally → create local file in `tasks/active/`
+   - If task exists locally but NOT in SE-NTRAL → keep local (created offline, not yet synced)
+
+3. **Update task file locations:**
+   - `status` in (todo, in-progress, blocked) → `tasks/active/`
+   - `status` in (done, archived) → `tasks/archive/YYYY/MM/`
+
+4. **Report in sync summary:**
+   ```
+   📋 Tasks Synced:
+   - Pulled: {N} tasks from SE-NTRAL
+   - Updated: {N} local tasks with SE-NTRAL changes
+   - Created: {N} new local task files
+   - Unchanged: {N} tasks
+   ```
+
+#### Task Sync Timing
+- **Always:** Part of "run the sync" / merchant sync
+- **On demand:** User can request "sync tasks" separately
+
+---
+
 ### Open question (future)
 
-This repo currently documents **pull + reconcile** behavior. “Push” (upserting Cursor tasks into SE‑NTRAL via MCP) is intentionally out of scope unless SE‑NTRAL provides write endpoints/tools.
-
+This repo currently documents **pull + reconcile** behavior. "Push" (upserting Cursor tasks into SE‑NTRAL via MCP) is intentionally out of scope unless SE‑NTRAL provides write endpoints/tools.
