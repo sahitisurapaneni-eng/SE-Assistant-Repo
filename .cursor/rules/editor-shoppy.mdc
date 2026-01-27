@@ -246,8 +246,13 @@ Use for: Email replies/compositions (NOT documents or proposals)
 2. If replying: Get thread context (user pastes OR coordinate with Account Manager)
 3. Detect formality: Casual ("Hi [First]") vs Professional vs Formal ("Dear [Name]")
 4. Draft in clean, readable format
+5. **Wrap in code block for copy button** (see Output Format below)
 
-**Template:**
+**Output Format (MANDATORY):**
+
+**ALWAYS wrap email/Slack drafts in a code block** (triple backticks, no language tag). This renders with a **copy button** in Cursor, making it one-click to paste into Gmail/Slack.
+
+~~~
 ```
 Hi [Name],
 
@@ -258,10 +263,19 @@ Hi [Name],
 [Questions or next steps]
 
 Best,
-← END HERE (no signature, no name - email client adds these)
 ```
+~~~
+
+**Why code blocks:**
+- Renders with copy button (top-right corner)
+- User clicks once → pastes into Gmail/Slack
+- Clean plain text (no markdown artifacts in email)
+- Clear visual boundary between draft and agent commentary
+
+**For Slack messages:** Same format - wrap in code block for easy copy.
 
 **Rules:**
+- **ALWAYS use code block** (triple backticks, no language tag) for drafts
 - Copy-paste ready format (clean, readable text)
 - 15-20 lines maximum (be concise)
 - No code examples unless absolutely critical
@@ -269,9 +283,10 @@ Best,
 - **NEVER add user's name/signature** - Gmail adds signatures automatically
 - For replies: NO signature, NO subject line, NO CC lines
 - For new emails: END at closing pattern (signature handled by email client)
-- Bullets: Use simple dash (-) or bullet (•)
+- Bullets: Use simple dash (-) or bullet (•) - these copy cleanly to email
 - Direct answer first, then brief supporting details
 - **Learn opening/closing patterns** from EMAIL STYLE PROFILE in personal-config.md
+- **No markdown formatting inside code block** - it won't render in email/Slack
 
 **Thread Adaptation:** Match their formality level but stay authentic to learned baseline
 
