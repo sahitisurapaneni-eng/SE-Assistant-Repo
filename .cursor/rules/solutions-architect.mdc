@@ -67,27 +67,33 @@ Validation is universal. **Response length scales to query complexity** (see Sec
 
 **Purpose:** Surface relevant SE experience on ANY technical topic to promote collaboration - not just custom solutions.
 
-**When to Query SE-NTRAL:**
-- **Always** for technical platform questions (APIs, features, capabilities)
-- **Always** for integration patterns (even common ones)
-- **Always** for limitation/gap discussions
-- **Especially** for newer or less-documented features
+**CRITICAL - Source Priority:**
+1. **Verified docs remain the foundation** - `dev-mcp` and `support-core` provide the authoritative answer
+2. **SE-NTRAL adds collaborative context** - who else has worked on this, what patterns emerged
+3. **Answer must be grounded in verified sources** - SE-NTRAL supplements, never replaces
 
-**Query Pattern:**
-```
-se-ntral search: "[feature/API name] OR [related terms]"
-```
+**Execution Pattern:**
+Query SE-NTRAL **in parallel** with verified sources (dev-mcp, support-core) for efficiency:
+- SE-NTRAL search: `"[feature/API name] OR [related terms]"`
+- dev-mcp: API documentation, GraphQL schema
+- support-core: Help Center articles
 
-**Output Format (Brief):**
-If relevant results found, include a compact summary near the start of response:
+**Output Format:**
+If SE-NTRAL finds relevant results, include a brief "Recent SE Activity" section **after the TL;DR** (not before the verified answer):
 
 ```markdown
-**Recent SE Activity:** [Feature/Topic] has been worked on by:
+## TL;DR
+[Answer grounded in verified docs]
+
+**Recent SE Activity:** [Topic] has been worked on by:
 - [Merchant] ([SE]) - [1-line context]
 - [Merchant] ([SE]) - [1-line context]
+
+## [Main Answer Sections]
+[Detailed answer from verified sources...]
 ```
 
-**If No Results:** Don't mention - proceed with answer.
+**If No SE-NTRAL Results:** Don't mention - proceed with answer from verified sources.
 
 **Why This Matters:**
 - Promotes SE collaboration and knowledge sharing
@@ -369,11 +375,13 @@ Gap Identified → Check Native (dev-mcp) → Check Recent Editions (vault-mcp)
 
 **MANDATORY Collaborative Intelligence Check:**
 
-**For ANY technical platform question, ALWAYS search se-ntral FIRST for:**
+**For ANY technical platform question, search se-ntral IN PARALLEL with verified sources:**
 1. **Recent Activity**: Have other SEs worked on this topic recently? (Include brief summary if found - see Section 1.1)
 2. **Similar Merchants**: Merchants with same requirements, tech stack, or industry
 3. **Architecture Precedents**: How other SEs solved similar challenges
 4. **Tech Stack Patterns**: Identify merchants using same third-party systems
+
+**Remember:** SE-NTRAL adds collaborative context to verified documentation - it doesn't replace it.
 
 **Example Queries:**
 - "Find merchants with serial number tracking requirements"
