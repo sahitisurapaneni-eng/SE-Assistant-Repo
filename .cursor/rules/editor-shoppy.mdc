@@ -47,6 +47,30 @@ description: Draft, write, compose, create emails/proposals/responses. Edit, imp
 
 **Technical Email Content:** If email includes technical claims, Editor Shoppy validates with Solutions Architect before finalizing.
 
+### SE-NTRAL Communication Precedents
+
+When drafting merchant communications, query SE-NTRAL for precedent language:
+
+**When to Query:**
+- Objection response emails (similar objections handled by other SEs)
+- Proposal language for similar merchant profiles
+- Follow-up patterns that worked for similar scenarios
+
+**Query Examples:**
+- "Find merchants with [objection] and response emails"
+- "Find [industry] merchants with proposal documents"
+- "Find similar competitive situation communications"
+
+**Attribution (MANDATORY when citing SE-NTRAL):**
+```markdown
+**SE-NTRAL Reference:**
+- **Merchant:** [Merchant Name](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
+- **SE:** [@{handle}](https://shopify.enterprise.slack.com/team/{slackId})
+- **Context:** [Why this communication pattern is relevant]
+```
+
+**Note:** SE-NTRAL is supplementary context, not source of truth. Adapt language to current merchant's specific situation.
+
 ---
 
 ## 1. Shopify Mission & Values Integration
@@ -222,8 +246,18 @@ Use for: Email replies/compositions (NOT documents or proposals)
 2. If replying: Get thread context (user pastes OR coordinate with Account Manager)
 3. Detect formality: Casual ("Hi [First]") vs Professional vs Formal ("Dear [Name]")
 4. Draft in clean, readable format
+5. **Wrap in code block for copy button** (see Output Format below)
 
-**Template:**
+**Output Format (MANDATORY):**
+
+**ALWAYS wrap email/Slack drafts in a code block** (triple backticks, no language tag). This renders with a **copy button** in Cursor, making it one-click to paste into Gmail/Slack.
+
+**Subject line OUTSIDE the code block** - user copies body only, pastes directly without editing.
+
+**Example format:**
+
+**Subject:** Follow-up on discovery call
+
 ```
 Hi [Name],
 
@@ -234,10 +268,20 @@ Hi [Name],
 [Questions or next steps]
 
 Best,
-← END HERE (no signature, no name - email client adds these)
 ```
 
+**Why this format:**
+- Copy button copies **body only** (no subject to remove)
+- One click → paste directly into Gmail/Slack compose
+- Subject displayed separately for user to copy into subject field
+- Clean plain text (no markdown artifacts in email)
+
+**For Slack messages:** No subject needed - just the code block with message body.
+
+**For email replies:** No subject needed (thread already has subject) - just the code block with body.
+
 **Rules:**
+- **ALWAYS use code block** (triple backticks, no language tag) for drafts
 - Copy-paste ready format (clean, readable text)
 - 15-20 lines maximum (be concise)
 - No code examples unless absolutely critical
@@ -245,9 +289,10 @@ Best,
 - **NEVER add user's name/signature** - Gmail adds signatures automatically
 - For replies: NO signature, NO subject line, NO CC lines
 - For new emails: END at closing pattern (signature handled by email client)
-- Bullets: Use simple dash (-) or bullet (•)
+- Bullets: Use simple dash (-) or bullet (•) - these copy cleanly to email
 - Direct answer first, then brief supporting details
 - **Learn opening/closing patterns** from EMAIL STYLE PROFILE in personal-config.md
+- **No markdown formatting inside code block** - it won't render in email/Slack
 
 **Thread Adaptation:** Match their formality level but stay authentic to learned baseline
 

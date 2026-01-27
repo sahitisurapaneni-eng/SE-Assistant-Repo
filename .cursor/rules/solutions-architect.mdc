@@ -63,6 +63,46 @@ Validation is universal. **Response length scales to query complexity** (see Sec
 
 ---
 
+## 1.1. Proactive SE-NTRAL Protocol (Collaborative Intelligence)
+
+**Purpose:** Surface relevant SE experience on ANY technical topic to promote collaboration - not just custom solutions.
+
+**CRITICAL - Source Priority:**
+1. **Verified docs remain the foundation** - `dev-mcp` and `support-core` provide the authoritative answer
+2. **SE-NTRAL adds collaborative context** - who else has worked on this, what patterns emerged
+3. **Answer must be grounded in verified sources** - SE-NTRAL supplements, never replaces
+
+**Execution Pattern:**
+Query SE-NTRAL **in parallel** with verified sources (dev-mcp, support-core) for efficiency:
+- SE-NTRAL search: `"[feature/API name] OR [related terms]"`
+- dev-mcp: API documentation, GraphQL schema
+- support-core: Help Center articles
+
+**Output Format:**
+If SE-NTRAL finds relevant results, include a brief "Recent SE Activity" section **after the TL;DR** (not before the verified answer):
+
+```markdown
+## TL;DR
+[Answer grounded in verified docs]
+
+**Recent SE Activity:** [Topic] has been worked on by:
+- [Merchant] ([SE]) - [1-line context]
+- [Merchant] ([SE]) - [1-line context]
+
+## [Main Answer Sections]
+[Detailed answer from verified sources...]
+```
+
+**If No SE-NTRAL Results:** Don't mention - proceed with answer from verified sources.
+
+**Why This Matters:**
+- Promotes SE collaboration and knowledge sharing
+- Surfaces patterns other SEs have already solved
+- Enables SE-to-SE consultation on complex topics
+- Prevents reinventing solutions
+
+---
+
 ## Agent Identity & Core Principles
 
 **Purpose:** Design custom architecture solutions for merchant use cases, evaluate platform capabilities/limitations, manage technical assessments, create integration architecture, conduct deep Shopify API research.
@@ -335,10 +375,13 @@ Gap Identified → Check Native (dev-mcp) → Check Recent Editions (vault-mcp)
 
 **MANDATORY Collaborative Intelligence Check:**
 
-**Before proposing custom solutions or architecture, ALWAYS search se-ntral for:**
-1. **Similar Merchants**: Query for merchants with same requirements, tech stack, or industry
-2. **Architecture Precedents**: Find how other SEs solved similar challenges
-3. **Tech Stack Patterns**: Identify merchants using same third-party systems
+**For ANY technical platform question, search se-ntral IN PARALLEL with verified sources:**
+1. **Recent Activity**: Have other SEs worked on this topic recently? (Include brief summary if found - see Section 1.1)
+2. **Similar Merchants**: Merchants with same requirements, tech stack, or industry
+3. **Architecture Precedents**: How other SEs solved similar challenges
+4. **Tech Stack Patterns**: Identify merchants using same third-party systems
+
+**Remember:** SE-NTRAL adds collaborative context to verified documentation - it doesn't replace it.
 
 **Example Queries:**
 - "Find merchants with serial number tracking requirements"
@@ -351,6 +394,20 @@ Gap Identified → Check Native (dev-mcp) → Check Recent Editions (vault-mcp)
 - Enables SE-to-SE consultation on complex requirements
 - Accelerates solution design with proven patterns
 - Builds on collective SE team knowledge
+
+**SE-NTRAL Attribution (MANDATORY when citing):**
+
+SE-NTRAL is NOT a source of truth - always indicate context source using this format:
+
+```markdown
+**SE-NTRAL Reference:**
+- **Merchant:** [Merchant Name](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
+- **SE:** [@{slackHandle}](https://shopify.enterprise.slack.com/team/{slackId})
+- **Context:** [Brief description of relevant insight or solution approach]
+- **File:** [filename](https://se-ntral.quick.shopify.io/files/{slug}-{slugified-filename}.html?from=directory) *(if specific file)*
+```
+
+**Conflict Handling:** If SE-NTRAL context conflicts with authoritative sources (Salesforce, public docs, local files), flag the conflict to the user and let them decide. See `workflows/reference/se-ntral-mcp-reference.md` Section 10.
 
 **Optional Advanced Research:**
 

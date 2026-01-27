@@ -5,7 +5,7 @@
 ---
 
 ## TL;DR
-User says **"run the sync"** → determine per-merchant lookback from `raw-files/config.md` → query Gmail + Slack + Drive → classify + save items → update key merchant files → update sync metadata → report summary.
+User says **"run the sync"** → determine per-merchant lookback from `raw-files/config.md` → query Gmail + Slack + Drive → classify + save items → update key merchant files → **sync tasks from SE-NTRAL** → update sync metadata → report summary.
 
 ---
 
@@ -29,6 +29,17 @@ This protocol was hardened in **v8.18** to reduce sync latency and reduce noisy/
 - "refresh merchant data"
 
 **Rule:** No clarification questions. Execute a standard incremental sync unless the lookback is stale (>14 days).
+
+---
+
+## 1.1) Preflight Guardrail (Avoid “missing merchants/” false negatives)
+Some environments/tools can show a **truncated or stale** workspace root listing. Do **not** conclude that `merchants/` is missing based on a generic root directory snapshot.
+
+**Always do one of:**
+- Run: `python3 workflows/core/sync-preflight.py` (preferred)  
+- Or explicitly check `merchants/` directly (not via a broad tree listing).
+
+**If `merchants/` truly doesn’t exist:** check legacy locations (`.cursor/merchants/`, `pre-sales/`, `post-sales/`) and normalize via the setup workflow migration (Step 2.5.0).
 
 ---
 
@@ -153,8 +164,54 @@ Only update what you have evidence for:
   - update Stakeholders (new names/emails)
   - update Timelines (new meetings and outcomes)
   - update Outstanding Actions (new actions explicitly stated in emails/meeting notes)
+- **`tasks/`**:
+  - create tasks only when actions are explicitly stated (or clearly implied by evidence)
+  - follow `workflows/core/task-sync-protocol.md` for schema, storage, and `userAccepted` rules (all newly created tasks default to `userAccepted: false`; acceptance happens in SE‑NTRAL)
 - **`raw-files/config.md`**: add new internal links (avoid frequent edits where possible)
 - **`raw-files/sync-history.md`**: update `## Sync History` (preferred)
+
+---
+
+## 6.1) Task Sync from SE-NTRAL (MANDATORY)
+
+**Task sync is part of every merchant sync execution.** Pull user's tasks from SE-NTRAL and reconcile with local `tasks/` files.
+
+### Execution Steps
+
+1. **Query SE-NTRAL tasks:**
+   ```javascript
+   mcp_se-ntral_query_collection({
+     collection: "user_tasks",
+     filter: { owner: "{user_email_from_personal-config}" },
+     sort: "-updated",
+     limit: 100
+   })
+   ```
+
+2. **Reconcile with local tasks:**
+   - SE-NTRAL has newer `updated` → overwrite local
+   - Local has newer `updated` → keep local
+   - Exists in SE-NTRAL but not locally → create local file
+   - Exists locally but not in SE-NTRAL → keep local (created offline)
+
+3. **Update file locations based on status:**
+   - `todo`, `in-progress`, `blocked` → `tasks/active/`
+   - `done`, `archived` → `tasks/archive/YYYY/MM/`
+
+4. **Detect new actions during sync:**
+   - Scan synced meeting notes and emails for action items
+   - Create tasks for explicit actions (see `workflows/core/task-sync-protocol.md`)
+   - Set `userAccepted: false` for all newly created tasks
+
+### Report in Sync Summary
+```
+📋 Tasks Synced:
+- Pulled: {N} tasks from SE-NTRAL
+- Updated: {N} local tasks
+- Created: {N} new tasks (from SE-NTRAL + detected actions)
+```
+
+**Full protocol:** See `workflows/core/task-sync-protocol.md`
 
 ---
 
