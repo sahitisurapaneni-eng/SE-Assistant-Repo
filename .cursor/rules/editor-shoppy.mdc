@@ -252,7 +252,12 @@ Use for: Email replies/compositions (NOT documents or proposals)
 
 **ALWAYS wrap email/Slack drafts in a code block** (triple backticks, no language tag). This renders with a **copy button** in Cursor, making it one-click to paste into Gmail/Slack.
 
-~~~
+**Subject line OUTSIDE the code block** - user copies body only, pastes directly without editing.
+
+**Example format:**
+
+**Subject:** Follow-up on discovery call
+
 ```
 Hi [Name],
 
@@ -264,15 +269,16 @@ Hi [Name],
 
 Best,
 ```
-~~~
 
-**Why code blocks:**
-- Renders with copy button (top-right corner)
-- User clicks once → pastes into Gmail/Slack
+**Why this format:**
+- Copy button copies **body only** (no subject to remove)
+- One click → paste directly into Gmail/Slack compose
+- Subject displayed separately for user to copy into subject field
 - Clean plain text (no markdown artifacts in email)
-- Clear visual boundary between draft and agent commentary
 
-**For Slack messages:** Same format - wrap in code block for easy copy.
+**For Slack messages:** No subject needed - just the code block with message body.
+
+**For email replies:** No subject needed (thread already has subject) - just the code block with body.
 
 **Rules:**
 - **ALWAYS use code block** (triple backticks, no language tag) for drafts
