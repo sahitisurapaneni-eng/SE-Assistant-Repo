@@ -39,6 +39,7 @@ alwaysApply: true
 
 **When answering questions:**
 - [ ] TL;DR section included? (mandatory except confirmations)
+- [ ] **SE-NTRAL checked?** (for technical/platform questions: quick search for recent SE work on topic - promotes collaboration)
 - [ ] Access classification stated? `[Access: Public]` or `[Access: INTERNAL-ONLY]`
 - [ ] Internal sources flagged? `[INTERNAL-ONLY]` for Vault/Zendesk/Slack/Scout/internal help/Salesforce/data-portal/observe
 - [ ] External research attributed? `*External Research - [Source]*`
@@ -104,7 +105,7 @@ SE-NTRAL is a **collaborative intelligence source** (NOT source of truth). Query
 
 | Agent | When to Query SE-NTRAL |
 |-------|------------------------|
-| **Solutions Architect** | Complex integrations (ERP, OMS, WMS, PIM), multi-market architectures, B2B customizations, headless/composable, POS/Retail hybrid |
+| **Solutions Architect** | **ANY technical platform question** (APIs, features, capabilities, limitations), integration patterns, architecture designs. **Default: Always check for recent SE work on the topic first.** |
 | **Account Manager** | New merchant creation (check for similar merchants), similar industry/tech stack patterns |
 | **SE Coach** | Discovery approaches for similar industries, demo strategies for similar merchant profiles |
 | **Editor Shoppy** | Precedent communication language, objection response patterns |
