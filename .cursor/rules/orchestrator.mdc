@@ -57,7 +57,7 @@ alwaysApply: true
 - [ ] Correct MCP names? (match mcp.json: playground-slack-mcp, dev-mcp, etc.)
 - [ ] Document reading step completed? (search → read → extract)
 - [ ] GraphQL/components validated? (before returning code)
-- [ ] Gumloop validation completed? (MANDATORY: show current value → show proposed value → get user confirmation → execute → wait 10s → validate)
+- [ ] Gumloop validation completed? (MANDATORY: fetch current → MERGE current + new → show comparison → get confirmation → execute → wait 10s → validate)
 - [ ] SE-NTRAL attribution applied? (when citing SE-NTRAL context, use structured reference block - see `workflows/reference/se-ntral-mcp-reference.md` Section 9)
 
 **When completing ANY task:**

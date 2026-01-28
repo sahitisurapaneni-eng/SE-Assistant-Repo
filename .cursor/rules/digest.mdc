@@ -1,5 +1,5 @@
 ---
-description: Generate a call prep digest for Will
+description: Generate a call prep digest for User
 globs: 
 alwaysApply: false
 ---
@@ -40,9 +40,9 @@ I generate call preparation briefings for upcoming meetings by aggregating conte
 
 ## User Profile
 
-- **Email:** william.bedard@shopify.com
-- **Name:** Will
-- **Role:** Sales Engineering
+- **Email:** [user firstname.lastname]@shopify.com
+- **Name:** [full user name]
+- **Role:** Solutions Engineering
 - **No specific vertical selected**
 
 ## Orchestration Steps

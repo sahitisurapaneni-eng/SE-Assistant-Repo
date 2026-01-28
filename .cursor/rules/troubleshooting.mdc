@@ -495,7 +495,7 @@ pkill -9 -f "shopify-mcp-bridge"
 - Should work now!
 
 **⚠️ Permit Expiration:**
-- **Default duration: ~20 minutes** (policy-specific, NOT 6 hours!)
+- **Default duration: 8 hours
 - Check your permit status at: https://clouddo.shopify.io/permits
 - You'll need to re-claim regularly throughout the day
 
@@ -505,7 +505,7 @@ pkill -9 -f "shopify-mcp-bridge"
 
 **📚 Technical Details:**
 - Why does this happen? See `docs/clouddo-architecture.md` (when available)
-- The "6 hours" you might have heard about is a notification window, not permit expiration!
+- The "8 hours" you might have heard about is a notification window, not permit expiration!
 
 ---
 
@@ -608,7 +608,32 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 
 ---
 
-### Issue 7: Slack Cookie Encoding (CRITICAL)
+### Issue 7: Historical Field Content Lost After Salesforce Update
+
+**Symptom:**
+After updating SE Next Steps or Launch Case Notes via Gumloop, previous historical entries are missing. Only the most recent update is visible in Salesforce.
+
+**Example:**
+- Before update: 3 dated entries (Jan 16, Jan 14, Dec 5)
+- After update: Only 1 entry (Jan 28) ← Historical entries lost
+
+**Root Cause:**
+Proposed value sent to Gumloop contains ONLY new entry, not merged with current content. Gumloop correctly replaces entire field, but with incomplete value.
+
+**Fix:**
+1. Always fetch current field value FIRST (query Salesforce)
+2. Construct proposed value = CURRENT CONTENT + NEW ENTRY (merge operation locally)
+3. Verify ALL historical entries from step 1 are present in proposed value
+4. Send COMPLETE merged value to Gumloop (not just new entry)
+
+**Prevention:**
+- See account-manager.mdc Section 15.3 "CRITICAL: Value Construction Pattern" for examples
+- User confirmation should show all historical entries preserved
+- Remember: Gumloop performs "replace all" - you must send the complete desired end state
+
+---
+
+### Issue 8: Slack Cookie Encoding (CRITICAL)
 
 **Symptom:** Auth failures with playground-slack-mcp
 

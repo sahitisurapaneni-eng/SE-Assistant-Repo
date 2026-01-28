@@ -1581,7 +1581,13 @@ Should I proceed with these [N] updates? (yes/no)
 
 **Workflow Steps:**
 1. **Pull Current Values:** Query Salesforce for current field content (single or batch)
-2. **Generate Proposed Values:** Based on local updates/merchant context
+2. **Construct Merged Values (Locally):** Build the complete new field content
+   - **CRITICAL:** You are constructing a new string that contains BOTH current + new content
+   - Start with COMPLETE current field value from Step 1 (all existing entries)
+   - Add new entry at the top (most recent first, reverse chronological)
+   - NEVER remove existing historical entries
+   - Format: Updated "Next Steps" line + new dated entry + ALL existing dated entries
+   - Send this COMPLETE merged value to Gumloop → Gumloop replaces entire Salesforce field
 3. **Show Comparison:** Display both values side-by-side (truncate if batch)
 4. **Wait for Confirmation:** User must explicitly approve ("yes") or reject ("no")
 5. **Execute (if approved):** Call `start_flow()` with `records` array
@@ -1651,6 +1657,55 @@ start_flow(
   }
 )
 ```
+
+**CRITICAL: Value Construction Pattern**
+
+Gumloop performs a "replace all" operation. You must send the COMPLETE desired end state (current content + new entry).
+
+**Step-by-Step Merge Process:**
+
+1. **Fetch Current Value (Step 1):**
+```html
+<p><strong>Next Steps:</strong> Follow up on API requirements</p>
+<ul>
+<li>Nov 3, 2025: Completed discovery call</li>
+<li>Oct 28, 2025: Initial outreach</li>
+</ul>
+```
+
+2. **New Entry to Add:**
+```
+Nov 10, 2025: Demo completed, merchant requested pricing
+```
+
+3. **Construct Merged Value Locally (Step 2):**
+
+You are building a NEW STRING that contains the complete desired field content.
+
+✅ **CORRECT - Preserve ALL current content + add new entry:**
+```html
+<p><strong>Next Steps:</strong> Awaiting pricing response</p>
+<ul>
+<li>Nov 10, 2025: Demo completed, merchant requested pricing</li>
+<li>Nov 3, 2025: Completed discovery call</li>
+<li>Oct 28, 2025: Initial outreach</li>
+</ul>
+```
+
+❌ **INCORRECT - Only new content (LOSES HISTORY):**
+```html
+<p><strong>Next Steps:</strong> Awaiting pricing response</p>
+<ul>
+<li>Nov 10, 2025: Demo completed, merchant requested pricing</li>
+</ul>
+```
+☝️ DON'T DO THIS - Historical entries (Nov 3, Oct 28) are LOST!
+
+4. **Validation:**
+- ✅ Proposed value CONTAINS all entries from current value (Nov 3, Oct 28)
+- ✅ New entry added at top (Nov 10)
+- ✅ "Next Steps" line updated
+- ✅ Reverse chronological order maintained
 
 **Field Content Format:**
 - **Source of Truth:** `personal-config.md` → SALESFORCE FIELD FORMATTING RULES
