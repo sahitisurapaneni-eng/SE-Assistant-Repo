@@ -63,6 +63,7 @@ Major agent documentation overhaul focused on context efficiency, better routing
 - `.cursor/rules/setup-handler.mdc` (se-ntral MCP + expanded purpose/scope documentation)
 - `.cursor/rules/solutions-architect.mdc` (Product Feedback + template compression)
 - `.cursor/rules/troubleshooting.mdc` (se-ntral template + SSO steps + CloudDo permit enhancement + expanded documentation)
+- `workflows/reference/se-ntral-mcp-reference.md` (NEW - SE‑NTRAL MCP reference)
 - `CHANGELOG.md` (this entry)
 
 ## v8.18.1 - January 15, 2026
