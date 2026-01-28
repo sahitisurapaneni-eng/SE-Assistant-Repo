@@ -40,7 +40,7 @@ alias mcp-clean-locks='rm -f /tmp/shopify-mcp-bridge-*.lock && echo "✓ Lock fi
 # Why the wait? Auth layer caches entitlements for ~5 min. New OAuth tokens
 # won't include new permits until that cache expires. Confirmed by Revenue team.
 #
-# ⚠️  IMPORTANT: Permit expires every 6 hours!
+# ⚠️  IMPORTANT: Permit expires every 8 hours!
 # You'll need to re-claim multiple times per day (e.g., 8am, 2pm).
 #
 # AUTOMATION TIP (Credit: Boris Jovic):

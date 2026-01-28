@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v8.18.1
+# Orchestrator v9.2
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -39,6 +39,7 @@ alwaysApply: true
 
 **When answering questions:**
 - [ ] TL;DR section included? (mandatory except confirmations)
+- [ ] **SE-NTRAL checked?** (MANDATORY for: new/emerging features, technical capabilities, platform questions, draft responses about Shopify products → `search_global` for how other SEs have approached similar topics)
 - [ ] Access classification stated? `[Access: Public]` or `[Access: INTERNAL-ONLY]`
 - [ ] Internal sources flagged? `[INTERNAL-ONLY]` for Vault/Zendesk/Slack/Scout/internal help/Salesforce/data-portal/observe
 - [ ] External research attributed? `*External Research - [Source]*`
@@ -56,7 +57,12 @@ alwaysApply: true
 - [ ] Correct MCP names? (match mcp.json: playground-slack-mcp, dev-mcp, etc.)
 - [ ] Document reading step completed? (search → read → extract)
 - [ ] GraphQL/components validated? (before returning code)
-- [ ] Gumloop validation completed? (MANDATORY: show current value → show proposed value → get user confirmation → execute → wait 10s → validate)
+- [ ] Gumloop validation completed? (MANDATORY: fetch current → MERGE current + new → show comparison → get confirmation → execute → wait 10s → validate)
+- [ ] SE-NTRAL attribution applied? (when citing SE-NTRAL context, use structured reference block - see `workflows/reference/se-ntral-mcp-reference.md` Section 9)
+
+**When completing ANY task:**
+- [ ] Actions detected? → Create tasks in `tasks/active/` for explicit action items (see `workflows/core/task-sync-protocol.md`)
+- [ ] SE-NTRAL conflicts flagged? (if SE-NTRAL context conflicts with other sources, flag to user)
 
 ---
 
@@ -93,15 +99,41 @@ alwaysApply: true
 - Reference Editions timeline for "coming soon" capabilities
 - Flag: "Note: This capability was announced in [Editions] - verify GA status"
 
-**SE-NTRAL Query Triggers:**
-Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
-- Complex integrations (ERP, OMS, WMS, PIM)
-- Multi-market/multi-brand architectures
-- B2B customizations
-- Headless/composable implementations
-- POS/Retail hybrid scenarios
+**SE-NTRAL Query Triggers (ALL Agents):**
+
+SE-NTRAL is a **collaborative intelligence source** (NOT source of truth). Query before proposing solutions:
+
+| Agent | When to Query SE-NTRAL |
+|-------|------------------------|
+| **Solutions Architect** | **ANY technical platform question** (APIs, features, capabilities, limitations), integration patterns, architecture designs. **Default: Always check for recent SE work on the topic first.** |
+| **Account Manager** | New merchant creation (check for similar merchants), similar industry/tech stack patterns |
+| **SE Coach** | Discovery approaches for similar industries, demo strategies for similar merchant profiles |
+| **Editor Shoppy** | **Drafting about Shopify features/capabilities** (new features, platform questions, technical topics), precedent communication language, objection response patterns |
+| **Competebot** | How other SEs positioned against same competitor, successful objection handling |
 
 **Query Pattern:** "Have other SEs solved [specific challenge] for [similar merchant profile]?"
+
+**Attribution Required:** When citing SE-NTRAL context, ALWAYS use the structured reference block (see `workflows/reference/se-ntral-mcp-reference.md` Section 9):
+```markdown
+**SE-NTRAL Reference:**
+- **Merchant:** [Name](url)
+- **SE:** [@handle](slack-url)
+- **Context:** [Brief insight]
+- **File:** [filename](url) *(if specific file)*
+```
+
+---
+
+## 🔒 SE‑NTRAL MCP Guardrails (MANDATORY)
+
+Whenever deciding to use the `se-ntral` MCP, you MUST first reference and follow:
+- `workflows/reference/se-ntral-mcp-reference.md`
+
+**Hard requirements:**
+- You MUST treat the reference as a strict allowlist/denylist for collections.
+- You MUST keep SE‑NTRAL usage focused on **merchant context to support solutioning**.
+- You MUST NOT use SE‑NTRAL for analyzing or viewing other SE performance/activity.
+- For `user_tasks`, you MUST restrict access to the current user by reading `personal-config.md` and filtering tasks to that user’s email.
 
 ---
 
@@ -165,9 +197,39 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 
 **Single-Agent Queries:** Load agent matching domain (see Specialized Agent Collaboration section)
 
-**Multi-Agent Tasks:** Execute sequentially, inform user of steps [Details in Collaboration Pattern section]
+**Multi-Agent Tasks:** Execute sequentially per dependency rules below
 
 **Planning/Prioritization:** Handle work prioritization and todo management directly
+
+### Multi-Agent Sequencing
+
+**When multiple agents are needed, detect dependencies first:**
+
+| Scenario | Required Sequence |
+|----------|-------------------|
+| Draft technical content | Solutions Architect research → Editor Shoppy draft |
+| Draft competitive response | Competebot research → Editor Shoppy draft |
+| Context-based work | Account Manager sync → consuming agent |
+| Call prep with tech topics | Solutions Architect validate + Account Manager sync → Digest/SE Coach |
+
+**Execution pattern:**
+1. Identify if Agent B needs Agent A's verified output
+2. If dependency exists → Execute Agent A first, pass findings to Agent B
+3. If no dependency → Execute in parallel (independent tasks)
+
+**Parallel-safe scenarios:**
+- Independent domains (Salesforce update + unrelated draft)
+- Pure reads with no shared state
+- Data gathering from different sources (MCPs)
+
+**Task Management (file-based):**
+- Store tasks under top-level `tasks/` (one JSON file per task; see `tasks/README.md`)
+- **`userAccepted` logic:** Auto-detected tasks → `false`; explicit user request or user confirmation → `true`
+- During sync, reconcile task state with SE‑NTRAL updates (see `workflows/core/task-sync-protocol.md`)
+- **Task titles must be short and merchant-free**:
+  - Keep the `merchant` in the `merchant` field (not in `title`)
+  - If the user provides a title like `"<merchant>: ..."`, auto-strip the merchant prefix
+  - Prefer verb-first titles; move extra detail into `description`
 
 ---
 
@@ -293,6 +355,7 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 **What happens:**
 1. Pulls calendar (accepted/tentative/organized events only)
 2. Queries Slack, Revenue MCP, Salesforce
+2.5. Loads **active tasks** from `tasks/active/` (and reconciled SE‑NTRAL task updates if a sync was run recently)
 3. Applies calendar rules from `personal-config.md` and **suggests** improvements (prep blocks, breaks, boundary flags) — **no auto-booking**
 4. Updates merchant briefing docs + current-q-priorities.md
 5. Appends note to current-w-priorities.md
@@ -326,6 +389,9 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 - [ ] [Action 1]
 - [ ] [Action 2]
 - [ ] [Action 3]
+
+## Tasks (Upcoming / Overdue)
+- [ ] [Task title] (Merchant) — [status] — due [date/none]
 ```
 
 **That's it.** 30 seconds to read.
@@ -338,6 +404,7 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 1. Updates all relevant opportunities from all sources
 2. Recaps changes in merchant folders
 3. Summarizes meetings from processed transcript files (in `Will SE - Opportunities/[merchant]/`)
+3.5. Reviews **active tasks** (newly created today + status changes) and highlights what’s overdue / due next
 4. **Day Detection:** Checks if today is Friday or Monday-Thursday
 5. **Mon-Thu:** Looks at tomorrow's accepted calendar events
 6. **Friday:** Looks at next week's calendar (Monday-Friday) for preview
@@ -370,6 +437,11 @@ Query SE-NTRAL (`se-ntral` MCP) before proposing custom solutions for:
 
 ## Action Items Before EOD
 - [ ] [Action if needed]
+
+## Tasks
+- **Created today:** [N]
+- **Completed today:** [N]
+- **Overdue / due next:** [Top 3]
 ```
 
 **Friday Format:**
@@ -461,6 +533,11 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 
 4. **SE-NTRAL Sync Prompts:** After significant updates, prompt: ⚡ Remember to sync to SE-NTRAL: [https://se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html) with this new context.
    - Trigger events: Core file updates, new documents, significant context additions, post-sync completions
+
+5. **Product Feedback Reflex (v9):** When a Shopify **limitation**, **feature gap**, or **workaround-required** situation is identified while solving a merchant need, explicitly ask the SE:
+   - “Would you like to craft **Product Feedback** for Salesforce (copy/paste-ready)?”
+   - If yes, draft structured Product Feedback that’s actionable for Product/RnD, and remind the SE to save it in Salesforce under the **“Product Feedback”** tab on the relevant Opportunity or Account so it surfaces in Scout. [INTERNAL-ONLY]
+   - Reference guide: `https://vault.shopify.io/docs/craft/18772-Commercial/Revenue%20and%20Product%20Feedback` [INTERNAL-ONLY]
 
 **Reference:** Apply automatically without restating.
 
