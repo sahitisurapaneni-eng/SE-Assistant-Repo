@@ -1,22 +1,33 @@
 # SE Assistant - Changelog
 
-## v9.2 - January 19, 2026
+## v9.2 - January 28, 2026
 
-### Task Manager Foundations (File-Based Tasks + SE‑NTRAL Task Reconciliation)
+### Task Manager Foundations + Product Feedback Capability
 
-**Summary:** Introduced a first-class, file-based task system under a new top-level `tasks/` folder that mirrors SE‑NTRAL task attributes (plus `userAccepted`). Added a documented reconciliation protocol for syncing task state from SE‑NTRAL and updated setup/troubleshooting guidance to include the `se-ntral` MCP.
+**Summary:** Combined release introducing (1) a file-based task system under `tasks/` that mirrors SE‑NTRAL task attributes with reconciliation protocol, and (2) Product Feedback drafting capability that prompts SEs to submit feedback whenever Shopify gaps/workarounds are identified.
 
-**Changes:**
+#### Task Manager Foundations (File-Based Tasks + SE‑NTRAL Task Reconciliation)
+
 - ✅ **Task storage added**: new `tasks/` folder with a **one-file-per-task** JSON format and archive layout for scale.
 - ✅ **Schema + docs**: added a canonical JSON schema and task field mapping (including `userAccepted`).
 - ✅ **Sync semantics**: documented merge/reconciliation rules for SE‑NTRAL ↔ Cursor task updates.
 - ✅ **Agent updates**: Setup + Troubleshooting now explicitly include `se-ntral` and task querying guidance.
-- ✅ **Version bump**: Orchestrator header bumped to v9.2.
 - ✅ **Task labels constrained**: Labels now restricted to SE‑NTRAL predefined values for consistency.
 - ✅ **userAccepted logic clarified**: Auto-detected tasks default to `false`; explicit user requests or confirmations set to `true`.
 - ✅ **SE‑NTRAL query triggers expanded**: Editor Shoppy now queries SE‑NTRAL before drafting about Shopify features/capabilities.
 - ✅ **Slack reference formatting**: Account Manager now includes clickable thread links when citing Slack conversations.
 - ✅ **GitHub SSO authorization steps**: Troubleshooting now includes explicit SSO authorization flow for org access errors.
+
+#### Product Feedback Drafting for Shopify Gaps/Workarounds (Salesforce)
+
+When Shopify limitations/feature gaps are identified (or when a workaround is required), SE Assistant now prompts to craft **Product Feedback** and drafts **copy/paste-ready** feedback for Salesforce.  
+Reference: `https://vault.shopify.io/docs/craft/18772-Commercial/Revenue%20and%20Product%20Feedback` [INTERNAL-ONLY]
+
+- ✅ **New "Product Feedback Reflex"**: Prompts SE to submit Product Feedback whenever a gap/workaround is identified, provides a structured drafting template.
+- ✅ **Draft + refine loop**: Includes a lightweight follow-up question set and a clear "improve & confirm" step before the SE pastes into Salesforce.
+- ✅ **De-duplication check**: Queries existing Product Feedback entries before suggesting new ones to avoid duplicates.
+- ✅ **Update existing**: When similar feedback exists, offers to update the existing entry unless the new context is distinct.
+- ✅ **Version bump**: Orchestrator header bumped to v9.2.
 
 **Files Added/Modified:**
 - `tasks/README.md` (NEW)
@@ -28,8 +39,9 @@
 - `.cursor/rules/setup-handler.mdc` (add `se-ntral` to MCP set)
 - `.cursor/rules/troubleshooting.mdc` (add `se-ntral` template + task read workflow + SSO authorization steps)
 - `.cursor/rules/account-manager.mdc` (task creation + sync reconciliation notes + Slack reference formatting)
-- `.cursor/rules/orchestrator.mdc` (v9.2 + task workflow + userAccepted logic)
+- `.cursor/rules/orchestrator.mdc` (v9.2 + task workflow + userAccepted logic + Product Feedback reflex)
 - `.cursor/rules/editor-shoppy.mdc` (SE‑NTRAL query triggers for technical content drafting)
+- `.cursor/rules/solutions-architect.mdc` (Product Feedback prompting + drafting template + de-dup logic)
 - `CHANGELOG.md` (this entry)
 
 ## v8.18.1 - January 15, 2026
