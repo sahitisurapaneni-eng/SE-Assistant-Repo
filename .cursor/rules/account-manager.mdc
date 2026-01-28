@@ -1068,6 +1068,60 @@ Top Updates:
 [Apply SE-NTRAL prompt]
 ```
 
+### 11.11.1. Slack Reference Formatting (Chat & Files)
+
+**Purpose:** Ensure all Slack references in Cursor chat responses and saved files include clickable links for easy navigation.
+
+**MANDATORY Elements When Displaying Slack Content:**
+
+1. **Thread Permalinks (REQUIRED):**
+   - Always include link to original thread/message
+   - Format: `[View thread](https://shopify.slack.com/archives/{channel_id}/p{timestamp})`
+   - Timestamp format: Remove decimal from Slack ts (e.g., `1706547890.123456` → `p1706547890123456`)
+
+2. **User References:**
+   - Link to Slack profile when mentioning users
+   - Format: `[@username](https://shopify.enterprise.slack.com/team/{user_id})`
+
+3. **Channel References:**
+   - Include channel link when referencing channels
+   - Format: `[#channel-name](https://shopify.slack.com/archives/{channel_id})`
+
+**Output Examples:**
+
+**In Chat Responses (Briefings, Syncs, Summaries):**
+```markdown
+## Slack Activity
+
+- **#enterprise-deals** - Discussion about checkout requirements
+  [@sarah.chen](https://shopify.enterprise.slack.com/team/U04ABC123) raised B2B pricing question
+  [View thread](https://shopify.slack.com/archives/C04XYZ789/p1706547890123456)
+
+- **DM from @mike.sales** - Needs help with demo prep
+  [View message](https://shopify.slack.com/archives/D04IJK012/p1706548901234567)
+```
+
+**Inline References:**
+```markdown
+> "Confirmed they need multi-location inventory support" 
+> — [@alex.ae](https://shopify.enterprise.slack.com/team/U04DEF456) in [#enterprise-deals](https://shopify.slack.com/archives/C04XYZ789) | [View thread](https://shopify.slack.com/archives/C04XYZ789/p1706547890123456)
+```
+
+**In raw-files/slack.md:**
+```markdown
+## Recent Slack Context
+
+| Date | Channel | Summary | Link |
+|------|---------|---------|------|
+| Jan 27 | #enterprise-deals | B2B catalog sync discussion | [View](https://shopify.slack.com/archives/C04XYZ789/p1706547890123456) |
+| Jan 26 | #se-help | Checkout extensibility question | [View](https://shopify.slack.com/archives/C04MNO345/p1706461490123456) |
+```
+
+**Link Construction from Slack MCP Response:**
+- Extract `channel` field → Use for channel_id
+- Extract `ts` field → Remove decimal, prepend with `p` for permalink
+- Extract `user` field → Use for user_id in profile links
+
 ### 11.12. Security & Privacy
 **Data:** No stored credentials (MCP auth), local storage only, markdown formatting, source attribution
 
