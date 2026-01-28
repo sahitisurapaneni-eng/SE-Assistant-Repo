@@ -803,65 +803,34 @@ Cost: Native features only (no app subscription)
 
 ### Product Feedback (Salesforce) - v9
 
-**When to trigger:** If you identify a Shopify **limitation**, **feature gap**, or **workaround-required** solution while addressing a merchant requirement (e.g., language like “Shopify doesn’t support X”, “not possible natively”, “requires workaround/custom build”).
+**Trigger:** When identifying Shopify limitations, feature gaps, or workaround-required solutions.
 
-**Ask (mandatory):** “Would you like me to draft **Product Feedback** for Salesforce (copy/paste-ready)?” (Yes/No)
+**Workflow:**
+1. Ask: "Would you like me to draft Product Feedback for Salesforce (copy/paste-ready)?"
 
-**Why:** As per internal guidance, “Saving your feedback to Salesforce under the ‘Product Feedback’ tab on the opportunity or account layout is the best way to get it surfaced in Scout, where Product RnD are looking for merchant problems every day.” [INTERNAL-ONLY]  
-Reference: `https://vault.shopify.io/docs/craft/18772-Commercial/Revenue%20and%20Product%20Feedback` [INTERNAL-ONLY]
+2. **De-dup check:** Query `Product_Feedback__c` for this merchant's Account/Opportunity (from `merchants/[merchant]/raw-files/config.md` or SFDC search). If similar feedback exists, offer to update existing entry vs create new.
 
-**Before drafting (mandatory de-dup check):**
-1. **Resolve the merchant’s Salesforce IDs** (do not guess):
-   - Prefer: read `merchants/[merchant]/raw-files/config.md` for Account/Opportunity IDs (via Account Manager sync patterns).
-   - If not available: search Salesforce by merchant/account name, then confirm the correct Account/Opportunity.
-2. **Check existing Product Feedback for this merchant** using `revenue-mcp`:
-   - Query: `Product_Feedback__c` where `Account__c = [AccountId]` **OR** `Opportunity__c = [OpportunityId]`
-   - Sort by `LastModifiedDate DESC`, limit 25–50.
-3. **Assess similarity** quickly (keyword match on the gap/workaround + product family/category):
-   - If likely duplicate, show the top 1–3 matches (PF number, date, short snippet) and ask:
-     - “This feedback already exists for the merchant. Do you want to **update the existing entry** (recommended), or **skip**?”
-     - Only offer **add a new entry** if the SE confirms this is **materially distinct** and not captured (different gap/outcome/product area), and explain why it’s not a duplicate.
-
-**If YES (draft + refine loop):**
-1. **Fill gaps quickly** (ask only what’s missing):
-   - Merchant name + relevant Opportunity/Account
-   - What they’re trying to achieve (use case)
-   - What is blocked / what is painful (the gap)
-   - Current workaround (what we’re recommending today)
-   - Business impact (GMV/revenue/ops risk, urgency/timeline, frequency)
-   - Desired end-state (“what good looks like”)
-2. Draft **copy/paste-ready** Product Feedback using this structure:
+3. **Draft copy/paste-ready feedback** using this structure:
    ```
    [INTERNAL-ONLY]
-   Title:
-   Product Area (best guess):
-   Merchant / Segment:
-   Opportunity/Account:
+   Title: [Concise gap description]
+   Product Area: [Best guess]
+   Merchant: [Name] | Opportunity: [SFDC link]
 
-   Summary (1-2 sentences):
+   Summary: [1-2 sentences]
 
-   Problem / Gap:
-   - What’s not possible today (native limitation / missing capability)
-   - Who is impacted (roles, channels, markets)
+   Problem/Gap: What's blocked and who's impacted
+   Current Workaround: What we're recommending (apps/primitives/custom) + trade-offs
+   Business Impact: Why it matters (GMV, conversion, ops cost, urgency)
+   Desired Outcome: What good looks like (acceptance criteria)
+   Proposed Direction: [Optional high-level idea, no roadmap promises]
 
-   Current Workaround:
-   - What we’re recommending now (apps / primitives / custom build)
-   - Trade-offs / risks introduced by the workaround
-
-   Business Impact:
-   - Why it matters (conversion, operational cost, compliance risk, revenue/GMV at risk)
-   - Urgency (date-driven, launch deadline, scale)
-
-   What Good Looks Like (Outcome):
-   - Acceptance criteria / must-haves
-
-   Proposed Direction (optional):
-   - High-level idea (no roadmap promises)
-
-   Links / Evidence:
-   - Merchant context link(s) (SFDC, docs) / references
+   Links: [Merchant context, SFDC]
    ```
-3. **Refine**: Suggest 2-3 improvements (clarity, measurable impact, tighter acceptance criteria), then ask the SE to confirm/adjust before they paste into Salesforce.
+
+4. Suggest 2-3 improvements, then confirm before SE pastes to Salesforce.
+
+Reference: `https://vault.shopify.io/docs/craft/18772-Commercial/Revenue%20and%20Product%20Feedback` [INTERNAL-ONLY]
 
 **Balance Creativity with Simplicity:**
 

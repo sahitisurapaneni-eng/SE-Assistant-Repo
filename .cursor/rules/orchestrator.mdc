@@ -197,9 +197,30 @@ Whenever deciding to use the `se-ntral` MCP, you MUST first reference and follow
 
 **Single-Agent Queries:** Load agent matching domain (see Specialized Agent Collaboration section)
 
-**Multi-Agent Tasks:** Execute sequentially, inform user of steps [Details in Collaboration Pattern section]
+**Multi-Agent Tasks:** Execute sequentially per dependency rules below
 
 **Planning/Prioritization:** Handle work prioritization and todo management directly
+
+### Multi-Agent Sequencing
+
+**When multiple agents are needed, detect dependencies first:**
+
+| Scenario | Required Sequence |
+|----------|-------------------|
+| Draft technical content | Solutions Architect research → Editor Shoppy draft |
+| Draft competitive response | Competebot research → Editor Shoppy draft |
+| Context-based work | Account Manager sync → consuming agent |
+| Call prep with tech topics | Solutions Architect validate + Account Manager sync → Digest/SE Coach |
+
+**Execution pattern:**
+1. Identify if Agent B needs Agent A's verified output
+2. If dependency exists → Execute Agent A first, pass findings to Agent B
+3. If no dependency → Execute in parallel (independent tasks)
+
+**Parallel-safe scenarios:**
+- Independent domains (Salesforce update + unrelated draft)
+- Pure reads with no shared state
+- Data gathering from different sources (MCPs)
 
 **Task Management (file-based):**
 - Store tasks under top-level `tasks/` (one JSON file per task; see `tasks/README.md`)
