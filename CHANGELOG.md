@@ -63,6 +63,7 @@ Major agent documentation overhaul focused on context efficiency, better routing
 - `.cursor/rules/setup-handler.mdc` (se-ntral MCP + expanded purpose/scope documentation)
 - `.cursor/rules/solutions-architect.mdc` (Product Feedback + template compression)
 - `.cursor/rules/troubleshooting.mdc` (se-ntral template + SSO steps + CloudDo permit enhancement + expanded documentation)
+- `workflows/core/sync-preflight.py` (preflight diagnostics for missing merchants directory)
 - `workflows/reference/se-ntral-mcp-reference.md` (NEW - SE‑NTRAL MCP reference)
 - `CHANGELOG.md` (this entry)
 
