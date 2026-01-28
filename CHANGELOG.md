@@ -20,14 +20,32 @@
 
 #### Product Feedback Drafting for Shopify Gaps/Workarounds (Salesforce)
 
-When Shopify limitations/feature gaps are identified (or when a workaround is required), SE Assistant now prompts to craft **Product Feedback** and drafts **copy/paste-ready** feedback for Salesforce.  
+When Shopify limitations/feature gaps are identified (or when a workaround is required), SE Assistant now prompts to craft **Product Feedback** and drafts **copy/paste-ready** feedback for Salesforce.
 Reference: `https://vault.shopify.io/docs/craft/18772-Commercial/Revenue%20and%20Product%20Feedback` [INTERNAL-ONLY]
 
 - ✅ **New "Product Feedback Reflex"**: Prompts SE to submit Product Feedback whenever a gap/workaround is identified, provides a structured drafting template.
 - ✅ **Draft + refine loop**: Includes a lightweight follow-up question set and a clear "improve & confirm" step before the SE pastes into Salesforce.
 - ✅ **De-duplication check**: Queries existing Product Feedback entries before suggesting new ones to avoid duplicates.
 - ✅ **Update existing**: When similar feedback exists, offers to update the existing entry unless the new context is distinct.
-- ✅ **Version bump**: Orchestrator header bumped to v9.2.
+
+#### MDC Context Optimization + Agent Routing Improvements
+
+Major agent documentation overhaul focused on context efficiency, better routing, and clearer agent boundaries. Net result: -85 lines of bloat removed, +165 lines of new functionality (Digest agent), +61 lines of improved documentation.
+
+- ✅ **Context-engineered compression**: Removed 85 lines of redundant examples across 3 agents while preserving 100% functionality
+  - Slack Reference Formatting (account-manager): 53→15 lines (removed 3 redundant examples)
+  - Product Feedback template (solutions-architect): 61→30 lines (simplified verbose fields)
+  - SE-NTRAL Query Protocol (editor-shoppy): 37→20 lines (combined redundant sections)
+- ✅ **Agent header standardization**: All 8 agents now use consistent "## Purpose" + "## Scope" + trigger list format for better routing
+- ✅ **Trigger lists added**: 8-15 specific user queries per agent to improve agent discovery and routing accuracy
+- ✅ **Scope boundaries clarified**: Each agent explicitly states "I handle" vs "I don't handle" to prevent routing confusion
+- ✅ **New agent: Digest**: Call preparation automation (165 lines) - generates briefings from Calendar/Drive/Gmail for upcoming meetings
+- ✅ **Multi-Agent Sequencing**: Added explicit dependency detection and execution patterns to orchestrator
+- ✅ **Emphasis normalization**: Removed excessive "MANDATORY"/"CRITICAL"/"REQUIRED" language for more professional tone
+- ✅ **Documentation enhancements**:
+  - Setup Handler: +43 lines (detailed onboarding workflow)
+  - Troubleshooting: +66 lines (enhanced CloudDo permit instructions with Google OAuth cache explanation)
+- ✅ **Version bump**: Orchestrator header remains at v9.2.
 
 **Files Added/Modified:**
 - `tasks/README.md` (NEW)
@@ -36,12 +54,15 @@ Reference: `https://vault.shopify.io/docs/craft/18772-Commercial/Revenue%20and%2
 - `tasks/archive/README.md` (NEW)
 - `workflows/core/task-sync-protocol.md` (NEW)
 - `workflows/core/merchant-sync-protocol.md` (task creation pointer + userAccepted logic)
-- `.cursor/rules/setup-handler.mdc` (add `se-ntral` to MCP set)
-- `.cursor/rules/troubleshooting.mdc` (add `se-ntral` template + task read workflow + SSO authorization steps)
-- `.cursor/rules/account-manager.mdc` (task creation + sync reconciliation notes + Slack reference formatting)
-- `.cursor/rules/orchestrator.mdc` (v9.2 + task workflow + userAccepted logic + Product Feedback reflex)
-- `.cursor/rules/editor-shoppy.mdc` (SE‑NTRAL query triggers for technical content drafting)
-- `.cursor/rules/solutions-architect.mdc` (Product Feedback prompting + drafting template + de-dup logic)
+- `.cursor/rules/digest.mdc` (NEW - call prep automation agent)
+- `.cursor/rules/account-manager.mdc` (task creation + sync reconciliation + Slack formatting compression + header standardization)
+- `.cursor/rules/competebot.mdc` (header standardization + trigger list + scope clarification)
+- `.cursor/rules/editor-shoppy.mdc` (SE‑NTRAL query triggers + compression + header standardization)
+- `.cursor/rules/orchestrator.mdc` (v9.2 + task workflow + Product Feedback reflex + multi-agent sequencing)
+- `.cursor/rules/se-coach.mdc` (header standardization + trigger list + scope clarification)
+- `.cursor/rules/setup-handler.mdc` (se-ntral MCP + expanded purpose/scope documentation)
+- `.cursor/rules/solutions-architect.mdc` (Product Feedback + template compression)
+- `.cursor/rules/troubleshooting.mdc` (se-ntral template + SSO steps + CloudDo permit enhancement + expanded documentation)
 - `CHANGELOG.md` (this entry)
 
 ## v8.18.1 - January 15, 2026
