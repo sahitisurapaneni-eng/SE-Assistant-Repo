@@ -12,6 +12,11 @@
 - ✅ **Sync semantics**: documented merge/reconciliation rules for SE‑NTRAL ↔ Cursor task updates.
 - ✅ **Agent updates**: Setup + Troubleshooting now explicitly include `se-ntral` and task querying guidance.
 - ✅ **Version bump**: Orchestrator header bumped to v9.2.
+- ✅ **Task labels constrained**: Labels now restricted to SE‑NTRAL predefined values for consistency.
+- ✅ **userAccepted logic clarified**: Auto-detected tasks default to `false`; explicit user requests or confirmations set to `true`.
+- ✅ **SE‑NTRAL query triggers expanded**: Editor Shoppy now queries SE‑NTRAL before drafting about Shopify features/capabilities.
+- ✅ **Slack reference formatting**: Account Manager now includes clickable thread links when citing Slack conversations.
+- ✅ **GitHub SSO authorization steps**: Troubleshooting now includes explicit SSO authorization flow for org access errors.
 
 **Files Added/Modified:**
 - `tasks/README.md` (NEW)
@@ -19,11 +24,12 @@
 - `tasks/active/README.md` (NEW)
 - `tasks/archive/README.md` (NEW)
 - `workflows/core/task-sync-protocol.md` (NEW)
-- `workflows/core/merchant-sync-protocol.md` (task creation pointer)
+- `workflows/core/merchant-sync-protocol.md` (task creation pointer + userAccepted logic)
 - `.cursor/rules/setup-handler.mdc` (add `se-ntral` to MCP set)
-- `.cursor/rules/troubleshooting.mdc` (add `se-ntral` template + task read workflow)
-- `.cursor/rules/account-manager.mdc` (task creation + sync reconciliation notes)
-- `.cursor/rules/orchestrator.mdc` (v9.2 + task workflow)
+- `.cursor/rules/troubleshooting.mdc` (add `se-ntral` template + task read workflow + SSO authorization steps)
+- `.cursor/rules/account-manager.mdc` (task creation + sync reconciliation notes + Slack reference formatting)
+- `.cursor/rules/orchestrator.mdc` (v9.2 + task workflow + userAccepted logic)
+- `.cursor/rules/editor-shoppy.mdc` (SE‑NTRAL query triggers for technical content drafting)
 - `CHANGELOG.md` (this entry)
 
 ## v8.18.1 - January 15, 2026
@@ -191,6 +197,23 @@
 - `workflows/core/merchant-sync-protocol.md` (NEW) - single source of truth for sync execution
 - `README.md` - updated “New in” version callout
 - `CHANGELOG.md` - v8.15.0 release notes
+
+## v8.11.4 - December 15, 2025
+
+### Troubleshooting Agent: Reinforced MCP Reset Procedure
+
+**Summary:** Enhanced the Troubleshooting agent's "Back to Basics" protocol with improved reset procedures and clearer diagnostic steps. This is a Troubleshooting agent-specific version bump (SE Assistant main version continued separately).
+
+**Changes:**
+- ✅ **Reinforced 30-second reset**: Clarified the MCP reset procedure that solves 90% of issues.
+- ✅ **Improved diagnostic flow**: Enhanced step-by-step troubleshooting guidance for common MCP connection issues.
+- ✅ **Status indicator guidance**: Added clearer color-coded status interpretation (green/yellow/red/gray).
+- ✅ **Agent mode reminder**: Emphasized that MCPs only work in Agent mode, not regular chat.
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (v8.11.1 → v8.11.4)
+
+**Note:** The Troubleshooting agent maintains its own version number for tracking diagnostic procedure updates separately from main SE Assistant releases.
 
 ## v8.14.0 - December 12, 2025
 
