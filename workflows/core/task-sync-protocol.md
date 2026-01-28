@@ -27,8 +27,12 @@ Canonical schema: `tasks/schema.json`
 
 ### Task creation rules
 
-- Whenever the SE Assistant creates a task (for any reason, including explicit user requests), create the task with:
-  - `userAccepted: false`
+**`userAccepted` logic:**
+- **Auto-detected tasks** (sync, transcript review, action item detection) → `userAccepted: false`
+- **Explicit user request** ("create a task for X", "add a task to...") → `userAccepted: true`
+- **User confirms proposed task in chat** ("yes, create that", "go ahead") → `userAccepted: true`
+
+The purpose of `userAccepted` is to distinguish tasks the user has explicitly endorsed vs tasks the assistant proposed that still need user buy-in.
 
 ### Automatic Task Detection Protocol (MANDATORY)
 
@@ -44,7 +48,7 @@ Canonical schema: `tasks/schema.json`
 
 #### Task Creation from Detected Actions
 1. **Assign to current user** by default (from `personal-config.md`)
-2. **Set `userAccepted: false`** (all new tasks)
+2. **Set `userAccepted: false`** (auto-detected tasks need user confirmation)
 3. **Extract merchant** from context if operating within merchant folder
 4. **Use verb-first, short titles** (move detail to description)
 5. **Include source reference** in description: `"Source: [file:line] or [meeting/email reference]"`

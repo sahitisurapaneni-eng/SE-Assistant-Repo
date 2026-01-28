@@ -54,14 +54,21 @@ Required / expected fields (some may be null or absent depending on origin):
 - Cursor-only / sync-required
   - `userAccepted` (boolean)
 
-### “User Accepted” semantics
+### "User Accepted" semantics
 
-- **`userAccepted: false`**: newly created tasks from SE Assistant (default for all task creation).
-- **`userAccepted: true`**: tasks the user has accepted in SE‑NTRAL.
+**`userAccepted` indicates whether the user has explicitly endorsed this task.**
 
-SE‑NTRAL actions that may update this:
-- Moving a task’s `status`
-- Accepting a task (sets `userAccepted` → `true`)
+| Scenario | `userAccepted` |
+|----------|----------------|
+| Auto-detected task (sync, transcript review) | `false` |
+| Explicit user request ("create a task for X") | `true` |
+| User confirms proposed task in chat ("yes, create that") | `true` |
+| Task accepted/updated in SE‑NTRAL | `true` (via sync) |
+
+**SE‑NTRAL actions that update this:**
+- Accepting a task in SE-NTRAL UI → `userAccepted: true`
+- Moving a task's status in SE-NTRAL → may update `userAccepted`
+- Sync pulls the latest `userAccepted` state from SE-NTRAL
 
 ### Title conventions (Task creation)
 

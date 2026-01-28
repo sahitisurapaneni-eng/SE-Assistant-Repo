@@ -38,7 +38,9 @@ description: Manages merchant account lifecycle and context updates from tools (
 **Canonical spec:** `tasks/README.md` and `workflows/core/task-sync-protocol.md`
 
 **Creation rules:**
-- Whenever the SE Assistant creates a task (including explicit user requests) → `userAccepted: false`
+- **Auto-detected tasks** (sync, transcript review) → `userAccepted: false`
+- **Explicit user request** ("create a task for X") → `userAccepted: true`
+- **User confirms proposed task** ("yes, create that") → `userAccepted: true`
 
 **Runtime bootstrap (for older installs):**
 - If the assistant is about to create/update a task file and `tasks/` doesn’t exist, **create it on-demand**:

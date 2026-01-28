@@ -166,7 +166,7 @@ Only update what you have evidence for:
   - update Outstanding Actions (new actions explicitly stated in emails/meeting notes)
 - **`tasks/`**:
   - create tasks only when actions are explicitly stated (or clearly implied by evidence)
-  - follow `workflows/core/task-sync-protocol.md` for schema, storage, and `userAccepted` rules (all newly created tasks default to `userAccepted: false`; acceptance happens in SE‑NTRAL)
+  - follow `workflows/core/task-sync-protocol.md` for schema, storage, and `userAccepted` rules (auto-detected tasks → `userAccepted: false`; explicit user requests → `userAccepted: true`)
 - **`raw-files/config.md`**: add new internal links (avoid frequent edits where possible)
 - **`raw-files/sync-history.md`**: update `## Sync History` (preferred)
 
@@ -201,7 +201,7 @@ Only update what you have evidence for:
 4. **Detect new actions during sync:**
    - Scan synced meeting notes and emails for action items
    - Create tasks for explicit actions (see `workflows/core/task-sync-protocol.md`)
-   - Set `userAccepted: false` for all newly created tasks
+   - Set `userAccepted: false` for auto-detected tasks (user hasn't explicitly endorsed yet)
 
 ### Report in Sync Summary
 ```

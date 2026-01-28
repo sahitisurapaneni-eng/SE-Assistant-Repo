@@ -203,7 +203,7 @@ Whenever deciding to use the `se-ntral` MCP, you MUST first reference and follow
 
 **Task Management (file-based):**
 - Store tasks under top-level `tasks/` (one JSON file per task; see `tasks/README.md`)
-- Whenever the SE Assistant creates a task → `userAccepted: false`
+- **`userAccepted` logic:** Auto-detected tasks → `false`; explicit user request or user confirmation → `true`
 - During sync, reconcile task state with SE‑NTRAL updates (see `workflows/core/task-sync-protocol.md`)
 - **Task titles must be short and merchant-free**:
   - Keep the `merchant` in the `merchant` field (not in `title`)
