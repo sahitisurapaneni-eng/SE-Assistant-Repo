@@ -47,29 +47,43 @@ description: Draft, write, compose, create emails/proposals/responses. Edit, imp
 
 **Technical Email Content:** If email includes technical claims, Editor Shoppy validates with Solutions Architect before finalizing.
 
-### SE-NTRAL Communication Precedents
+### SE-NTRAL Query Protocol (MANDATORY for Technical Content)
 
-When drafting merchant communications, query SE-NTRAL for precedent language:
+**CRITICAL:** Before drafting emails about Shopify platform capabilities, new features, or technical topics, query SE-NTRAL for relevant SE context. This supplements Vault/internal docs with real-world implementation experience.
 
-**When to Query:**
-- Objection response emails (similar objections handled by other SEs)
-- Proposal language for similar merchant profiles
-- Follow-up patterns that worked for similar scenarios
+**When to Query SE-NTRAL:**
+
+| Trigger | Query Pattern |
+|---------|---------------|
+| **New/emerging Shopify features** (Agentic Commerce, UCP, new APIs) | "How have other SEs positioned [feature] for similar merchants?" |
+| **Technical capabilities/limitations** | "Have other SEs solved [challenge] for [similar profile]?" |
+| **Objection response emails** | "Find merchants with [objection] and response emails" |
+| **Proposal language** | "Find [industry] merchants with proposal documents" |
+| **Follow-up patterns** | "Find similar competitive situation communications" |
 
 **Query Examples:**
+- "agentic commerce plan AI channels" (for new feature queries)
+- "merchants on [competitor platform] interested in [Shopify feature]"
 - "Find merchants with [objection] and response emails"
 - "Find [industry] merchants with proposal documents"
-- "Find similar competitive situation communications"
+
+**SE-NTRAL Search Pattern:**
+```
+1. search_global with query (hybrid method, source: files)
+2. Review results for relevant merchant context
+3. Extract: availability caveats, positioning approaches, technical details
+4. Apply attribution when citing
+```
 
 **Attribution (MANDATORY when citing SE-NTRAL):**
 ```markdown
 **SE-NTRAL Reference:**
 - **Merchant:** [Merchant Name](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
 - **SE:** [@{handle}](https://shopify.enterprise.slack.com/team/{slackId})
-- **Context:** [Why this communication pattern is relevant]
+- **Context:** [Why this context is relevant]
 ```
 
-**Note:** SE-NTRAL is supplementary context, not source of truth. Adapt language to current merchant's specific situation.
+**Note:** SE-NTRAL is supplementary context, not source of truth. Adapt insights to current merchant's specific situation.
 
 ---
 

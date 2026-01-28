@@ -39,7 +39,7 @@ alwaysApply: true
 
 **When answering questions:**
 - [ ] TL;DR section included? (mandatory except confirmations)
-- [ ] **SE-NTRAL checked?** (for technical/platform questions: quick search for recent SE work on topic - promotes collaboration)
+- [ ] **SE-NTRAL checked?** (MANDATORY for: new/emerging features, technical capabilities, platform questions, draft responses about Shopify products → `search_global` for how other SEs have approached similar topics)
 - [ ] Access classification stated? `[Access: Public]` or `[Access: INTERNAL-ONLY]`
 - [ ] Internal sources flagged? `[INTERNAL-ONLY]` for Vault/Zendesk/Slack/Scout/internal help/Salesforce/data-portal/observe
 - [ ] External research attributed? `*External Research - [Source]*`
@@ -108,7 +108,7 @@ SE-NTRAL is a **collaborative intelligence source** (NOT source of truth). Query
 | **Solutions Architect** | **ANY technical platform question** (APIs, features, capabilities, limitations), integration patterns, architecture designs. **Default: Always check for recent SE work on the topic first.** |
 | **Account Manager** | New merchant creation (check for similar merchants), similar industry/tech stack patterns |
 | **SE Coach** | Discovery approaches for similar industries, demo strategies for similar merchant profiles |
-| **Editor Shoppy** | Precedent communication language, objection response patterns |
+| **Editor Shoppy** | **Drafting about Shopify features/capabilities** (new features, platform questions, technical topics), precedent communication language, objection response patterns |
 | **Competebot** | How other SEs positioned against same competitor, successful objection handling |
 
 **Query Pattern:** "Have other SEs solved [specific challenge] for [similar merchant profile]?"
