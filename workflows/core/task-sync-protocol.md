@@ -53,6 +53,12 @@ Canonical schema: `tasks/schema.json`
    - Contains "this week", "soon" → P2
    - Contains "when possible", "eventually" → P4
    - Default → P3
+7. **Set labels** using ONLY SE-NTRAL predefined values:
+   - `Urgent` — time-critical, needs immediate action
+   - `Waiting` — blocked on external input/response
+   - `Follow-up` — requires follow-up action with merchant/stakeholder
+   - `Meeting` — related to a scheduled meeting or call
+   - Apply based on context (multiple labels allowed, but only from this list)
 
 #### Example Detection
 ```

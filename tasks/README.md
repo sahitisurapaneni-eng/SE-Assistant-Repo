@@ -49,7 +49,7 @@ Required / expected fields (some may be null or absent depending on origin):
   - `updated` (number|null) — epoch ms
 - Metadata (Kanban)
   - `priority` (string) — `P1` | `P2` | `P3` | `P4`
-  - `labels` (string[])
+  - `labels` (string[]) — **SE-NTRAL predefined only:** `Urgent` | `Waiting` | `Follow-up` | `Meeting`
   - `links` (string[])
 - Cursor-only / sync-required
   - `userAccepted` (boolean)
@@ -89,7 +89,7 @@ When creating tasks, the goal is a title that’s **as short as possible** while
   "created_at": null,
   "updated": 1768800000000,
   "priority": "P3",
-  "labels": ["integration", "netsuite"],
+  "labels": ["Follow-up"],
   "links": ["https://example.com/rfp.pdf"],
   "userAccepted": false
 }

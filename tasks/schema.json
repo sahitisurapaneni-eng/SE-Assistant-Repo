@@ -25,7 +25,12 @@
     "updated": { "type": ["integer", "null"], "minimum": 0 },
 
     "priority": { "type": ["string", "null"], "enum": ["P1", "P2", "P3", "P4", null] },
-    "labels": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "labels": { 
+      "type": "array", 
+      "items": { "type": "string", "enum": ["Urgent", "Waiting", "Follow-up", "Meeting"] },
+      "default": [],
+      "description": "SE-NTRAL predefined labels only: Urgent, Waiting, Follow-up, Meeting"
+    },
     "links": { "type": "array", "items": { "type": "string" }, "default": [] },
 
     "userAccepted": { "type": "boolean" }
