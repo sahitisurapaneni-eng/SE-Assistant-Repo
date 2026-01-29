@@ -997,7 +997,109 @@ For each merchant:
 
 5. **Apply SE-NTRAL prompt**
 
-### 11.7. Sync Output & Communication
+### 11.7. PDF Document Processing
+
+**Purpose:** Automatically convert PDF files to markdown during merchant sync to enable Cursor Chat analysis with any LLM model.
+
+**Why this exists:** Cursor Chat supports multiple LLM models (GPT-4, Claude, etc.), and not all have native PDF reading capabilities. Converting PDFs to markdown makes them readable by any LLM.
+
+**When to Process PDFs:**
+1. During full merchant sync (new opportunity or "sync merchants")
+2. During incremental sync if new PDFs detected
+3. On-demand when user requests PDF analysis
+
+**PDF Detection & Conversion Workflow:**
+
+```markdown
+FOR each merchant being synced:
+
+  1. **Scan for PDFs:**
+     - Check `raw-files/documents/*.pdf`
+     - Check `raw-files/key-resources/*.pdf`
+
+  2. **Determine Conversion Need:**
+     FOR each PDF found:
+       - IF corresponding `.md` file exists AND is newer than `.pdf`:
+         → SKIP (already converted and current)
+       - ELSE IF `.pdf` is newer OR `.md` missing:
+         → CONVERT (PDF needs processing)
+
+  3. **Execute Conversion:**
+     python3 workflows/core/pdf-to-markdown.py "{merchant_path}/raw-files/documents/{filename}.pdf"
+
+     OR for batch processing:
+     python3 workflows/core/pdf-to-markdown.py --batch "{merchant_path}/raw-files/documents/"
+
+  4. **Handle Scanned PDFs:**
+     - IF script returns "scanned PDF detected":
+       → Include in sync summary with note: "Scanned PDF - recommend uploading to Cursor Chat with Claude for OCR"
+     - ELSE:
+       → Markdown file created successfully
+
+  5. **Update Sync Metadata:**
+     Add to sync summary:
+     - PDF documents converted: {count}
+     - List converted files with clickable links
+```
+
+**Output Structure:**
+
+PDFs are converted to `.md` files alongside originals:
+```
+merchants/[Company]/raw-files/documents/
+├── sow-v1.pdf                    # Original PDF
+├── sow-v1.md                     # Converted markdown (auto-generated)
+├── pricing-proposal.pdf
+└── pricing-proposal.md
+```
+
+**Sync Summary Example:**
+
+```markdown
+📊 Sync Complete - {merchant-name}:
+
+Sources:
+- 📧 5 new emails
+- 💬 12 Slack messages
+- 📄 Converted 2 PDFs to markdown:
+  - [sow-v1.md](merchants/Acme/raw-files/documents/sow-v1.md) (42 pages, 5 tables)
+  - [pricing-proposal.md](merchants/Acme/raw-files/key-resources/pricing-proposal.md) (8 pages, 3 tables)
+
+Files Updated:
+- briefing-document.md (added 2 stakeholders)
+- raw-files/emails/ (5 new email threads)
+
+✅ All PDFs now readable in Cursor Chat with any LLM
+```
+
+**Error Handling:**
+
+- **Scanned PDF detected:** Note in summary, recommend Claude for OCR
+- **Conversion fails:** Log error, skip conversion, note in summary
+- **Missing pdfplumber:** Instructions to install (should already be present)
+- **Large PDFs (>100 pages):** Consider tables-only mode or manual review
+
+**User Notification:**
+
+When PDFs are converted, always notify user:
+- Number of PDFs converted
+- File names with clickable links
+- Page count and tables extracted
+- Any scanned PDFs requiring special handling
+
+**Manual Conversion (Ad-hoc):**
+
+Users can also convert PDFs manually:
+```bash
+python3 workflows/core/pdf-to-markdown.py merchants/Acme/raw-files/documents/sow.pdf
+```
+
+**Integration with Section 11.6:**
+- PDF conversion happens AFTER file sync (step 6)
+- Updates to sync metadata include PDF conversion stats
+- Converted markdown files are ready for immediate Cursor Chat analysis
+
+### 11.8. Sync Output & Communication
 **User Communication:** Provide clear summary in response to user
 
 **Summary Information:**
@@ -1009,7 +1111,7 @@ For each merchant:
 
 **No Document Required:** Communicate sync results directly in response
 
-### 11.8. Integration with Existing Workflows
+### 11.9. Integration with Existing Workflows
 **Seamless SE Workflow Integration:**
 
 **Pre-Meeting Preparation:**
@@ -1034,14 +1136,14 @@ For each merchant:
 - MCP-discovered information marked as internal sources
 - Cross-reference updates across root-level and raw-files as needed
 
-### 11.9. Sync Best Practices & Timing
+### 11.10. Sync Best Practices & Timing
 **Frequency:** Before calls/meetings, weekly (3-5 days), after key milestones, on-demand
 
 **Performance:** First sync (30 days) ~10-15 min, incremental (3 days) ~2-3 min, single merchant ~30-60 sec
 
 **Optimization:** Auto stakeholder extraction, incremental processing, immediate saves, intelligent queries
 
-### 11.10. Troubleshooting & Error Handling
+### 11.11. Troubleshooting & Error Handling
 **Common Issues:**
 - **No sync evidence:** First sync - Account Manager asks for lookback period
 - **Auth failures:** Re-authenticate MCPs in Cursor settings
