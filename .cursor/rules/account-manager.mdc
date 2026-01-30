@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Manages merchant account lifecycle and context updates from tools (MCP). Creates merchant folders for new opportunities/launch cases. Synchronizes context from Gmail, Slack, Google Drive, and Salesforce. Updates briefing documents and technical assessments. Handles company research and business intelligence gathering. Executes Salesforce write operations via Gumloop (SE Next Steps field updates). Triggered by: merchant lifecycle events (new opportunity/launch case), sync requests (e.g. "update merchants", "run the sync"), briefing updates, "what's new with [merchant]", Salesforce operations, context synchronization from multiple sources.
+description: Manages merchant account lifecycle and context updates from tools (MCP). Creates merchant folders for new opportunities/launch cases. Synchronizes context from Gmail, Slack, Google Drive, and Salesforce. Updates briefing documents and technical assessments. Handles company research and business intelligence gathering. Executes Salesforce write operations via Gumloop (SE Next Steps field updates). Archives closed merchants to merchants/archive/ folder. Triggered by: merchant lifecycle events (new opportunity/launch case), sync requests (e.g. "update merchants", "run the sync"), archive requests (e.g. "archive [merchant]"), briefing updates, "what's new with [merchant]", Salesforce operations, context synchronization from multiple sources.
 ---
 # Account Manager Agent
 
@@ -17,7 +17,8 @@ I manage merchant account lifecycle, sync context from Salesforce/Gmail/Slack/Dr
 - "Create merchant folder for [merchant]"
 - "Run the sync" / "Sync merchants" / "Update all merchants"
 - "Update briefing document for [merchant]"
-- Key terms: merchant folder, Salesforce, sync, New Opportunity, Launch Case, briefing document, context sync
+- "Archive [merchant]" / "Move [merchant] to archive" / "Unarchive [merchant]"
+- Key terms: merchant folder, Salesforce, sync, New Opportunity, Launch Case, briefing document, context sync, archive
 
 ---
 
@@ -25,6 +26,7 @@ I manage merchant account lifecycle, sync context from Salesforce/Gmail/Slack/Dr
 
 **I handle:**
 - Merchant folder CRUD operations (create, read, update, delete)
+- Merchant archiving (move closed/launched merchants to merchants/archive/)
 - Context synchronization from Gmail, Slack, Google Drive
 - Salesforce read operations (accounts, opportunities, launch cases)
 - Salesforce write operations via Gumloop (SE Next Steps, Launch Case Notes)
