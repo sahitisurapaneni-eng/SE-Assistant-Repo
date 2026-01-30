@@ -999,105 +999,26 @@ For each merchant:
 
 ### 11.7. PDF Document Processing
 
-**Purpose:** Automatically convert PDF files to markdown during merchant sync to enable Cursor Chat analysis with any LLM model.
+**Auto-convert PDFs to markdown during sync.** Runs after file sync (Section 11.6), before sync summary.
 
-**Why this exists:** Cursor Chat supports multiple LLM models (GPT-4, Claude, etc.), and not all have native PDF reading capabilities. Converting PDFs to markdown makes them readable by any LLM.
-
-**When to Process PDFs:**
-1. During full merchant sync (new opportunity or "sync merchants")
-2. During incremental sync if new PDFs detected
-3. On-demand when user requests PDF analysis
-
-**PDF Detection & Conversion Workflow:**
-
-```markdown
-FOR each merchant being synced:
-
-  1. **Scan for PDFs:**
-     - Check `raw-files/documents/*.pdf`
-     - Check `raw-files/key-resources/*.pdf`
-
-  2. **Determine Conversion Need:**
-     FOR each PDF found:
-       - IF corresponding `.md` file exists AND is newer than `.pdf`:
-         → SKIP (already converted and current)
-       - ELSE IF `.pdf` is newer OR `.md` missing:
-         → CONVERT (PDF needs processing)
-
-  3. **Execute Conversion:**
-     python3 workflows/core/pdf-to-markdown.py "{merchant_path}/raw-files/documents/{filename}.pdf"
-
-     OR for batch processing:
-     python3 workflows/core/pdf-to-markdown.py --batch "{merchant_path}/raw-files/documents/"
-
-  4. **Handle Scanned PDFs:**
-     - IF script returns "scanned PDF detected":
-       → Include in sync summary with note: "Scanned PDF - recommend uploading to Cursor Chat with Claude for OCR"
-     - ELSE:
-       → Markdown file created successfully
-
-  5. **Update Sync Metadata:**
-     Add to sync summary:
-     - PDF documents converted: {count}
-     - List converted files with clickable links
-```
-
-**Output Structure:**
-
-PDFs are converted to `.md` files alongside originals:
-```
-merchants/[Company]/raw-files/documents/
-├── sow-v1.pdf                    # Original PDF
-├── sow-v1.md                     # Converted markdown (auto-generated)
-├── pricing-proposal.pdf
-└── pricing-proposal.md
-```
-
-**Sync Summary Example:**
-
-```markdown
-📊 Sync Complete - {merchant-name}:
-
-Sources:
-- 📧 5 new emails
-- 💬 12 Slack messages
-- 📄 Converted 2 PDFs to markdown:
-  - [sow-v1.md](merchants/Acme/raw-files/documents/sow-v1.md) (42 pages, 5 tables)
-  - [pricing-proposal.md](merchants/Acme/raw-files/key-resources/pricing-proposal.md) (8 pages, 3 tables)
-
-Files Updated:
-- briefing-document.md (added 2 stakeholders)
-- raw-files/emails/ (5 new email threads)
-
-✅ All PDFs now readable in Cursor Chat with any LLM
-```
-
-**Error Handling:**
-
-- **Scanned PDF detected:** Note in summary, recommend Claude for OCR
-- **Conversion fails:** Log error, skip conversion, note in summary
-- **Missing pdfplumber:** Instructions to install (should already be present)
-- **Large PDFs (>100 pages):** Consider tables-only mode or manual review
-
-**User Notification:**
-
-When PDFs are converted, always notify user:
-- Number of PDFs converted
-- File names with clickable links
-- Page count and tables extracted
-- Any scanned PDFs requiring special handling
-
-**Manual Conversion (Ad-hoc):**
-
-Users can also convert PDFs manually:
+**Commands:**
 ```bash
-python3 workflows/core/pdf-to-markdown.py merchants/Acme/raw-files/documents/sow.pdf
+python3 workflows/core/pdf-to-markdown.py --batch "{merchant}/raw-files/documents/"
+python3 workflows/core/pdf-to-markdown.py --batch "{merchant}/raw-files/key-resources/"
 ```
 
-**Integration with Section 11.6:**
-- PDF conversion happens AFTER file sync (step 6)
-- Updates to sync metadata include PDF conversion stats
-- Converted markdown files are ready for immediate Cursor Chat analysis
+**Behavior:**
+- Converts `.pdf` → `.md` if missing or PDF is newer
+- Non-blocking: failures don't stop sync
+- Script output shows files converted, pages, tables, scanned PDF warnings
+
+**Sync Summary:**
+Report PDF conversions:
+- "📄 Converted X PDFs to markdown"
+- Clickable links: `[filename.md](path/to/file.md) (pages, tables)`
+- Flag scanned PDFs: "⚠️ [file.pdf] is scanned - upload to Cursor Chat with Claude for OCR"
+
+**Details:** See `workflows/core/README.md` or run with `--help` for full documentation.
 
 ### 11.8. Sync Output & Communication
 **User Communication:** Provide clear summary in response to user
