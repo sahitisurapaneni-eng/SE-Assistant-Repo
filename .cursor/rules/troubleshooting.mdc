@@ -4,8 +4,43 @@ description: Handles MCP server troubleshooting, authentication issues, and conf
 ---
 # MCP Troubleshooting Agent v8.11.4
 
-**Agent Type:** Diagnostic & Validation Procedures  
-**Triggers:** MCP errors, auth failures, "not connected", configuration issues  
+## Purpose
+I diagnose and fix MCP server connection issues, authentication failures, and configuration errors. I validate and repair `~/.cursor/mcp.json` configuration, provide diagnostic procedures for common MCP problems, and help restore MCP connectivity quickly.
+
+**Trigger this agent when users mention:**
+- "MCP not working"
+- "[MCP name] not connected"
+- "Unauthorized error from [MCP]"
+- "Red dot on MCP indicator"
+- "Configuration error"
+- "Auth failure"
+- "OAuth not working"
+- "No tools available"
+- Key terms: MCP, not connected, unauthorized, auth failure, configuration, troubleshoot, red dot, error, connection failed
+
+---
+
+## Scope
+
+**I handle:**
+- MCP server connection troubleshooting and diagnostics
+- Authentication issue resolution (OAuth, tokens, credentials)
+- `~/.cursor/mcp.json` validation and repair
+- Common MCP errors (PII permissions, Gumloop 403, Slack tokens, GitHub access)
+- Configuration validation for all Shopify and external MCPs
+- Quick resets and process management (pkill commands)
+- Network/WARP connectivity issues affecting MCPs
+
+**I don't handle:**
+- General Cursor IDE setup or configuration → Setup Handler
+- Merchant folder operations → Account Manager
+- Technical architecture or GraphQL → Solutions Architect
+- Discovery or demo coaching → SE Coach
+- Content drafting or editing → Editor Shoppy
+
+---
+
+**Agent Type:** Diagnostic & Validation Procedures
 **Keywords:** MCP error, troubleshoot, unauthorized, connection failed, not connected, auth failure, red dot, no tools
 
 ---
@@ -295,6 +330,28 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 
 ---
 
+### se-ntral
+**Description:** SE‑NTRAL Quick DB access (tasks, shared context)  
+**Note:** This MCP typically runs via the `quick` CLI.
+
+**JSON Template (matches common local installs):**
+```json
+{
+  "command": "quick",
+  "args": ["mcp", "se-ntral"]
+}
+```
+
+**Required Fields:** `command`, `args`  
+**Common Issue:** `quick` not found on PATH → install/configure Quick CLI (Shopify internal tooling)
+
+**Task read workflow (guardrail: read-only unless explicitly asked):**
+- Discover collections: `user-se-ntral-list_collections` → confirm `user_tasks`
+- Fetch: `user-se-ntral-query_collection` with `collection: "user_tasks"`, sort by `-updated` (fallback `-created`/`-created_at`), paginate with offsets
+- Filter client-side by `owner === "<target_email>"`
+- Deep dive: `user-se-ntral-get_object` for a specific `id`
+- Be aware of timestamp naming differences: `created` (Kanban) vs `created_at` (Dashboard widget)
+
 ### External MCPs (context7, etc.)
 **Description:** Third-party MCP servers with custom configurations  
 **Note:** External MCPs may have different field requirements than Shopify MCPs
@@ -403,21 +460,52 @@ Error: You do not have access to PII tools.
 To access PII tools, you need the 'sdp-pii' CloudDo permit
 ```
 
-**Root Cause:** Authorization layer has ~5 minute cache TTL
+> **TL;DR:** Claim permit → Wait 5 min → `pkill -9 -f "shopify-mcp-bridge"` → Retry
+>
+> **The wait is Google's OAuth cache, NOT CloudDo being slow!**
+
+**Why the 5-minute wait?**
+
+Google's OAuth2 API caches your credentials for ~5 minutes. When you claim a permit:
+- ✅ **CloudDo updates INSTANTLY** (permit is active immediately)
+- ❌ **Google's cache still has your OLD credentials** (without the permit)
+- ⏱️ **You must wait ~5 minutes** for Google's cache to expire
+
+This is NOT a CloudDo delay - it's **Google's authentication layer** that causes the wait.
 
 **Solution:**
+
+**Step 1:** Claim the permit
 ```bash
-# Step 1: Claim permit at https://clouddo.shopify.io/permits?claim=sdp-pii
-
-# Step 2: WAIT ~5 MINUTES (NOT optional)
-
-# Step 3: Kill MCP process
-pkill -9 -f "shopify-mcp-bridge"
-
-# Step 4: Retry operation
+# Visit: https://clouddo.shopify.io/permits?claim=sdp-pii
+# Click "Claim" button in browser
 ```
 
-**⚠️ Permit expires every 6 hours** - consider Apple Shortcuts automation
+**Step 2:** WAIT ~5 MINUTES (NOT optional - this is Google's cache TTL)
+- Set a timer for 5 minutes, or
+- Note the time and come back 5 minutes later
+
+**Step 3:** Kill the MCP process to clear local cache
+```bash
+pkill -9 -f "shopify-mcp-bridge"
+```
+
+**Step 4:** Retry your revenue-mcp operation
+- MCP will auto-restart with fresh authentication
+- Should work now!
+
+**⚠️ Permit Expiration:**
+- **Default duration: 8 hours
+- Check your permit status at: https://clouddo.shopify.io/permits
+- You'll need to re-claim regularly throughout the day
+
+**🔧 Automation Options:**
+- See [mcp-speed-aliases.sh](../../../workflows/reference/mcp-speed-aliases.sh) for browser-based automation
+- Options: Apple Shortcuts (macOS) or cron + `open` command (all platforms)
+
+**📚 Technical Details:**
+- Why does this happen? See `docs/clouddo-architecture.md` (when available)
+- The "8 hours" you might have heard about is a notification window, not permit expiration!
 
 ---
 
@@ -520,7 +608,32 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp"
 
 ---
 
-### Issue 7: Slack Cookie Encoding (CRITICAL)
+### Issue 7: Historical Field Content Lost After Salesforce Update
+
+**Symptom:**
+After updating SE Next Steps or Launch Case Notes via Gumloop, previous historical entries are missing. Only the most recent update is visible in Salesforce.
+
+**Example:**
+- Before update: 3 dated entries (Jan 16, Jan 14, Dec 5)
+- After update: Only 1 entry (Jan 28) ← Historical entries lost
+
+**Root Cause:**
+Proposed value sent to Gumloop contains ONLY new entry, not merged with current content. Gumloop correctly replaces entire field, but with incomplete value.
+
+**Fix:**
+1. Always fetch current field value FIRST (query Salesforce)
+2. Construct proposed value = CURRENT CONTENT + NEW ENTRY (merge operation locally)
+3. Verify ALL historical entries from step 1 are present in proposed value
+4. Send COMPLETE merged value to Gumloop (not just new entry)
+
+**Prevention:**
+- See account-manager.mdc Section 15.3 "CRITICAL: Value Construction Pattern" for examples
+- User confirmation should show all historical entries preserved
+- Remember: Gumloop performs "replace all" - you must send the complete desired end state
+
+---
+
+### Issue 8: Slack Cookie Encoding (CRITICAL)
 
 **Symptom:** Auth failures with playground-slack-mcp
 

@@ -21,6 +21,9 @@ from typing import Optional, Tuple
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MERCHANTS_DIR = os.path.join(REPO_ROOT, "merchants")
+CURSOR_MERCHANTS_DIR = os.path.join(REPO_ROOT, ".cursor", "merchants")
+PRE_SALES_DIR = os.path.join(REPO_ROOT, "pre-sales")
+POST_SALES_DIR = os.path.join(REPO_ROOT, "post-sales")
 
 
 @dataclass
@@ -82,6 +85,40 @@ def bucket_age(days: int) -> str:
 def preflight() -> Tuple[list[PreflightRow], datetime]:
     now = datetime.now(tz=timezone.utc)
     rows: list[PreflightRow] = []
+
+    if not os.path.isdir(MERCHANTS_DIR):
+        # IMPORTANT: Don't rely on a repo root directory listing (can be truncated/stale in some environments).
+        # If merchants/ doesn't exist, provide actionable diagnostics instead of throwing.
+        print(f"Now (UTC): {now.isoformat().replace('+00:00','Z')}")
+        print("")
+        print("ERROR: merchants/ directory not found at repo root.")
+        print("")
+        print("Diagnostics:")
+        candidates: list[tuple[str, str]] = []
+        if os.path.isdir(CURSOR_MERCHANTS_DIR):
+            candidates.append((".cursor/merchants/", CURSOR_MERCHANTS_DIR))
+        if os.path.isdir(PRE_SALES_DIR):
+            candidates.append(("pre-sales/", PRE_SALES_DIR))
+        if os.path.isdir(POST_SALES_DIR):
+            candidates.append(("post-sales/", POST_SALES_DIR))
+
+        if candidates:
+            for label, path in candidates:
+                try:
+                    count = len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))])
+                except Exception:
+                    count = -1
+                print(f"- Found {label} (subdirs: {count if count >= 0 else 'unknown'})")
+            print("")
+            print("Next step:")
+            print("- Run the setup/migration workflow (Step 2.5.0) to normalize merchant folders into repo-root merchants/.")
+        else:
+            print("- No legacy merchant locations found (.cursor/merchants, pre-sales, post-sales).")
+            print("")
+            print("Next step:")
+            print("- If you expected merchants to exist, verify you're in the correct workspace root.")
+        # Exit early: callers can treat this as "no merchants to sync".
+        return [], now
 
     for merchant in sorted(os.listdir(MERCHANTS_DIR)):
         base = os.path.join(MERCHANTS_DIR, merchant, "raw-files")
