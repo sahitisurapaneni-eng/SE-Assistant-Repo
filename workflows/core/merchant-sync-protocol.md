@@ -366,8 +366,25 @@ Provide a single summary block:
 - merchants processed
 - counts by source
 - top 3 merchants with most activity
-- any “stale sync” merchants that required user input
+- any "stale sync" merchants that required user input
 
 End with: ⚡ Remember to sync to SE-NTRAL: [https://se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html) with this new context.
+
+---
+
+## 10) Archive Detection (Post-Sync)
+
+After syncing, check if any merchants have closed Salesforce status using the comprehensive query (account-manager.mdc Section 12.5). If found and still in `merchants/`, prompt SE to move them to `merchants/archive/`.
+
+**Archive Workflow:**
+1. Query Salesforce for each merchant
+2. Check `merchant_status` field for archived states:
+   - "Archived - Closed Lost"
+   - "Archived - Launched"
+   - "Archived - Closed Other"
+3. If archived merchants found in `merchants/` → Prompt SE
+4. If approved → Execute archive operations (Section 13)
+
+See account-manager.mdc Section 13 for complete archive workflow.
 
 

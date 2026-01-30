@@ -744,7 +744,13 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 
 3. **Update sync metadata in config.md** (record completion timestamp for next sync)
 
-4. **Apply SE-NTRAL prompt**
+4. **Check for Archive Candidates:**
+   - Query Salesforce status (Section 12.5 - use existing comprehensive query)
+   - IF any merchants in `merchants/` have closed status (`merchant_status` contains "Archived") → Prompt to archive (Section 13)
+   - IF SE approves → Execute archive moves (Section 13.3)
+   - Include archive operations in sync summary
+
+5. **Apply SE-NTRAL prompt**
 
 ### 11.4. Sync Preparation Protocol
 **Automatic Query Generation:**
@@ -1489,6 +1495,59 @@ WHERE Id = '[Opportunity ID from merchant config.md]'
 *Last Updated: 2024-10-23 via Salesforce sync*  
 *[INTERNAL-ONLY]*
 ```
+
+---
+
+## 13. Merchant Archiving
+
+### 13.1. When to Archive
+
+After syncing, check if any merchants have closed Salesforce status:
+- **Closed Lost** (🔴): `is_closed=TRUE AND is_won=FALSE`
+- **Successfully Launched** (✅): Launch Case `closed_date NOT NULL`
+- **Closed Other** (⚫): `is_closed=TRUE` + other reasons
+
+Use existing comprehensive query (Section 12.5) - `merchant_status` field shows this.
+
+### 13.2. Archive Prompt
+
+If closed merchants found in `merchants/` (not already in `archive/`):
+
+```markdown
+📦 I noticed these merchants are closed in Salesforce:
+- [Merchant Name] ([Reason], [Date])
+- [Merchant Name] ([Reason], [Date])
+
+Move them to merchants/archive/? (Y/n)
+```
+
+### 13.3. If SE Says Yes
+
+FOR each merchant:
+1. Create `merchants/archive/` directory if it doesn't exist: `mkdir -p merchants/archive`
+2. Move folder with git: `git mv merchants/[Name]/ merchants/archive/[Name]/`
+3. Add archive note to top of `briefing-document.md`:
+   ```
+   ⚠️ ARCHIVED: [Date] - [Reason]. Location: merchants/archive/[Name]/
+   ```
+4. Commit: `git commit -m "Archive [Name] ([Reason])"`
+
+Output: `✅ Moved X merchants to archive`
+
+**Optional Speed Helper:** Call `bash workflows/core/archive-merchant.sh "[Merchant Name]" "[Reason]"` if script exists
+
+### 13.4. If SE Says No
+
+Skip for now. Will ask again next sync.
+
+### 13.5. Unarchive
+
+If SE asks to restore archived merchant:
+1. Move back: `git mv merchants/archive/[Name]/ merchants/[Name]/`
+2. Remove archive note from `briefing-document.md`
+3. Commit: `git commit -m "Restore [Name]"`
+
+Output: `✅ Restored [Name] to active merchants`
 
 ---
 
