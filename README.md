@@ -146,7 +146,7 @@ Cursor auto-syncs updates from the team repo. Look for (↓) in bottom-left stat
 When you create a merchant folder, SE Assistant automatically pulls:
 - Gmail threads
 - Slack conversations
-- Drive documents
+- Drive documents (PDFs auto-converted to markdown for Cursor Chat analysis)
 - Salesforce opportunity/case data
 - Company research
 

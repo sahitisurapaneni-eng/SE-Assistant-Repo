@@ -1,5 +1,24 @@
 # SE Assistant - Changelog
 
+## v9.3 - January 30, 2026
+
+### PDF Processing for Multi-LLM Support
+
+**Summary:** Added automatic PDF-to-markdown conversion during merchant sync to enable Cursor Chat analysis with any LLM model (GPT-4, Claude, etc.).
+
+**Changes:**
+- ✅ **New utility**: `workflows/core/pdf-to-markdown.py` - Convert PDFs to markdown with table extraction, scanned PDF detection, and batch processing
+- ✅ **Merchant sync integration**: Auto-convert PDFs in `raw-files/documents/` and `raw-files/key-resources/` during sync (non-blocking)
+- ✅ **Sync reporting**: PDF conversion stats included in sync summary with clickable markdown links
+- ✅ **Documentation**: Compressed agent integration (22 lines), comprehensive developer docs in `workflows/core/README.md`
+
+**Files Added/Modified:**
+- `workflows/core/pdf-to-markdown.py` (NEW)
+- `workflows/core/README.md` (NEW)
+- `workflows/core/merchant-sync-protocol.md` (PDF processing section added)
+- `.cursor/rules/account-manager.mdc` (PDF processing integration - Section 11.7)
+- `CHANGELOG.md` (this entry)
+
 ## v9.2 - January 28, 2026
 
 ### Task Manager Foundations + Product Feedback Capability
