@@ -215,6 +215,107 @@ Only update what you have evidence for:
 
 ---
 
+## 6.2) PDF Document Processing (AUTOMATIC)
+
+**Purpose:** Convert PDF files to markdown during sync to enable Cursor Chat analysis with any LLM model.
+
+**Why:** Cursor Chat supports multiple LLM models (GPT-4, Claude, etc.). Not all have native PDF reading. Converting to markdown makes PDFs readable by any LLM.
+
+**When to Execute:**
+- During every merchant sync (full or incremental)
+- Triggered automatically after content sync completes
+- No user confirmation needed
+
+### Execution Workflow
+
+For each merchant being synced:
+
+```bash
+1. Scan for PDFs:
+   - raw-files/documents/*.pdf
+   - raw-files/key-resources/*.pdf
+
+2. Check conversion need:
+   FOR each PDF found:
+     IF {filename}.md exists AND is newer than {filename}.pdf:
+       → SKIP (already current)
+     ELSE:
+       → CONVERT (PDF needs processing)
+
+3. Execute conversion:
+   # Single file
+   python3 workflows/core/pdf-to-markdown.py "{merchant}/raw-files/documents/{file}.pdf"
+
+   # OR batch mode (preferred for multiple PDFs)
+   python3 workflows/core/pdf-to-markdown.py --batch "{merchant}/raw-files/documents/"
+   python3 workflows/core/pdf-to-markdown.py --batch "{merchant}/raw-files/key-resources/"
+
+4. Handle results:
+   - Success: Markdown file created alongside PDF
+   - Scanned PDF: Note in summary, recommend Claude for OCR
+   - Error: Log and continue (don't block sync)
+```
+
+### Output Structure
+
+PDFs converted to `.md` files in same location:
+```
+merchants/[Company]/raw-files/documents/
+├── sow-v1.pdf                    # Original
+├── sow-v1.md                     # Auto-generated markdown
+├── pricing-proposal.pdf
+└── pricing-proposal.md
+```
+
+### Sync Summary Reporting
+
+Include PDF processing in sync output:
+
+```markdown
+📊 Sync Complete - {merchant-name}:
+
+Sources:
+- 📧 5 new emails
+- 💬 12 Slack messages
+- 📄 2 PDFs converted to markdown:
+  - sow-v1.md (42 pages, 5 tables)
+  - pricing-proposal.md (8 pages, 3 tables)
+
+✅ All PDFs now readable in Cursor Chat
+```
+
+### Error Handling
+
+**Scanned PDFs:**
+- Script detects minimal extractable text
+- Include in summary: "Scanned PDF - upload to Cursor Chat with Claude for OCR"
+- Don't block sync execution
+
+**Conversion failures:**
+- Log error message
+- Continue with sync
+- Report failed conversions in summary
+
+**Missing utility:**
+- Should not happen (pdfplumber already installed)
+- If occurs: Note in summary, continue sync
+
+### Performance
+
+- PDF conversion runs AFTER all MCP queries complete
+- Typical conversion: <5 seconds per PDF
+- Batch mode processes multiple PDFs efficiently
+- Does not block or slow down core sync operations
+
+### Manual Conversion (Ad-hoc)
+
+Users can also convert PDFs manually outside of sync:
+```bash
+python3 workflows/core/pdf-to-markdown.py merchants/Acme/raw-files/documents/sow.pdf
+```
+
+---
+
 ## 7) Sync Metadata + Modes (Fast vs Audit)
 
 ### 7.1 Fast mode (default)

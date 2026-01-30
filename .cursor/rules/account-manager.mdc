@@ -997,7 +997,30 @@ For each merchant:
 
 5. **Apply SE-NTRAL prompt**
 
-### 11.7. Sync Output & Communication
+### 11.7. PDF Document Processing
+
+**Auto-convert PDFs to markdown during sync.** Runs after file sync (Section 11.6), before sync summary.
+
+**Commands:**
+```bash
+python3 workflows/core/pdf-to-markdown.py --batch "{merchant}/raw-files/documents/"
+python3 workflows/core/pdf-to-markdown.py --batch "{merchant}/raw-files/key-resources/"
+```
+
+**Behavior:**
+- Converts `.pdf` → `.md` if missing or PDF is newer
+- Non-blocking: failures don't stop sync
+- Script output shows files converted, pages, tables, scanned PDF warnings
+
+**Sync Summary:**
+Report PDF conversions:
+- "📄 Converted X PDFs to markdown"
+- Clickable links: `[filename.md](path/to/file.md) (pages, tables)`
+- Flag scanned PDFs: "⚠️ [file.pdf] is scanned - upload to Cursor Chat with Claude for OCR"
+
+**Details:** See `workflows/core/README.md` or run with `--help` for full documentation.
+
+### 11.8. Sync Output & Communication
 **User Communication:** Provide clear summary in response to user
 
 **Summary Information:**
@@ -1009,7 +1032,7 @@ For each merchant:
 
 **No Document Required:** Communicate sync results directly in response
 
-### 11.8. Integration with Existing Workflows
+### 11.9. Integration with Existing Workflows
 **Seamless SE Workflow Integration:**
 
 **Pre-Meeting Preparation:**
@@ -1034,14 +1057,14 @@ For each merchant:
 - MCP-discovered information marked as internal sources
 - Cross-reference updates across root-level and raw-files as needed
 
-### 11.9. Sync Best Practices & Timing
+### 11.10. Sync Best Practices & Timing
 **Frequency:** Before calls/meetings, weekly (3-5 days), after key milestones, on-demand
 
 **Performance:** First sync (30 days) ~10-15 min, incremental (3 days) ~2-3 min, single merchant ~30-60 sec
 
 **Optimization:** Auto stakeholder extraction, incremental processing, immediate saves, intelligent queries
 
-### 11.10. Troubleshooting & Error Handling
+### 11.11. Troubleshooting & Error Handling
 **Common Issues:**
 - **No sync evidence:** First sync - Account Manager asks for lookback period
 - **Auth failures:** Re-authenticate MCPs in Cursor settings
