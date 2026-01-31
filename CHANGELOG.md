@@ -2,6 +2,18 @@
 
 ## v9.3 - January 30, 2026
 
+### Quick CLI Setup for SE-NTRAL MCP
+
+**Summary:** Added Quick CLI installation and authentication to automated setup workflow for se-ntral MCP support.
+
+**Changes:**
+- ✅ **Setup integration**: Quick CLI install/auth added to prerequisites bootstrap (setup-handler.mdc Step 1.5)
+- ✅ **Documentation**: Updated troubleshooting.mdc with se-ntral installation commands
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` (Quick CLI install + auth steps)
+- `.cursor/rules/troubleshooting.mdc` (se-ntral MCP installation docs)
+
 ### PDF Processing for Multi-LLM Support
 
 **Summary:** Added automatic PDF-to-markdown conversion during merchant sync to enable Cursor Chat analysis with any LLM model (GPT-4, Claude, etc.).

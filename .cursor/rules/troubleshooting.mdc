@@ -337,13 +337,20 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 **JSON Template (matches common local installs):**
 ```json
 {
+  "type": "stdio",
   "command": "quick",
   "args": ["mcp", "se-ntral"]
 }
 ```
 
-**Required Fields:** `command`, `args`  
-**Common Issue:** `quick` not found on PATH → install/configure Quick CLI (Shopify internal tooling)
+**Required Fields:** `type`, `command`, `args`  
+**Prerequisites:** Quick CLI must be installed and authenticated  
+**Installation:**
+```bash
+npm i -g @shopify/quick
+quick auth
+```
+**Common Issue:** `quick` not found on PATH → install Quick CLI (see above)
 
 **Task read workflow (guardrail: read-only unless explicitly asked):**
 - Discover collections: `user-se-ntral-list_collections` → confirm `user_tasks`
