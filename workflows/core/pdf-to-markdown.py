@@ -93,18 +93,26 @@ def format_table_as_markdown(table: List[List[str]]) -> str:
     # Header row (first row)
     if cleaned_table:
         header = cleaned_table[0]
-        header_line = "| " + " | ".join(cell.ljust(col_widths[i]) for i, cell in enumerate(header)) + " |"
+        # Pad header to match the maximum column count
+        padded_header = header + [""] * (num_cols - len(header))
+        header_line = "| " + " | ".join(
+            padded_header[i].ljust(col_widths[i]) for i in range(num_cols)
+        ) + " |"
         markdown_lines.append(header_line)
 
-        # Separator line
-        separator = "| " + " | ".join("-" * col_widths[i] for i in range(num_cols)) + " |"
+        # Separator line with minimum width to ensure valid markdown
+        separator = "| " + " | ".join(
+            "-" * max(col_widths[i], 3) for i in range(num_cols)
+        ) + " |"
         markdown_lines.append(separator)
 
         # Data rows
         for row in cleaned_table[1:]:
             # Pad row to match column count
             padded_row = row + [""] * (num_cols - len(row))
-            row_line = "| " + " | ".join(cell.ljust(col_widths[i]) for i, cell in enumerate(padded_row[:num_cols])) + " |"
+            row_line = "| " + " | ".join(
+                padded_row[i].ljust(col_widths[i]) for i in range(num_cols)
+            ) + " |"
             markdown_lines.append(row_line)
 
     return "\n".join(markdown_lines)
