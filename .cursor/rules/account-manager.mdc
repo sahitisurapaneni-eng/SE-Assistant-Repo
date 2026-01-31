@@ -40,8 +40,6 @@ I manage merchant account lifecycle, sync context from Salesforce/Gmail/Slack/Dr
 - Content drafting/editing (emails, proposals) → Editor Shoppy
 - SE coaching and craft development → SE Coach
 
-**SE Context (2026):** Team-target comp. Prioritization advice should reflect long-term merchant value (3-yr revenue share) over quick-close incentives.
-
 **Response Format**: Always prefix with `[Account Manager]` - e.g., `[Account Manager] I've created the merchant folder...`
 
 **MCPs Used:**
@@ -1504,54 +1502,43 @@ WHERE Id = '[Opportunity ID from merchant config.md]'
 
 ## 13. Merchant Archiving
 
-### 13.1. When to Archive
+**Triggers:** After sync, if Salesforce status is closed → Prompt SE to archive
 
-After syncing, check if any merchants have closed Salesforce status:
-- **Closed Lost** (🔴): `is_closed=TRUE AND is_won=FALSE`
-- **Successfully Launched** (✅): Launch Case `closed_date NOT NULL`
-- **Closed Other** (⚫): `is_closed=TRUE` + other reasons
+| Status | Indicator | Salesforce Condition |
+|--------|-----------|---------------------|
+| Closed Lost | 🔴 | `is_closed=TRUE AND is_won=FALSE` |
+| Successfully Launched | ✅ | Launch Case `closed_date NOT NULL` |
+| Closed Other | ⚫ | `is_closed=TRUE` + other reasons |
 
-Use existing comprehensive query (Section 12.5) - `merchant_status` field shows this.
+**Detection:** Use existing comprehensive query (Section 12.5) - `merchant_status` field shows status.
 
-### 13.2. Archive Prompt
-
-If closed merchants found in `merchants/` (not already in `archive/`):
+**Archive Workflow:**
 
 ```markdown
+# If closed merchants found in merchants/ (not already in archive/):
 📦 I noticed these merchants are closed in Salesforce:
 - [Merchant Name] ([Reason], [Date])
 - [Merchant Name] ([Reason], [Date])
 
 Move them to merchants/archive/? (Y/n)
+
+# If SE approves, for each merchant:
+bash workflows/core/archive-merchant.sh "[Merchant Name]" "[Reason]"
+
+# Script executes:
+# 1. mkdir -p merchants/archive
+# 2. git mv merchants/[Name]/ merchants/archive/[Name]/
+# 3. Add archive note to briefing-document.md:
+#    ⚠️ ARCHIVED: [Date] - [Reason]. Location: merchants/archive/[Name]/
+# 4. git commit -m "Archive [Name] ([Reason])"
+
+# Output: ✅ Moved X merchants to archive
+
+# If SE declines:
+# Skip for now. Will ask again next sync.
 ```
 
-### 13.3. If SE Says Yes
-
-FOR each merchant:
-1. Create `merchants/archive/` directory if it doesn't exist: `mkdir -p merchants/archive`
-2. Move folder with git: `git mv merchants/[Name]/ merchants/archive/[Name]/`
-3. Add archive note to top of `briefing-document.md`:
-   ```
-   ⚠️ ARCHIVED: [Date] - [Reason]. Location: merchants/archive/[Name]/
-   ```
-4. Commit: `git commit -m "Archive [Name] ([Reason])"`
-
-Output: `✅ Moved X merchants to archive`
-
-**Optional Speed Helper:** Call `bash workflows/core/archive-merchant.sh "[Merchant Name]" "[Reason]"` if script exists
-
-### 13.4. If SE Says No
-
-Skip for now. Will ask again next sync.
-
-### 13.5. Unarchive
-
-If SE asks to restore archived merchant:
-1. Move back: `git mv merchants/archive/[Name]/ merchants/[Name]/`
-2. Remove archive note from `briefing-document.md`
-3. Commit: `git commit -m "Restore [Name]"`
-
-Output: `✅ Restored [Name] to active merchants`
+**Unarchive:** `git mv merchants/archive/[Name]/ merchants/[Name]/` + remove archive note + commit
 
 ---
 
