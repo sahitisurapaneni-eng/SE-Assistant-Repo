@@ -277,8 +277,9 @@ def process_single_pdf(pdf_path: str, tables_only: bool = False) -> bool:
 
         # Print summary
         print(f"✅ Converted: {pdf_file.name} → {output_path.name}")
-        print(f"   Pages: {result['metadata']['total_pages']}")
-        print(f"   Tables: {result['metadata']['tables_found']}")
+        if "metadata" in result:
+            print(f"   Pages: {result['metadata'].get('total_pages', 'N/A')}")
+            print(f"   Tables: {result['metadata'].get('tables_found', 'N/A')}")
         print(f"   Output: {output_path}")
         return True
     else:
