@@ -18,6 +18,14 @@ role: Solutions Engineer
 
 **Critical for queries:** Always filter `OpportunityTeamMember` by `UserId = '[YOUR_USER_ID]'`
 
+### SE Compensation Model (2026)
+```yaml
+model: billed_revenue_team_target
+revenue_share: 3_year
+incentivizes: [team_collaboration, long_term_merchant_success, unified_d2c_retail]
+previous_model: individual_quota_booked_revenue (pre-Jan-2026)
+```
+
 ### Current Quarter
 ```yaml
 quarter: [Q# YYYY, e.g., Q4 2025]

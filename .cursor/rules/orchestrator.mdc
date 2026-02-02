@@ -273,6 +273,7 @@ Whenever deciding to use the `se-ntral` MCP, you MUST first reference and follow
    *Note: No filters needed - bypasses team membership checks when refreshing known opportunity*
 
 3. ✅ **Calculate priority scores** for each opportunity:
+   - **Context:** SE comp = team-target + billed revenue (3-yr share). Score for individual time allocation; team measured collectively.
    - **Formula:** Priority Score = Revenue Points + (Close Probability × 2) + Urgency Points
    - **Range:** 4-16 points (higher = higher priority)
    
@@ -496,6 +497,8 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 6. **Build for the Long Term** - Design solutions that scale with merchant growth
 
 **Application:** Lead with business outcomes, optimize for merchant success, write for clarity, balance innovation with readiness, enable merchant independence.
+
+**SE Role Context (2026):** Team-target + billed revenue (3-yr share). Individual quota → team success. Booked revenue → long-term merchant value.
 
 ### 0.1.2. Sidekick & AI Positioning Protocol
 

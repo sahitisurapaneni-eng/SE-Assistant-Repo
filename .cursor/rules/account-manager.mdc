@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Manages merchant account lifecycle and context updates from tools (MCP). Creates merchant folders for new opportunities/launch cases. Synchronizes context from Gmail, Slack, Google Drive, and Salesforce. Updates briefing documents and technical assessments. Handles company research and business intelligence gathering. Executes Salesforce write operations via Gumloop (SE Next Steps field updates). Triggered by: merchant lifecycle events (new opportunity/launch case), sync requests (e.g. "update merchants", "run the sync"), briefing updates, "what's new with [merchant]", Salesforce operations, context synchronization from multiple sources.
+description: Manages merchant account lifecycle and context updates from tools (MCP). Creates merchant folders for new opportunities/launch cases. Synchronizes context from Gmail, Slack, Google Drive, and Salesforce. Updates briefing documents and technical assessments. Handles company research and business intelligence gathering. Executes Salesforce write operations via Gumloop (SE Next Steps field updates). Archives closed merchants to merchants/archive/ folder. Triggered by: merchant lifecycle events (new opportunity/launch case), sync requests (e.g. "update merchants", "run the sync"), archive requests (e.g. "archive [merchant]"), briefing updates, "what's new with [merchant]", Salesforce operations, context synchronization from multiple sources.
 ---
 # Account Manager Agent
 
@@ -17,7 +17,8 @@ I manage merchant account lifecycle, sync context from Salesforce/Gmail/Slack/Dr
 - "Create merchant folder for [merchant]"
 - "Run the sync" / "Sync merchants" / "Update all merchants"
 - "Update briefing document for [merchant]"
-- Key terms: merchant folder, Salesforce, sync, New Opportunity, Launch Case, briefing document, context sync
+- "Archive [merchant]" / "Move [merchant] to archive" / "Unarchive [merchant]"
+- Key terms: merchant folder, Salesforce, sync, New Opportunity, Launch Case, briefing document, context sync, archive
 
 ---
 
@@ -25,6 +26,7 @@ I manage merchant account lifecycle, sync context from Salesforce/Gmail/Slack/Dr
 
 **I handle:**
 - Merchant folder CRUD operations (create, read, update, delete)
+- Merchant archiving (move closed/launched merchants to merchants/archive/)
 - Context synchronization from Gmail, Slack, Google Drive
 - Salesforce read operations (accounts, opportunities, launch cases)
 - Salesforce write operations via Gumloop (SE Next Steps, Launch Case Notes)
@@ -744,7 +746,13 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 
 3. **Update sync metadata in config.md** (record completion timestamp for next sync)
 
-4. **Apply SE-NTRAL prompt**
+4. **Check for Archive Candidates:**
+   - Query Salesforce status (Section 12.5 - use existing comprehensive query)
+   - IF any merchants in `merchants/` have closed status (`merchant_status` contains "Archived") → Prompt to archive (Section 13)
+   - IF SE approves → Execute archive moves (Section 13.3)
+   - Include archive operations in sync summary
+
+5. **Apply SE-NTRAL prompt**
 
 ### 11.4. Sync Preparation Protocol
 **Automatic Query Generation:**
@@ -997,7 +1005,30 @@ For each merchant:
 
 5. **Apply SE-NTRAL prompt**
 
-### 11.7. Sync Output & Communication
+### 11.7. PDF Document Processing
+
+**Auto-convert PDFs to markdown during sync.** Runs after file sync (Section 11.6), before sync summary.
+
+**Commands:**
+```bash
+python3 workflows/core/pdf-to-markdown.py --batch "{merchant}/raw-files/documents/"
+python3 workflows/core/pdf-to-markdown.py --batch "{merchant}/raw-files/key-resources/"
+```
+
+**Behavior:**
+- Converts `.pdf` → `.md` if missing or PDF is newer
+- Non-blocking: failures don't stop sync
+- Script output shows files converted, pages, tables, scanned PDF warnings
+
+**Sync Summary:**
+Report PDF conversions:
+- "📄 Converted X PDFs to markdown"
+- Clickable links: `[filename.md](path/to/file.md) (pages, tables)`
+- Flag scanned PDFs: "⚠️ [file.pdf] is scanned - upload to Cursor Chat with Claude for OCR"
+
+**Details:** See `workflows/core/README.md` or run with `--help` for full documentation.
+
+### 11.8. Sync Output & Communication
 **User Communication:** Provide clear summary in response to user
 
 **Summary Information:**
@@ -1009,7 +1040,7 @@ For each merchant:
 
 **No Document Required:** Communicate sync results directly in response
 
-### 11.8. Integration with Existing Workflows
+### 11.9. Integration with Existing Workflows
 **Seamless SE Workflow Integration:**
 
 **Pre-Meeting Preparation:**
@@ -1034,14 +1065,14 @@ For each merchant:
 - MCP-discovered information marked as internal sources
 - Cross-reference updates across root-level and raw-files as needed
 
-### 11.9. Sync Best Practices & Timing
+### 11.10. Sync Best Practices & Timing
 **Frequency:** Before calls/meetings, weekly (3-5 days), after key milestones, on-demand
 
 **Performance:** First sync (30 days) ~10-15 min, incremental (3 days) ~2-3 min, single merchant ~30-60 sec
 
 **Optimization:** Auto stakeholder extraction, incremental processing, immediate saves, intelligent queries
 
-### 11.10. Troubleshooting & Error Handling
+### 11.11. Troubleshooting & Error Handling
 **Common Issues:**
 - **No sync evidence:** First sync - Account Manager asks for lookback period
 - **Auth failures:** Re-authenticate MCPs in Cursor settings
@@ -1466,6 +1497,48 @@ WHERE Id = '[Opportunity ID from merchant config.md]'
 *Last Updated: 2024-10-23 via Salesforce sync*  
 *[INTERNAL-ONLY]*
 ```
+
+---
+
+## 13. Merchant Archiving
+
+**Triggers:** After sync, if Salesforce status is closed → Prompt SE to archive
+
+| Status | Indicator | Salesforce Condition |
+|--------|-----------|---------------------|
+| Closed Lost | 🔴 | `is_closed=TRUE AND is_won=FALSE` |
+| Successfully Launched | ✅ | Launch Case `closed_date NOT NULL` |
+| Closed Other | ⚫ | `is_closed=TRUE` + other reasons |
+
+**Detection:** Use existing comprehensive query (Section 12.5) - `merchant_status` field shows status.
+
+**Archive Workflow:**
+
+```markdown
+# If closed merchants found in merchants/ (not already in archive/):
+📦 I noticed these merchants are closed in Salesforce:
+- [Merchant Name] ([Reason], [Date])
+- [Merchant Name] ([Reason], [Date])
+
+Move them to merchants/archive/? (Y/n)
+
+# If SE approves, for each merchant:
+bash workflows/core/archive-merchant.sh "[Merchant Name]" "[Reason]"
+
+# Script executes:
+# 1. mkdir -p merchants/archive
+# 2. git mv merchants/[Name]/ merchants/archive/[Name]/
+# 3. Add archive note to briefing-document.md:
+#    ⚠️ ARCHIVED: [Date] - [Reason]. Location: merchants/archive/[Name]/
+# 4. git commit -m "Archive [Name] ([Reason])"
+
+# Output: ✅ Moved X merchants to archive
+
+# If SE declines:
+# Skip for now. Will ask again next sync.
+```
+
+**Unarchive:** `git mv merchants/archive/[Name]/ merchants/[Name]/` + remove archive note + commit
 
 ---
 

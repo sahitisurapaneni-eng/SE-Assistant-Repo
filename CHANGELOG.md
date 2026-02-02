@@ -1,5 +1,71 @@
 # SE Assistant - Changelog
 
+## v9.3 - January 30, 2026
+
+### Quick CLI Setup for SE-NTRAL MCP
+
+**Summary:** Added Quick CLI installation and authentication to automated setup workflow for se-ntral MCP support.
+
+**Changes:**
+- ✅ **Setup integration**: Quick CLI install/auth added to prerequisites bootstrap (setup-handler.mdc Step 1.5)
+- ✅ **Documentation**: Updated troubleshooting.mdc with se-ntral installation commands
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` (Quick CLI install + auth steps)
+- `.cursor/rules/troubleshooting.mdc` (se-ntral MCP installation docs)
+
+### PDF Processing for Multi-LLM Support
+
+**Summary:** Added automatic PDF-to-markdown conversion during merchant sync to enable Cursor Chat analysis with any LLM model (GPT-4, Claude, etc.).
+
+**Changes:**
+- ✅ **New utility**: `workflows/core/pdf-to-markdown.py` - Convert PDFs to markdown with table extraction, scanned PDF detection, and batch processing
+- ✅ **Merchant sync integration**: Auto-convert PDFs in `raw-files/documents/` and `raw-files/key-resources/` during sync (non-blocking)
+- ✅ **Sync reporting**: PDF conversion stats included in sync summary with clickable markdown links
+- ✅ **Documentation**: Compressed agent integration (22 lines), comprehensive developer docs in `workflows/core/README.md`
+
+**Files Added/Modified:**
+- `workflows/core/pdf-to-markdown.py` (NEW)
+- `workflows/core/README.md` (NEW)
+- `workflows/core/merchant-sync-protocol.md` (PDF processing section added)
+- `.cursor/rules/account-manager.mdc` (PDF processing integration - Section 11.7)
+
+### Merchant Archiving
+
+**Summary:** Added automatic detection and archiving of closed/launched merchants to keep workspace organized and focused on active deals.
+
+**Changes:**
+- ✅ **New utility**: `workflows/core/archive-merchant.sh` - Git-based folder archiving with history preservation
+- ✅ **Sync integration**: Auto-detect closed merchants after sync, prompt SE to archive
+- ✅ **Archive structure**: `merchants/archive/[Name]/` with briefing note and Salesforce status tracking
+- ✅ **Reversible workflow**: Simple unarchive command to restore merchants to active folder
+
+**Archive Triggers:**
+- Closed Lost opportunities (🔴)
+- Successfully Launched merchants (✅)
+- Closed Other statuses (⚫)
+
+**Files Added/Modified:**
+- `workflows/core/archive-merchant.sh` (NEW)
+- `.cursor/rules/account-manager.mdc` (Merchant Archiving - Section 13)
+- `workflows/core/merchant-sync-protocol.md` (Archive detection - Section 10)
+
+### SE Compensation Model Context (2026)
+
+**Summary:** Updated agent context to reflect 2026 SE compensation model changes (team-target + billed revenue vs individual quota).
+
+**Changes:**
+- ✅ **Centralized context**: Added SE Role Context to orchestrator Section 0.1.1
+- ✅ **Agent updates**: Orchestrator, Account Manager, SE Coach now reference 2026 team-based compensation model
+- ✅ **Implications**: Prioritization advice emphasizes long-term merchant value over quick-close incentives
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (SE Role Context - Section 0.1.1)
+- `.cursor/rules/account-manager.mdc` (removed duplicate, references orchestrator)
+- `.cursor/rules/se-coach.mdc` (coaching implications updated)
+- `templates/personal-config-template.md` (compensation model documented)
+- `workflows/reference/se-playbook-reference.md` (flagged outdated 2025 model)
+
 ## v9.2 - January 28, 2026
 
 ### Task Manager Foundations + Product Feedback Capability

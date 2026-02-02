@@ -28,7 +28,7 @@ A comprehensive snapshot of the MM SE role and approach. Primary focus:
 This is the actively maintained tab with the core SE approach:
 
 - **SE Mission & Role:** Trusted advisor, driving decision-making through discovery and consultation
-- **Quota & Compensation:** LTR and IPP metrics, how SE attribution works
+- **Quota & Compensation (2025):** ⚠️ **OUTDATED** - References individual quota/LTR/IPP (pre-2026). Current: team-target + billed revenue (see `personal-config.md`).
 - **MM Segment:** $5M-$40M GMV merchants, DTC/B2B/Retail focus
 - **Sales Process:** BANT qualification, ROEs, when/how to engage
 - **Work Your Business:** Running your SE franchise, collaboration with AEs/SDRs
@@ -56,7 +56,7 @@ This is the actively maintained tab with the core SE approach:
 
 **Good reference for:**
 - ✅ Understanding the MM SE role and expectations (2025 snapshot)
-- ✅ Learning quota structure and how LTR/IPP works
+- ⚠️ ~~Learning quota structure and how LTR/IPP works~~ **OUTDATED** - 2025 individual quota model. Current: team-target + billed revenue (see `personal-config.md`)
 - ✅ BANT qualification and ROE guidelines
 - ✅ Discovery techniques (T.H.E.D.) and powerful questions
 - ✅ Demo best practices and objection handling
@@ -75,6 +75,8 @@ This is the actively maintained tab with the core SE approach:
 ## 🔄 Accessing the Playbook
 
 **The Deal Playbook tab gets updated** but this is primarily a 2025 snapshot, not a real-time living doc.
+
+**⚠️ 2026 Compensation Changes:** Playbook references old individual quota/LTR/IPP model. Current (Jan 2026+): **team-target + billed revenue (3-yr share)**. See `personal-config.md` for current context.
 
 **To pull current content into Cursor:**
 ```
