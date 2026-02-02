@@ -50,6 +50,8 @@
 - `.cursor/rules/account-manager.mdc` (Merchant Archiving - Section 13)
 - `workflows/core/merchant-sync-protocol.md` (Archive detection - Section 10)
 
+**Hotfix (Feb 2, 2026):** Added activity-based unarchiving - when updating archived merchant, automatically detects new emails/Slack/Drive activity or Salesforce status changes and prompts to restore to active folder. Only triggers for explicitly targeted merchants, not bulk syncs.
+
 ### SE Compensation Model Context (2026)
 
 **Summary:** Updated agent context to reflect 2026 SE compensation model changes (team-target + billed revenue vs individual quota).
