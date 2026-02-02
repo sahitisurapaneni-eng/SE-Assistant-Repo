@@ -746,11 +746,10 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 
 3. **Update sync metadata in config.md** (record completion timestamp for next sync)
 
-4. **Check for Archive Candidates:**
-   - Query Salesforce status (Section 12.5 - use existing comprehensive query)
-   - IF any merchants in `merchants/` have closed status (`merchant_status` contains "Archived") → Prompt to archive (Section 13)
-   - IF SE approves → Execute archive moves (Section 13.3)
-   - Include archive operations in sync summary
+4. **Check for Archive State Changes:**
+   - **Active merchants** (in `merchants/`): Query Salesforce status. If closed (`merchant_status` contains "Archived") → Prompt to archive (Section 13.2-13.3)
+   - **Archived merchants** (in `merchants/archive/`, when explicitly updated): If new activity found (emails/Slack/Drive > 0) OR Salesforce status changed to active → Prompt to unarchive (Section 13.6)
+   - Execute approved operations, include in sync summary
 
 5. **Apply SE-NTRAL prompt**
 
@@ -1539,6 +1538,23 @@ bash workflows/core/archive-merchant.sh "[Merchant Name]" "[Reason]"
 ```
 
 **Unarchive:** `git mv merchants/archive/[Name]/ merchants/[Name]/` + remove archive note + commit
+
+### 13.6. Unarchive on Activity Detection
+
+**Trigger:** User requests "Update [ArchivedMerchant]" (merchant in `merchants/archive/`)
+
+**Workflow:**
+1. Extract archive date from `briefing-document.md` first line: `⚠️ ARCHIVED: (YYYY-MM-DD)`
+2. Run sync with lookback from archive date (override sync-history.md)
+3. Check for activity:
+   - New emails/Slack/Drive content found (count > 0)
+   - Salesforce `merchant_status` changed to non-archived state
+   - New Opportunity or Launch Case created
+4. If activity found → Prompt: "Found activity for [Name]. Unarchive? (Y/n)"
+5. If yes: `git mv merchants/archive/[Name]/ merchants/[Name]/`, remove archive note, commit
+6. If no: Update files in archive, keep archived
+
+**Note:** Only for explicitly targeted merchants, NOT bulk "update all accounts" syncs.
 
 ---
 
