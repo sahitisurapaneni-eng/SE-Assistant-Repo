@@ -387,4 +387,6 @@ After syncing, check if any merchants have closed Salesforce status using the co
 
 See account-manager.mdc Section 13 for complete archive workflow.
 
+**Archived Merchant Updates:** When user explicitly requests "Update [merchant]" for archived merchant, use archive date as lookback, check for new activity (emails/Slack/Drive/Salesforce status change), prompt to unarchive if found. See account-manager.mdc Section 13.6.
+
 
