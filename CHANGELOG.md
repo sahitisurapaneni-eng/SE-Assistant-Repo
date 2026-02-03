@@ -1,5 +1,25 @@
 # SE Assistant - Changelog
 
+## v9.2.1 - February 3, 2026
+
+### MCP Troubleshooting Hardening
+
+**Summary:** Fixed incorrect `pypi.shopify.io` references in troubleshooting guide. This hostname does not exist and was causing confusion. The correct package source is `pkgs.shopify.io` (Cloudsmith).
+
+**Changes:**
+- ✅ **Issue 14 rewrite**: Replaced invalid `pypi.shopify.io` DNS troubleshooting with correct root cause (uv.toml index-strategy)
+- ✅ **Primary fix**: Update `dev` tool (auto-syncs tokens for `pkgs.shopify.io`)
+- ✅ **Fallback fix**: Manual `uv.toml` edit to change `index-strategy` from `"first-index"` to `"unsafe-best-match"`
+- ✅ **Setup integration**: Added uv.toml index-strategy check to prerequisites bootstrap
+- ✅ **Version bump**: troubleshooting.mdc v8.11.4 → v8.11.5
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (Issue 14 rewrite, version history)
+- `.cursor/rules/setup-handler.mdc` (uv.toml check in Step 1.5 prerequisites)
+- `CHANGELOG.md` (release notes)
+
+---
+
 ## v9.3 - January 30, 2026
 
 ### Quick CLI Setup for SE-NTRAL MCP
@@ -205,7 +225,7 @@ Major agent documentation overhaul focused on context efficiency, better routing
 - ✅ **Data Portal MCP prerequisite**: Setup now checks for `gcloud` and guides users through installing **Google Cloud SDK** (`brew install --cask google-cloud-sdk`) plus the required auth command: `gcloud auth application-default login`.
 - ✅ **VPN / “partially connected” hardening**: Setup + troubleshooting now call out **Cloudflare WARP (Shopify network security)** as a shared prerequisite for many internal tools/MCPs, and provides a concrete checklist for **“VPN not connected” / “VPN partially connected”** states (WARP + Zero Trust connected, Gateway with WARP/DoH, avoid conflicting third‑party VPNs).
 - ✅ **Internal package / registry hardening (Slack + Vault search MCPs)**: Setup + troubleshooting now explicitly call out Shopify’s internal npm registry requirements for MCPs installed via `npx` (e.g., `playground-slack-mcp`, `vault-set-search`) and point to the official Shopify dev tool setup guide when installs fail due to auth/registry issues.
-- ✅ **shopify-mcp-bridge DNS hardening**: Troubleshooting now includes a dedicated path for when `pypi.shopify.io` is not reachable (DNS/network), which prevents `shopify-mcp-bridge` from installing/running and cascades into “no server found” for many MCPs.
+- ✅ **shopify-mcp-bridge installation hardening**: Troubleshooting now includes a dedicated path for when `shopify-mcp-bridge` fails to install (uv.toml index-strategy issue with `pkgs.shopify.io`), which cascades into "no server found" for many MCPs.
 - ✅ **Drive folder prompt**: Example folder name changed from “Will SE - Opportunities” → **“Opportunities”**.
 - ✅ **CloudDo permit clarity**: Setup copy now clarifies you can skip re-claiming if the permit is already claimed but still pending release.
 - ✅ **gworkspace secrets guidance**: Setup explicitly points users to the README for the download link and includes the next-step file move into `~/.gworkspace_mcp/`.
