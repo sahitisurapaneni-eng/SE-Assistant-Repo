@@ -1,5 +1,23 @@
 # SE Assistant - Changelog
 
+## v9.2.2 - February 3, 2026
+
+### MCP Troubleshooting Hardening (Continued)
+
+**Summary:** Added token comparison diagnostic to Issue 14 for cases where `dev update` doesn't resolve the shopify-mcp-bridge installation issue.
+
+**Changes:**
+- ✅ **Token diagnostic**: Added command to compare local dev token with GCS-stored token
+- ✅ **Version bump**: troubleshooting.mdc v8.11.5 → v8.11.6
+
+**Credit:** Nam Pham (IT) for the diagnostic command.
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (Issue 14 token diagnostic, version history)
+- `CHANGELOG.md` (release notes)
+
+---
+
 ## v9.2.1 - February 3, 2026
 
 ### MCP Troubleshooting Hardening
