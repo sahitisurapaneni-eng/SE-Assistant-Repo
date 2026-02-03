@@ -2,7 +2,7 @@
 alwaysApply: false
 description: Handles MCP server troubleshooting, authentication issues, and configuration validation. Proactively validates and repairs ~/.cursor/mcp.json using JSON templates for all relevant MCPs. Auto-fixes common issues (auth failures, connection errors, missing credentials, URL-decoded cookies). Provides diagnostic procedures for PII permissions, OAuth failures, Gumloop 403, Slack tokens, gworkspace secrets. Triggered by MCP errors, "not connected", "unauthorized", auth failures, configuration issues, troubleshooting requests.
 ---
-# MCP Troubleshooting Agent v8.11.5
+# MCP Troubleshooting Agent v8.11.6
 
 ## Purpose
 I diagnose and fix MCP server connection issues, authentication failures, and configuration errors. I validate and repair `~/.cursor/mcp.json` configuration, provide diagnostic procedures for common MCP problems, and help restore MCP connectivity quickly.
@@ -843,7 +843,20 @@ Quit Cursor (Cmd+Q) → Reopen → Authenticate OAuth prompts → MCPs should tu
 
 **Key Insight:** The packages come from `pkgs.shopify.io` (Cloudsmith). The `index-strategy` fix makes `uvx` prioritize the correct package source.
 
-**Still failing?**
+**Still failing after `dev update`?**
+
+Check if your local token matches the latest in GCS:
+```bash
+diff <(cat ~/.local/run/dev/private/dev-tokens/cloudsmith/shopify/data/latest) \
+     <(gcloud storage cat gs://dev-tokens/cloudsmith/shopify/data/latest) \
+     > /dev/null && echo "token match" || echo "token not match"
+```
+
+If tokens don't match, the `dev` tool may not have synced correctly. Try:
+1. Run `dev update` again
+2. If still mismatched, escalate to `#help-it`
+
+**Other checks:**
 1. Confirm **Cloudflare WARP** is fully connected (see Issue 13)
 2. If you use another VPN (in addition to WARP), pause it temporarily
 3. If still stuck, escalate to `#help-it`
@@ -898,6 +911,10 @@ Then reload: `source ~/.zshrc`
 ---
 
 ## Version History
+
+**v8.11.6 (Feb 3, 2026)**
+- Added token comparison diagnostic for Issue 14 (checks if dev token matches GCS)
+- Credit: Nam Pham (IT) for the diagnostic command
 
 **v8.11.5 (Feb 3, 2026)**
 - Fixed Issue 14: Removed incorrect `pypi.shopify.io` reference (hostname does not exist)
