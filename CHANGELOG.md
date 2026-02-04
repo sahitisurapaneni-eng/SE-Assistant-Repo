@@ -1,5 +1,51 @@
 # SE Assistant - Changelog
 
+## v9.2.3 - February 4, 2026
+
+### Task Creation Hardening
+
+**Summary:** Improved automatic task creation during merchant sync. When actionable context is discovered (questions, next steps, deadlines, scheduling needs), tasks are now created automatically with `userAccepted: false`.
+
+**Problem:** During sync, actionable items were being saved to merchant folders but tasks weren't being created for SE follow-up. This required manual task creation after the fact.
+
+**Solution:** Added explicit actionable context detection with clear criteria and examples. Task creation is now a defined step in the sync workflow.
+
+**Changes:**
+- ✅ **New Section 6.1.1**: Added "Actionable Context Detection" to merchant-sync-protocol.md with:
+  - What qualifies as actionable (table with categories and priority guidance)
+  - Detection patterns (explicit assignments, deadlines, follow-ups, questions, commitments)
+  - Task creation rules and examples
+  - When NOT to create tasks
+- ✅ **Updated TL;DR**: Added "scan for actionable items → create tasks" to sync flow summary
+- ✅ **Updated sync output**: "Tasks Created" section is now always included (even if 0)
+- ✅ **AI Self-Check**: Added sync-specific checklist items in orchestrator.mdc
+- ✅ **Account Manager sync steps**: Added explicit "Scan for actionable items and create tasks" as Step 2
+- ✅ **Cross-references**: Linked task-sync-protocol.md to merchant-sync-protocol.md Section 6.1.1
+
+**Files Modified:**
+- `workflows/core/merchant-sync-protocol.md` (v1.1 → v1.2, new Section 6.1.1, updated output format)
+- `.cursor/rules/orchestrator.mdc` (AI Self-Check additions)
+- `.cursor/rules/account-manager.mdc` (sync execution Step 2)
+- `workflows/core/task-sync-protocol.md` (integration note)
+- `CHANGELOG.md` (release notes)
+
+### MCP Troubleshooting Escalation Channel Fix
+
+**Summary:** Fixed escalation channels to direct users to the correct Slack channels. `dev` tool issues should go to #dev-up (Environments team), not #help-it.
+
+**Changes:**
+- ✅ **Escalation routing**: `dev` tool issues → [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) (Environments team owns `dev`)
+- ✅ **Hyperlinks added**: All Slack channel references now include clickable links
+- ✅ **Section F updated**: Added #dev-up and #help-it with proper routing guidance
+- ✅ **Version bump**: troubleshooting.mdc v8.11.6 → v8.11.7
+
+**Credit:** Nam Pham (IT) for escalation channel guidance.
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (escalation channels, hyperlinks, version history)
+
+---
+
 ## v9.2.2 - February 3, 2026
 
 ### MCP Troubleshooting Hardening (Continued)

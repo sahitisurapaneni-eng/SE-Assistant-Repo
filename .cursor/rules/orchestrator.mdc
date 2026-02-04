@@ -64,6 +64,11 @@ alwaysApply: true
 - [ ] Actions detected? → Create tasks in `tasks/active/` for explicit action items (see `workflows/core/task-sync-protocol.md`)
 - [ ] SE-NTRAL conflicts flagged? (if SE-NTRAL context conflicts with other sources, flag to user)
 
+**When running syncs or discovering new context:**
+- [ ] Actionable items scanned? (questions, next steps, deadlines, follow-ups, scheduling needs)
+- [ ] Tasks created for actionable items? (`userAccepted: false`, see `workflows/core/merchant-sync-protocol.md` Section 6.1.1)
+- [ ] Sync summary includes "Tasks Created" section? (even if 0)
+
 ---
 
 ## ⚡ Batch Processing Protocol

@@ -742,16 +742,21 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
    - **Incremental sync**: Read only new/modified documents
    - Create new files in merchant `raw-files/` folders
 
-2. **Update briefing documents** with new context (post-sync integration)
+2. **Scan for actionable items and create tasks:**
+   - Review synced content for: questions needing response, explicit next steps, deadlines, scheduling needs, follow-ups
+   - Create tasks in `tasks/active/` with `userAccepted: false`
+   - See `workflows/core/merchant-sync-protocol.md` Section 6.1.1 for detection patterns and examples
 
-3. **Update sync metadata in config.md** (record completion timestamp for next sync)
+3. **Update briefing documents** with new context (post-sync integration)
 
-4. **Check for Archive State Changes:**
+4. **Update sync metadata in config.md** (record completion timestamp for next sync)
+
+5. **Check for Archive State Changes:**
    - **Active merchants** (in `merchants/`): Query Salesforce status. If closed (`merchant_status` contains "Archived") → Prompt to archive (Section 13.2-13.3)
    - **Archived merchants** (in `merchants/archive/`, when explicitly updated): If new activity found (emails/Slack/Drive > 0) OR Salesforce status changed to active → Prompt to unarchive (Section 13.6)
    - Execute approved operations, include in sync summary
 
-5. **Apply SE-NTRAL prompt**
+6. **Apply SE-NTRAL prompt**
 
 ### 11.4. Sync Preparation Protocol
 **Automatic Query Generation:**
