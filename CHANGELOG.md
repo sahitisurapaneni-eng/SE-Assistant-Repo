@@ -1,5 +1,25 @@
 # SE Assistant - Changelog
 
+## v9.2.3 - February 3, 2026
+
+### MCP Troubleshooting Escalation Channel Fix
+
+**Summary:** Fixed escalation channels to direct users to the correct Slack channels. `dev` tool issues should go to #dev-up (Environments team), not #help-it.
+
+**Changes:**
+- ✅ **Escalation routing**: `dev` tool issues → [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) (Environments team owns `dev`)
+- ✅ **Hyperlinks added**: All Slack channel references now include clickable links
+- ✅ **Section F updated**: Added #dev-up and #help-it with proper routing guidance
+- ✅ **Version bump**: troubleshooting.mdc v8.11.6 → v8.11.7
+
+**Credit:** Nam Pham (IT) for escalation channel guidance.
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (escalation channels, hyperlinks, version history)
+- `CHANGELOG.md` (release notes)
+
+---
+
 ## v9.2.2 - February 3, 2026
 
 ### MCP Troubleshooting Hardening (Continued)

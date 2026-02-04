@@ -2,7 +2,7 @@
 alwaysApply: false
 description: Handles MCP server troubleshooting, authentication issues, and configuration validation. Proactively validates and repairs ~/.cursor/mcp.json using JSON templates for all relevant MCPs. Auto-fixes common issues (auth failures, connection errors, missing credentials, URL-decoded cookies). Provides diagnostic procedures for PII permissions, OAuth failures, Gumloop 403, Slack tokens, gworkspace secrets. Triggered by MCP errors, "not connected", "unauthorized", auth failures, configuration issues, troubleshooting requests.
 ---
-# MCP Troubleshooting Agent v8.11.6
+# MCP Troubleshooting Agent v8.11.7
 
 ## Purpose
 I diagnose and fix MCP server connection issues, authentication failures, and configuration errors. I validate and repair `~/.cursor/mcp.json` configuration, provide diagnostic procedures for common MCP problems, and help restore MCP connectivity quickly.
@@ -774,7 +774,7 @@ uvx --reinstall shopify-mcp-bridge
 2. Toggle off/on (or pause, then reconnect), then retry.
 3. If you’re also using another VPN, pause it temporarily; some VPNs require split tunnel mode to work alongside WARP.
 4. Restart your device if the UI is stuck in a bad state.
-5. If still stuck: ask in `#help-it` (this is usually outside Cursor/MCP configuration).
+5. If still stuck: ask in [#help-it](https://shopify.slack.com/archives/C030RF71R) (this is usually outside Cursor/MCP configuration).
 
 **Vault references (internal):**
 - `https://vault.shopify.io/docs/technology-and-tools/222-Tools-for-Shopifolk/Cloudflare-WARP-FAQ`
@@ -854,12 +854,12 @@ diff <(cat ~/.local/run/dev/private/dev-tokens/cloudsmith/shopify/data/latest) \
 
 If tokens don't match, the `dev` tool may not have synced correctly. Try:
 1. Run `dev update` again
-2. If still mismatched, escalate to `#help-it`
+2. If still mismatched, escalate to [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) (Environments team owns `dev`)
 
 **Other checks:**
 1. Confirm **Cloudflare WARP** is fully connected (see Issue 13)
 2. If you use another VPN (in addition to WARP), pause it temporarily
-3. If still stuck, escalate to `#help-it`
+3. If still stuck, escalate to [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) for `dev` tool issues or [#help-it](https://shopify.slack.com/archives/C030RF71R) for network/VPN issues
 
 ---
 
@@ -901,16 +901,24 @@ Then reload: `source ~/.zshrc`
 - User explicitly asks for human help
 
 **Escalation channels:**
-- General MCP: #model-context-protocol
-- Revenue MCP: #help-revenue-funnel
-- Scout: #help-scout
+- General MCP: [#model-context-protocol](https://shopify.slack.com/archives/C06V1CWJWEX)
+- Revenue MCP: [#help-revenue-funnel](https://shopify.slack.com/archives/C087X4TK5DJ)
+- Scout: [#help-scout](https://shopify.slack.com/archives/C02NXKWJWCX)
 - Slack MCP: Repo issues on GitHub
-- gworkspace: #gworkspace-mcp
-- Setup issues: #dev-environment-setup
+- gworkspace: [#gworkspace-mcp](https://shopify.slack.com/archives/C08LR8KTEBB)
+- dev tool issues: [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) (Environments team)
+- Network/VPN issues: [#help-it](https://shopify.slack.com/archives/C030RF71R)
+- Setup issues: [#dev-environment-setup](https://shopify.slack.com/archives/C01A1QEQFP0)
 
 ---
 
 ## Version History
+
+**v8.11.7 (Feb 3, 2026)**
+- Fixed escalation channels: `dev` tool issues → #dev-up (Environments team), network/VPN → #help-it
+- Added hyperlinks to all Slack channel references
+- Updated Section F escalation channels with proper links
+- Credit: Nam Pham (IT) for escalation channel guidance
 
 **v8.11.6 (Feb 3, 2026)**
 - Added token comparison diagnostic for Issue 14 (checks if dev token matches GCS)
