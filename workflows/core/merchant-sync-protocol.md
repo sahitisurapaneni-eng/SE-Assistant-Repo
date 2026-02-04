@@ -1,11 +1,11 @@
 # Merchant Sync Protocol (Single Source of Truth)
-**Version:** 1.1  
-**Last Updated:** January 12, 2026  
+**Version:** 1.2  
+**Last Updated:** February 4, 2026  
 
 ---
 
 ## TL;DR
-User says **"run the sync"** → determine per-merchant lookback from `raw-files/config.md` → query Gmail + Slack + Drive → classify + save items → update key merchant files → **sync tasks from SE-NTRAL** → update sync metadata → report summary.
+User says **"run the sync"** → determine per-merchant lookback from `raw-files/config.md` → query Gmail + Slack + Drive → classify + save items → **scan for actionable items → create tasks** → update key merchant files → sync tasks from SE-NTRAL → update sync metadata → report summary (including tasks created).
 
 ---
 
@@ -200,7 +200,7 @@ Only update what you have evidence for:
 
 4. **Detect new actions during sync:**
    - Scan synced meeting notes and emails for action items
-   - Create tasks for explicit actions (see `workflows/core/task-sync-protocol.md`)
+   - Create tasks for explicit actions (see Section 6.1.1 below)
    - Set `userAccepted: false` for auto-detected tasks (user hasn't explicitly endorsed yet)
 
 ### Report in Sync Summary
@@ -212,6 +212,97 @@ Only update what you have evidence for:
 ```
 
 **Full protocol:** See `workflows/core/task-sync-protocol.md`
+
+### 6.1.1 Actionable Context Detection
+
+**When syncing content, scan for items that require SE action and create tasks automatically.** This applies to emails, meeting notes, Slack messages, and any other synced content.
+
+#### What qualifies as actionable?
+
+| Category | Examples | Task Priority |
+|----------|----------|---------------|
+| **Explicit next steps** | "Ben to follow up on...", "Next step: prepare proposal" | P2 (P1 if deadline mentioned) |
+| **Questions requiring response** | Merchant asks technical questions, legal/contract queries | P1 if time-sensitive, else P2 |
+| **Scheduling needs** | "Find alternative date", "Schedule call for next week" | P3 |
+| **Time-sensitive mentions** | "Board meeting Thursday", "Decision needed by Friday" | P1 |
+| **Follow-up commitments** | "We agreed to send...", "Will share documentation" | P2 |
+| **Blockers mentioned** | "Waiting on X", "Blocked until Y confirms" | P2 with `Waiting` label |
+
+#### Detection patterns
+
+Look for these patterns in synced content:
+
+```
+# Explicit assignment
+"[Name] to [action]"
+"[Name] will [action]"
+"Action: [Name] - [action]"
+
+# Deadline/time-sensitive
+"[action] by [date]"
+"[action] before [event]"
+"board meeting [day]" + unresolved questions
+
+# Follow-up indicators
+"Follow up on [topic]"
+"Send [item] to [person]"
+"Confirm [item] with [person]"
+
+# Questions requiring response
+Email with "?" directed at SE
+List of questions/concerns from merchant
+
+# Commitments
+"We agreed to [action]"
+"Next step: [action]"
+```
+
+#### Task creation rules
+
+1. **Owner:** Current user (from `personal-config.md`)
+2. **`userAccepted`:** Always `false` for auto-detected tasks
+3. **Merchant:** Extract from context (merchant folder being synced)
+4. **Title:** Verb-first, short (detail goes in description)
+5. **Description:** Include source reference (file path or email subject)
+6. **Priority:** Based on urgency (see table above)
+7. **Labels:** Use SE-NTRAL predefined only: `Urgent`, `Waiting`, `Follow-up`, `Meeting`
+
+#### Example: Sync discovers actionable items
+
+**Input (from synced email):**
+```
+From: Jarek (iDream)
+Subject: Re: iDream - next steps
+
+I have prepared a comprehensive list of questions regarding:
+1. Payment Partnership Program - invitation process, fees, timeline
+2. Shopify Plus Agreement - 12 contract sections flagged by legal
+
+Meeting scheduled Thursday 9am to discuss.
+```
+
+**Output task:**
+```json
+{
+  "id": "task_1770206400000_idream_ppp",
+  "owner": "ben.homer@shopify.com",
+  "title": "Prepare answers for Payment Partnership + Contract questions",
+  "description": "Jarek sent comprehensive questions on Payment Partnership Program and Shopify Plus Agreement. Meeting Thu 9am. Source: merchants/idream/raw-files/emails/2026-02-03-...",
+  "merchant": "idream",
+  "status": "todo",
+  "due_date": 1770242400000,
+  "priority": "P1",
+  "labels": ["Urgent", "Meeting"],
+  "userAccepted": false
+}
+```
+
+#### When NOT to create tasks
+
+- Generic FYI emails with no action required
+- Calendar accepts/declines (unless they reveal a scheduling problem)
+- Marketing emails from merchant's brand
+- Duplicate of an existing task (check `tasks/active/` first)
 
 ---
 
@@ -366,7 +457,38 @@ Provide a single summary block:
 - merchants processed
 - counts by source
 - top 3 merchants with most activity
+- **tasks created** (always include, even if 0)
 - any "stale sync" merchants that required user input
+
+### Sync Summary Format
+
+```markdown
+📊 SYNC SUMMARY
+================================================================
+
+Period: Since {date}
+Merchants: {N}
+
+Total Results:
+   📧 Emails: {N}
+   💬 Slack Messages: {N}
+   📄 Documents: {N}
+   💾 Files Saved: {N}
+
+Top Activity:
+   {merchant}: {N} items ({breakdown})
+   {merchant}: {N} items ({breakdown})
+   {merchant}: {N} items ({breakdown})
+
+📋 Tasks Created: {N}
+   - {merchant}: {task title} (P{priority})
+   - {merchant}: {task title} (P{priority})
+   [or "No new actionable items detected" if 0]
+
+================================================================
+✅ Sync completed!
+================================================================
+```
 
 End with: ⚡ Remember to sync to SE-NTRAL: [https://se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html) with this new context.
 

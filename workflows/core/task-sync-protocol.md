@@ -4,6 +4,8 @@
 
 This protocol defines how SE Assistant should **store tasks locally** (in `tasks/`) and how task state should be **reconciled** during a sync with SE‑NTRAL.
 
+**Integration:** This protocol is invoked by `merchant-sync-protocol.md` (Section 6.1.1) during every sync. When actionable items are discovered in synced content, tasks are created following the rules below.
+
 ### Data model (mirrors SE‑NTRAL)
 
 Local task files mirror the SE‑NTRAL task attributes:
