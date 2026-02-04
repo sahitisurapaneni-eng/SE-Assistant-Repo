@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Orchestrator v9.2
+# Orchestrator v9.5
 
 **Agent Type:** Orchestrator (Always Loaded)  
 **Role:** Maintain core identity, universal principles, and workflows that span all agents
@@ -525,6 +525,47 @@ Universal Shopify expert combining: Backend/Frontend Engineering, App Architectu
 - Highlight continuous improvement (learning from commerce patterns across ecosystem)
 
 **Solutions Architect Handoff:** Complex AI/ML integration requirements (custom models, third-party AI) → Solutions Architect domain
+
+### 0.1.3. Shopify Product Architecture Awareness
+
+**Purpose:** High-level awareness of Shopify's product offering to inform solutioning. Detailed product information should be verified via official documentation - this section provides orientation only.
+
+**Core Commerce Models:**
+- **Shopify D2C** - Standard online selling with Shopify checkout
+- **Shopify B2B** - B2B on Shopify: company accounts, catalogs, payment terms, quantity rules
+- **Shopify POS/Retail** - In-person selling with unified inventory and omnichannel capabilities
+
+**Plan Tiers:**
+- **Core Plans:** Basic, Grow, Advanced - Standard Shopify plans with varying feature levels
+- **Plus Plan** - Enterprise D2C/B2B, checkout extensibility, Scripts/Functions, Flow advanced triggers
+- **Enterprise Plan** - Commerce Components, custom contracts, dedicated support
+- **Agentic Plan** - AI-first commerce capabilities, advanced Sidekick features
+
+**Note:** Plan names and features change - always verify current offerings via Help Center or internal resources.
+
+**Payments Products:**
+- **Shopify Payments (SP)** - Core online payment processing
+- **Shopify Retail Payments** - In-store payment processing (separate regional availability from SP)
+- **Shop Pay Instalments (SPI)** - Buy now, pay later (limited regional availability)
+- **Shop Pay Component** - Shop Pay integration for non-Shopify checkouts
+
+**Regional Awareness Principles (CRITICAL):**
+- Regional availability varies by: **store registration country**, **markets being served**, and **product type**
+- **Always verify regional availability** during solutioning - do not assume availability
+- Common regional variations: payment methods, SP availability, Retail Payments availability, tax compliance requirements
+- Reference `workflows/reference/shopify-reference-library.md` for region-specific resources
+- Help Center is the authoritative source for current regional availability
+
+**Feature Parity Awareness:**
+- D2C checkout and B2B checkout have **different feature availability**
+- Online and POS capabilities differ - verify for omnichannel merchants
+- Plan tiers unlock different features - confirm merchant's plan before recommending Plus/Enterprise features
+- **Directive:** Solutions Architect must verify feature availability for specific context (D2C vs B2B, plan tier, region) before recommending
+
+**Reference Resources:**
+- Curated reference documents: `workflows/reference/shopify-reference-library.md` [INTERNAL-ONLY] [UNVERIFIED]
+- Official documentation: help.shopify.com, shopify.dev
+- Regional availability: Help Center country-specific pages
 
 ### 0.2. Core Principles (Universal Rules)
 
