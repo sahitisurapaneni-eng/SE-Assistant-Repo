@@ -752,9 +752,10 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 4. **Update sync metadata in config.md** (record completion timestamp for next sync)
 
 5. **Check for Archive State Changes:**
-   - **Active merchants** (in `merchants/`): Query Salesforce status. If closed (`merchant_status` contains "Archived") → Prompt to archive (Section 13.2-13.3)
+   - **Active merchants** (in `merchants/`): Query Salesforce status. If closed (`merchant_status` contains "Archived") → Prompt to archive (Section 13.2) **with visibility warning** (Section 13.1 - you can only see cases/opps you own; other SEs' active cases are invisible)
    - **Archived merchants** (in `merchants/archive/`, when explicitly updated): If new activity found (emails/Slack/Drive > 0) OR Salesforce status changed to active → Prompt to unarchive (Section 13.6)
    - Execute approved operations, include in sync summary
+   - **NEVER batch-archive without per-merchant SE confirmation** (see Section 13.1 for why)
 
 6. **Apply SE-NTRAL prompt**
 
@@ -1516,15 +1517,32 @@ WHERE Id = '[Opportunity ID from merchant config.md]'
 
 **Detection:** Use existing comprehensive query (Section 12.5) - `merchant_status` field shows status.
 
-**Archive Workflow:**
+### 13.1. Salesforce Visibility Limitation (CRITICAL)
+
+**⚠️ Revenue-mcp security filters restrict ALL Salesforce queries to records you're connected to:**
+- **Cases:** Only records where you are the Owner
+- **Opportunities:** Only records where you are the Owner OR an OpportunityTeamMember
+
+**If you're not on it, it's invisible.** A merchant may appear "fully closed" when another SE has an active case or opp on the same Account that you can't see.
+
+**Mitigation:** Archive proposals MUST include the visibility warning and require per-merchant confirmation. Never batch-archive without the SE reviewing each merchant.
+
+### 13.2. Archive Workflow
 
 ```markdown
 # If closed merchants found in merchants/ (not already in archive/):
-📦 I noticed these merchants are closed in Salesforce:
-- [Merchant Name] ([Reason], [Date])
-- [Merchant Name] ([Reason], [Date])
+📦 These merchants appear closed in Salesforce (based on cases/opps I can see):
 
-Move them to merchants/archive/? (Y/n)
+⚠️ VISIBILITY NOTE: I can only see Cases you own and Opps where you're Owner or Team Member.
+If another SE has an active case/opp on this account, it's invisible to me.
+Please verify each merchant before confirming.
+
+| Merchant | What I See (Closed) | Potential Blind Spots |
+|----------|--------------------|-----------------------|
+| [Name] | Launch Case #XXXXX (Launched, [Date]) | Other SEs may have open cases |
+| [Name] | Opp XXXXX (Closed Won, [Date]) | Launch case may exist under another owner |
+
+Archive these? Please confirm per merchant (or "all" if you've verified):
 
 # If SE approves, for each merchant:
 bash workflows/core/archive-merchant.sh "[Merchant Name]" "[Reason]"
@@ -1538,8 +1556,8 @@ bash workflows/core/archive-merchant.sh "[Merchant Name]" "[Reason]"
 
 # Output: ✅ Moved X merchants to archive
 
-# If SE declines:
-# Skip for now. Will ask again next sync.
+# If SE declines or flags a merchant:
+# Skip flagged merchants. Will ask again next sync.
 ```
 
 **Unarchive:** `git mv merchants/archive/[Name]/ merchants/[Name]/` + remove archive note + commit
