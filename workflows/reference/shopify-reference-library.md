@@ -115,6 +115,17 @@ This reference library contains curated URLs to key Shopify resources that suppo
 
 ---
 
+## AI & Agentic Resources
+
+### SA Agentic Knowledge Base (LLM-Optimized)
+- **URL:** https://sa-agentic-kb.quick.shopify.io/llms-full.txt
+- **Coverage:** Full-text LLM-consumable knowledge base for the Agentic commerce platform, SA solutioning context, and platform capabilities
+- **Regional Relevance:** Global
+- **Last Verified:** 2026-02-06
+- **Notes:** [INTERNAL-ONLY] Behind Shopify SSO. Designed for LLM ingestion (llms-full.txt format). Useful for Agentic Plan solutioning, AI-first commerce positioning, and understanding platform capabilities in depth.
+
+---
+
 ## How to Add New References
 
 When adding new resources to this library:
