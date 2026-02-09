@@ -126,6 +126,17 @@ This reference library contains curated URLs to key Shopify resources that suppo
 
 ---
 
+## Competitive Intelligence Resources
+
+### Commerce Battlecards
+- **URL:** https://commerce-battlecards.quick.shopify.io/
+- **Coverage:** Competitive positioning against major commerce platforms, objection handling, feature comparisons
+- **Regional Relevance:** Global
+- **Last Verified:** 2026-02-09
+- **Notes:** [INTERNAL-ONLY] Behind Shopify SSO. Central hub for competitive battlecard content — useful for deal positioning, bake-offs, and responding to competitor claims.
+
+---
+
 ## How to Add New References
 
 When adding new resources to this library:
