@@ -73,8 +73,10 @@ def get_drive_folder_id(config_text: str) -> Optional[str]:
 
 
 def bucket_age(days: int) -> str:
+    if days == 0:
+        return "0d"
     if days <= 3:
-        return "0-3d"
+        return "1-3d"
     if days <= 7:
         return "4-7d"
     if days <= 14:
@@ -183,8 +185,12 @@ def main() -> None:
 
     print("")
     print("Notes:")
+    print("- ALL merchants are synced on every run. No merchants are skipped.")
+    print("- Each merchant is synced from its last sync timestamp (after: parameter).")
+    print("- bucket=0d: Synced earlier today. Still sync (captures activity since last run).")
+    print("- bucket=1-3d / 4-7d / 8-14d: Standard incremental sync. No confirmation needed.")
+    print("- bucket=14+d: Ask user for lookback (7/14/30) before running MCP queries.")
     print("- Incremental sync (fast mode) should skip Drive when drive=unscoped.")
-    print("- If bucket=14+d, ask user for lookback (7/14/30) before running MCP queries.")
 
 
 if __name__ == "__main__":

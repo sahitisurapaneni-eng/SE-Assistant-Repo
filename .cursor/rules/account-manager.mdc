@@ -319,11 +319,21 @@ Core merchant files at ROOT level. Only `raw-files/` subfolder with its own subf
 
 **briefing-document.md** (Root level): Comprehensive merchant briefing with sections:
 - **Executive Summary:** High-level executive overview covering all areas of best practice (MUST include Salesforce Opportunity Name AND Record ID)
-- **Merchant Overview:** Scale (GMV, retail locations, international markets, business entities), products of interest
+- **Merchant Overview:** Scale (GMV, retail locations, international markets, business entities), products of interest, **regional context** (see below)
 - **Challenges:** Business and technical challenges merchant is facing
 - **Stakeholders:** Individual stakeholders (merchant, agency/technical partners, Shopify team) with roles
 - **Timelines & Next Steps:** Engagement history, commercial timeline, planned next steps
 - **Outstanding Actions:** Specific agreed action items for individual stakeholders
+
+**Regional Context (CRITICAL for Solutioning):**
+When creating or updating briefing documents, capture these details in Merchant Overview to inform Solutions Architect's regional verification:
+- **Store Registration Country:** Where the Shopify store is/will be registered (affects payments availability)
+- **Target Markets:** Countries/regions the merchant sells to (affects Markets configuration, local payment methods)
+- **Plan Tier:** Core (Basic/Grow/Advanced), Plus, Enterprise, or Agentic if known (affects feature availability)
+- **Commerce Model:** D2C, B2B, or hybrid (affects checkout feature parity)
+- **Sales Channels:** Online-only, POS/Retail, or omnichannel (affects solution recommendations)
+
+This context is essential for accurate solutioning - regional availability varies significantly for payments products and features.
 
 **discovery-assessment.md** (Root level): Challenger framework, discovery gaps, key requirements
 
@@ -699,7 +709,7 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
 1. **Check sync metadata in config.md** (PRIMARY METHOD - accurate timestamps)
 2. **Fallback to file scan** if no metadata exists (legacy merchants)
 3. **Calculate lookback period** automatically (days since last sync)
-4. **Skip merchants** created or synced today (prevents duplication)
+4. **No merchants are skipped.** Every merchant is synced from its last sync timestamp on every run. This ensures mid-day syncs capture morning meetings etc.
 5. **Determine sync type**: NEW vs INCREMENTAL vs STALE
 6. **Set result limits** based on sync type (50/100 for incremental)
 7. **NO user confirmation needed** for standard incremental sync (<14 days)
@@ -721,10 +731,11 @@ Before assuming first-time sync, **ALWAYS check for existing sync evidence:**
   - Apply increased limits: Gmail (75), Slack (150)
   - Adaptive expansion if results hit limits
   - User can override if they know relationship is longer
-- **If recent sync evidence exists** (files within 30 days):
-  - Default to **last 3-5 days** (incremental)
+- **ALL merchants are synced every run** (no skipping):
+  - Sync from **last sync timestamp** (after: parameter) regardless of when last sync was
+  - This ensures mid-day syncs capture morning meetings, post-call artifacts, etc.
   - Standard limits: Gmail (50), Slack (100)
-  - No adaptive expansion needed
+  - If 0 results found, still update sync timestamp so next run has accurate starting point
 - **If no recent sync evidence** (existing folder, stale files):
   - Ask user for appropriate lookback period (7, 14, 30 days)
   - Use standard limits with targeted queries

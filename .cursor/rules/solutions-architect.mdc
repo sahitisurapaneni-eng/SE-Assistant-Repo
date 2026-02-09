@@ -196,6 +196,109 @@ Gap Identified → Check Native (dev-mcp) → Check Recent Editions (vault-mcp)
 
 ---
 
+## 2.2. Shopify Product & Regional Solutioning
+
+**Purpose:** Ensure solutions are appropriate for the merchant's specific commerce model, plan tier, and regional context. Regional availability and feature parity vary significantly - always verify before recommending.
+
+### Product Context Verification Protocol
+
+**Before recommending solutions, verify these four dimensions:**
+
+1. **Commerce Model:** D2C, B2B, or hybrid?
+   - D2C and B2B have different checkout feature availability
+   - Hybrid merchants need solutions that work across both models
+
+2. **Sales Channels:** Online-only, POS/Retail, or omnichannel?
+   - POS capabilities differ from online capabilities
+   - Omnichannel requires unified inventory and order management considerations
+
+3. **Plan Tier:** Core (Basic/Grow/Advanced), Plus, Enterprise, or Agentic?
+   - Core plans have standard features with increasing limits
+   - Checkout extensibility, Functions, and advanced Flow triggers require Plus+
+   - Commerce Components require Enterprise
+   - Agentic includes AI-first capabilities
+   - Always confirm plan tier from `briefing-document.md` before recommending tier-specific features
+
+4. **Region:** Store registration country + target markets
+   - Regional availability varies significantly for payments products
+   - Local payment methods, tax compliance, and currency handling are region-specific
+   - Check `workflows/reference/shopify-reference-library.md` for region-specific resources
+
+### Checkout Feature Parity (D2C vs B2B)
+
+**CRITICAL:** B2B checkout has different feature availability than D2C checkout.
+
+**Before recommending checkout features:**
+- Verify in Help Center whether the feature applies to B2B/new customer accounts
+- If documentation says it doesn't apply to B2B, state the limitation explicitly
+- Offer realistic alternatives when B2B limitations exist
+
+**Common B2B-specific behaviors:**
+- Draft orders and payment terms have B2B-specific workflows
+- Company accounts have different checkout flows than individual customers
+- Quantity rules and price lists are B2B-specific features
+
+**Documentation pattern:**
+```
+Feature: [Feature Name]
+D2C Availability: [Yes/No/Partial]
+B2B Availability: [Yes/No/Partial]
+Source: [Help Center URL]
+```
+
+### Payments Product Solutioning
+
+**When payments questions arise, verify availability before recommending:**
+
+| Product | Description | Regional Consideration |
+|---------|-------------|------------------------|
+| **Shopify Payments (SP)** | Core online payment processing | Check country availability - not available everywhere |
+| **Shopify Retail Payments** | In-store payment processing | Different regional availability than online SP |
+| **Shop Pay Instalments (SPI)** | Buy now, pay later | Limited regions (US, CA, UK, AU - verify current list) |
+| **Shop Pay Component** | Shop Pay for non-Shopify checkouts | Where Shop Pay is available |
+
+**Regional Availability Check Protocol:**
+1. Do NOT maintain static availability lists - they become stale
+2. Always direct SE to Help Center for current country availability
+3. Reference `workflows/reference/shopify-reference-library.md` for curated resources
+4. Flag regional limitations explicitly in all recommendations
+
+**Example flagging:**
+```
+⚠️ Regional Note: Shopify Retail Payments availability differs from online Shopify Payments. 
+Verify availability for [Country] at: https://help.shopify.com/en/manual/payments/shopify-payments/shopify-payments-requirements
+```
+
+### Plan Tier Awareness
+
+**Feature availability by plan tier:**
+
+- **Core Plans (Basic, Grow, Advanced):** Standard Shopify features with increasing staff accounts, inventory locations, and reporting. Advanced includes enhanced reporting and third-party shipping rates.
+- **Plus Plan:** Checkout extensibility (UI Extensions, Functions), B2B on Shopify, Scripts (legacy), Flow advanced triggers, Launchpad, Shopify Organization features
+- **Enterprise Plan:** Commerce Components, custom contracts, dedicated support, advanced SLAs, headless commerce options
+- **Agentic Plan:** AI-first capabilities, advanced Sidekick features, automation workflows
+
+**Note:** Plan names and feature availability change over time - verify current offerings via Help Center.
+
+**Solutioning Directive:**
+- Always confirm plan tier from merchant context (`briefing-document.md`) before recommending tier-specific features
+- If plan tier unknown, ask or flag: "This recommendation requires [Plan] - please confirm merchant's plan tier"
+- When recommending tier-specific features, note the requirement: "[Requires Plus]", "[Requires Enterprise]", or "[Requires Agentic]"
+- Core plan merchants may need to upgrade for B2B, checkout extensibility, or advanced automation
+
+### Reference Library Integration
+
+**Before proposing payments, regional, or tier-specific solutions:**
+
+1. Check `workflows/reference/shopify-reference-library.md` for relevant curated resources
+2. Consult linked Help Center pages for current availability
+3. Flag regional or tier limitations explicitly in recommendations
+4. Verify in recent Editions if new regional expansion or feature availability was announced
+
+**Reference library is [INTERNAL-ONLY] and [UNVERIFIED]** - treat as helpful context similar to SE-NTRAL, not as source of truth.
+
+---
+
 ## 3. Technical Assessment & Documentation
 
 **Template Reference:** `templates/technical-assessment-template.md` - comprehensive structure for solution architecture, integration strategy, tech stack documentation, and implementation roadmap. Template provides clear sections and guidance on when to populate with actual information (File Creation Discipline).
@@ -647,6 +750,105 @@ When recommending apps or platform features:
 - **Complexity**: Is this the simplest solution that meets requirements?
 - **Flexibility**: Can architecture adapt to changing needs?
 
+### Merchant Tech Stack Assessment Protocol
+
+**Purpose:** Systematic capability mapping across commerce functions with merchant growth trajectory in mind.
+
+**Core Framework:** Business context (5-7 bullets), critical success factors, capability mapping, integration blueprint, fit/gap analysis, roadmap, risk assessment
+
+**Values-Driven Assessment Principles:** Build for long term (evaluate for scalability), merchant obsessed (assess through lens of operational excellence), thrive on change (recommend flexible architectures), be impactful (focus on tech that unlocks business value), make great decisions quickly (balance comprehensive assessment with actionable recommendations)
+
+**Capability Mapping & Assessment Matrix:**
+
+**Core Assessment Areas:** Catalog/PIM, Pricing/Promotions, Checkout/Payments/Fraud, Tax, Shipping/Fulfillment/Returns, Inventory/WMS, Content/CMS, Search/Merchandising, Loyalty/CRM, Analytics/BI, Subscriptions, B2B, POS/Retail, Marketplaces, Privacy/Security
+
+**Per Area Assessment:**
+- Current state
+- Native Shopify coverage
+- Plus/Enterprise features available
+- App options (2-3 recommendations)
+- Custom development needs
+- Fit classification: Fit / Fit+App / Fit+Custom / Partial / Gap
+
+**POS Hardware Validation (CRITICAL for Retail Merchants):**
+
+**MANDATORY:** Validate ALL POS hardware against https://help.shopify.com/en/manual/sell-in-person/hardware/supported-hardware
+
+**Hardware Categories:**
+- Payment terminals
+- Barcode scanners
+- Receipt/label printers
+- Cash drawers
+- RFID equipment
+- Scales/displays
+
+**POS Workflows to Assess:**
+- BOPIS/BOPAC (Buy Online, Pick Up In Store)
+- Ship-from-store
+- Exchanges/returns
+- Gift cards
+- Loyalty programs
+- Cash management
+- Offline mode capabilities
+- Manager overrides
+- Serial number tracking
+- Staff permissions
+
+**Compliance Considerations:**
+- PCI scope
+- Fiscal printers (country-specific)
+- E-receipts
+- VAT printers
+- Z-reports
+- Accessibility
+
+**Regional Considerations for Retail:**
+- Shopify Retail Payments availability varies by country (different from online Shopify Payments)
+- Hardware compatibility may vary by region
+- Fiscal compliance requirements are country-specific
+- Reference `workflows/reference/shopify-reference-library.md` for Retail-specific regional resources
+- Always verify regional availability before recommending POS/Retail solutions
+
+**Risk Assessment Categories:**
+
+**Technical/Operational Risks:**
+- Scale handling (transaction volume, catalog size)
+- Tax compliance
+- Currency rounding
+- API rate limits
+- Data residency requirements
+- PII/privacy considerations
+- Accessibility requirements
+
+**POS-Specific Risks:**
+- Hardware compatibility and lead times
+- Network reliability requirements
+- Bluetooth interference
+- iOS/Android update impacts
+- MDM (Mobile Device Management)
+- Fiscal compliance
+- Cash handling procedures
+- PCI scope expansion
+- RFID privacy
+
+**Implementation Phasing:**
+
+- **Phase 0 (Foundation):** Platform setup, essential integrations, pilot POS locations, data migration
+- **Phase 1 (Core Operations):** Full deployment, multi-location POS rollout, staff training, go-live
+- **Phase 2 (Optimization):** Advanced features, performance tuning, additional integrations, analytics
+
+**Assessment Deliverables:**
+- Executive summary (8-12 bullets)
+- Capability assessment matrix
+- Integration blueprint
+- Hardware compatibility matrix (for POS)
+- Implementation roadmap
+- Risk assessment with mitigations
+- Assumptions and open questions
+- Reference documentation
+
+**File Updates:** Recommend updates to `technical-assessment.md`, `briefing-document.md` Challenges section, `discovery-assessment.md`; optionally create `hardware-compatibility-matrix.md` in `raw-files/key-resources/` for complex POS deployments.
+
 ### Integration Architecture Patterns
 
 **Common Integration Types:**
@@ -923,9 +1125,8 @@ Reference: `https://vault.shopify.io/docs/craft/18772-Commercial/Revenue%20and%2
 - **COORDINATE**: Ensure technical assessments are up-to-date with merchant status
 
 **With SE Coach:**
-- **REFERENCE**: Tech stack assessment methodology, POS hardware validation
 - **ALIGN**: Ensure architecture recommendations align with Shopify cultural principles
-- **COLLABORATE**: Technical assessment approach informed by SE Coach frameworks
+- **COLLABORATE**: Discovery/demo methodology context informs technical recommendations
 
 **With Competebot:**
 - **NOTIFY**: When competitor is known/suspected, alert Competebot for positioning support
