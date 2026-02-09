@@ -117,23 +117,7 @@ This reference library contains curated URLs to key Shopify resources that suppo
 
 ## AI & Agentic Resources
 
-### SA Agentic Knowledge Base (LLM-Optimized)
-- **URL:** https://sa-agentic-kb.quick.shopify.io/llms-full.txt
-- **Coverage:** Full-text LLM-consumable knowledge base for the Agentic commerce platform, SA solutioning context, and platform capabilities
-- **Regional Relevance:** Global
-- **Last Verified:** 2026-02-06
-- **Notes:** [INTERNAL-ONLY] Behind Shopify SSO. Designed for LLM ingestion (llms-full.txt format). Useful for Agentic Plan solutioning, AI-first commerce positioning, and understanding platform capabilities in depth.
-
----
-
-## Competitive Intelligence Resources
-
-### Commerce Battlecards
-- **URL:** https://commerce-battlecards.quick.shopify.io/
-- **Coverage:** Competitive positioning against major commerce platforms, objection handling, feature comparisons
-- **Regional Relevance:** Global
-- **Last Verified:** 2026-02-09
-- **Notes:** [INTERNAL-ONLY] Behind Shopify SSO. Central hub for competitive battlecard content — useful for deal positioning, bake-offs, and responding to competitor claims.
+> Quick link resources (`sa-agentic-kb.quick.shopify.io`, `commerce-battlecards.quick.shopify.io`) removed — require Shopify SSO login and are not accessible to LLM tooling. Investigating alternative access methods.
 
 ---
 
