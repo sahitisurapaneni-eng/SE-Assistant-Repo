@@ -8,6 +8,11 @@
 
 **Requires:** PS Consultant agent (for advisory framework), Editor Shoppy agent (for tone), merchant folder with context
 
+**Reference templates:** `skills/proposal-drafting/references/`
+- `what-we-know-template.md` — Diagnostic findings section (expert-positioned, fact-based)
+- `three-options-rationale.md` — Philosophy behind three-tier pricing structure
+- `partnership-approach-standard.md` — Standard methodology section for retainer proposals
+
 ---
 
 ## Workflow
@@ -41,10 +46,13 @@ If ambiguous, ask: "Should this be a two-phase proposal (diagnostic first, then 
 3. **Phase 2: Partnership** — three service tier options with total investment
 
 #### For Three-Option Proposals
+Read `references/three-options-rationale.md` for the philosophy behind tier structure.
+
 1. **Option A** (Conservative): Adequate — core needs met, lower investment
 2. **Option B** (Recommended): Right-sized for success — **always recommend middle**
 3. **Option C** (Aspirational): Maximum impact, full capability
 4. Same timeline and base outcome across all options
+5. Include `references/partnership-approach-standard.md` methodology section between "How we can help" and "Options"
 
 #### For Diagnostic Reports
 Load PS Consultant agent for diagnostic delivery standards. Follow the mandatory sections, anonymization, data source removal, language neutrality, and decision neutrality standards.
@@ -56,6 +64,9 @@ Generate merchant-specific discovery questions based on:
 - Strategic areas to explore
 
 ### Step 4: Apply Quality Standards
+
+**"What We Know" section:**
+Follow `references/what-we-know-template.md` for the diagnostic findings section. Expert-positioned, fact-based, no call quotes, no names, no order-taker language.
 
 **"Horoscope Moment" check:**
 - Does the intro create recognition? ("They totally get us!")

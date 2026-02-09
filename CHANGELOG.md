@@ -16,7 +16,7 @@
 ### New Skills
 - **Merchant Research** — BigQuery-powered analysis (conversion, acquisition, catalog, apps, performance, behavior, customer lifecycle). Uses 48+ validated SQL queries from `queries/` directory
 - **Time Tracking** (PS-only) — Calendar-to-JSONL billable time recording, report generation, deduplication
-- **Proposal Drafting** (PS-only) — Advisory proposals with 3-option pricing, diagnostic reports, discovery questionnaires, 2026 pricing tiers
+- **Proposal Drafting** (PS-only) — Advisory proposals with 3-option pricing, diagnostic reports, discovery questionnaires, 2026 pricing tiers. Includes reference templates: `what-we-know-template.md`, `three-options-rationale.md`, `partnership-approach-standard.md`
 - **Workspace Review** — OODA-style systematic improvement loop: complete outstanding work, identify systemic improvements, document learning
 
 ### New Infrastructure
