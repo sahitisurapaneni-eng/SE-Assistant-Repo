@@ -50,7 +50,7 @@ Before proposing workarounds: Check vault-mcp for recent Editions → Verify GA 
 
 ## Technical Assessments
 
-ONE consolidated `technical-assessment.md` at merchant ROOT level. Template: `templates/technical-assessment-template.md`.
+ONE consolidated `technical-assessment.md` at merchant ROOT level. Template: `reference/technical-assessment-template.md`.
 
 ## Output Validation
 

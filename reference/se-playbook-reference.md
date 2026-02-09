@@ -65,10 +65,10 @@ This is the actively maintained tab with the core SE approach:
 - ✅ Tooling overview (NotebookLM, Copilot, VaultBot)
 
 **This project complements the playbook:**
-- 📁 Merchant-specific workflows → `workflows/`
-- 📋 Documentation templates → `templates/`
-- 🔍 MCP query patterns → `mcp-integration/`
-- 🤖 Automation scripts → `scripts/`
+- 📁 Merchant-specific workflows → `.cursor/skills/`
+- 📋 Documentation templates → skill `references/` folders and `reference/`
+- 🔍 MCP query patterns → integrated into skills
+- 🤖 Automation → `.cursor/skills/` (progressive-loading workflows)
 
 ---
 

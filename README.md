@@ -67,9 +67,8 @@ Just ask naturally — the orchestrator routes automatically:
 
 **Shared via Git (everyone gets updates):**
 - `.cursor/rules/` — all rules
-- `.cursor/skills/` — all skills
-- `templates/` — document templates
-- `reference/` — shared reference docs
+- `.cursor/skills/` — all skills (each skill owns its own templates in `references/`)
+- `reference/` — shared reference docs and templates not owned by a single skill
 - `tasks/schema.json`, `.cursorignore`, `.gitignore`
 
 **Personal (gitignored):**

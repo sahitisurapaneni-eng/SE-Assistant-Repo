@@ -1,5 +1,45 @@
 # SE Assistant Changelog
 
+## v10.0.1 — File Consolidation (February 9, 2026)
+
+**Consolidated templates/ and reference/ into skill-owned locations.** Follows progressive-loading pattern: each skill owns its own templates and references.
+
+### Moved to skill `references/` folders
+
+| File | From | To |
+|------|------|----|
+| `personal-config-template.md` | `templates/` | `skills/setup/references/` |
+| `briefing-document-template.md` | `templates/` | `skills/merchant-sync/references/` |
+| `git-tracking-fix.md` | `reference/` | `skills/setup/references/` |
+| `github-cli-setup-guide.md` | `reference/` | `skills/setup/references/` |
+| `mcp-speed-aliases.sh` | `reference/` | `skills/troubleshooting/references/` |
+
+### Moved to shared `reference/`
+
+| File | From | To |
+|------|------|----|
+| `technical-assessment-template.md` | `templates/` | `reference/` |
+| `launch-plan-template.md` | `templates/` | `reference/` |
+
+### Removed
+
+- `templates/` directory — eliminated; contents distributed to skill `references/` or shared `reference/`
+
+### Remaining in `reference/` (shared, not owned by a single skill)
+
+- `shopify-reference-library.md` — used by Solutions Architect across contexts
+- `se-playbook-reference.md` — SE-wide methodology reference
+- `technical-assessment-template.md` — used by Solutions Architect agent
+- `launch-plan-template.md` — SE-specific launch case tracking
+
+### Path references updated
+
+- `solutions-architect.mdc` — template path updated
+- `setup/references/setup-workflow.md` — three template path references updated
+- `README.md` — shared files section updated
+
+---
+
 ## v10.0.0 — Constellation (February 9, 2026)
 
 **Major architectural overhaul.** Migrated from monolithic rules-only system to a composable stack using Cursor's full feature set: lean rules, progressive-loading skills, glob-based context rules, and .cursorignore for clean indexing.

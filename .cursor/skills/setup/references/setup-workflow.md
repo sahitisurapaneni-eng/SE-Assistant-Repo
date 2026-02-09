@@ -402,13 +402,13 @@ Protected time blocks:
 - Friday Planning (4-5pm)? [Yes/No]
 ```
 
-**Store in config:** See `templates/personal-config-template.md` for complete calendar rules structure.
+**Store in config:** See `skills/setup/references/personal-config-template.md` for complete calendar rules structure.
 
 ---
 
 ## Step 6: Generate personal-config.md
 
-**Template:** Use `templates/personal-config-template.md`
+**Template:** Use `skills/setup/references/personal-config-template.md`
 
 **Populate Sections:**
 1. **Identity & Context:**
@@ -439,7 +439,7 @@ Protected time blocks:
 **Generation:**
 ```javascript
 // Read template
-const template = readFile('templates/personal-config-template.md');
+const template = readFile('skills/setup/references/personal-config-template.md');
 
 // Replace placeholders:
 template.replace('[YOUR_USER_ID]', salesforceUserId);
