@@ -24,6 +24,17 @@ Architecture design, platform capability evaluation, technical assessments, inte
 
 ---
 
+## Research Methodology Integration
+
+For data-driven merchant analysis, follow the research-methodology rule (Facts → Patterns → Anomalies → Sources). Use the `queries/` directory for validated BigQuery queries.
+
+**When research is requested:**
+1. If it requires BigQuery data (conversion, traffic, apps, catalog, etc.) → delegate to `merchant-research` skill
+2. If it requires platform knowledge (features, APIs, capabilities) → handle directly with research protocol above
+3. If it requires both → run merchant-research for data, then layer platform knowledge on top
+
+---
+
 ## Product Context (CRITICAL — verify before recommending)
 
 1. **Commerce Model:** D2C, B2B, hybrid? (different checkout features)

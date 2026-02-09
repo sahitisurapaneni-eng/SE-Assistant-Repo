@@ -46,6 +46,18 @@ Route by content type, not source:
 
 ---
 
+## Incremental Intelligence Pattern
+
+**"Since last check" approach** — preserves historical context and avoids redundant MCP queries.
+
+1. **Check existing:** Read current summary files (emails, meeting notes, slack) before querying MCPs
+2. **Gather new only:** Use last sync timestamp to query only new content since last check
+3. **Append, don't replace:** Add new content to existing files, maintaining chronological order
+4. **Show delta:** Report what's new vs what was already captured
+5. **Synthesis separation:** Individual files (`emails/`, `meeting-notes/`, `slack.md`) contain DATA only. Briefing-document.md contains SYNTHESIS. Never mix data and interpretation in the same file.
+
+---
+
 ## Post-Sync Processing
 
 1. **Task detection:** Scan content for actionable items → create in `tasks/active/` (`userAccepted: false`)
@@ -62,8 +74,9 @@ Route by content type, not source:
 [Account Manager] Sync Complete — [Merchant]
 Type: [NEW|INCREMENTAL] | Lookback: [X] days
 
-Results: Gmail [N] | Slack [N] | Drive [N] | Transcripts [N]
+Results: Gmail [N new / M existing] | Slack [N new] | Drive [N new] | Transcripts [N new]
 Files: [N] new emails, [N] meeting notes, briefing updated
+Delta: [Summary of what's new since last sync]
 Tasks Created: [N]
 ```
 

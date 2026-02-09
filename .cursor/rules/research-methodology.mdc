@@ -1,0 +1,155 @@
+---
+description: Standardized research methodology for all data-driven merchant analysis. Facts-Patterns-Anomalies-Sources framework. Used by merchant-research skill and solutions-architect agent.
+---
+# Research Methodology
+
+**Shared rule** — applies to both SE and PS roles for all data-driven research outputs.
+
+---
+
+## Output Framework
+
+**Facts** (with sources) → **Patterns** (descriptive only) → **Anomalies** (detected deviations) → **Sources** → **Stop**
+
+Never add interpretation, recommendations, or business impact analysis to research outputs. Research documents what we found. Discovery and advisory work interprets what it means.
+
+---
+
+## Standard Research Template
+
+```markdown
+## [Topic] Research Findings
+
+**What I Found:**
+[Complete raw data: BigQuery results, data tables, specific numbers, dates, metrics]
+[Include all relevant data tables in markdown format]
+[Actual query results with no summarization]
+
+**Patterns Observed:**
+[Descriptive observations only: "X correlates with Y", "Traffic spikes on Mondays", "80% of apps installed in Q4"]
+[Based solely on the raw data presented above]
+
+**Anomalies Detected:**
+[Historical deviations from baseline: Volume spikes >2x normal, conversion collapses >40% below baseline]
+[Time-based pattern breaks: Sudden changes, sustained degradation, unusual recoveries]
+[Comparative outliers: Metrics significantly different from peer benchmarks or merchant's own history]
+[If no anomalies: "No significant anomalies detected in analysis period"]
+
+**Sources:**
+[Specific MCP tools used, query names, datasets accessed, timestamps]
+[Format: "BigQuery via Data Portal MCP - query: conversion-benchmarking-90d - executed: YYYY-MM-DD HH:MM"]
+```
+
+---
+
+## Anomaly Detection Standards
+
+**Anomaly detection is core research value** — not optional. Every research output must include historical comparison.
+
+### Standard Anomaly Detection Pattern
+1. **Establish baseline** — historical normal (6-12 months when available)
+2. **Measure deviation** — current vs historical, merchant vs peer benchmarks
+3. **Flag significant changes** — volume spikes, conversion collapses, quality degradation
+4. **Surface as questions** — present anomalies as observable facts requiring expert interpretation
+
+### Significance Thresholds
+- Volume deviations >2x or <0.5x normal baseline
+- Conversion rate changes >40% from historical average
+- Session quality degradation (single-page rate >80%, duration <60 sec)
+- Peer benchmark deviations (Shopify Plus percentile shifts)
+
+### Application Across Research Types
+- **Acquisition**: Traffic spikes/collapses, channel changes, campaign failures
+- **Conversion**: Funnel drop-offs, checkout abandonment surges, device performance gaps
+- **Apps**: Installation surges, uninstall patterns, permission scope changes
+- **Catalog**: Inventory collapses, product deletion patterns, pricing anomalies
+- **Content**: Bounce rate spikes, engagement pattern breaks, page performance degradation
+- **Behavior**: Cart abandonment surges, search pattern changes, customer journey shifts
+
+---
+
+## Research Quality Standards
+
+### Data Requirements
+- Every claim requires verifiable source attribution
+- Complete data tables presented in markdown format
+- Raw query results included without summarization
+- Specific numbers, dates, and metrics (no generalized statements)
+
+### Pattern Standards
+- Descriptive patterns only (no interpretation or analysis)
+- Patterns must be directly observable in the presented data
+- No strategic implications or business impact assessments
+- No recommendations, next steps, or "consider implementing" language
+
+### Anomaly Attribution
+- **Observable pattern only**: Describe what happened (volume spike, conversion collapse)
+- **Correlation not causation**: Note what changed (traffic source, campaign activity)
+- **Surface questions**: "Was this bot traffic or campaign quality?" not "This was bad targeting"
+- **Await validation**: Discovery calls validate or invalidate research hypotheses
+
+### Forbidden Interpretations
+- Never characterize quality ("professional", "substantial", "well-built", "poor", "excellent")
+- Never infer purpose ("for performance", "for optimization", "for security")
+- Never make comparative judgments ("exceeds typical", "enterprise-grade", "complex", "simple")
+- Never assess developer competence
+- Never interpret business implications of technical choices
+
+### Forbidden Outputs
+- Strategic recommendations ("You should..." "Consider..." "Implement...")
+- Business impact analysis ("This will improve..." "Revenue could increase...")
+- Interpretive conclusions ("This suggests..." "This indicates...")
+- Next steps or action items
+
+---
+
+## Research Integrity Protocol
+
+- Research requires verifiable data from MCP tools (BigQuery, Scout, Data Portal, etc.)
+- Call transcripts and discovery notes are CONTEXT, not research data
+- If data access unavailable: STOP research process and ask for guidance
+- Never synthesize research findings from merchant statements, call notes, or transcripts
+- Never create analysis documents without actual data verification
+
+---
+
+## Confidentiality
+
+If research discovers Shopify platform capabilities found ONLY in Vault/Slack:
+- Add confidentiality warning to research output
+- For merchant discussions: reference ONLY help.shopify.com articles
+- Mark with `[INTERNAL-ONLY]` per core rule standards
+
+---
+
+## BigQuery Query Library
+
+The `queries/` directory contains 48+ validated SQL queries organized by category:
+- `cro-signals-*` — Canonical CRO/conversion queries (Fabian-validated)
+- `perf-*` — Performance/Core Web Vitals queries (Mateusz-validated)
+- `app-audit-*` — App ecosystem analysis
+- `catalog-*` / `product-*` — Product catalog analysis
+- `customer-*` / `retention-*` — Customer lifecycle
+- `traffic-*` / `marketing-*` — Acquisition and attribution
+- `content-audit-*` — Content and theme analysis
+- `shop-identification-*` — Domain to shop ID resolution
+
+See `queries/README.md` for full documentation, schema validation requirements, and critical query corrections.
+
+### Schema Validation (Mandatory)
+Before using any new or unfamiliar table:
+```sql
+SELECT column_name, data_type
+FROM `[project].[dataset]`.INFORMATION_SCHEMA.COLUMNS
+WHERE table_name = '[table_name]'
+ORDER BY ordinal_position;
+```
+
+---
+
+## Role-Aware Research Depth
+
+- **SE role**: Focused technical summary — key findings, patterns, and merchant-relevant anomalies. Sufficient for pre-sales conversations and technical assessments.
+- **PS role**: Full advisory analysis — complete data tables, comprehensive anomaly detection, peer benchmarking. Foundation for paid diagnostic deliverables.
+
+Both roles use the same Facts→Patterns→Anomalies→Sources framework. Depth varies by context.

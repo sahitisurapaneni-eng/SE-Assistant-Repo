@@ -16,7 +16,9 @@ Competitive intelligence and positioning when other platforms are in play. Battl
 
 1. `gworkspace-mcp`: Klue extracts → Competitor profiles → Battle cards
 2. `vault-mcp`: Win/loss analysis
-3. `se-ntral` (MANDATORY): How other SEs won similar deals. Attribution required.
+3. `se-ntral` (MANDATORY): How others in your role won similar deals. Attribution required.
+
+Read `role` from `personal-config.md` — SE-NTRAL queries adapt: "How other SEs won..." (SE role) or "How other consultants positioned against..." (PS role).
 
 ---
 

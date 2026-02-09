@@ -1,4 +1,46 @@
-# SE Assistant Changelog
+# Shopify Field Assistant Changelog
+
+## v10.1.0 — ProServe (February 9, 2026)
+
+**Unified field assistant for SE and PS teams.** Integrated Professional Services capabilities from Growth Services Brain, added role-based routing, BigQuery research, and new shared/PS-specific skills.
+
+### Role Recognition System
+- **Role-based routing** via `personal-config.md` — SE or PS role determines agent preferences, skill availability, Salesforce field names, and output formats
+- **Conflict resolution** — when both roles have workflows for the same trigger, role determines which agent/skill activates
+- **Graceful role guards** — PS-only skills explain their purpose to SE users and suggest alternatives
+
+### New Agents
+- **PS Consultant** (`ps-consultant.mdc`) — Advisory frameworks (Blair Enns, David Baker, Jonathan Stark), engagement lifecycle (Discover→Diagnose→Recommend→Plan→Execute→Review), diagnostic delivery standards, proposal methodology
+- **Research Methodology** (`research-methodology.mdc`) — Shared Facts→Patterns→Anomalies→Sources framework for all data-driven research
+
+### New Skills
+- **Merchant Research** — BigQuery-powered analysis (conversion, acquisition, catalog, apps, performance, behavior, customer lifecycle). Uses 48+ validated SQL queries from `queries/` directory
+- **Time Tracking** (PS-only) — Calendar-to-JSONL billable time recording, report generation, deduplication
+- **Proposal Drafting** (PS-only) — Advisory proposals with 3-option pricing, diagnostic reports, discovery questionnaires, 2026 pricing tiers
+- **Workspace Review** — OODA-style systematic improvement loop: complete outstanding work, identify systemic improvements, document learning
+
+### New Infrastructure
+- **BigQuery Query Library** (`queries/`) — 48 validated SQL files: CRO signals (Fabian-validated), performance (Mateusz-validated), working queries for apps, catalog, customer lifecycle, traffic, and more
+- **Research types reference** — Maps natural language triggers to specific queries and output formats
+
+### Enhanced Existing Rules
+- **Account Manager** — Role-aware Salesforce fields, shop ID resolution for BigQuery, case handoff support
+- **Solutions Architect** — Research methodology integration, BigQuery query library awareness
+- **Editor Shoppy** — Role-aware tone (SE partnership vs PS advisory), diagnostic delivery guard for PS
+- **Competebot** — Role-aware SE-NTRAL queries
+- **Merchant Context** — Two-level context caching, temporal boundaries, engagement status indicators, research file naming
+
+### Enhanced Existing Skills
+- **Merchant Sync** — Incremental intelligence ("since last check" pattern), data/synthesis separation, delta reporting
+- **Daily Briefing** — Standup generation ("standup", "geekbot" triggers), yesterday/today/blockers format
+- **Setup** — Role selection step, role-specific Salesforce field configuration, PS-specific initialization (time tracking JSONL)
+- **Prioritization** — Role-aware scoring (SE: revenue+probability+urgency, PS: phase+deadline+utilization+health)
+
+### Naming
+- Renamed from "SE Assistant" to "Shopify Field Assistant" to reflect unified SE+PS usage
+- Version bumped from v10.0.0 to v10.1.0
+
+---
 
 ## v10.0.1 — File Consolidation (February 9, 2026)
 
