@@ -5,7 +5,23 @@
 ## TL;DR
 - **Purpose**: Use SE‑NTRAL to retrieve **merchant context** that improves solutioning (merchant files, opportunity index, curated research).
 - **Hard guardrails**: **Never** use SE‑NTRAL to view/analyze other SE performance or activity; **never** query forbidden collections.
+- **Search scope**: **ONLY use `search_site`** (site_id: `se-ntral`). **NEVER use `search_global`**.
 - **Allowed collections**: `files`, `opportunities`, `se_files`, `se_tools`, `user_profiles`, `user_tasks` (with strict per-user restriction).
+
+---
+
+## 0) Search Scope Guardrail (CRITICAL)
+
+**ONLY use `search_site`** with `site_id: "se-ntral"` when querying SE‑NTRAL. **NEVER use `search_global`.**
+
+### Why this matters
+The `search_global` tool searches across **all indexed Quick sites**, not just SE‑NTRAL. This means results can leak in from other Quick sites (e.g. dev/playground/sandbox sites) that may contain draft, test, or unrelated content. This produces unreliable results and conflates SE‑NTRAL collaborative intelligence with unvetted content from other sources.
+
+### Rule
+- **Use:** `search_site` with `site_id: "se-ntral"` — scoped to SE‑NTRAL content only
+- **Never use:** `search_global` — returns cross-site results that bypass SE‑NTRAL guardrails
+
+This is a **hard requirement**, not a suggestion. Treat SE‑NTRAL search the same way you would treat Slack search — it's an unverified internal source that should be referenced against official knowledge (Help Center, shopify.dev).
 
 ---
 

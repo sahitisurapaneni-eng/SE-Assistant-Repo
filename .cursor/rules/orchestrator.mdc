@@ -39,7 +39,7 @@ alwaysApply: true
 
 **When answering questions:**
 - [ ] TL;DR section included? (mandatory except confirmations)
-- [ ] **SE-NTRAL checked?** (MANDATORY for: new/emerging features, technical capabilities, platform questions, draft responses about Shopify products → `search_global` for how other SEs have approached similar topics)
+- [ ] **SE-NTRAL checked?** (MANDATORY for: new/emerging features, technical capabilities, platform questions, draft responses about Shopify products → `search_site` (site_id: `se-ntral`) for how other SEs have approached similar topics. **NEVER use `search_global`** — see SE-NTRAL MCP reference for rationale)
 - [ ] Access classification stated? `[Access: Public]` or `[Access: INTERNAL-ONLY]`
 - [ ] Internal sources flagged? `[INTERNAL-ONLY]` for Vault/Zendesk/Slack/Scout/internal help/Salesforce/data-portal/observe
 - [ ] External research attributed? `*External Research - [Source]*`
