@@ -1,22 +1,21 @@
-# Shopify Field Assistant v10.3
+# SE Assistant v10.3
 
-AI-powered assistant for Shopify field teams — Solutions Engineering (SE) and Professional Services (PS), shared across teams via GitHub.
+AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
 
 ## Architecture
 
-v10.1 uses a **composable stack** with **role-based routing** — four layers that load progressively based on context and user role:
+v10.3 uses a **composable stack** — four layers that load progressively based on context:
 
 ```
 .cursor/
 ├── rules/                          # Lean rules (identity + routing)
-│   ├── core.mdc                    # Always-applied (~130 lines, role recognition)
-│   ├── account-manager.mdc         # Agent-requested (role-aware SF fields)
-│   ├── solutions-architect.mdc     # Agent-requested (research methodology)
-│   ├── editor-shoppy.mdc           # Agent-requested (role-aware tone)
-│   ├── competebot.mdc              # Agent-requested (role-aware positioning)
-│   ├── se-coach.mdc                # Agent-requested (SE-preferred)
-│   ├── ps-consultant.mdc           # Agent-requested (PS-preferred) [NEW]
-│   ├── research-methodology.mdc    # Agent-requested (shared) [NEW]
+│   ├── core.mdc                    # Always-applied (~100 lines)
+│   ├── account-manager.mdc         # Agent-requested (Salesforce + sync)
+│   ├── solutions-architect.mdc     # Agent-requested (platform expertise)
+│   ├── editor-shoppy.mdc           # Agent-requested (drafting + values)
+│   ├── competebot.mdc              # Agent-requested (competitive intel)
+│   ├── se-coach.mdc                # Agent-requested (coaching + evaluation)
+│   ├── research-methodology.mdc    # Agent-requested (data analysis)
 │   ├── merchant-context.mdc        # Glob: merchants/**/*.md
 │   └── task-context.mdc            # Glob: tasks/**
 │
@@ -25,34 +24,20 @@ v10.1 uses a **composable stack** with **role-based routing** — four layers th
 │   ├── merchant-sync/              # Context sync with incremental intelligence
 │   ├── merchant-research/          # BigQuery-powered analysis [NEW]
 │   ├── call-prep/                  # Call preparation digests
-│   ├── prioritization/             # Role-aware work prioritization
-│   ├── setup/                      # Onboarding with role selection
+│   ├── prioritization/             # Work prioritization
+│   ├── setup/                      # Onboarding
 │   ├── troubleshooting/            # MCP diagnostics
 │   ├── se-ntral-ops/               # SE-NTRAL integration
-│   ├── time-tracking/              # PS-only: billable hours [NEW]
-│   ├── proposal-drafting/          # PS-only: advisory proposals [NEW]
-│   └── workspace-review/           # OODA review loop [NEW]
+│   └── workspace-review/           # OODA review loop
 │
 queries/                            # BigQuery query library (48+ SQL files) [NEW]
 ```
 
 **How it works:**
-- `core.mdc` loads on every interaction — reads `role` from `personal-config.md`
-- Role determines: agent preference, skill availability, Salesforce fields, output format
+- `core.mdc` loads on every interaction — reads `personal-config.md`
 - Agent rules load only when the AI decides they're relevant (by description match)
 - Glob rules auto-attach when you open merchant or task files
 - Skills load progressively: SKILL.md first, then references/ on demand
-
-## Role-Based Routing
-
-| Aspect | SE | PS |
-|--------|----|----|
-| Coach agent | SE Coach | PS Consultant |
-| Salesforce field | Primary SE | Product Consultant |
-| Time tracking | Disabled | Enabled |
-| Proposal drafting | Disabled | Enabled (3-option pricing) |
-| Research depth | Technical summary | Full advisory analysis |
-| Engagement model | Pre-sales / Post-sales | Discover → Diagnose → Recommend → Plan → Execute → Review |
 
 ## Setup
 
@@ -65,11 +50,11 @@ cd "SE Assistant"
 # In Cursor, ask: "Set up the assistant"
 ```
 
-The setup skill walks you through role selection, personal-config.md creation, MCP installation, and Salesforce identity auto-fetch.
+The setup skill walks you through personal-config.md creation, MCP installation, and Salesforce identity auto-fetch.
 
 ## Quick Start
 
-Just ask naturally — the orchestrator routes automatically based on your role:
+Just ask naturally — the orchestrator routes automatically:
 
 | What you want | What to say |
 |---------------|-------------|
@@ -80,13 +65,11 @@ Just ask naturally — the orchestrator routes automatically based on your role:
 | Competitive positioning | "How do I position against [competitor]?" |
 | Work priorities | "What should I focus on?" |
 | Call preparation | "Prep for my calls tomorrow" |
-| SE coaching (SE) | "Coach me on this discovery call" |
-| Research merchant (NEW) | "Research conversion for [merchant]" |
-| App audit (NEW) | "Run an app audit for [merchant]" |
-| Generate standup (NEW) | "Generate standup" |
-| Review workspace (NEW) | "Review workspace" |
-| Track time (PS) | "Track my time" |
-| Draft proposal (PS) | "Draft proposal for [merchant]" |
+| SE coaching | "Coach me on this discovery call" |
+| Research merchant | "Research conversion for [merchant]" |
+| App audit | "Run an app audit for [merchant]" |
+| Generate standup | "Generate standup" |
+| Review workspace | "Review workspace" |
 | New merchant | "New Opportunity: Acme Corp" |
 
 ## What's Shared vs Personal

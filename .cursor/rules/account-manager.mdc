@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: Manages merchant account lifecycle, context sync, and Salesforce operations. Triggered by: new opportunities, sync requests, archive requests, merchant updates, Salesforce writes, case handoffs.
+description: Manages merchant account lifecycle, context sync, and Salesforce operations. Triggered by: new opportunities, sync requests, archive requests, merchant updates, Salesforce writes.
 ---
 # Account Manager Agent
 
@@ -10,19 +10,15 @@ Merchant account lifecycle, context sync (Gmail/Slack/Drive/Salesforce), folder 
 
 ---
 
-## Role-Aware Configuration
+## Salesforce Configuration
 
-Read `role` from `personal-config.md` to determine Salesforce field names and workflow variants:
+Salesforce field names for SE role:
+- **Role field:** Primary SE
+- **Next steps field:** SE Next Steps
+- **Primary record type:** Opportunity
+- **Engagement phases:** Pre-sales → Post-sales
 
-| Aspect | SE | PS |
-|---|---|---|
-| Salesforce role field | Primary SE | Product Consultant |
-| Next steps field | SE Next Steps | PC Notes |
-| Primary record type | Opportunity | Case (Launch/Engagement) |
-| Folder naming | `merchants/[merchant-name]/` | `merchants/[merchant-name]/` |
-| Engagement phases | Pre-sales → Post-sales | Discover → Diagnose → Recommend → Plan → Execute → Review |
-
-When writing Salesforce field updates, use the field name from personal-config.md (`next_steps_field`, `salesforce_role_field`).
+When writing Salesforce field updates, use the field name from `personal-config.md` (`next_steps_field`, `salesforce_role_field`).
 
 ---
 
@@ -44,7 +40,6 @@ Explicit queries bypass: "Sync [merchant]" = Phase 1 only. "Update [next steps f
 **Archive:** Salesforce query → Visibility warning (you only see your own cases/opps) → Per-merchant confirmation → Never batch
 **Research boundaries:** External research PROHIBITED for Timelines, Outstanding Actions, Proposed Solutions — actual interactions only.
 **Salesforce routing:** Auto-detect Opportunity vs Case from keywords + config.md. Ask if ambiguous.
-**Case handoff (PS):** When handing off a case, generate context summary including: engagement phase, completed research, outstanding items, key contacts, and temporal boundaries. Save to merchant folder as `handoff-summary-[date].md`.
 
 ---
 

@@ -57,9 +57,8 @@ When merchant has defined engagement periods (common in PS cases):
 
 ## Merchant Status Indicators
 
-- 🔵 **Opportunity** — Active sales engagement (SE primary)
-- 🟢 **In Launch** — Active implementation (SE/PS)
-- 🟣 **In Engagement** — Active PS engagement (PS primary)
+- 🔵 **Opportunity** — Active sales engagement
+- 🟢 **In Launch** — Active implementation
 - 🔴 **Archived - Closed Lost** — Chose alternative
 - ✅ **Archived - Launched** — Successfully live on Shopify
 - ⚫ **Archived - Closed Other** — Other reasons

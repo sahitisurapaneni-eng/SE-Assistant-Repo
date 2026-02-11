@@ -3,7 +3,7 @@ description: Standardized research methodology for all data-driven merchant anal
 ---
 # Research Methodology
 
-**Shared rule** — applies to both SE and PS roles for all data-driven research outputs.
+**Shared rule** — applies to all data-driven research outputs.
 
 ---
 
@@ -147,9 +147,6 @@ ORDER BY ordinal_position;
 
 ---
 
-## Role-Aware Research Depth
+## Research Depth
 
-- **SE role**: Focused technical summary — key findings, patterns, and merchant-relevant anomalies. Sufficient for pre-sales conversations and technical assessments.
-- **PS role**: Full advisory analysis — complete data tables, comprehensive anomaly detection, peer benchmarking. Foundation for paid diagnostic deliverables.
-
-Both roles use the same Facts→Patterns→Anomalies→Sources framework. Depth varies by context.
+Focused technical summary — key findings, patterns, and merchant-relevant anomalies. Sufficient for pre-sales conversations and technical assessments. Full advisory depth when needed for complex deals.

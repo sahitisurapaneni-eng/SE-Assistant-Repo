@@ -63,8 +63,7 @@ If merchant folder doesn't exist, create it following account-manager convention
 
 ### Step 6: Role-Aware Summary
 
-- **SE role**: Provide a focused summary with key findings relevant to pre-sales conversations. Highlight anything that strengthens the business case for Shopify.
-- **PS role**: Provide full advisory analysis with complete data tables, comprehensive anomaly detection, and peer benchmarking. This becomes foundation for diagnostic deliverables.
+Provide a focused summary with key findings relevant to pre-sales conversations. Highlight anything that strengthens the business case for Shopify. Full advisory depth when needed for complex deals.
 
 ---
 

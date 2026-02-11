@@ -1,26 +1,32 @@
 # Shopify Field Assistant Changelog
 
-## v10.3.0 — Feature Parity (February 11, 2026)
+## v10.3.0 — Feature Parity + Staging Ready (February 11, 2026)
 
-**Full feature parity with main branch.** Fixed all broken file references from v10.0 refactor, restored critical content that was lost during architecture migration, and ensured zero regressions.
+**Complete architectural refactor with full feature parity.** Migrated from monolithic rules to composable skills architecture. Fixed all broken references, restored all critical content, and prepared for staging merge.
+
+### Architecture Migration (v10.0 → v10.3)
+- **Monolithic → Composable:** Rules slimmed from 400-2000 lines to 30-80 lines each; detailed logic moved to skill reference files
+- **Skills system:** 11 new SKILL.md files with progressive-loading references
+- **Glob rules:** `merchant-context.mdc` and `task-context.mdc` auto-attach by file path
+- **Deleted:** `workflows/core/`, `workflows/reference/`, `orchestrator.mdc`, `digest.mdc`, `setup-handler.mdc`, `troubleshooting.mdc` — all content migrated to skills
 
 ### Bug Fixes — Broken References
-- **`.cursor/workspace/tasks.json`** — Fixed 3 broken `workflows/core/` paths → updated to new skill-owned script locations
-- **`sync-protocol.md`** — Fixed broken `pdf-to-markdown.py` path → `.cursor/skills/merchant-sync/scripts/`
-- **`github-cli-setup-guide.md`** — Fixed 3 broken `workflows/core/setup-workflow.md` paths → `.cursor/skills/setup/references/setup-workflow.md`
+- **`.cursor/workspace/tasks.json`** — Fixed 3 broken `workflows/core/` paths → new skill-owned script locations
+- **`sync-protocol.md`** — Fixed broken `pdf-to-markdown.py` path
+- **`github-cli-setup-guide.md`** — Fixed 3 broken setup-workflow paths
 
-### Restored Content — SA Architecture Patterns
-- **`skills/solutions-architect/references/architecture-patterns.md`** (476 lines) — Platform capability evaluation, App Store search protocol, merchant tech stack assessment, POS hardware validation, integration architecture patterns, architecture diagram generation, creative primitive solutions, product feedback workflow, API research, agent collaboration
-- **`skills/solutions-architect/references/regional-solutioning.md`** (102 lines) — Checkout feature parity (D2C vs B2B), payments product solutioning, plan tier awareness, regional availability protocols
-- **`skills/solutions-architect/references/sidekick-positioning.md`** — AI positioning protocol for merchant conversations
+### Restored Content (Lost in v10.0 migration)
+- **SA Architecture Patterns** (476 lines) — App Store search, tech stack assessment, POS hardware validation, integration patterns, creative primitive solutions, product feedback, API research
+- **SA Regional Solutioning** (102 lines) — D2C vs B2B checkout parity, payments solutioning, plan tier awareness
+- **Sidekick Positioning** — AI positioning protocol for merchant conversations
+- **SE Coach Evaluation** (182 lines) — Competency scoring, Demo2Win visual checklist, Enneagram coaching, HTML artifact structure
 
-### Restored Content — SE Coach Evaluation Detail
-- **`skills/se-coach/references/evaluation-framework.md`** (182 lines) — Competency scoring rubrics, Demo2Win visual assessment checklist, Enneagram-tailored coaching details, output format requirements, HTML artifact structure
-
-### Updated Rules
-- **`solutions-architect.mdc`** — Added references to new architecture patterns, regional solutioning, and Sidekick positioning files
-- **`se-coach.mdc`** — Added reference to detailed evaluation framework
-- **`core.mdc`** — Version bump to v10.3.0
+### New Capabilities
+- **BigQuery Query Library** (`queries/`) — 48+ validated SQL files for merchant research
+- **Merchant Research skill** — Data-driven analysis (conversion, acquisition, catalog, apps, performance)
+- **Workspace Review skill** — OODA-style systematic improvement loop
+- **Research Methodology rule** — Facts→Patterns→Anomalies→Sources framework
+- **`.cursorignore`** — Noise reduction for code indexing
 
 ---
 
