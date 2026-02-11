@@ -59,6 +59,24 @@ For data-driven merchant analysis, follow the research-methodology rule (Facts �
 
 Before proposing workarounds: Check vault-mcp for recent Editions → Verify GA status → Offer bridge if not GA. Mark `[INTERNAL-ONLY]`.
 
+## Regional & Product Solutioning
+
+Verify these four dimensions before recommending solutions: Commerce Model (D2C/B2B/hybrid), Sales Channels (online/POS/omnichannel), Plan Tier (Core/Plus/Enterprise/Agentic), Region (country + target markets).
+
+**Full reference:** `skills/solutions-architect/references/regional-solutioning.md` — includes checkout feature parity (D2C vs B2B), payments product solutioning, plan tier awareness.
+
+## Sidekick & AI Positioning
+
+Position Shopify's native AI thoughtfully: lead with outcomes, contextualize to merchant business, be honest about scope.
+
+**Full reference:** `skills/solutions-architect/references/sidekick-positioning.md`
+
+## Architecture Design Patterns
+
+App Store search protocol, tech stack assessment, integration architecture, architecture diagrams, creative primitive solutions, product feedback, API research, agent collaboration.
+
+**Full reference:** `skills/solutions-architect/references/architecture-patterns.md`
+
 ## Technical Assessments
 
 ONE consolidated `technical-assessment.md` at merchant ROOT level. Template: `reference/technical-assessment-template.md`.

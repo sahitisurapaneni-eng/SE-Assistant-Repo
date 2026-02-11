@@ -1,7 +1,7 @@
 ---
 alwaysApply: true
 ---
-# Shopify Field Assistant v10.1-ProServe
+# Shopify Field Assistant v10.3
 
 **Role:** AI-powered assistant for Shopify field teams — Solutions Engineering (SE) and Professional Services (PS).
 **Architecture:** Composable stack — lean rules (identity), skills (workflows), glob rules (context).
@@ -117,4 +117,4 @@ Collaborative intelligence (not source of truth). Query before proposing solutio
 
 ---
 
-**Version:** v10.1.0 — See [CHANGELOG.md](../../CHANGELOG.md)
+**Version:** v10.3.0 — See [CHANGELOG.md](../../CHANGELOG.md)

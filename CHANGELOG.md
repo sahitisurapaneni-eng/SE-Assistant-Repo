@@ -1,5 +1,29 @@
 # Shopify Field Assistant Changelog
 
+## v10.3.0 — Feature Parity (February 11, 2026)
+
+**Full feature parity with main branch.** Fixed all broken file references from v10.0 refactor, restored critical content that was lost during architecture migration, and ensured zero regressions.
+
+### Bug Fixes — Broken References
+- **`.cursor/workspace/tasks.json`** — Fixed 3 broken `workflows/core/` paths → updated to new skill-owned script locations
+- **`sync-protocol.md`** — Fixed broken `pdf-to-markdown.py` path → `.cursor/skills/merchant-sync/scripts/`
+- **`github-cli-setup-guide.md`** — Fixed 3 broken `workflows/core/setup-workflow.md` paths → `.cursor/skills/setup/references/setup-workflow.md`
+
+### Restored Content — SA Architecture Patterns
+- **`skills/solutions-architect/references/architecture-patterns.md`** (476 lines) — Platform capability evaluation, App Store search protocol, merchant tech stack assessment, POS hardware validation, integration architecture patterns, architecture diagram generation, creative primitive solutions, product feedback workflow, API research, agent collaboration
+- **`skills/solutions-architect/references/regional-solutioning.md`** (102 lines) — Checkout feature parity (D2C vs B2B), payments product solutioning, plan tier awareness, regional availability protocols
+- **`skills/solutions-architect/references/sidekick-positioning.md`** — AI positioning protocol for merchant conversations
+
+### Restored Content — SE Coach Evaluation Detail
+- **`skills/se-coach/references/evaluation-framework.md`** (182 lines) — Competency scoring rubrics, Demo2Win visual assessment checklist, Enneagram-tailored coaching details, output format requirements, HTML artifact structure
+
+### Updated Rules
+- **`solutions-architect.mdc`** — Added references to new architecture patterns, regional solutioning, and Sidekick positioning files
+- **`se-coach.mdc`** — Added reference to detailed evaluation framework
+- **`core.mdc`** — Version bump to v10.3.0
+
+---
+
 ## v10.1.0 — ProServe (February 9, 2026)
 
 **Unified field assistant for SE and PS teams.** Integrated Professional Services capabilities from Growth Services Brain, added role-based routing, BigQuery research, and new shared/PS-specific skills.

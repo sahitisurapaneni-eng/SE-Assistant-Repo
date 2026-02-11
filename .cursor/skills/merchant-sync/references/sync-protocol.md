@@ -396,7 +396,7 @@ Tasks Created: 2
 
 **Batch Processing:**
 ```bash
-python3 workflows/core/pdf-to-markdown.py --batch
+python3 .cursor/skills/merchant-sync/scripts/pdf-to-markdown.py --batch
 ```
 
 **Input:** PDFs in `raw-files/key-resources/` or `raw-files/documents/`

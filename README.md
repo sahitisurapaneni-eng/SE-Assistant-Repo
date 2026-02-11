@@ -1,4 +1,4 @@
-# Shopify Field Assistant v10.1-ProServe
+# Shopify Field Assistant v10.3
 
 AI-powered assistant for Shopify field teams — Solutions Engineering (SE) and Professional Services (PS), shared across teams via GitHub.
 

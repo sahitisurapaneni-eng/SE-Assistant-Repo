@@ -5,7 +5,7 @@
 **Use this prompt for ALL users (fresh, v7, v8+):**
 
 ```
-Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md --jq '.content' | base64 -d
+Set up SE Assistant using GitHub CLI: gh api repos/shopify-playground/se-assistant/contents/.cursor/skills/setup/references/setup-workflow.md --jq '.content' | base64 -d
 ```
 
 ## How It Works
@@ -103,7 +103,7 @@ The GitHub CLI approach only applies to:
 ### GitHub API Command Breakdown
 
 ```bash
-gh api repos/shopify-playground/se-assistant/contents/workflows/core/setup-workflow.md \
+gh api repos/shopify-playground/se-assistant/contents/.cursor/skills/setup/references/setup-workflow.md \
   --jq '.content' | base64 -d
 ```
 
@@ -130,14 +130,14 @@ For users who prefer offline setup or have GitHub access issues:
 
 2. Use this prompt:
    ```
-   Set up SE Assistant. Read the setup workflow from ~/se-assistant-temp/workflows/core/setup-workflow.md and execute it.
+   Set up SE Assistant. Read the setup workflow from ~/se-assistant-temp/.cursor/skills/setup/references/setup-workflow.md and execute it.
    ```
 
 3. AI reads local file and executes setup steps
 
 ---
 
-**Version:** 8.7.4  
-**Last Updated:** November 21, 2025  
-**Related:** [setup-workflow.md](../core/setup-workflow.md), [CHANGELOG.md](../../CHANGELOG.md)
+**Version:** 10.3.0  
+**Last Updated:** February 11, 2026  
+**Related:** [setup-workflow.md](setup-workflow.md), [CHANGELOG.md](../../../../CHANGELOG.md)
 
