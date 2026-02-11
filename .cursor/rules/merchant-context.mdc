@@ -1,15 +1,9 @@
 ---
-name: merchant-context-loader
-description: Auto-loads when working with merchant files. Provides folder structure awareness, context freshness checking, Shop ID caching, temporal boundaries, Salesforce domain configuration. Triggers on merchants/**/*.md glob pattern.
-model: fast
-readonly: true
-is_background: true
-globs: ["merchants/**/*.md"]
+globs: "merchants/**/*.md"
+alwaysApply: false
 ---
 
-# Merchant Context Loader
-
-## Role
+# Merchant Context
 
 Auto-loads merchant context awareness when working with merchant files.
 
@@ -37,7 +31,9 @@ Auto-loads merchant context awareness when working with merchant files.
 
 ## Context Freshness
 
-Check `raw-files/config.md` for last sync timestamp. If stale (>7d), suggest Context Syncer refresh.
+Check `raw-files/config.md` for last sync timestamp:
+- **Time-sensitive work** (upcoming calls, active deals): If >24h since last sync, suggest merchant-sync skill refresh
+- **General work**: If >7d since last sync, suggest merchant-sync skill refresh
 
 ## Context Caching
 

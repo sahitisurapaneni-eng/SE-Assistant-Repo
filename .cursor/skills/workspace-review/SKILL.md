@@ -1,3 +1,8 @@
+---
+name: workspace-review
+description: "Systematic two-phase OODA review process. Completes outstanding merchant work, then identifies systemic workspace improvements. Use for 'review workspace', 'what can we improve', session reviews."
+---
+
 # Workspace Review Skill
 
 **Purpose:** Systematic two-phase review process inspired by the OODA (Observe-Orient-Decide-Act) loop. Completes outstanding merchant work, then identifies systemic workspace improvements. Builds institutional learning over time.

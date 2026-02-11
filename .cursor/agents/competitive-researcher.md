@@ -27,7 +27,7 @@ Lead with Shopify strengths and merchant outcomes, not competitor weaknesses.
 
 ## Output
 
-**Research findings only** — no positioning strategy. Hand off to Competitive Positioner for strategic recommendations.
+**Research findings only** — no positioning strategy. Use the competitive-intelligence skill for positioning, objection handling, and S.T.A.R. framework.
 
 ## Agent Prefix
 

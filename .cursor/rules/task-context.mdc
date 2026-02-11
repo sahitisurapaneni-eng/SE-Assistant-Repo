@@ -1,15 +1,9 @@
 ---
-name: task-context-loader
-description: Auto-loads when working with task files. Task system awareness, status management, SE-NTRAL sync integration, merchant task surfacing. Triggers on tasks/** glob pattern.
-model: fast
-readonly: true
-is_background: true
-globs: ["tasks/**"]
+globs: "tasks/**"
+alwaysApply: false
 ---
 
-# Task Context Loader
-
-## Role
+# Task Context
 
 Auto-loads task system awareness when working with task files.
 

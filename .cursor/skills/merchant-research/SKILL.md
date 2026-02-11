@@ -1,3 +1,8 @@
+---
+name: merchant-research
+description: "BigQuery-powered merchant analysis using validated query library. Supports conversion, acquisition, catalog, app, content, behavior, and performance research. Use when researching merchant data, analyzing conversion, or running app audits."
+---
+
 # Merchant Research Skill
 
 **Purpose:** BigQuery-powered merchant analysis using the validated query library. Supports conversion, acquisition, catalog, app, content, behavior, and performance research.

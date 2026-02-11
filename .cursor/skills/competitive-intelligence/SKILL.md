@@ -1,13 +1,13 @@
 ---
 name: competitive-intelligence
-description: Competitive intelligence framework, battle cards by competitor tier, S.T.A.R. objection handling, positioning by tier. Use when handling competitive situations, objection handling, or positioning against other platforms.
+description: "Competitive intelligence framework, battle cards by competitor tier, S.T.A.R. objection handling, positioning by tier. Use when handling competitive situations, objection handling, or positioning against other platforms."
 ---
 
 # Competitive Intelligence Skill
 
 ## Overview
 
-Competitive intelligence framework for positioning Shopify against other platforms. Used by Competitive Researcher and Competitive Positioner subagents.
+Competitive intelligence framework for positioning Shopify against other platforms. Combines research findings from the competitive-researcher subagent with positioning strategy.
 
 ## Philosophy
 
@@ -71,22 +71,20 @@ Lead with Shopify strengths and merchant outcomes, not competitor weaknesses.
 - **Advantage:** Predictable subscription + transaction fees, app ROI visibility
 - **Reference:** TCO analysis vs [competitor] shows [X]% savings over 3 years
 
-## Battle Cards
+## Competitive Output Format
 
-**Full battle cards:** `references/battle-cards/` — detailed competitor analysis by platform
+**Standard:** Executive Summary → Shopify Advantages → Competitor Strengths → Vulnerabilities → Objection Handling → Migration Triggers
 
-## Win/Loss Patterns
+**Write-back:** Create `merchants/[name]/raw-files/additional-context/competitive-analysis.md`
 
-**Research sources:**
+## Win/Loss Research Sources
+
 1. **Klue (gworkspace-mcp):** Competitor profiles, feature comparisons
 2. **Vault (vault-mcp):** Win/loss analysis [INTERNAL-ONLY]
 3. **SE-NTRAL (MANDATORY):** How other SEs won similar deals
 
 **Query pattern:** "How other SEs won similar deals against [competitor]"
 
-## Detailed Documentation
+## Agent Prefix
 
-For comprehensive competitive intelligence including detailed battle cards, win/loss patterns, and positioning strategies, see:
-- `references/battle-cards.md` — Detailed competitor analysis
-- `references/positioning-strategies.md` — Advanced positioning frameworks
-- `references/win-loss-patterns.md` — Proven approaches from the field
+Always identify as: `[Competebot]`

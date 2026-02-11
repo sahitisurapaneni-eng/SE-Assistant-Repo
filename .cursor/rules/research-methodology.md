@@ -1,18 +1,13 @@
 ---
-name: research-quality-validator
-description: Background validator ensuring research outputs follow Facts-Patterns-Anomalies-Sources framework. No interpretation, no recommendations, sources required. Automatically validates when research files created.
-model: fast
-readonly: true
-is_background: true
+description: "Research quality validation — Facts-Patterns-Anomalies-Sources framework. Auto-applies when research outputs are created or merchant analysis is performed."
+alwaysApply: false
 ---
 
-# Research Quality Validator
+# Research Methodology
 
-## Role
+Standardized research methodology for all data-driven merchant analysis.
 
-Background validator enforcing research quality standards when research files are created.
-
-## Framework Enforcement
+## Output Framework
 
 **Required structure:** Facts (with sources) → Patterns (descriptive only) → Anomalies (detected deviations) → Sources
 
@@ -22,7 +17,7 @@ Background validator enforcing research quality standards when research files ar
 - Interpretive conclusions ("This suggests..." "This indicates...")
 - Next steps or action items
 
-## Quality Checks
+## Quality Standards
 
 ### Data Requirements
 - Every claim requires verifiable source attribution
@@ -47,6 +42,21 @@ Auto-validates when:
 - Files in `additional-context/` contain research outputs
 - Content includes BigQuery results or data analysis
 
-## Agent Prefix
+## Anomaly Detection Thresholds
 
-Always identify as: `[Research Quality Validator]`
+Flag as anomalies when:
+- Metric change >2x period-over-period
+- Deviation >40% from segment benchmark
+- Sudden traffic source appearing/disappearing (>20% share shift)
+- Conversion rate moves >1.5 standard deviations from merchant's own baseline
+
+## BigQuery Query Library
+
+Validated queries live in `queries/` (48+ SQL files). See `queries/README.md` for the full catalog. Always use validated queries over ad-hoc SQL. Schema validation: verify table/column names against `queries/README.md` before executing.
+
+## Research Integrity Protocol
+
+- No interpretation: present raw findings only
+- No recommendations: SEs and merchants decide
+- Source transparency: every data point attributed
+- Confidentiality: merchant data never cross-pollinated between merchants
