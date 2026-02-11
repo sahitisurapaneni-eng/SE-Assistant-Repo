@@ -1,8 +1,34 @@
 # Shopify Field Assistant Changelog
 
+## v11.1.0 — Cursor 2.4 Best Practices Alignment (February 11, 2026)
+
+**QA audit and restructuring to align with official Cursor primitives documentation.** Reduced 20 subagents to 4 rules + 4 subagents + 15 skills, fixing dead-zone files, miscategorized primitives, and phantom references.
+
+### Key Changes (v11.0 → v11.1)
+- **Deleted `always-loaded-instructions.md`** — was in `.cursor/` (dead zone), content moved to `.cursor/rules/core.md` with `alwaysApply: true`
+- **20 subagents → 4 subagents** — only context-isolated research/eval agents remain; rest converted to skills or rules
+- **Deleted orchestrator subagent** — Cursor's main agent handles routing natively; sequencing logic moved to `core.md`
+- **3 background subagents → 2 glob rules** — `merchant-context.mdc` and `task-context.mdc` now use proper `globs` frontmatter; research validator became a rule
+- **Created 6 new skills** — `editor-shoppy`, `product-feedback`, `salesforce-ops`, `se-coach`, `solutions-architect` (SKILL.md wrappers), `competitive-intelligence` (absorbed positioner)
+- **Fixed 2 skills missing frontmatter** — `merchant-research` and `workspace-review`
+- **Flattened `.cursor/agents/`** — removed subdirectory nesting (not supported by Cursor discovery)
+- **Moved docs out of agents/** — `MIGRATION-SUMMARY.md` and `ROUTING-TEST-SUITE.md` → `docs/`
+- **Restored multi-agent sequencing** — explicit dependency chains in `core.md` (was dropped in v11.0)
+- **Restored research thresholds** — anomaly detection thresholds and dual freshness checks re-added
+- **Removed archive folder** — old MDC files preserved on `staging` branch, no longer shipped
+
+### Architecture Summary
+| Primitive | Count | Purpose |
+|-----------|-------|---------|
+| Rules | 4 | Always-on context (core, merchant, task, research) |
+| Subagents | 4 | Context-isolated parallel execution (platform, competitive, solution, call-eval) |
+| Skills | 15 | Progressive-loading workflows (briefing, sync, research, coaching, etc.) |
+
+---
+
 ## v11.0.0 — Cursor 2.4 Subagent Architecture (February 11, 2026)
 
-**Complete migration to Cursor 2.4's subagents and skills paradigm.** Decomposed 9 MDC agents into 20 specialized subagents with parallel execution, progressive loading, and fast model routing. Achieved 40-52% context reduction and 75% fast model eligibility.
+**Initial migration to Cursor 2.4's subagents and skills paradigm.** Decomposed 9 MDC agents into 20 specialized subagents with parallel execution, progressive loading, and fast model routing. Superseded by v11.1.0 after QA audit revealed misaligned primitives.
 
 ### Architecture Transformation (v10.3 → v11.0)
 - **9 MDC agents → 20 specialized subagents** — Aggressive decomposition for performance

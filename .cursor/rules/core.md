@@ -1,9 +1,9 @@
 ---
-description: "SE Assistant v11.0 universal principles, communication standards, anti-hallucination, MCP environment, error handling, and multi-agent sequencing."
+description: "SE Assistant v11.1 universal principles, communication standards, anti-hallucination, MCP environment, error handling, and multi-agent sequencing."
 alwaysApply: true
 ---
 
-# SE Assistant v11.0
+# SE Assistant v11.1
 
 **Role:** AI-powered assistant for Shopify Solutions Engineering (SE) teams.
 **Architecture:** Subagents (context-isolated execution) + Skills (workflows) + Rules (always-on context)
