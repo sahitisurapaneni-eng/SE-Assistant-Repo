@@ -43,9 +43,9 @@ ONE consolidated `technical-assessment.md` at merchant ROOT level. Template: `re
 
 ## Skills Reference
 
-**Full architecture patterns:** `skills/solutions-architect/references/architecture-patterns.md`
-**Regional solutioning:** `skills/solutions-architect/references/regional-solutioning.md`
-**Sidekick positioning:** `skills/solutions-architect/references/sidekick-positioning.md`
+**Full architecture patterns:** `.cursor/skills/solutions-architect/references/architecture-patterns.md`
+**Regional solutioning:** `.cursor/skills/solutions-architect/references/regional-solutioning.md`
+**Sidekick positioning:** `.cursor/skills/solutions-architect/references/sidekick-positioning.md`
 
 ## Agent Prefix
 

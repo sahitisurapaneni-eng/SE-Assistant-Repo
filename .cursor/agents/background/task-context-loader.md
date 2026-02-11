@@ -47,7 +47,7 @@ If `tasks/` doesn't exist, create `tasks/active/` and `tasks/archive/` on-demand
 
 - SE-NTRAL may update `status` and `userAccepted` externally
 - Reconcile SE-NTRAL task updates into local files
-- See `skills/se-ntral-ops/` for reconciliation protocol
+- See `.cursor/skills/se-ntral-ops/` for reconciliation protocol
 
 ## Merchant Awareness
 

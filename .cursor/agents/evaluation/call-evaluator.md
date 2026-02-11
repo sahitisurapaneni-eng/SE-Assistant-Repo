@@ -41,7 +41,7 @@ Discovery, demo, and solutioning call feedback with competency ratings and coach
 
 ## Skills Reference
 
-**Full evaluation framework:** `skills/se-coach/references/evaluation-framework.md`
+**Full evaluation framework:** `.cursor/skills/se-coach/references/evaluation-framework.md`
 
 ## Agent Prefix
 

@@ -42,7 +42,7 @@ Lead with Shopify strengths and merchant outcomes, not competitor weaknesses.
 
 ## Skills Reference
 
-**Full competitive intelligence:** `skills/competitive-intelligence/` (battle cards, positioning by tier)
+**Full competitive intelligence:** `.cursor/skills/competitive-intelligence/` (battle cards, positioning by tier)
 
 ## Agent Prefix
 

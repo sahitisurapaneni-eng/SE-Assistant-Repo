@@ -44,7 +44,7 @@ Sync merchant context from Gmail, Slack, Drive, and Salesforce. Daily sync opera
 
 ## Skills Reference
 
-**Full sync protocol:** `skills/merchant-sync/` for detailed patterns.
+**Full sync protocol:** `.cursor/skills/merchant-sync/` for detailed patterns.
 
 ## Agent Prefix
 
