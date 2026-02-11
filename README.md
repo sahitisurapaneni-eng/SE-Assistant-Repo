@@ -1,43 +1,67 @@
-# SE Assistant v10.3
+# SE Assistant v11.0
 
 AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
 
 ## Architecture
 
-v10.3 uses a **composable stack** — four layers that load progressively based on context:
+v11.0 uses **Cursor 2.4 subagent architecture** — specialized agents with parallel execution, fast model routing, and 45% context reduction:
 
 ```
 .cursor/
-├── rules/                          # Lean rules (identity + routing)
-│   ├── core.mdc                    # Always-applied (~100 lines)
-│   ├── account-manager.mdc         # Agent-requested (Salesforce + sync)
-│   ├── solutions-architect.mdc     # Agent-requested (platform expertise)
-│   ├── editor-shoppy.mdc           # Agent-requested (drafting + values)
-│   ├── competebot.mdc              # Agent-requested (competitive intel)
-│   ├── se-coach.mdc                # Agent-requested (coaching + evaluation)
-│   ├── research-methodology.mdc    # Agent-requested (data analysis)
-│   ├── merchant-context.mdc        # Glob: merchants/**/*.md
-│   └── task-context.mdc            # Glob: tasks/**
+├── always-loaded-instructions.md   # Universal rules (~50 lines)
+│
+├── agents/                         # 20 specialized subagents
+│   ├── orchestration/
+│   │   └── orchestrator.md         # Routing + multi-agent sequencing
+│   ├── research/
+│   │   ├── platform-researcher.md  # Shopify features, pricing, APIs
+│   │   ├── competitive-researcher.md # Competitive intelligence gathering
+│   │   └── api-specialist.md       # GraphQL/API validation
+│   ├── design/
+│   │   └── solution-designer.md    # Technical architecture design
+│   ├── content/
+│   │   ├── content-drafter.md      # Email/proposal drafting
+│   │   ├── content-editor.md       # Content polish
+│   │   └── values-guardian.md      # Strategic review
+│   ├── merchant-ops/
+│   │   ├── context-syncer.md       # Gmail/Slack/Drive sync
+│   │   ├── salesforce-writer.md    # Salesforce field updates
+│   │   └── merchant-folder-manager.md # Folder operations
+│   ├── evaluation/
+│   │   ├── call-evaluator.md       # Competency ratings
+│   │   └── enneagram-coach.md      # Type-specific coaching
+│   ├── competitive/
+│   │   ├── competitive-researcher.md # Intel gathering
+│   │   └── competitive-positioner.md # Strategy/objection handling
+│   ├── feedback/
+│   │   └── product-feedback-drafter.md # Gap documentation
+│   └── background/
+│       ├── merchant-context-loader.md # Auto-loads on merchant files
+│       ├── task-context-loader.md     # Auto-loads on task files
+│       └── research-quality-validator.md # Framework enforcement
 │
 ├── skills/                         # Progressive-loading workflows
 │   ├── daily-briefing/             # Morning + EOD + standup briefings
 │   ├── merchant-sync/              # Context sync with incremental intelligence
-│   ├── merchant-research/          # BigQuery-powered analysis [NEW]
+│   ├── merchant-research/          # BigQuery-powered analysis
 │   ├── call-prep/                  # Call preparation digests
 │   ├── prioritization/             # Work prioritization
 │   ├── setup/                      # Onboarding
 │   ├── troubleshooting/            # MCP diagnostics
 │   ├── se-ntral-ops/               # SE-NTRAL integration
-│   └── workspace-review/           # OODA review loop
+│   ├── workspace-review/           # OODA review loop
+│   └── competitive-intelligence/   # Battle cards, positioning [NEW v11.0]
 │
-queries/                            # BigQuery query library (48+ SQL files) [NEW]
+queries/                            # BigQuery query library (48+ SQL files)
 ```
 
 **How it works:**
-- `core.mdc` loads on every interaction — reads `personal-config.md`
-- Agent rules load only when the AI decides they're relevant (by description match)
-- Glob rules auto-attach when you open merchant or task files
+- `always-loaded-instructions.md` loads universal principles (~50 lines, 48% reduction from v10.3)
+- Subagents load automatically via description-based intelligent routing
+- Background subagents auto-trigger on glob patterns (merchants/**/*.md, tasks/**)
 - Skills load progressively: SKILL.md first, then references/ on demand
+- **75% of operations use fast model** (2-3x speed improvement)
+- **5 parallel execution pools** for simultaneous operations
 
 ## Setup
 
@@ -75,8 +99,10 @@ Just ask naturally — the orchestrator routes automatically:
 ## What's Shared vs Personal
 
 **Shared via Git (everyone gets updates):**
-- `.cursor/rules/` — all rules
+- `.cursor/always-loaded-instructions.md` — universal principles
+- `.cursor/agents/` — all 20 subagents
 - `.cursor/skills/` — all skills (each skill owns its own templates in `references/`)
+- `.cursor/rules/archive-v10.3/` — archived MDC files (rollback reference)
 - `queries/` — BigQuery query library
 - `reference/` — shared reference docs and templates not owned by a single skill
 - `tasks/schema.json`, `.cursorignore`, `.gitignore`
@@ -106,6 +132,8 @@ Cursor shows a notification when updates are available if git tracking is config
 
 ## Version
 
-**v10.1.0 — ProServe** (February 9, 2026)
+**v11.0.0 — Cursor 2.4 Subagent Architecture** (February 11, 2026)
 
-See [CHANGELOG.md](CHANGELOG.md) for full history.
+Major architecture transformation: 9 MDC agents → 20 specialized subagents with 45% context reduction, 75% fast model usage, and 5 parallel execution pools.
+
+See [CHANGELOG.md](CHANGELOG.md) for full history and [.cursor/agents/MIGRATION-SUMMARY.md](.cursor/agents/MIGRATION-SUMMARY.md) for migration details.
