@@ -4,7 +4,7 @@
     {
       "label": "🔄 Update SE Assistant",
       "type": "shell",
-      "command": "bash workflows/core/update-se-assistant.sh",
+      "command": "git pull origin main --no-rebase",
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",
@@ -30,7 +30,7 @@
     {
       "label": "🔎 Sync Preflight (Local)",
       "type": "shell",
-      "command": "python3 workflows/core/sync-preflight.py",
+      "command": "python3 .cursor/skills/merchant-sync/scripts/sync-preflight.py",
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",
@@ -43,7 +43,7 @@
     {
       "label": "🧹 Normalize Sync History",
       "type": "shell",
-      "command": "python3 workflows/core/normalize-sync-history.py",
+      "command": "python3 .cursor/skills/merchant-sync/scripts/normalize-sync-history.py",
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",

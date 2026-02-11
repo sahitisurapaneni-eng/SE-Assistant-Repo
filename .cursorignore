@@ -1,0 +1,13 @@
+# Exclude raw merchant data from code indexing (too noisy for search)
+merchants/*/raw-files/emails/
+merchants/*/raw-files/meeting-notes/
+merchants/archive/
+
+# Exclude archived tasks
+tasks/archive/
+
+# OS and temp files
+.DS_Store
+*.tmp
+*.bak
+*.log

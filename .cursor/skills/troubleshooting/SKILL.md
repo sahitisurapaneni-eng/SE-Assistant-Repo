@@ -1,0 +1,61 @@
+---
+name: troubleshooting
+description: Diagnose and resolve MCP connection issues, authentication failures, and configuration errors. Auto-invoked on MCP errors, "not connected", "unauthorized", "red dot" indicators.
+---
+
+# Troubleshooting Skill
+
+---
+
+## Back to Basics (ALWAYS Try First)
+
+```bash
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
+# Quit Cursor (Cmd+Q) → Reopen → Authenticate when prompted
+```
+
+**Resolves 70%+ of issues.** Check status indicator — should turn green within 15 seconds.
+
+---
+
+## Anti-Rabbit-Hole Rules
+
+**DO NOT:** Create repos, install global packages, modify system files, build custom MCP servers, or bypass auth.
+**DO:** Start simple, compare against templates in `references/mcp-templates.md`, ask before changing config, validate one level at a time.
+
+---
+
+## Validation Hierarchy (stop at first failure)
+
+**Level 1 — JSON Syntax:** `cat ~/.cursor/mcp.json | python3 -m json.tool`. Auto-fix if broken.
+**Level 2 — Required Fields:** Compare each MCP against templates in `references/mcp-templates.md`. Auto-fix if missing.
+**Level 3 — Authentication:** Test with simple tool call. Show issue, guide user through auth. DO NOT auto-fix.
+**Level 4 — Prerequisites:** Check node, uvx, gcloud, WARP. Show missing + install instructions. DO NOT auto-fix.
+
+---
+
+## Status Indicators
+
+| Color | Meaning | Action |
+|-------|---------|--------|
+| 🟢 Green | Connected | None |
+| 🟡 Yellow | Partial | Check specific MCP in templates |
+| 🔴 Red | Failed | Back to Basics first |
+| ⚪ Gray | Not initialized | Enable Agent mode, restart |
+
+---
+
+## Escalation
+
+| MCP | Channel |
+|-----|---------|
+| All | `#model-context-protocol` |
+| revenue-mcp | `#help-revenue-funnel` |
+| scout | `#help-scout` |
+| gworkspace | `#gworkspace-mcp` |
+| dev-mcp | `#dev-up` |
+| Network/VPN | `#help-it` |
+
+---
+
+**Templates and diagnostics:** See `references/mcp-templates.md`
