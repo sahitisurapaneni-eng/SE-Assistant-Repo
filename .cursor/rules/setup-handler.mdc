@@ -188,7 +188,7 @@ cat ~/.cursor/mcp.json 2>/dev/null || echo "{}"
    - If still stuck, escalate to `#help-it` (this is typically outside Cursor/MCP configuration)
 
 4. **Prerequisites bootstrap (common blockers) — install what we can immediately:**
-   - **Goal:** Prevent the “all MCPs red / `no server found`” failure mode caused by missing executables (`brew`, `uvx`, `node`/`npx`, `gcloud`).
+   - **Goal:** Prevent the “all MCPs red / `no server found`” failure mode caused by missing executables (`brew`, `uvx`, `node`/`npx`, `gcloud`) or misconfigured package sources (`uv.toml` index-strategy).
    - **Important:** This step **requires manual copy/paste into Terminal** because macOS may prompt for your **admin password**.
      - You **won’t see any characters** as you type your password (this is normal on macOS).
      - If you’re not on macOS, skip Homebrew steps and install equivalents for your OS.
@@ -222,14 +222,34 @@ if ! command -v gcloud >/dev/null 2>&1; then
   brew install --cask google-cloud-sdk
 fi
 
-# 5) Sanity check
+# 5) Ensure Quick CLI exists (needed for se-ntral MCP)
+if ! command -v quick >/dev/null 2>&1; then
+  echo "quick not found → installing Quick CLI..."
+  npm i -g @shopify/quick
+fi
+
+# 6) Fix uv index-strategy (prevents shopify-mcp-bridge install failures)
+# The real packages are on pkgs.shopify.io, not public PyPI
+if [ -f ~/.config/uv/uv.toml ]; then
+  if grep -q 'index-strategy = "first-index"' ~/.config/uv/uv.toml; then
+    echo "Fixing uv index-strategy for Shopify packages..."
+    sed -i '' 's/index-strategy = "first-index"/index-strategy = "unsafe-best-match"/' ~/.config/uv/uv.toml
+    echo "✓ Updated uv.toml index-strategy"
+  else
+    echo "✓ uv.toml index-strategy already correct"
+  fi
+fi
+
+# 7) Sanity check
 echo "brew: $(command -v brew || true)"
 echo "uvx:  $(command -v uvx || true)"
 echo "npx:  $(command -v npx || true)"
 echo "gcloud: $(command -v gcloud || true)"
+echo "quick: $(command -v quick || true)"
 uvx --version || true
 npx --version || true
 gcloud --version || true
+quick --version || true
 ```
 
    **Then explicitly tell the user:**
@@ -252,6 +272,11 @@ gcloud auth application-default login
 mkdir -p ~/.gworkspace_mcp
 # Replace the filename below with the one you downloaded
 mv ~/Downloads/gworkspace_mcp_client_secrets.json ~/.gworkspace_mcp/gworkspace_mcp_client_secrets.json
+```
+
+6. **Quick CLI auth (one-time) — required for se-ntral MCP:**
+```bash
+quick auth
 ```
 
 7. **Apply the 30-second reset (then restart Cursor):**

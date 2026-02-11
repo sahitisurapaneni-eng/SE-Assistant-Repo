@@ -1,5 +1,173 @@
 # SE Assistant - Changelog
 
+## v9.5.1 - February 10, 2026
+
+### SE-NTRAL MCP Search Scope Fix
+
+**Summary:** Restricted SE-NTRAL MCP search to `search_site` (site_id: `se-ntral`) only. `search_global` is now explicitly prohibited.
+
+**Problem:** `search_global` searches across all indexed Quick sites, not just SE-NTRAL. This caused cross-site data leakage — results from other Quick sites were returned alongside SE-NTRAL content.
+
+**Solution:** Added hard guardrail requiring `search_site` (site_id: `se-ntral`) only. `search_global` is now explicitly prohibited.
+
+**Changes:**
+- `.cursor/rules/orchestrator.mdc` — AI Self-Check: `search_global` → `search_site` with explicit prohibition
+- `workflows/reference/se-ntral-mcp-reference.md` — New Section 0: Search Scope Guardrail (CRITICAL) with rationale and context; updated TL;DR
+
+---
+
+## v9.2.3 - February 4, 2026
+
+### Task Creation Hardening
+
+**Summary:** Improved automatic task creation during merchant sync. When actionable context is discovered (questions, next steps, deadlines, scheduling needs), tasks are now created automatically with `userAccepted: false`.
+
+**Problem:** During sync, actionable items were being saved to merchant folders but tasks weren't being created for SE follow-up. This required manual task creation after the fact.
+
+**Solution:** Added explicit actionable context detection with clear criteria and examples. Task creation is now a defined step in the sync workflow.
+
+**Changes:**
+- ✅ **New Section 6.1.1**: Added "Actionable Context Detection" to merchant-sync-protocol.md with:
+  - What qualifies as actionable (table with categories and priority guidance)
+  - Detection patterns (explicit assignments, deadlines, follow-ups, questions, commitments)
+  - Task creation rules and examples
+  - When NOT to create tasks
+- ✅ **Updated TL;DR**: Added "scan for actionable items → create tasks" to sync flow summary
+- ✅ **Updated sync output**: "Tasks Created" section is now always included (even if 0)
+- ✅ **AI Self-Check**: Added sync-specific checklist items in orchestrator.mdc
+- ✅ **Account Manager sync steps**: Added explicit "Scan for actionable items and create tasks" as Step 2
+- ✅ **Cross-references**: Linked task-sync-protocol.md to merchant-sync-protocol.md Section 6.1.1
+
+**Files Modified:**
+- `workflows/core/merchant-sync-protocol.md` (v1.1 → v1.2, new Section 6.1.1, updated output format)
+- `.cursor/rules/orchestrator.mdc` (AI Self-Check additions)
+- `.cursor/rules/account-manager.mdc` (sync execution Step 2)
+- `workflows/core/task-sync-protocol.md` (integration note)
+- `CHANGELOG.md` (release notes)
+
+### MCP Troubleshooting Escalation Channel Fix
+
+**Summary:** Fixed escalation channels to direct users to the correct Slack channels. `dev` tool issues should go to #dev-up (Environments team), not #help-it.
+
+**Changes:**
+- ✅ **Escalation routing**: `dev` tool issues → [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) (Environments team owns `dev`)
+- ✅ **Hyperlinks added**: All Slack channel references now include clickable links
+- ✅ **Section F updated**: Added #dev-up and #help-it with proper routing guidance
+- ✅ **Version bump**: troubleshooting.mdc v8.11.6 → v8.11.7
+
+**Credit:** Nam Pham (IT) for escalation channel guidance.
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (escalation channels, hyperlinks, version history)
+
+---
+
+## v9.2.2 - February 3, 2026
+
+### MCP Troubleshooting Hardening (Continued)
+
+**Summary:** Added token comparison diagnostic to Issue 14 for cases where `dev update` doesn't resolve the shopify-mcp-bridge installation issue.
+
+**Changes:**
+- ✅ **Token diagnostic**: Added command to compare local dev token with GCS-stored token
+- ✅ **Version bump**: troubleshooting.mdc v8.11.5 → v8.11.6
+
+**Credit:** Nam Pham (IT) for the diagnostic command.
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (Issue 14 token diagnostic, version history)
+- `CHANGELOG.md` (release notes)
+
+---
+
+## v9.2.1 - February 3, 2026
+
+### MCP Troubleshooting Hardening
+
+**Summary:** Fixed incorrect `pypi.shopify.io` references in troubleshooting guide. This hostname does not exist and was causing confusion. The correct package source is `pkgs.shopify.io` (Cloudsmith).
+
+**Changes:**
+- ✅ **Issue 14 rewrite**: Replaced invalid `pypi.shopify.io` DNS troubleshooting with correct root cause (uv.toml index-strategy)
+- ✅ **Primary fix**: Update `dev` tool (auto-syncs tokens for `pkgs.shopify.io`)
+- ✅ **Fallback fix**: Manual `uv.toml` edit to change `index-strategy` from `"first-index"` to `"unsafe-best-match"`
+- ✅ **Setup integration**: Added uv.toml index-strategy check to prerequisites bootstrap
+- ✅ **Version bump**: troubleshooting.mdc v8.11.4 → v8.11.5
+
+**Files Modified:**
+- `.cursor/rules/troubleshooting.mdc` (Issue 14 rewrite, version history)
+- `.cursor/rules/setup-handler.mdc` (uv.toml check in Step 1.5 prerequisites)
+- `CHANGELOG.md` (release notes)
+
+---
+
+## v9.3 - January 30, 2026
+
+### Quick CLI Setup for SE-NTRAL MCP
+
+**Summary:** Added Quick CLI installation and authentication to automated setup workflow for se-ntral MCP support.
+
+**Changes:**
+- ✅ **Setup integration**: Quick CLI install/auth added to prerequisites bootstrap (setup-handler.mdc Step 1.5)
+- ✅ **Documentation**: Updated troubleshooting.mdc with se-ntral installation commands
+
+**Files Modified:**
+- `.cursor/rules/setup-handler.mdc` (Quick CLI install + auth steps)
+- `.cursor/rules/troubleshooting.mdc` (se-ntral MCP installation docs)
+
+### PDF Processing for Multi-LLM Support
+
+**Summary:** Added automatic PDF-to-markdown conversion during merchant sync to enable Cursor Chat analysis with any LLM model (GPT-4, Claude, etc.).
+
+**Changes:**
+- ✅ **New utility**: `workflows/core/pdf-to-markdown.py` - Convert PDFs to markdown with table extraction, scanned PDF detection, and batch processing
+- ✅ **Merchant sync integration**: Auto-convert PDFs in `raw-files/documents/` and `raw-files/key-resources/` during sync (non-blocking)
+- ✅ **Sync reporting**: PDF conversion stats included in sync summary with clickable markdown links
+- ✅ **Documentation**: Compressed agent integration (22 lines), comprehensive developer docs in `workflows/core/README.md`
+
+**Files Added/Modified:**
+- `workflows/core/pdf-to-markdown.py` (NEW)
+- `workflows/core/README.md` (NEW)
+- `workflows/core/merchant-sync-protocol.md` (PDF processing section added)
+- `.cursor/rules/account-manager.mdc` (PDF processing integration - Section 11.7)
+
+### Merchant Archiving
+
+**Summary:** Added automatic detection and archiving of closed/launched merchants to keep workspace organized and focused on active deals.
+
+**Changes:**
+- ✅ **New utility**: `workflows/core/archive-merchant.sh` - Git-based folder archiving with history preservation
+- ✅ **Sync integration**: Auto-detect closed merchants after sync, prompt SE to archive
+- ✅ **Archive structure**: `merchants/archive/[Name]/` with briefing note and Salesforce status tracking
+- ✅ **Reversible workflow**: Simple unarchive command to restore merchants to active folder
+
+**Archive Triggers:**
+- Closed Lost opportunities (🔴)
+- Successfully Launched merchants (✅)
+- Closed Other statuses (⚫)
+
+**Files Added/Modified:**
+- `workflows/core/archive-merchant.sh` (NEW)
+- `.cursor/rules/account-manager.mdc` (Merchant Archiving - Section 13)
+- `workflows/core/merchant-sync-protocol.md` (Archive detection - Section 10)
+
+**Hotfix (Feb 2, 2026):** Added activity-based unarchiving - when updating archived merchant, automatically detects new emails/Slack/Drive activity or Salesforce status changes and prompts to restore to active folder. Only triggers for explicitly targeted merchants, not bulk syncs.
+
+### SE Compensation Model Context (2026)
+
+**Summary:** Updated agent context to reflect 2026 SE compensation model changes (team-target + billed revenue vs individual quota).
+
+**Changes:**
+- ✅ **Centralized context**: Added SE Role Context to orchestrator Section 0.1.1
+- ✅ **Agent updates**: Orchestrator, Account Manager, SE Coach now reference 2026 team-based compensation model
+- ✅ **Implications**: Prioritization advice emphasizes long-term merchant value over quick-close incentives
+
+**Files Modified:**
+- `.cursor/rules/orchestrator.mdc` (SE Role Context - Section 0.1.1)
+- `.cursor/rules/account-manager.mdc` (removed duplicate, references orchestrator)
+- `.cursor/rules/se-coach.mdc` (coaching implications updated)
+- `templates/personal-config-template.md` (compensation model documented)
+- `workflows/reference/se-playbook-reference.md` (flagged outdated 2025 model)
+
 ## v9.2 - January 28, 2026
 
 ### Task Manager Foundations + Product Feedback Capability
@@ -137,7 +305,7 @@ Major agent documentation overhaul focused on context efficiency, better routing
 - ✅ **Data Portal MCP prerequisite**: Setup now checks for `gcloud` and guides users through installing **Google Cloud SDK** (`brew install --cask google-cloud-sdk`) plus the required auth command: `gcloud auth application-default login`.
 - ✅ **VPN / “partially connected” hardening**: Setup + troubleshooting now call out **Cloudflare WARP (Shopify network security)** as a shared prerequisite for many internal tools/MCPs, and provides a concrete checklist for **“VPN not connected” / “VPN partially connected”** states (WARP + Zero Trust connected, Gateway with WARP/DoH, avoid conflicting third‑party VPNs).
 - ✅ **Internal package / registry hardening (Slack + Vault search MCPs)**: Setup + troubleshooting now explicitly call out Shopify’s internal npm registry requirements for MCPs installed via `npx` (e.g., `playground-slack-mcp`, `vault-set-search`) and point to the official Shopify dev tool setup guide when installs fail due to auth/registry issues.
-- ✅ **shopify-mcp-bridge DNS hardening**: Troubleshooting now includes a dedicated path for when `pypi.shopify.io` is not reachable (DNS/network), which prevents `shopify-mcp-bridge` from installing/running and cascades into “no server found” for many MCPs.
+- ✅ **shopify-mcp-bridge installation hardening**: Troubleshooting now includes a dedicated path for when `shopify-mcp-bridge` fails to install (uv.toml index-strategy issue with `pkgs.shopify.io`), which cascades into "no server found" for many MCPs.
 - ✅ **Drive folder prompt**: Example folder name changed from “Will SE - Opportunities” → **“Opportunities”**.
 - ✅ **CloudDo permit clarity**: Setup copy now clarifies you can skip re-claiming if the permit is already claimed but still pending release.
 - ✅ **gworkspace secrets guidance**: Setup explicitly points users to the README for the download link and includes the next-step file move into `~/.gworkspace_mcp/`.

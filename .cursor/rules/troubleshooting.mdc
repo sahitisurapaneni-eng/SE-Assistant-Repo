@@ -2,7 +2,7 @@
 alwaysApply: false
 description: Handles MCP server troubleshooting, authentication issues, and configuration validation. Proactively validates and repairs ~/.cursor/mcp.json using JSON templates for all relevant MCPs. Auto-fixes common issues (auth failures, connection errors, missing credentials, URL-decoded cookies). Provides diagnostic procedures for PII permissions, OAuth failures, Gumloop 403, Slack tokens, gworkspace secrets. Triggered by MCP errors, "not connected", "unauthorized", auth failures, configuration issues, troubleshooting requests.
 ---
-# MCP Troubleshooting Agent v8.11.4
+# MCP Troubleshooting Agent v8.11.7
 
 ## Purpose
 I diagnose and fix MCP server connection issues, authentication failures, and configuration errors. I validate and repair `~/.cursor/mcp.json` configuration, provide diagnostic procedures for common MCP problems, and help restore MCP connectivity quickly.
@@ -337,13 +337,20 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 **JSON Template (matches common local installs):**
 ```json
 {
+  "type": "stdio",
   "command": "quick",
   "args": ["mcp", "se-ntral"]
 }
 ```
 
-**Required Fields:** `command`, `args`  
-**Common Issue:** `quick` not found on PATH → install/configure Quick CLI (Shopify internal tooling)
+**Required Fields:** `type`, `command`, `args`  
+**Prerequisites:** Quick CLI must be installed and authenticated  
+**Installation:**
+```bash
+npm i -g @shopify/quick
+quick auth
+```
+**Common Issue:** `quick` not found on PATH → install Quick CLI (see above)
 
 **Task read workflow (guardrail: read-only unless explicitly asked):**
 - Discover collections: `user-se-ntral-list_collections` → confirm `user_tasks`
@@ -767,7 +774,7 @@ uvx --reinstall shopify-mcp-bridge
 2. Toggle off/on (or pause, then reconnect), then retry.
 3. If you’re also using another VPN, pause it temporarily; some VPNs require split tunnel mode to work alongside WARP.
 4. Restart your device if the UI is stuck in a bad state.
-5. If still stuck: ask in `#help-it` (this is usually outside Cursor/MCP configuration).
+5. If still stuck: ask in [#help-it](https://shopify.slack.com/archives/C030RF71R) (this is usually outside Cursor/MCP configuration).
 
 **Vault references (internal):**
 - `https://vault.shopify.io/docs/technology-and-tools/222-Tools-for-Shopifolk/Cloudflare-WARP-FAQ`
@@ -775,44 +782,84 @@ uvx --reinstall shopify-mcp-bridge
 
 ---
 
-### Issue 14: `pypi.shopify.io` not reachable (DNS/network) → `shopify-mcp-bridge` can’t install/run
+### Issue 14: shopify-mcp-bridge installation fails / package not found
 
 **Symptoms:**
-- Errors like: “`pypi.shopify.io` is not reachable”, “DNS issue”, “could not resolve host”
-- Many MCPs fail with **“no server found”** because they depend on `shopify-mcp-bridge` (installed/launched via `uvx`)
-- This often presents as: **`dev-mcp` works** but most other MCPs fail together
+- "Package 'shopify-mcp-bridge' does not provide any executables"
+- MCPs stuck on red with "no server found"
+- Multiple internal MCPs fail together (while `dev-mcp` still works)
+- NXDOMAIN errors when `uvx` tries to install packages
 
-**Why this breaks MCPs:**
-- A large portion of internal MCPs are started via **`uvx shopify-mcp-bridge`**
-- If your machine can’t resolve/reach `pypi.shopify.io`, `uvx` cannot fetch/install/update dependencies, and the bridge process won’t start
+**Root Cause:**
+The `uv` package manager config (`~/.config/uv/uv.toml`) has `index-strategy = "first-index"` which tries public PyPI first. This causes either:
+- NXDOMAIN errors for invalid/non-existent hostnames
+- Finding a fake `shopify-mcp-bridge` package on public PyPI instead of Shopify's real one
 
-**Fix checklist (macOS):**
-1. Confirm **Cloudflare WARP** is fully connected (see Issue 13)
-2. In Terminal, run quick DNS + reachability checks:
+The real `shopify-mcp-bridge` package lives on **`pkgs.shopify.io`** (Cloudsmith), which is configured as an extra-index but wasn't being prioritized.
+
+**Primary Fix: Update dev tool (recommended)**
+
+Running the latest version of `dev` automatically obtains and syncs a token used to access `pkgs.shopify.io`:
 
 ```bash
-# DNS resolution
-dig +short pypi.shopify.io || true
+# Update dev tool to latest
+dev update
 
-# HTTPS reachability (should return headers; any “Could not resolve host” indicates DNS failure)
-curl -I https://pypi.shopify.io/ 2>/dev/null | head -n 5 || true
-
-# If you see DNS failures, flush macOS DNS caches:
-sudo dscacheutil -flushcache
-sudo killall -HUP mDNSResponder
+# Verify it's working
+dev --version
 ```
 
-3. If you use another VPN (in addition to WARP), pause it temporarily and retry the checks above.
-4. Once `pypi.shopify.io` is reachable, restart MCP processes:
-
+After updating, restart MCP processes:
 ```bash
 pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" || true
 ```
 
-5. If it still can’t resolve, escalate to `#help-it` (this is network/DNS, not Cursor config).
+Then quit Cursor (Cmd+Q) and reopen. MCPs should connect.
 
-**Notes:**
-- Don’t “disable VPN” if your “VPN” is actually **Cloudflare WARP** — WARP is required for many Shopify services.
+**Fallback Fix: Edit uv.toml manually**
+
+If you can't update `dev` immediately, edit `~/.config/uv/uv.toml` and change `index-strategy` from `"first-index"` to `"unsafe-best-match"`:
+
+```bash
+# Quick one-liner fix
+sed -i '' 's/index-strategy = "first-index"/index-strategy = "unsafe-best-match"/' ~/.config/uv/uv.toml
+```
+
+Or manually edit the file:
+```toml
+# ~/.config/uv/uv.toml
+extra-index-url = ["https://token:xxx@pkgs.shopify.io/basic/data/python/simple/"]
+index-url = "https://pypi.python.org/simple"
+# Changed from "first-index" to "unsafe-best-match"
+index-strategy = "unsafe-best-match"
+```
+
+After editing, restart MCP processes:
+```bash
+pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp" || true
+```
+
+Quit Cursor (Cmd+Q) → Reopen → Authenticate OAuth prompts → MCPs should turn green.
+
+**Key Insight:** The packages come from `pkgs.shopify.io` (Cloudsmith). The `index-strategy` fix makes `uvx` prioritize the correct package source.
+
+**Still failing after `dev update`?**
+
+Check if your local token matches the latest in GCS:
+```bash
+diff <(cat ~/.local/run/dev/private/dev-tokens/cloudsmith/shopify/data/latest) \
+     <(gcloud storage cat gs://dev-tokens/cloudsmith/shopify/data/latest) \
+     > /dev/null && echo "token match" || echo "token not match"
+```
+
+If tokens don't match, the `dev` tool may not have synced correctly. Try:
+1. Run `dev update` again
+2. If still mismatched, escalate to [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) (Environments team owns `dev`)
+
+**Other checks:**
+1. Confirm **Cloudflare WARP** is fully connected (see Issue 13)
+2. If you use another VPN (in addition to WARP), pause it temporarily
+3. If still stuck, escalate to [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) for `dev` tool issues or [#help-it](https://shopify.slack.com/archives/C030RF71R) for network/VPN issues
 
 ---
 
@@ -854,16 +901,35 @@ Then reload: `source ~/.zshrc`
 - User explicitly asks for human help
 
 **Escalation channels:**
-- General MCP: #model-context-protocol
-- Revenue MCP: #help-revenue-funnel
-- Scout: #help-scout
+- General MCP: [#model-context-protocol](https://shopify.slack.com/archives/C06V1CWJWEX)
+- Revenue MCP: [#help-revenue-funnel](https://shopify.slack.com/archives/C087X4TK5DJ)
+- Scout: [#help-scout](https://shopify.slack.com/archives/C02NXKWJWCX)
 - Slack MCP: Repo issues on GitHub
-- gworkspace: #gworkspace-mcp
-- Setup issues: #dev-environment-setup
+- gworkspace: [#gworkspace-mcp](https://shopify.slack.com/archives/C08LR8KTEBB)
+- dev tool issues: [#dev-up](https://shopify.slack.com/archives/C0Q0DSZR8) (Environments team)
+- Network/VPN issues: [#help-it](https://shopify.slack.com/archives/C030RF71R)
+- Setup issues: [#dev-environment-setup](https://shopify.slack.com/archives/C01A1QEQFP0)
 
 ---
 
 ## Version History
+
+**v8.11.7 (Feb 3, 2026)**
+- Fixed escalation channels: `dev` tool issues → #dev-up (Environments team), network/VPN → #help-it
+- Added hyperlinks to all Slack channel references
+- Updated Section F escalation channels with proper links
+- Credit: Nam Pham (IT) for escalation channel guidance
+
+**v8.11.6 (Feb 3, 2026)**
+- Added token comparison diagnostic for Issue 14 (checks if dev token matches GCS)
+- Credit: Nam Pham (IT) for the diagnostic command
+
+**v8.11.5 (Feb 3, 2026)**
+- Fixed Issue 14: Removed incorrect `pypi.shopify.io` reference (hostname does not exist)
+- Issue 14 now correctly identifies root cause: `uv.toml` index-strategy configuration
+- Added primary fix: Update `dev` tool (auto-syncs tokens for `pkgs.shopify.io`)
+- Added fallback fix: Manual `uv.toml` edit to change index-strategy
+- Correct package source is `pkgs.shopify.io` (Cloudsmith)
 
 **v2.3 (Dec 15, 2025)**
 - Streamlined for efficiency: removed redundant sections
