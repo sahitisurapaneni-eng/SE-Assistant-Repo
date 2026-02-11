@@ -170,6 +170,22 @@ Every feature from v9.5 has a documented v10 destination. Full audit confirmed a
 
 ---
 
+## v9.5.1 - February 10, 2026
+
+### SE-NTRAL MCP Search Scope Fix
+
+**Summary:** Restricted SE-NTRAL MCP search to `search_site` (site_id: `se-ntral`) only. `search_global` is now explicitly prohibited.
+
+**Problem:** `search_global` searches across all indexed Quick sites, not just SE-NTRAL. This caused cross-site data leakage — results from other Quick sites were returned alongside SE-NTRAL content.
+
+**Solution:** Added hard guardrail requiring `search_site` (site_id: `se-ntral`) only. `search_global` is now explicitly prohibited.
+
+**Changes:**
+- SE-NTRAL ops skill — Search scope guardrail with explicit `search_global` prohibition
+- SE-NTRAL reference — New Section 0: Search Scope Guardrail (CRITICAL) with rationale and context
+
+---
+
 ## v9.2.3 (February 4, 2026)
 
 - Task creation hardening, MCP troubleshooting escalation fixes

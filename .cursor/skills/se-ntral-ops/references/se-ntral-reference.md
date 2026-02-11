@@ -4,15 +4,32 @@
 
 ---
 
+## Search Scope Guardrail (CRITICAL)
+
+**ONLY use `search_site`** with `site_id: "se-ntral"` when querying SE-NTRAL. **NEVER use `search_global`.**
+
+### Why this matters
+`search_global` searches across **all indexed Quick sites**, not just SE-NTRAL. Results can leak from other Quick sites (dev/playground/sandbox) containing draft, test, or unrelated content. This produces unreliable results and conflates SE-NTRAL collaborative intelligence with unvetted content.
+
+### Rule
+- **Use:** `search_site` with `site_id: "se-ntral"` — scoped to SE-NTRAL content only
+- **Never use:** `search_global` — returns cross-site results that bypass SE-NTRAL guardrails
+
+This is a **hard requirement**, not a suggestion.
+
+---
+
 ## SE-NTRAL MCP Guardrails
 
 ### Collection Allowlist/Denylist
 
 **Allowed Collections (strict allowlist):**
-- `merchants` - Merchant directory and profiles
-- `user_tasks` - User-specific tasks (filtered by owner email)
-- `files` - Merchant files and documents
-- `insights` - Cross-SE insights and patterns
+- `files` - Synced merchant file contents + metadata
+- `opportunities` - Opportunity index (who owns what)
+- `se_files` - Curated research/assessment notes
+- `se_tools` - SE tooling suggestions
+- `user_profiles` - SE contact info + Slack links
+- `user_tasks` - User-specific tasks (filtered by owner email from personal-config.md)
 
 **Denied Collections (never query):**
 - `se_performance` - Individual SE metrics (privacy)

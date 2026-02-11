@@ -41,10 +41,11 @@ When SE-NTRAL contradicts authoritative sources: flag explicitly, present both p
 
 ## Guardrails
 
-1. Strict allowlist/denylist for collections (see `references/se-ntral-reference.md`)
-2. Merchant context only — no SE performance analysis
-3. Filter `user_tasks` by `owner === target_email` (from personal-config.md)
-4. No PII exposure in queries
+1. **Search scope:** ONLY use `search_site` (site_id: `se-ntral`). NEVER use `search_global` — it leaks cross-site data.
+2. Strict allowlist/denylist for collections (see `references/se-ntral-reference.md`)
+3. Merchant context only — no SE performance analysis
+4. Filter `user_tasks` by `owner === target_email` (from personal-config.md)
+5. No PII exposure in queries
 
 ---
 
