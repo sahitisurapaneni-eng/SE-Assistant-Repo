@@ -105,6 +105,28 @@ When building new features, follow the composable architecture:
 
 ---
 
+## Pre-PR Validation
+
+Before creating a PR, run the workspace validator:
+
+```bash
+python3 tests/validate-workspace.py
+```
+
+This checks:
+- **YAML frontmatter** — all skills, agents, and rules have required fields
+- **Reference integrity** — all file paths in skills/agents point to existing files
+- **Version hygiene** — no hardcoded version strings (only `VERSION` file)
+- **Routing conflicts** — flags overlapping descriptions across agents/skills/rules
+- **SE-NTRAL compatibility** — critical files and guardrails are in place
+- **Essential files** — core infrastructure files exist
+
+The validator also runs as a VS Code task: `Validate Workspace` (Cmd+Shift+P → Tasks: Run Task).
+
+PRs with validation failures will not be merged.
+
+---
+
 ## Code Review Focus Areas
 
 When reviewing PRs, check for:

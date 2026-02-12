@@ -41,6 +41,19 @@
       "detail": "Local-only preflight (no MCP calls): shows last sync + stale buckets + whether Drive is scoped"
     },
     {
+      "label": "✅ Validate Workspace",
+      "type": "shell",
+      "command": "python3 tests/validate-workspace.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true,
+        "showReuseMessage": false
+      },
+      "detail": "Run structural validation (frontmatter, references, versions, routing, SE-NTRAL compatibility)"
+    },
+    {
       "label": "🧹 Normalize Sync History",
       "type": "shell",
       "command": "python3 .cursor/skills/merchant-sync/scripts/normalize-sync-history.py",

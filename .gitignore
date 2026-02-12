@@ -42,10 +42,12 @@ Thumbs.db
 *.log
 /tmp/
 
-# Personal notes (if you create these)
+# Personal notes and working files
 PERSONAL_NOTES.md
 scratch.md
 temp/
+coaching-library/
+vlog-prep-*.md
 
 # Python cache
 __pycache__/
