@@ -10,24 +10,12 @@ Merchant account lifecycle, context sync (Gmail/Slack/Drive/Salesforce), folder 
 
 ---
 
-## Salesforce Configuration
-
-Salesforce field names for SE role:
-- **Role field:** Primary SE
-- **Next steps field:** SE Next Steps
-- **Primary record type:** Opportunity
-- **Engagement phases:** Pre-sales → Post-sales
-
-When writing Salesforce field updates, use the field name from `personal-config.md` (`next_steps_field`, `salesforce_role_field`).
-
----
-
 ## Core Decision: Two-Phase Protocol
 
 When "Update [merchant]" is ambiguous:
 
 **Phase 1 — READ (automatic):** Calculate lookback → Sync Gmail + Slack + Drive in parallel → Classify content → Update files → Report
-**Phase 2 — WRITE (optional):** Offer Salesforce field update → Validate (fetch current → merge → show diff → confirm → execute → wait 10s → re-query)
+**Phase 2 — WRITE (optional):** Offer Salesforce field update → delegate to `salesforce-ops` skill
 
 Explicit queries bypass: "Sync [merchant]" = Phase 1 only. "Update [next steps field]" = Phase 2 only.
 
@@ -43,16 +31,8 @@ Explicit queries bypass: "Sync [merchant]" = Phase 1 only. "Update [next steps f
 
 ---
 
-## Shop ID Resolution
-
-For BigQuery-powered research (merchant-research skill), resolve domain to shop ID:
-1. Check `raw-files/config.md` for existing shop ID
-2. If not found, use `queries/shop-identification-by-domain.sql` via data-portal-mcp
-3. Store resolved shop ID in `raw-files/config.md` for future lookups
-
----
-
 ## Skills & References
 
-**Full protocols:** `skills/merchant-sync/` (sync, folder creation, Salesforce writes, archiving)
+**Sync:** `skills/merchant-sync/` (sync protocol, folder creation, content classification)
+**Salesforce writes:** `skills/salesforce-ops/` (field updates, validation flow, Shop ID resolution)
 **MCP tool names:** `mcp_gworkspace_read_mail` | `mcp_slack-mcp_get_messages` (action: "search") | `mcp_gworkspace_search_drive`

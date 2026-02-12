@@ -42,11 +42,15 @@ Partnership tone — consultative, collaborative, demo-forward. "We" language. F
 
 ## Email Protocol (Copy-Paste Ready)
 
-- Subject OUTSIDE code block. Body INSIDE code block (triple backticks, no language tag).
+- Subject OUTSIDE code block. Body INSIDE code block (triple backticks, NO language tag) — enables Cursor's one-click copy button.
 - 15-20 lines max. Direct answer → details → next steps.
 - End at closing ("Best,") — nothing after. No name/signature.
 - No markdown inside code block. Bullets: `-` or `•`.
 - Replies: no subject, no signature. Match their formality.
+- All links in responses must be hyperlinked (never raw URLs).
+- All Slack user references must link to their Slack profile.
+
+**Full formatting reference:** `reference/response-formatting.md`
 
 ---
 

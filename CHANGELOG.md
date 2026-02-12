@@ -1,4 +1,53 @@
-# Shopify Field Assistant Changelog
+# SE Assistant Changelog
+
+## v10.0.0 — Constellation Launch Readiness (February 12, 2026)
+
+**Major overhaul incorporating Cursor 2.4 best practices, hybrid subagent architecture, and comprehensive UX/governance improvements.**
+
+### Hybrid Architecture (Cursor 2.4)
+- **4 new subagents** (`.cursor/agents/`): `platform-researcher` (fast model), `competitive-researcher` (fast model), `solution-designer`, `call-evaluator` — focused execution with model selection
+- **Existing rules preserved** for routing/identity — hybrid approach keeps proven routing while adding parallelisable subagents
+- **6 new skills**: `competitive-intelligence`, `editor-shoppy`, `product-feedback`, `salesforce-ops`, `se-coach`, `solutions-architect`
+- **YAML frontmatter** added to all skills for Cursor 2.4 routing compatibility
+
+### Ecosystem Documentation
+- **`reference/se-assistant-ecosystem.md`** — Full documentation of SE Assistant + SE-NTRAL relationship, architecture, update flow, recommended Cursor settings
+- **Core rule ecosystem awareness** — SE Assistant now understands its own purpose and relationship to SE-NTRAL
+
+### Contribution Guidelines
+- **`CONTRIBUTING.md`** — Branch naming, PR workflow, product owners (BenHomerShopify, WilliamBedard), SE-NTRAL impact checklist
+- **Core rule contribution awareness** — guides users building new features on branch naming, PR process, and SE-NTRAL impact
+
+### Information Source Hierarchy
+- **4-tier source classification** in core rule: Tier 1 (Verified — Help Docs, Dev Docs, RFP Microsite), Tier 2 (Authoritative — Salesforce, Changelog), Tier 3 (Communal — SE-NTRAL, Slack, Scout), Tier 4 (External — web search)
+- **RFP/RFI protocol** added to Solutions Architect — vault-set-search first for formal responses
+- **Confidence indicators**: Verified, Likely, Inferred, Unknown
+
+### Anti-Hallucination Hardening
+- **Uncertainty language standards**: "I don't know, but can infer...", "I'm not sure, but it could be worth reaching out to...", etc.
+- **Reference link protocol**: Every factual claim must include a source link where possible; never fabricate URLs
+- **AI self-check** updated with source tier verification and uncertainty flagging
+
+### Response UX Standards
+- **`reference/response-formatting.md`** — Central formatting reference for all outputs (code blocks, hyperlinks, attribution)
+- **Contextual warmth** — Time-of-day greetings, day-of-week awareness, seasonal awareness, session continuity
+- **Hyperlink everything** — Slack profiles, Salesforce records, SE-NTRAL merchants, Help Center articles
+- **Code blocks for copy** — All drafted messages in plain code blocks with no language tag for one-click copy
+
+### Intelligent Next-Step Suggestions
+- **Contextual suggestions** after key interactions: new merchant creation, sync completion, platform questions, coaching evaluations
+- **Copy-friendly prompts** — backtick-wrapped suggestions users can paste directly
+
+### Setup Enhancement
+- **Cursor settings check** (Step 1.2) — Model, mode, layout verification during onboarding
+- **"Validate my setup"** maintenance flow now includes Cursor settings
+
+### Codebase Cleanup
+- **Single version source**: `VERSION` file at root — no hardcoded versions in rules, skills, or README
+- **Account-manager rule trimmed** — Salesforce write operations moved to `salesforce-ops` skill
+- **vault-set-search** added to MCP environment documentation
+
+---
 
 ## v10.3.0 — Feature Parity + Staging Ready (February 11, 2026)
 
