@@ -1,43 +1,57 @@
-# SE Assistant v10.3
+# SE Assistant
 
 AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
 
 ## Architecture
 
-v10.3 uses a **composable stack** — four layers that load progressively based on context:
+Hybrid composable stack — rules (identity/routing), subagents (focused execution), skills (workflows), glob rules (context):
 
 ```
 .cursor/
-├── rules/                          # Lean rules (identity + routing)
-│   ├── core.mdc                    # Always-applied (~100 lines)
-│   ├── account-manager.mdc         # Agent-requested (Salesforce + sync)
-│   ├── solutions-architect.mdc     # Agent-requested (platform expertise)
-│   ├── editor-shoppy.mdc           # Agent-requested (drafting + values)
-│   ├── competebot.mdc              # Agent-requested (competitive intel)
-│   ├── se-coach.mdc                # Agent-requested (coaching + evaluation)
-│   ├── research-methodology.mdc    # Agent-requested (data analysis)
+├── rules/                          # Always-on context + agent routing
+│   ├── core.mdc                    # Universal principles (alwaysApply)
+│   ├── account-manager.mdc         # Merchant lifecycle + sync routing
+│   ├── solutions-architect.mdc     # Platform expertise routing
+│   ├── editor-shoppy.mdc           # Drafting + values routing
+│   ├── competebot.mdc              # Competitive intel routing
+│   ├── se-coach.mdc                # Coaching + evaluation routing
+│   ├── research-methodology.mdc    # Data analysis framework
 │   ├── merchant-context.mdc        # Glob: merchants/**/*.md
 │   └── task-context.mdc            # Glob: tasks/**
 │
-├── skills/                         # Progressive-loading workflows
-│   ├── daily-briefing/             # Morning + EOD + standup briefings
-│   ├── merchant-sync/              # Context sync with incremental intelligence
-│   ├── merchant-research/          # BigQuery-powered analysis [NEW]
+├── agents/                         # Cursor 2.4 subagents (context-isolated)
+│   ├── platform-researcher.md      # Fast model — platform lookups
+│   ├── competitive-researcher.md   # Fast model — competitive research
+│   ├── solution-designer.md        # Architecture + solution design
+│   └── call-evaluator.md           # Competency ratings + coaching
+│
+├── skills/                         # Progressive-loading workflows (15 skills)
 │   ├── call-prep/                  # Call preparation digests
-│   ├── prioritization/             # Work prioritization
-│   ├── setup/                      # Onboarding
-│   ├── troubleshooting/            # MCP diagnostics
+│   ├── competitive-intelligence/   # Battle cards, S.T.A.R. positioning
+│   ├── daily-briefing/             # Morning + EOD + standup briefings
+│   ├── editor-shoppy/              # Drafting, editing, values guardian
+│   ├── merchant-research/          # BigQuery-powered analysis
+│   ├── merchant-sync/              # Context sync (Gmail/Slack/Drive/SF)
+│   ├── prioritization/             # Work prioritisation dashboard
+│   ├── product-feedback/           # Product gap documentation
+│   ├── salesforce-ops/             # SF writes + merchant folder lifecycle
+│   ├── se-coach/                   # Challenger, Demo2Win, Enneagram
 │   ├── se-ntral-ops/               # SE-NTRAL integration
+│   ├── setup/                      # Onboarding + configuration
+│   ├── solutions-architect/        # Platform expertise + API research
+│   ├── troubleshooting/            # MCP diagnostics
 │   └── workspace-review/           # OODA review loop
 │
-queries/                            # BigQuery query library (48+ SQL files) [NEW]
+queries/                            # BigQuery query library (48+ SQL files)
+reference/                          # Shared reference docs + templates
 ```
 
 **How it works:**
-- `core.mdc` loads on every interaction — reads `personal-config.md`
-- Agent rules load only when the AI decides they're relevant (by description match)
+- `core.mdc` loads universal principles on every conversation
+- Agent rules (`.mdc`) load when the query matches their description
+- Subagents (`.cursor/agents/`) execute focused tasks with model selection (`fast` for research, `inherit` for complex work)
 - Glob rules auto-attach when you open merchant or task files
-- Skills load progressively: SKILL.md first, then references/ on demand
+- Skills load progressively: SKILL.md first, then `references/` on demand
 
 ## Setup
 
@@ -46,15 +60,16 @@ queries/                            # BigQuery query library (48+ SQL files) [NE
 git clone git@github.com:shopify-playground/se-assistant.git "SE Assistant"
 cd "SE Assistant"
 
-# Run setup
 # In Cursor, ask: "Set up the assistant"
 ```
 
-The setup skill walks you through personal-config.md creation, MCP installation, and Salesforce identity auto-fetch.
+The setup skill walks you through personal-config.md creation, MCP installation, Cursor settings verification, and Salesforce identity auto-fetch.
+
+**Recommended Cursor settings:** `claude-4.6-opus-high` model, MAX mode, Agent mode, Editor layout.
 
 ## Quick Start
 
-Just ask naturally — the orchestrator routes automatically:
+Just ask naturally — routing is automatic:
 
 | What you want | What to say |
 |---------------|-------------|
@@ -71,29 +86,36 @@ Just ask naturally — the orchestrator routes automatically:
 | Generate standup | "Generate standup" |
 | Review workspace | "Review workspace" |
 | New merchant | "New Opportunity: Acme Corp" |
+| Update Salesforce | "Update next steps for [opportunity]" |
+| Validate setup | "Validate my setup" |
 
 ## What's Shared vs Personal
 
 **Shared via Git (everyone gets updates):**
-- `.cursor/rules/` — all rules
-- `.cursor/skills/` — all skills (each skill owns its own templates in `references/`)
+- `.cursor/rules/` — agent routing rules
+- `.cursor/agents/` — Cursor 2.4 subagents
+- `.cursor/skills/` — workflow skills (each skill owns its own templates in `references/`)
 - `queries/` — BigQuery query library
-- `reference/` — shared reference docs and templates not owned by a single skill
-- `tasks/schema.json`, `.cursorignore`, `.gitignore`
+- `reference/` — shared reference docs and templates
+- `tasks/schema.json`, `CONTRIBUTING.md`, `.cursorignore`, `.gitignore`, `VERSION`
 
 **Personal (gitignored):**
 - `personal-config.md` — your role, Salesforce ID, calendar rules, preferences
 - `merchants/` — your merchant folders and context
 - `tasks/active/*.json` — your task instances
-- `tasks/time-records.jsonl` — your time tracking data (PS only)
-- `current-q-priorities.md` — your priority dashboard
 
 ## MCP Requirements
 
 **Core (required):** `gworkspace-mcp`, `revenue-mcp`, `playground-slack-mcp`, `se-ntral`
-**Advanced:** `gumloop-mcp-tools`, `support-core`, `vault-mcp`, `data-portal-mcp`, `scout`, `dev-mcp`
+**Advanced:** `gumloop-mcp-tools`, `support-core`, `vault-mcp`, `vault-set-search`, `data-portal-mcp`, `scout`, `dev-mcp`
 
-MCPs are configured in `~/.cursor/mcp.json`. The setup skill handles installation.
+MCPs are configured in `~/.cursor/mcp.json`. The setup skill handles installation and validation.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, PR workflow, and SE-NTRAL impact guidelines.
+
+**Product owners:** Ben Homer ([BenHomerShopify](https://github.com/BenHomerShopify)), William Bedard ([WilliamBedard](https://github.com/WilliamBedard))
 
 ## Updating
 
@@ -102,10 +124,6 @@ cd "SE Assistant"
 git pull origin main
 ```
 
-Cursor shows a notification when updates are available if git tracking is configured.
-
 ## Version
 
-**v10.1.0 — ProServe** (February 9, 2026)
-
-See [CHANGELOG.md](CHANGELOG.md) for full history.
+See [VERSION](VERSION) for current version. See [CHANGELOG.md](CHANGELOG.md) for full history.

@@ -22,6 +22,8 @@ Architecture design, platform capability evaluation, technical assessments, inte
 
 **URL collection:** Every MCP query captures source URL. Deep links > homepages.
 
+**RFP/RFI Protocol:** When responding to formal merchant questions, always check vault-set-search MCP first for verified RFP content, then dev-mcp and support-core for official documentation. Only Tier 1 sources for formal responses. Flag any Tier 2+ content explicitly.
+
 ---
 
 ## Research Methodology Integration

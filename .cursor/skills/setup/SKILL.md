@@ -11,11 +11,12 @@ Execute IMMEDIATELY on trigger — no clarification questions.
 
 ---
 
-## Workflow (11 Steps)
+## Workflow (12 Steps)
 
 | Step | Action | Details |
 |------|--------|---------|
 | 1 | Welcome | Explain what the SE Assistant does, estimated 15-20 min |
+| 1.2 | Cursor Settings | Verify optimal Cursor configuration (see below) |
 | 1.5 | MCP Setup | Backup `~/.cursor/mcp.json`, validate/repair all 12 MCPs against templates |
 | 2 | Network Preflight | Verify Cloudflare WARP connected, test MCP connectivity |
 | 3 | Salesforce ID | Auto-fetch via `revenue-mcp` `get_identity_tool`. Fallback: manual entry |
@@ -45,6 +46,21 @@ Verify before starting: Homebrew, uv/uvx, Node/npx, gcloud CLI, Quick CLI. Boots
 
 ---
 
+## Step 1.2: Cursor Settings Check
+
+Guide the user to verify these Cursor settings for optimal SE Assistant performance:
+
+- **Model:** `claude-4.6-opus-high` (or latest recommended high-capability model)
+- **Mode:** MAX mode (expanded context and tool access)
+- **Interface:** Agent mode (enables MCP tools and multi-step workflows)
+- **Layout:** Editor layout (optimal for the SE workflow)
+
+**How to verify:** Cursor settings are accessible via the model selector dropdown (bottom of chat) and Cursor Settings (gear icon). Walk the user through checking each setting.
+
+**If settings are wrong:** Explain why each setting matters and guide the user to change it. MAX mode enables longer context and more tool calls. Agent mode is required for MCP access. Editor layout provides the best UX for file-heavy SE work.
+
+---
+
 ## Error Handling
 
 | Symptom | Action |
@@ -61,3 +77,4 @@ Verify before starting: Homebrew, uv/uvx, Node/npx, gcloud CLI, Quick CLI. Boots
 
 **"Update my personal config":** Read existing → validate fields → test MCPs → update only missing/invalid → save.
 **"Update the assistant":** Git pull → validate workspace → auto-fix → report.
+**"Validate my setup":** Check Cursor settings (model, mode, layout) + test all MCPs + validate personal-config.md + report status.
