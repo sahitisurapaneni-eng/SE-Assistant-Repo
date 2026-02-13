@@ -1,6 +1,8 @@
 # SE Assistant
 
-AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
+**v11.0 — Cursor 2.4 Subagent Architecture**
+
+AI-powered assistant for Shopify Solutions Engineering teams. Complete architectural transformation from monolithic rules to hybrid composable system with 80% context reduction.
 
 ## Architecture
 
@@ -46,12 +48,13 @@ queries/                            # BigQuery query library (48+ SQL files)
 reference/                          # Shared reference docs + templates
 ```
 
-**How it works:**
-- `core.mdc` loads universal principles on every conversation
-- Agent rules (`.mdc`) load when the query matches their description
-- Subagents (`.cursor/agents/`) execute focused tasks with model selection (`fast` for research, `inherit` for complex work)
-- Glob rules auto-attach when you open merchant or task files
-- Skills load progressively: SKILL.md first, then `references/` on demand
+**How it works (v11.0 improvements):**
+- **80% context reduction:** ~500 lines typical load vs ~7,900 in v9
+- **Core rule:** `core.mdc` loads universal principles on every conversation (~120 lines, replaces 753-line orchestrator)
+- **Lean routing:** Agent rules (~30-100 lines) load when query matches description
+- **Subagents:** `.cursor/agents/` execute focused tasks with model selection (`fast` for research, `inherit` for complex work)
+- **Glob rules:** Auto-attach when you open merchant or task files
+- **Progressive skills:** SKILL.md loads first (~50-100 lines), then `references/` on demand (200-700 lines per reference)
 
 ## Setup
 
@@ -92,12 +95,12 @@ Just ask naturally — routing is automatic:
 ## What's Shared vs Personal
 
 **Shared via Git (everyone gets updates):**
-- `.cursor/rules/` — agent routing rules
-- `.cursor/agents/` — Cursor 2.4 subagents
-- `.cursor/skills/` — workflow skills (each skill owns its own templates in `references/`)
-- `queries/` — BigQuery query library
+- `.cursor/rules/` — 8 lean routing rules (30-150 lines each)
+- `.cursor/agents/` — 4 Cursor 2.4 subagents with model selection
+- `.cursor/skills/` — 15 workflow skills (each skill owns its own templates in `references/`)
+- `queries/` — 48+ BigQuery SQL query library
 - `reference/` — shared reference docs and templates
-- `tasks/schema.json`, `CONTRIBUTING.md`, `.cursorignore`, `.gitignore`, `VERSION`
+- `VERSION`, `CHANGELOG.md`, `CONTRIBUTING.md`, `tasks/schema.json`, `.cursorignore`, `.gitignore`
 
 **Personal (gitignored):**
 - `personal-config.md` — your role, Salesforce ID, calendar rules, preferences
