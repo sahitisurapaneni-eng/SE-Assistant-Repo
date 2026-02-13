@@ -2,6 +2,8 @@
 
 **Purpose:** Enrich Gemini transcripts with human-curated Fellow notes
 
+**Access Mode:** READ-ONLY (Fellow MCP provides read-only access to meeting notes, transcripts, and action items)
+
 **Google Meeting ID** links transcript + Fellow note for automatic merging.
 
 ## DIFF Logic (Critical - Avoid Duplication)

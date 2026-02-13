@@ -284,16 +284,20 @@
 
 **Description:** Access meeting notes, action items, transcripts, calendar events and AI-generated summaries from Fellow
 
+**Access Mode:** READ-ONLY (retrieves data from Fellow, does not create or modify Fellow content)
+
 **Required fields:** `type`, `url`
 **Prerequisites:** Fellow workspace access, admin approval for MCP connections
 **Auth:** OAuth through Cursor (no manual token configuration needed)
 
-**Available Tools:**
+**Available Tools (All Read-Only):**
 - `get_action_items` - Retrieve action items from meetings
 - `get_meeting_participants` - Get meeting participant details
 - `get_meeting_summary` - Fetch AI-generated meeting summaries
 - `get_meeting_transcript` - Access meeting transcripts
 - `search_meetings` - Search across meetings
+
+**Note:** Fellow MCP does NOT support write operations. All Fellow content is retrieved and saved to local SE-ASSISTANT files only.
 
 **Setup Requirements:**
 1. **Admin must enable first:** Fellow Workspace Settings → Security → "Allow users to create MCP connections"
