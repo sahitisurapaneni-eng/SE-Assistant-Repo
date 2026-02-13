@@ -1,0 +1,76 @@
+---
+globs: "merchants/**/*.md"
+---
+# Merchant Context (Auto-Attached)
+
+This rule loads automatically when working with merchant files.
+
+## Folder Structure
+
+```
+[merchant-name]/
+├── briefing-document.md          ← ROOT: Executive summary, stakeholders, timeline
+├── discovery-assessment.md       ← ROOT: Challenger discovery framework
+├── technical-assessment.md       ← ROOT: Consolidated TA (all opportunities/cases)
+├── research-[type]-[date].md     ← ROOT: BigQuery research outputs (from merchant-research skill)
+└── raw-files/
+    ├── config.md                 ← Salesforce links, sync metadata, internal tooling, shop ID
+    ├── sync-history.md           ← Sync timeline (preferred over config.md)
+    ├── slack.md                  ← Slack conversation summaries [INTERNAL-ONLY]
+    ├── meeting-notes/            ← Meeting transcripts (YYYY-MM-DD-type.md)
+    ├── emails/                   ← Email threads (YYYY-MM-DD-subject.md)
+    ├── key-resources/            ← Received docs (PDFs, images)
+    ├── documents/                ← Deliverables: launch-plan, workshop-agenda, demo-guides
+    └── additional-context/       ← Research: business-intelligence, competitive-analysis
+```
+
+**Key rules:**
+- Core files (briefing, discovery, technical) at ROOT level — never in subfolders
+- ONE technical-assessment.md per merchant (consolidated across all opportunities/cases)
+- DO NOT create `pre-sales/`, `post-sales/`, `1-overview/` or similar subfolders
+- Research files from merchant-research skill saved at ROOT level with date stamp
+
+## Context Freshness
+
+Check `raw-files/config.md` for last sync timestamp. If stale (>24h for time-sensitive queries, >7d otherwise), trigger Account Manager sync first. Brief notification: "Refreshed context ([N] new items)".
+
+## Context Caching
+
+Two-level caching to reduce redundant MCP lookups:
+- **Merchant-level cache** (in `raw-files/config.md`): Shop ID, domain, plan tier, Salesforce IDs — these rarely change
+- **Engagement-level cache** (in briefing/discovery docs): Current status, stakeholders, timeline — updated via sync
+
+Before making MCP calls, check if the data already exists in cached locations.
+
+## Temporal Boundaries
+
+When merchant has defined engagement periods (common in PS cases):
+- Check briefing-document.md or config.md for engagement start/end dates
+- All data queries should respect temporal boundaries
+- Ensures analysis focuses on relevant timeframes, not all-time data
+
+## Operational Context
+
+- **No context bleed** — complete reset when switching merchant folders
+- **Local asset scan** — always scan merchant root + `raw-files/` before MCP queries
+- **Context confirmation** — state: "Operating within [merchant] context using [files]"
+
+## Merchant Status Indicators
+
+- 🔵 **Opportunity** — Active sales engagement
+- 🟢 **In Launch** — Active implementation
+- 🔴 **Archived - Closed Lost** — Chose alternative
+- ✅ **Archived - Launched** — Successfully live on Shopify
+- ⚫ **Archived - Closed Other** — Other reasons
+
+## Salesforce Domain
+
+All URLs use `banff.lightning.force.com` (NOT shopify.lightning.force.com)
+
+## File Naming
+
+- Merchant folders: `kebab-case` (e.g., `fred-perry`, `beauty-bay`)
+- Emails: `YYYY-MM-DD-subject-slug.md`
+- Meeting notes: `YYYY-MM-DD-meeting-type.md`
+- Research: `research-[type]-YYYY-MM-DD.md`
+- Config.md must include Salesforce Opportunity/Case Name AND Record ID in briefing-document.md
