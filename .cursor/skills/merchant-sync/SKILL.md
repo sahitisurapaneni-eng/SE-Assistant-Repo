@@ -7,7 +7,7 @@ description: Synchronize merchant context from Gmail, Slack, Drive, and Salesfor
 
 Execute IMMEDIATELY on trigger — no clarification questions.
 
-**Required MCPs:** `gworkspace-mcp`, `playground-slack-mcp`, `revenue-mcp`, `se-ntral`
+**Required MCPs:** `gworkspace-mcp`, `playground-slack-mcp`, `revenue-mcp`, `se-ntral`, `fellow-mcp` (optional)
 
 ---
 
@@ -32,7 +32,7 @@ Execute IMMEDIATELY on trigger — no clarification questions.
 2. **Slack** (`mcp_slack-mcp_get_messages`, action: "search"): Merchant name/domain. Date range per sync type.
 3. **Drive** (`mcp_gworkspace_search_drive`): Merchant name. Modification date filter. Exclude images.
 
-**Step 4 (sequential):** Meeting transcript extraction — scan results for Google Doc links, extract doc IDs, fetch via `mcp_gworkspace_read_file`, apply meeting notes template.
+**Step 4 (sequential):** Meeting transcript extraction — scan results for Google Doc links, extract doc IDs, fetch via `mcp_gworkspace_read_file`. If Fellow MCP available: extract Google Meeting ID from transcript metadata, query Fellow for matching note, DIFF + MERGE (mark Fellow content with `*(Fellow)*`). Apply meeting notes template.
 
 ---
 
@@ -60,7 +60,7 @@ Route by content type, not source:
 
 ## Post-Sync Processing
 
-1. **Task detection:** Scan content for actionable items → create in `tasks/active/` (`userAccepted: false`)
+1. **Task detection:** Scan content for actionable items → create in `tasks/active/` (`userAccepted: false`). Extract Fellow action items if available.
 2. **File updates:** Cross-reference existing files, update briefing-document.md Executive Summary + Timelines
 3. **Archive check:** Query Salesforce post-sync → prompt archive if closed (with visibility warning)
 4. **Sync metadata:** Update `raw-files/config.md` (MANDATORY even if 0 results)
@@ -87,6 +87,9 @@ Tasks Created: [N]
 ## Error Handling
 
 - MCP unavailable → note limitation, continue with remaining sources
+- Fellow MCP unavailable → continue with transcript-only (no error)
+- Fellow note not found → transcript-only (expected - not all meetings have Fellow notes)
+- Fellow + transcript contradict → transcript takes precedence
 - No sync evidence → treat as NEW sync
 - No merchant results → verify folder exists, try alternate spellings
 - Auth failures → check `~/.cursor/mcp.json`, reference troubleshooting skill

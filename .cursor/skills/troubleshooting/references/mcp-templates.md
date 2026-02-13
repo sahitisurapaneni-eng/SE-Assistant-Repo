@@ -269,6 +269,56 @@
 
 ---
 
+### fellow-mcp
+
+```json
+{
+  "mcpServers": {
+    "fellow-mcp": {
+      "type": "streamable-http",
+      "url": "https://fellow.app/mcp"
+    }
+  }
+}
+```
+
+**Description:** Access meeting notes, action items, transcripts, calendar events and AI-generated summaries from Fellow
+
+**Access Mode:** READ-ONLY (retrieves data from Fellow, does not create or modify Fellow content)
+
+**Required fields:** `type`, `url`
+**Prerequisites:** Fellow workspace access, admin approval for MCP connections
+**Auth:** OAuth through Cursor (no manual token configuration needed)
+
+**Available Tools (All Read-Only):**
+- `get_action_items` - Retrieve action items from meetings
+- `get_meeting_participants` - Get meeting participant details
+- `get_meeting_summary` - Fetch AI-generated meeting summaries
+- `get_meeting_transcript` - Access meeting transcripts
+- `search_meetings` - Search across meetings
+
+**Note:** Fellow MCP does NOT support write operations. All Fellow content is retrieved and saved to local SE-ASSISTANT files only.
+
+**Setup Requirements:**
+1. **Admin must enable first:** Fellow Workspace Settings → Security → "Allow users to create MCP connections"
+2. **User setup:** Fellow User Settings → Apps and Integrations → Click Cursor tile
+3. **Authorization:** Follow prompts in Cursor to authorize OAuth connection
+
+**Permissions:** Only accesses data user already has permission to view in Fellow
+
+**Common Issues:**
+- **"Not authorized" errors:** Check admin has enabled MCP in workspace settings
+- **OAuth failures:** Revoke and reconnect in Fellow User Settings → API & MCP Connections
+- **No meeting data:** Verify user has access to meetings in Fellow workspace
+
+**Management:**
+- View connections: Fellow User Settings → API & MCP Connections
+- Admin oversight: Fellow Workspace Settings → Security (view/delete all connections)
+
+**Setup Guide:** https://www.fellow.app/help-center/mcp-server/
+
+---
+
 ### observe-mcp
 
 ```json
