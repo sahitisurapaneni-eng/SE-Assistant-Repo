@@ -4,6 +4,7 @@ personal-config.md
 # Personal workflow files (only tracked on will-se-sandbox branch)
 local-commands.md
 sync-sandbox.sh
+CONTRIBUTING.md
 
 # Local task instances (personal; syncs to SE‑NTRAL)
 # Keep docs + schema tracked, ignore per-task JSON files.
