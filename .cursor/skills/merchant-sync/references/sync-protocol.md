@@ -109,23 +109,40 @@ if match:
 
 **SE Next Steps Entry:** [Formatted for Salesforce SE Next Steps field]
 
+**Sources:** Google Meet Transcript + Fellow Notes (if available)
+
 **Key Outcomes:**
 - [Outcome 1]
 - [Outcome 2]
+- [Next steps agreed on]
 
 **Next Steps:**
 - [Action item 1] (Owner: [Name])
+- [ ] **[@Owner]** [Action item from Fellow] - Due: [date] *(Fellow)*
 - [Action item 2] (Owner: [Name])
 
 **Full Transcript:**
 
+> **Gemini Transcript:** [Actual transcript from the meeting itself]
+
 [Complete transcript content from Google Doc]
+
+> **Fellow Note:** [Human context/interpretation added in Fellow manually] *(Fellow)*
+
+[Additional Fellow context if available]
 
 ---
 
 **Source:** [Original email subject] | [Transcript URL]
 **Synced:** YYYY-MM-DD HH:MM:SS
 ```
+
+**Fellow Integration Notes:**
+- "Sources:" line shows both Gemini transcript and Fellow notes (if available)
+- Fellow action items use checkbox format with `*(Fellow)*` marker for provenance
+- Transcript content vs. Fellow content clearly distinguished with block quotes
+- If Fellow MCP unavailable or no note found, Fellow sections omitted (graceful fallback)
+- See [fellow-integration.md](fellow-integration.md) for DIFF/MERGE logic
 
 ### Step 5: Save to Meeting Notes Folder
 
