@@ -1,5 +1,26 @@
 # SE Assistant Changelog
 
+## v10.1.1 — Fellow MCP Integration (February 13, 2026)
+
+**Meeting transcript enrichment with human-curated Fellow notes.**
+
+### Fellow MCP Integration
+- **READ-ONLY Fellow MCP server** — Enriches Gemini transcripts with human-curated notes, action items, and AI summaries from Fellow.app
+- **Automatic DIFF + MERGE** — Google Meeting ID links transcript + Fellow note; intelligent deduplication avoids content redundancy
+- **Provenance marking** — All Fellow content tagged with `*(Fellow)*` for clear source attribution
+- **Graceful fallbacks** — Transcript-only mode when Fellow unavailable or no matching note exists
+- **merchant-sync skill integration** — Fellow notes automatically checked during meeting transcript extraction (Step 4)
+- **Comprehensive documentation** — Dedicated `fellow-integration.md` reference doc with DIFF logic, merge algorithm, and error handling
+- **MCP setup guide** — OAuth instructions, tool reference, and troubleshooting in `mcp-templates.md`
+
+### Files Modified
+- `.cursor/skills/merchant-sync/SKILL.md` — Fellow MCP workflow integration
+- `.cursor/skills/merchant-sync/references/fellow-integration.md` — NEW: Dedicated Fellow integration reference
+- `.cursor/skills/merchant-sync/references/sync-protocol.md` — Meeting notes template with Fellow source tagging
+- `.cursor/skills/troubleshooting/references/mcp-templates.md` — Fellow MCP configuration and setup guide
+
+---
+
 ## v10.0.0 — Constellation Launch Readiness (February 12, 2026)
 
 **Major overhaul incorporating Cursor 2.4 best practices, hybrid subagent architecture, and comprehensive UX/governance improvements.**

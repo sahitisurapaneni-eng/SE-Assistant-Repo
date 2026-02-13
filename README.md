@@ -107,7 +107,7 @@ Just ask naturally — routing is automatic:
 ## MCP Requirements
 
 **Core (required):** `gworkspace-mcp`, `revenue-mcp`, `playground-slack-mcp`, `se-ntral`
-**Advanced:** `gumloop-mcp-tools`, `support-core`, `vault-mcp`, `vault-set-search`, `data-portal-mcp`, `scout`, `dev-mcp`
+**Advanced:** `gumloop-mcp-tools`, `support-core`, `vault-mcp`, `vault-set-search`, `data-portal-mcp`, `scout`, `dev-mcp`, `fellow-mcp` (meeting notes enrichment)
 
 MCPs are configured in `~/.cursor/mcp.json`. The setup skill handles installation and validation.
 
