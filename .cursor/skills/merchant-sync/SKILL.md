@@ -58,13 +58,30 @@ Route by content type, not source:
 
 ---
 
+## Content Write Guardrail (MANDATORY)
+
+**Rule: Never update config.md without first writing raw content to proper file locations.**
+
+For every merchant where new content is found:
+1. **Emails with substance** (not just calendar accepts/Salesloft notifications) → write to `raw-files/emails/YYYY-MM-DD-subject-slug.md`
+2. **Meeting notes/transcripts** → write to `raw-files/meeting-notes/YYYY-MM-DD-type.md`
+3. **Slack messages with context** → append to `raw-files/slack.md`
+4. **Only then** update `raw-files/config.md` with sync summary
+
+**Why this matters:** Config summaries are lossy. Raw files are what flows into briefing documents and SE-NTRAL. If content only lives in config, it's invisible to downstream consumers. Summaries in config reference the files — they are not a substitute for them.
+
+**At scale (many merchants):** Prioritise writing files for merchants with substantive new content. Zero-result merchants can be config-only. But if you gathered and read the content, you must save it.
+
+---
+
 ## Post-Sync Processing
 
-1. **Task detection:** Scan content for actionable items → create in `tasks/active/` (`userAccepted: false`). Extract Fellow action items if available.
-2. **File updates:** Cross-reference existing files, update briefing-document.md Executive Summary + Timelines
-3. **Archive check:** Query Salesforce post-sync → prompt archive if closed (with visibility warning)
-4. **Sync metadata:** Update `raw-files/config.md` (MANDATORY even if 0 results)
-5. **SE-NTRAL prompt:** After significant updates
+1. **Content write:** Save all new content to proper file locations (see guardrail above)
+2. **Task detection:** Scan content for actionable items → create in `tasks/active/` (`userAccepted: false`). Extract Fellow action items if available.
+3. **File updates:** Cross-reference existing files, update briefing-document.md Executive Summary + Timelines
+4. **Archive check:** Query Salesforce post-sync → prompt archive if closed (with visibility warning)
+5. **Sync metadata:** Update `raw-files/config.md` (MANDATORY even if 0 results)
+6. **SE-NTRAL prompt:** After significant updates
 
 ---
 

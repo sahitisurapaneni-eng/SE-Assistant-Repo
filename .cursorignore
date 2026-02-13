@@ -1,6 +1,4 @@
-# Exclude raw merchant data from code indexing (too noisy for search)
-merchants/*/raw-files/emails/
-merchants/*/raw-files/meeting-notes/
+# Exclude archived merchants from indexing
 merchants/archive/
 
 # Exclude archived tasks
