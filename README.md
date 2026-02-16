@@ -80,6 +80,7 @@ Just ask naturally — Cursor routes automatically:
 | Review workspace | "Review workspace" |
 | New merchant | "New Opportunity: Acme Corp" |
 | Update Salesforce | "Update next steps for [opportunity]" |
+| Validate setup | "Validate my setup" |
 
 ## What's Shared vs Personal
 
@@ -89,7 +90,7 @@ Just ask naturally — Cursor routes automatically:
 - `.cursor/skills/` — 15 skills (each skill owns its own templates in `references/`)
 - `queries/` — BigQuery query library
 - `reference/` — shared reference docs and templates not owned by a single skill
-- `tasks/schema.json`, `.cursorignore`, `.gitignore`
+- `VERSION`, `CHANGELOG.md`, `CONTRIBUTING.md`, `tasks/schema.json`, `.cursorignore`, `.gitignore`
 
 **Personal (gitignored):**
 - `personal-config.md` — your role, Salesforce ID, calendar rules, preferences
@@ -104,6 +105,12 @@ Just ask naturally — Cursor routes automatically:
 **Advanced:** `gumloop-mcp-tools`, `support-core`, `vault-mcp`, `data-portal-mcp`, `scout`, `dev-mcp`
 
 MCPs are configured in `~/.cursor/mcp.json`. The setup skill handles installation.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, PR workflow, and SE-NTRAL impact guidelines.
+
+**Product owners:** Ben Homer ([BenHomerShopify](https://github.com/BenHomerShopify)), William Bedard ([WilliamBedard](https://github.com/WilliamBedard))
 
 ## Updating
 
