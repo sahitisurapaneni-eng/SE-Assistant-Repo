@@ -1,9 +1,11 @@
 ---
 globs: "tasks/**"
+alwaysApply: false
 ---
-# Task Context (Auto-Attached)
 
-This rule loads automatically when working with task files.
+# Task Context
+
+Auto-loads task system awareness when working with task files.
 
 ## Task System Overview
 
@@ -17,30 +19,30 @@ File-based tasks stored as individual JSON files. One file per task.
 **Core:** `id`, `owner`, `title`, `status`, `userAccepted`
 **Content:** `description`, `merchant`
 **Dates:** `due_date`, `created`, `created_at`, `updated`
-**Metadata:** `priority` (P1-P4), `labels` (SE-NTRAL predefined), `links`
+**Metadata:** `priority` (P1-P4), `labels`, `links`
 
 ## Creation Rules
 
-- **Auto-detected tasks** (sync, transcript review) → `userAccepted: false`
-- **Explicit user request** ("create a task for X") → `userAccepted: true`
+- **Auto-detected tasks** → `userAccepted: false`
+- **Explicit user request** → `userAccepted: true`
 - **User confirms proposed task** → `userAccepted: true`
 
 ## Naming Conventions
 
-- **Titles:** Short, verb-first, merchant-free (keep merchant in `merchant` field)
-- **Strip merchant prefix:** "Acme: Follow up on API" → title: "Follow up on API", merchant: "Acme"
+- **Titles:** Short, verb-first, merchant-free
+- **Strip merchant prefix:** "Acme: Follow up" → title: "Follow up", merchant: "Acme"
 - **File naming:** `task_{timestamp}_{random}.json`
 
 ## Runtime Bootstrap
 
-If `tasks/` doesn't exist when creating a task, create `tasks/active/` and `tasks/archive/` on-demand.
+If `tasks/` doesn't exist, create `tasks/active/` and `tasks/archive/` on-demand.
 
 ## SE-NTRAL Sync
 
 - SE-NTRAL may update `status` and `userAccepted` externally
-- During sync: reconcile SE-NTRAL task updates into local files
-- See `skills/se-ntral-ops/` for reconciliation protocol
+- Reconcile SE-NTRAL task updates into local files
+- See `.cursor/skills/se-ntral-ops/` for reconciliation protocol
 
 ## Merchant Awareness
 
-When operating in merchant context: scan active tasks where `merchant` matches, surface outstanding tasks prioritised by: overdue `due_date` → `blocked` → `in-progress` → `todo` → P1-P4.
+When operating in merchant context: scan active tasks where `merchant` matches, surface by: overdue `due_date` → `blocked` → `in-progress` → `todo` → P1-P4.

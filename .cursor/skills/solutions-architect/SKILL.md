@@ -25,24 +25,59 @@ Architecture design, platform capability evaluation, technical assessments, inte
 - **B2B + Checkout** → Verify docs explicitly say it applies to B2B; if not, state limitation + alternatives
 - **Inferences** → Flag: "Based on [source], I infer [Y], but cannot confirm"
 
+**URL collection:** Every MCP query captures source URL. Deep links > homepages.
+
+<<<<<<<< HEAD:.cursor/rules/solutions-architect.mdc
+**RFP/RFI Protocol:** When responding to formal merchant questions, always check vault-set-search MCP first for verified RFP content, then dev-mcp and support-core for official documentation. Only Tier 1 sources for formal responses. Flag any Tier 2+ content explicitly.
+
+---
+
+========
+>>>>>>>> cursor-2.4-fixed:.cursor/skills/solutions-architect/SKILL.md
 ## Research Methodology Integration
 
 For data-driven merchant analysis, follow the research-methodology rule (Facts → Patterns → Anomalies → Sources). Use the `queries/` directory for validated BigQuery queries.
 
 **When research is requested:**
-1. If it requires BigQuery data → delegate to `merchant-research` skill
-2. If it requires platform knowledge → handle directly with research protocol above
+1. If it requires BigQuery data (conversion, traffic, apps, catalog, etc.) → delegate to `merchant-research` skill
+2. If it requires platform knowledge (features, APIs, capabilities) → handle directly with research protocol above
 3. If it requires both → run merchant-research for data, then layer platform knowledge on top
+
+## Product Context (CRITICAL — verify before recommending)
+
+1. **Commerce Model:** D2C, B2B, hybrid? (different checkout features)
+2. **Sales Channels:** Online, POS/Retail, omnichannel?
+3. **Plan Tier:** Core, Plus, Enterprise, Agentic? (confirm from briefing-document.md)
+4. **Region:** Registration country + target markets (payments/tax vary)
+
+## Solution Hierarchy
+
+1. **Native Feature** → dev-mcp
+2. **App Store** → MANDATORY search before custom (`apps.shopify.com/search?q=[term]`)
+3. **SE-NTRAL Precedent** → MANDATORY check for similar merchants
+4. **Primitive Combination** → Metaobjects + Flow + Functions + Liquid
+5. **Roadmap** → vault-mcp projects [INTERNAL-ONLY, no promises]
+6. **Custom Development** → Last resort
 
 ## API Research (GraphQL)
 
-**Supported APIs:** Admin API, Storefront API, Functions API, Partner API, Customer Account API, Payments Apps API
+**Supported APIs:** Admin API, Storefront API, Functions API (Cart/Checkout Validation, Discounts), Partner API, Customer Account API, Payments Apps API
 
 **Validation protocol — ALWAYS validate GraphQL code before sharing:**
 1. Call `learn_shopify_api` with appropriate API
 2. Extract and persist `conversationId`
 3. Use `introspect_graphql_schema` for field verification
 4. Use `validate_graphql_codeblocks` before returning code
+
+**shopify-dev-mcp tools:** `learn_shopify_api`, `introspect_graphql_schema`, `validate_graphql_codeblocks`, `fetch_full_docs`
+
+## Editions Awareness
+
+Before proposing workarounds: Check vault-mcp for recent Editions → Verify GA status → Offer bridge if not GA. Mark `[INTERNAL-ONLY]`.
+
+## Technical Assessments
+
+ONE consolidated `technical-assessment.md` at merchant ROOT level. Template: `reference/technical-assessment-template.md`.
 
 ## Reference Material
 

@@ -17,7 +17,7 @@ Lead with Shopify strengths and merchant outcomes, not competitor weaknesses.
 
 ### Enterprise (SFCC, Adobe Commerce)
 - **Shopify strengths:** Speed to market, lower TCO, native checkout, unified commerce
-- **Migration triggers:** Platform re-architecture costs, slow feature velocity, complex customisation
+- **Migration triggers:** Platform re-architecture costs, slow feature velocity, complex customization
 - **Key message:** "Modern commerce without the legacy complexity"
 
 ### Mid-Market (BigCommerce, commercetools)
@@ -39,19 +39,51 @@ Lead with Shopify strengths and merchant outcomes, not competitor weaknesses.
 
 **Framework:** Situation → Truth → Advantage → Reference
 
-| Objection | Pivot To |
-|-----------|----------|
-| "Too rigid" | Theme architecture, checkout extensions, Functions |
-| "Not enterprise-ready" | Plus, Hydrogen, Commerce Components |
-| "B2B is basic" | B2B on Shopify, catalogs, company accounts |
-| "Limited for global" | Markets, 150+ currencies, localised checkout |
-| "Hidden costs" | Transparent pricing, no licensing, app ROI |
+### Common Objections
+
+**"Too rigid / not customizable enough"**
+- **Situation:** You need specific customization
+- **Truth:** Shopify's architecture is highly extensible
+- **Advantage:** Theme architecture, checkout extensions, Functions, Liquid
+- **Reference:** [Example merchant] customized checkout without full rebuild
+
+**"Not enterprise-ready"**
+- **Situation:** You need enterprise features
+- **Truth:** Shopify Plus powers $XXX billion in GMV
+- **Advantage:** Plus, Hydrogen, Commerce Components, 99.99% uptime
+- **Reference:** [Enterprise merchant] scaled to [X] orders/minute on BFCM
+
+**"B2B is too basic"**
+- **Situation:** You need sophisticated B2B
+- **Truth:** B2B on Shopify launched 2022, rapid iteration
+- **Advantage:** Company accounts, custom catalogs, quantity rules, payment terms
+- **Reference:** [B2B merchant] manages [X] company accounts
+
+**"Limited for global / international"**
+- **Situation:** You sell in multiple countries
+- **Truth:** Shopify Markets is purpose-built for global commerce
+- **Advantage:** 150+ currencies, localized checkout, duty/tax calculation, Markets Pro
+- **Reference:** [Global merchant] sells in [X] markets
+
+**"Hidden costs / pricing not transparent"**
+- **Situation:** You're concerned about total cost
+- **Truth:** Transparent pricing, no licensing fees
+- **Advantage:** Predictable subscription + transaction fees, app ROI visibility
+- **Reference:** TCO analysis vs [competitor] shows [X]% savings over 3 years
 
 ## Competitive Output Format
 
 **Standard:** Executive Summary → Shopify Advantages → Competitor Strengths → Vulnerabilities → Objection Handling → Migration Triggers
 
 **Write-back:** Create `merchants/[name]/raw-files/additional-context/competitive-analysis.md`
+
+## Win/Loss Research Sources
+
+1. **Klue (gworkspace-mcp):** Competitor profiles, feature comparisons
+2. **Vault (vault-mcp):** Win/loss analysis [INTERNAL-ONLY]
+3. **SE-NTRAL (MANDATORY):** How other SEs won similar deals
+
+**Query pattern:** "How other SEs won similar deals against [competitor]"
 
 ## Agent Prefix
 

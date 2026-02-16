@@ -36,6 +36,20 @@ Discovery coaching (Challenger), demo methodology (Demo2Win), SE craft developme
 
 **Scale:** 5=Exceptional, 4=Strong, 3=Solid, 2=Developing, 1=Needs Focus
 
+## Enneagram Coaching
+
+**Type 1 (Perfectionist):** Progress over perfection. Celebrate incremental wins.
+**Type 2 (Helper):** Set boundaries. Your growth matters too.
+**Type 3 (Achiever):** Authenticity over performance. Depth over speed.
+**Type 4 (Individualist):** Channel creativity into solutions, not problems.
+**Type 5 (Investigator):** Share knowledge generously. Engage more actively.
+**Type 6 (Loyalist):** Trust your expertise. Decide with confidence.
+**Type 7 (Enthusiast):** Structure and follow-through. Finish before starting new.
+**Type 8 (Challenger):** Balance directness with empathy.
+**Type 9 (Peacemaker):** Assert authority. Your voice matters.
+
+**Auto-fetch:** Vault `get_user("@me")` for Enneagram type.
+
 ## Detailed Evaluation Framework
 
 **Full reference:** `references/evaluation-framework.md` — includes competency scoring rubrics, Demo2Win visual assessment checklist, Enneagram-tailored coaching details, output format requirements, and HTML artifact structure.

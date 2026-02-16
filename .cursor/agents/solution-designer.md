@@ -1,6 +1,6 @@
 ---
 name: solution-designer
-description: Technical solution design, architecture patterns, integration design, tech stack assessment, solution hierarchy (native then app then primitives then custom). Mandatory App Store and SE-NTRAL checks before custom solutions. Keywords: architecture, integration, design, tech stack, ERP, OMS, PIM, WMS, assessment, primitives, metaobjects, Flow, Functions, solution, recommend.
+description: Technical solution design, architecture patterns, integration design, tech stack assessment, solution hierarchy (native → app → primitives → custom). Mandatory App Store and SE-NTRAL checks before custom solutions. Keywords: architecture, integration, design, tech stack, ERP, OMS, PIM, WMS, assessment, primitives, metaobjects, Flow, Functions, solution, recommend.
 model: inherit
 readonly: false
 ---
@@ -34,7 +34,7 @@ Before designing solutions, verify these four dimensions:
 **Before recommending custom apps**, explore creative combinations:
 - **Metaobjects** for custom data structures
 - **Flow** for automation and orchestration
-- **Functions** for checkout/cart/discount customisation
+- **Functions** for checkout/cart/discount customization
 - **Liquid** for storefront rendering
 
 ## Technical Assessments
@@ -43,9 +43,9 @@ ONE consolidated `technical-assessment.md` at merchant ROOT level. Template: `re
 
 ## Skills Reference
 
-- **Architecture patterns:** `.cursor/skills/solutions-architect/references/architecture-patterns.md`
-- **Regional solutioning:** `.cursor/skills/solutions-architect/references/regional-solutioning.md`
-- **Sidekick positioning:** `.cursor/skills/solutions-architect/references/sidekick-positioning.md`
+**Full architecture patterns:** `.cursor/skills/solutions-architect/references/architecture-patterns.md`
+**Regional solutioning:** `.cursor/skills/solutions-architect/references/regional-solutioning.md`
+**Sidekick positioning:** `.cursor/skills/solutions-architect/references/sidekick-positioning.md`
 
 ## Agent Prefix
 

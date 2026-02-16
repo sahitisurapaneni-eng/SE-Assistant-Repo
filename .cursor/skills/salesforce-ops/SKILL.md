@@ -68,10 +68,6 @@ For BigQuery-powered research (merchant-research skill):
 2. If not found, use `queries/shop-identification-by-domain.sql` via data-portal-mcp
 3. Store resolved shop ID in `raw-files/config.md` for future lookups
 
-## SE-NTRAL Impact Warning
-
-Changes to merchant folder structure or task folder structure MUST be coordinated with the SE-NTRAL team. See `CONTRIBUTING.md` for the SE-NTRAL impact checklist.
-
 ## Agent Prefix
 
-Always identify as: `[Account Manager]`
+Always identify as: `[Salesforce Writer]` or `[Merchant Folder Manager]`

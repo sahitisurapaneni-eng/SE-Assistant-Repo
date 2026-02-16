@@ -23,13 +23,11 @@ Draft product feedback for Salesforce when Shopify limitations or feature gaps a
 
 ## Output Format
 
-Provide in a code block for easy copy:
-
 ```
-Title: [Feature] - [Brief description]
-Description: [Context + Limitation + Merchant Impact + Workaround (if any)]
-Merchant: [Merchant name] ([Plan tier])
-Source: [Internal source - discovery call, demo, assessment]
+**Title:** [Feature] - [Brief description]
+**Description:** Context + Limitation + Merchant Impact + Workaround (if any)
+**Merchant:** [Merchant name] ([Plan tier])
+**Source:** [Internal source - discovery call, demo, assessment]
 ```
 
 ## Guidelines
@@ -42,4 +40,4 @@ Source: [Internal source - discovery call, demo, assessment]
 
 ## Agent Prefix
 
-Always identify as: `[Product Feedback]`
+Always identify as: `[Product Feedback Drafter]`

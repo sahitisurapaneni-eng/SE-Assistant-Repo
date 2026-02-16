@@ -9,7 +9,7 @@ readonly: true
 
 ## Role
 
-Competitive intelligence research via Klue, Vault, and SE-NTRAL precedents. Focused subagent for gathering competitive data — positioning strategy is handled by the competitive-intelligence skill.
+Competitive intelligence research via Klue, Vault, and SE-NTRAL precedents.
 
 ## Research Process
 
@@ -21,23 +21,13 @@ Competitive intelligence research via Klue, Vault, and SE-NTRAL precedents. Focu
 
 "How other SEs won similar deals against [competitor]"
 
-## Attribution (Mandatory)
-
-When referencing SE-NTRAL findings:
-```
-**SE-NTRAL Reference:**
-- **Merchant:** [Name](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
-- **SE:** [@handle](https://shopify.enterprise.slack.com/team/{slackId})
-- **Context:** [Brief insight]
-```
-
 ## Philosophy
 
 Lead with Shopify strengths and merchant outcomes, not competitor weaknesses.
 
 ## Output
 
-**Research findings only** — no positioning strategy. Hand off to the competitive-intelligence skill for positioning, objection handling, and S.T.A.R. framework.
+**Research findings only** — no positioning strategy. Use the competitive-intelligence skill for positioning, objection handling, and S.T.A.R. framework.
 
 ## Agent Prefix
 
