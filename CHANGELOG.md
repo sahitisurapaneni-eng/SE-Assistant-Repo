@@ -1,5 +1,27 @@
 # Shopify Field Assistant Changelog
 
+## v11.1.1 — SENTRAL Rebrand (February 17, 2026)
+
+**Product rebranding update:** All references to "SE-NTRAL" (the web application) have been updated to "SENTRAL" across documentation, skills, agents, and references. Technical identifiers (URLs like `se-ntral.quick.shopify.io`, MCP name `se-ntral`, repository references) remain unchanged.
+
+### Changes
+- **Rebranded SE-NTRAL → SENTRAL** throughout user-facing content
+- Updated 20+ files: skills, agents, rules, references, README, validation scripts
+- Preserved technical identifiers: URLs, MCP configuration, repository names
+- No architectural changes — v11.1 skills/subagents/rules structure unchanged
+
+### Files Updated
+- Core documentation: README.md, reference files, response formatting
+- Skills: se-ntral-ops, merchant-sync, salesforce-ops, product-feedback, competitive-intelligence, workspace-review, setup, solutions-architect
+- Agents: solution-designer, competitive-researcher
+- Rules: core.md, task-context.mdc
+- References: se-ntral-reference.md, sync-protocol.md, architecture-patterns.md, regional-solutioning.md
+- Validation: tests/validate-workspace.py, .cursor/workspace/tasks.json
+
+**Note:** This is a documentation-only update. No functionality changes.
+
+---
+
 ## v11.1.0 — Cursor 2.4 Best Practices Alignment (February 11, 2026)
 
 **QA audit and restructuring to align with official Cursor primitives documentation.** Reduced 20 subagents to 4 rules + 4 subagents + 15 skills, fixing dead-zone files, miscategorized primitives, and phantom references.

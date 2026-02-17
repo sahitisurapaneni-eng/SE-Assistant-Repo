@@ -48,7 +48,7 @@ Salesforce write operations and merchant folder lifecycle management.
 ### New Merchant Protocol
 
 1. **Create folder structure** (merchants/[merchant-name]/)
-2. **SE-NTRAL similarity check** (MANDATORY — find similar merchants)
+2. **SENTRAL similarity check** (MANDATORY — find similar merchants)
 3. **12-month MCP scrape** (adaptive based on results)
 4. **External research** (company info, tech stack)
 5. **Core files** (briefing-document.md, config.md)

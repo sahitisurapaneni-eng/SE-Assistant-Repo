@@ -8,35 +8,35 @@ The SE Assistant is an AI-powered Cursor workspace used daily by Shopify's Solut
 - **Repository:** [github.com/shopify-playground/se-assistant](https://github.com/shopify-playground/se-assistant)
 - **Users:** Shopify SEs globally — each user has their own Cursor instance tracking the `main` branch
 
-## What is SE-NTRAL?
+## What is SENTRAL?
 
-SE-NTRAL is the collaborative intelligence frontend for the SE Assistant. It's a web application hosted on [Quick](https://quick.shopify.io) (Shopify's internal deployment platform for static sites) where merchant context and user tasks are stored globally.
+SENTRAL is the collaborative intelligence frontend for the SE Assistant. It's a web application hosted on [Quick](https://quick.shopify.io) (Shopify's internal deployment platform for static sites) where merchant context and user tasks are stored globally.
 
 - **URL:** [se-ntral.quick.shopify.io](https://se-ntral.quick.shopify.io)
 - **Repository:** [github.com/shopify-playground/SE-NTRAL](https://github.com/shopify-playground/SE-NTRAL)
 - **Managed by:** Stephen Brook ([ste-brook](https://github.com/ste-brook)) — deployment and codebase management
-- **Supported by:** Ben Homer ([BenHomerShopify](https://github.com/BenHomerShopify)) — product direction and SE-NTRAL/SE Assistant integration
+- **Supported by:** Ben Homer ([BenHomerShopify](https://github.com/BenHomerShopify)) — product direction and SENTRAL/SE Assistant integration
 
-**SE-NTRAL is NOT the source of truth** — it is collaborative intelligence. Authoritative sources (Salesforce, Shopify docs, merchant data) always take priority. See the Information Source Hierarchy in the core rule.
+**SENTRAL is NOT the source of truth** — it is collaborative intelligence. Authoritative sources (Salesforce, Shopify docs, merchant data) always take priority. See the Information Source Hierarchy in the core rule.
 
 ## How They Work Together
 
 ```
-SE Assistant (Cursor)                    SE-NTRAL (Quick)
+SE Assistant (Cursor)                    SENTRAL (Quick)
 ========================                 ====================
 - Local merchant folders                 - Global merchant index
 - Local task files                       - Shared task board
 - AI-powered workflows                   - Collaboration layer
 - Personal config                        - Cross-SE visibility
          |                                        |
-         |-------- Sync (Cursor → SE-NTRAL) ----->|
+         |-------- Sync (Cursor → SENTRAL) ------->|
          |                                        |
-         |<------- Query (SE-NTRAL MCP) ----------|
+         |<------- Query (se-ntral MCP) ----------|
 ```
 
-- **Users sync** from Cursor into SE-NTRAL using the sync function at [se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html)
-- **The SE Assistant queries** SE-NTRAL via the `se-ntral` MCP for collaborative intelligence (how other SEs handled similar situations)
-- **SE-NTRAL is the collaboration layer** — reducing duplication of effort across the SE team
+- **Users sync** from Cursor into SENTRAL using the sync function at [se-ntral.quick.shopify.io/sync.html](https://se-ntral.quick.shopify.io/sync.html)
+- **The SE Assistant queries** SENTRAL via the `se-ntral` MCP for collaborative intelligence (how other SEs handled similar situations)
+- **SENTRAL is the collaboration layer** — reducing duplication of effort across the SE team
 - **Cursor is the execution layer** — where daily work happens with AI assistance
 
 ## Update Flow
@@ -50,7 +50,7 @@ Product owners maintain the SE Assistant codebase:
 
 ## Product Owners
 
-- **Ben Homer** ([BenHomerShopify](https://github.com/BenHomerShopify)) — product direction, SE-NTRAL integration
+- **Ben Homer** ([BenHomerShopify](https://github.com/BenHomerShopify)) — product direction, SENTRAL integration
 - **William Bedard** ([WilliamBedard](https://github.com/WilliamBedard)) — architecture, Cursor platform optimisation
 
 Only product owners merge into `main`.

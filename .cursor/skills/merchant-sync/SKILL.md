@@ -68,7 +68,7 @@ For every merchant where new content is found:
 3. **Slack messages with context** → append to `raw-files/slack.md`
 4. **Only then** update `raw-files/config.md` with sync summary
 
-**Why this matters:** Config summaries are lossy. Raw files are what flows into briefing documents and SE-NTRAL. If content only lives in config, it's invisible to downstream consumers. Summaries in config reference the files — they are not a substitute for them.
+**Why this matters:** Config summaries are lossy. Raw files are what flows into briefing documents and SENTRAL. If content only lives in config, it's invisible to downstream consumers. Summaries in config reference the files — they are not a substitute for them.
 
 **At scale (many merchants):** Prioritise writing files for merchants with substantive new content. Zero-result merchants can be config-only. But if you gathered and read the content, you must save it.
 
@@ -81,7 +81,7 @@ For every merchant where new content is found:
 3. **File updates:** Cross-reference existing files, update briefing-document.md Executive Summary + Timelines
 4. **Archive check:** Query Salesforce post-sync → prompt archive if closed (with visibility warning)
 5. **Sync metadata:** Update `raw-files/config.md` (MANDATORY even if 0 results)
-6. **SE-NTRAL prompt:** After significant updates
+6. **SENTRAL prompt:** After significant updates
 
 ---
 

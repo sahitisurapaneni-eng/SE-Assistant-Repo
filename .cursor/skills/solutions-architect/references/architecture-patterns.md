@@ -245,7 +245,7 @@ Apply the **Solution Hierarchy (Decision Tree)**:
    - Review top 3-5 results with ratings/reviews
    - Provide clickable URLs with features/pricing
    - Decision: App vs Custom framework (80% fit rule)
-3. **SE-NTRAL Precedent Check**: **MANDATORY - Search for similar merchants** before proposing custom
+3. **SENTRAL Precedent Check**: **MANDATORY - Search for similar merchants** before proposing custom
    - Query: "Find merchants with [requirement/tech stack/use case]"
    - Review: How did other SEs solve this? What patterns emerged?
    - Consult: Reach out to SE if complex solution needed
@@ -301,7 +301,7 @@ Cost: Native features only (no app subscription)
    "Native Shopify doesn't support [X] directly, and existing apps don't meet [specific need]."
    ```
 
-2. **Check SE-NTRAL Precedents** (MANDATORY before proposing custom):
+2. **Check SENTRAL Precedents** (MANDATORY before proposing custom):
    ```
    "Searched se-ntral for similar merchants:
    - Found: [Merchant Name] (SE: [Name]) with [similar requirement]

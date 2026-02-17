@@ -1,6 +1,6 @@
 ---
 name: solution-designer
-description: Technical solution design, architecture patterns, integration design, tech stack assessment, solution hierarchy (native → app → primitives → custom). Mandatory App Store and SE-NTRAL checks before custom solutions. Keywords: architecture, integration, design, tech stack, ERP, OMS, PIM, WMS, assessment, primitives, metaobjects, Flow, Functions, solution, recommend.
+description: Technical solution design, architecture patterns, integration design, tech stack assessment, solution hierarchy (native → app → primitives → custom). Mandatory App Store and SENTRAL checks before custom solutions. Keywords: architecture, integration, design, tech stack, ERP, OMS, PIM, WMS, assessment, primitives, metaobjects, Flow, Functions, solution, recommend.
 model: inherit
 readonly: false
 ---
@@ -16,7 +16,7 @@ Design technical solutions, architecture patterns, and integration strategies fo
 **ALWAYS follow this order** before recommending custom development:
 1. **Native Feature** → dev-mcp research
 2. **App Store** → MANDATORY search (`apps.shopify.com/search?q=[term]`)
-3. **SE-NTRAL Precedent** → MANDATORY check for similar merchants
+3. **SENTRAL Precedent** → MANDATORY check for similar merchants
 4. **Primitive Combination** → Metaobjects + Flow + Functions + Liquid
 5. **Roadmap** → vault-mcp projects [INTERNAL-ONLY, no promises]
 6. **Custom Development** → Last resort

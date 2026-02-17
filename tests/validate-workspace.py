@@ -7,7 +7,7 @@ Comprehensive validation of the SE Assistant workspace structure, ensuring:
 - Reference file integrity (no broken paths)
 - Version hygiene (single source of truth)
 - Routing conflict detection (overlapping agent/skill descriptions)
-- SE-NTRAL compatibility (folder structure compliance)
+- SENTRAL compatibility (folder structure compliance)
 
 Run before creating PRs: python3 tests/validate-workspace.py
 """
@@ -343,24 +343,24 @@ def check_routing():
 
 
 # ============================================================
-# CHECK 5: SE-NTRAL Compatibility
+# CHECK 5: SENTRAL Compatibility
 # ============================================================
 def check_sentral():
-    print(f"\n{C.BOLD}5. SE-NTRAL Compatibility{C.END}")
+    print(f"\n{C.BOLD}5. SENTRAL Compatibility{C.END}")
 
     # Check merchant folder structure expectations match merchant-context.mdc
     merchant_context = WORKSPACE / ".cursor" / "rules" / "merchant-context.mdc"
     if merchant_context.exists():
         ok("merchant-context.mdc exists")
     else:
-        fail("merchant-context.mdc not found — SE-NTRAL sync depends on this")
+        fail("merchant-context.mdc not found — SENTRAL sync depends on this")
 
     # Check task schema exists
     task_schema = WORKSPACE / "tasks" / "schema.json"
     if task_schema.exists():
         ok("tasks/schema.json exists")
     else:
-        fail("tasks/schema.json not found — SE-NTRAL task sync depends on this")
+        fail("tasks/schema.json not found — SENTRAL task sync depends on this")
 
     # Check task-context.mdc exists
     task_context = WORKSPACE / ".cursor" / "rules" / "task-context.mdc"
@@ -369,7 +369,7 @@ def check_sentral():
     else:
         fail("task-context.mdc not found — task routing depends on this")
 
-    # Check SE-NTRAL ops skill exists
+    # Check SENTRAL ops skill exists
     sentral_skill = WORKSPACE / ".cursor" / "skills" / "se-ntral-ops" / "SKILL.md"
     if sentral_skill.exists():
         ok("se-ntral-ops/SKILL.md exists")
@@ -382,26 +382,26 @@ def check_sentral():
     else:
         fail("se-ntral-ops/SKILL.md not found")
 
-    # Check SE-NTRAL reference exists
+    # Check SENTRAL reference exists
     sentral_ref = WORKSPACE / ".cursor" / "skills" / "se-ntral-ops" / "references" / "se-ntral-reference.md"
     if sentral_ref.exists():
         ok("se-ntral-reference.md exists")
     else:
         fail("se-ntral-reference.md not found")
 
-    # Check CONTRIBUTING.md mentions SE-NTRAL impact
+    # Check CONTRIBUTING.md mentions SENTRAL impact
     contributing = read_file(WORKSPACE / "CONTRIBUTING.md")
-    if "SE-NTRAL" in contributing and "impact" in contributing.lower():
-        ok("CONTRIBUTING.md includes SE-NTRAL impact guidelines")
+    if "SENTRAL" in contributing and "impact" in contributing.lower():
+        ok("CONTRIBUTING.md includes SENTRAL impact guidelines")
     else:
-        warn("CONTRIBUTING.md should document SE-NTRAL impact requirements")
+        warn("CONTRIBUTING.md should document SENTRAL impact requirements")
 
-    # Check core rule references SE-NTRAL guardrails
+    # Check core rule references SENTRAL guardrails
     core = read_file(WORKSPACE / ".cursor" / "rules" / "core.mdc")
     if "se-ntral-ops" in core.lower() or "search_site" in core:
-        ok("core.mdc references SE-NTRAL guardrails")
+        ok("core.mdc references SENTRAL guardrails")
     else:
-        warn("core.mdc should reference SE-NTRAL search scope guardrails")
+        warn("core.mdc should reference SENTRAL search scope guardrails")
 
 
 # ============================================================

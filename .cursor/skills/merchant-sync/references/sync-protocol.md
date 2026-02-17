@@ -468,7 +468,7 @@ Tasks Created: [N]
 Archive Status: [Active|Closed - prompt for archive]
 
 Next Sync: [calculated date]
-SE-NTRAL Sync: https://se-ntral.quick.shopify.io/sync.html
+SENTRAL Sync: https://se-ntral.quick.shopify.io/sync.html
 ```
 
 ### Statistics Table Format

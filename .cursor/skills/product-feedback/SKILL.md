@@ -1,6 +1,6 @@
 ---
 name: product-feedback
-description: "Draft Shopify product feedback for Salesforce when limitations or feature gaps identified. De-duplication check via SE-NTRAL, copy-paste-ready format. Use when a limitation, gap, or missing feature is identified."
+description: "Draft Shopify product feedback for Salesforce when limitations or feature gaps identified. De-duplication check via SENTRAL, copy-paste-ready format. Use when a limitation, gap, or missing feature is identified."
 ---
 
 # Product Feedback
@@ -17,7 +17,7 @@ Draft product feedback for Salesforce when Shopify limitations or feature gaps a
 ## Workflow
 
 1. **Identify gap:** Limitation, missing feature, or capability gap
-2. **Check for duplicates:** Search SE-NTRAL for similar feedback already submitted
+2. **Check for duplicates:** Search SENTRAL for similar feedback already submitted
 3. **Draft feedback:** Copy-paste-ready format for Salesforce
 4. **Business impact:** Articulate merchant impact, not just feature request
 
@@ -35,7 +35,7 @@ Draft product feedback for Salesforce when Shopify limitations or feature gaps a
 - Frame as merchant need, not feature request
 - Include specific merchant context and impact
 - Note any existing workarounds (native, app, or custom)
-- Reference SE-NTRAL de-duplication results
+- Reference SENTRAL de-duplication results
 - Mark all internal sources as `[INTERNAL-ONLY]`
 
 ## Agent Prefix

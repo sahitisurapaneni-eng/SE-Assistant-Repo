@@ -81,7 +81,7 @@ Lead with Shopify strengths and merchant outcomes, not competitor weaknesses.
 
 1. **Klue (gworkspace-mcp):** Competitor profiles, feature comparisons
 2. **Vault (vault-mcp):** Win/loss analysis [INTERNAL-ONLY]
-3. **SE-NTRAL (MANDATORY):** How other SEs won similar deals
+3. **SENTRAL (MANDATORY):** How other SEs won similar deals
 
 **Query pattern:** "How other SEs won similar deals against [competitor]"
 

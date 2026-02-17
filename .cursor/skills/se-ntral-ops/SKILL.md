@@ -1,11 +1,11 @@
 ---
 name: se-ntral-ops
-description: SE-NTRAL integration — querying collaborative intelligence, attribution, task synchronization, guardrail enforcement. Auto-invoked for SE-NTRAL queries, task sync, or attribution needs.
+description: SENTRAL integration — querying collaborative intelligence, attribution, task synchronization, guardrail enforcement. Auto-invoked for SENTRAL queries, task sync, or attribution needs.
 ---
 
-# SE-NTRAL Operations Skill
+# SENTRAL Operations Skill
 
-**Core principle:** SE-NTRAL is collaborative intelligence, NOT source of truth. Always validate against authoritative sources.
+**Core principle:** SENTRAL is collaborative intelligence, NOT source of truth. Always validate against authoritative sources.
 
 ---
 
@@ -24,7 +24,7 @@ description: SE-NTRAL integration — querying collaborative intelligence, attri
 ## Attribution (Mandatory)
 
 ```
-**SE-NTRAL Reference:**
+**SENTRAL Reference:**
 - **Merchant:** [Name](https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory)
 - **SE:** [@handle](https://shopify.enterprise.slack.com/team/{slackId})
 - **Context:** [Brief insight]
@@ -35,7 +35,7 @@ description: SE-NTRAL integration — querying collaborative intelligence, attri
 
 ## Conflict Handling
 
-When SE-NTRAL contradicts authoritative sources: flag explicitly, present both perspectives, let user decide. Priority: Merchant data > Shopify docs > Internal resources > SE-NTRAL.
+When SENTRAL contradicts authoritative sources: flag explicitly, present both perspectives, let user decide. Priority: Merchant data > Shopify docs > Internal resources > SENTRAL.
 
 ---
 
@@ -61,5 +61,5 @@ Discover `user_tasks` collection → fetch with `sort: "-updated"` → filter by
 
 After significant updates (new merchant, major briefing changes, TA completed):
 ```
-Sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html
+Sync to SENTRAL: https://se-ntral.quick.shopify.io/sync.html
 ```

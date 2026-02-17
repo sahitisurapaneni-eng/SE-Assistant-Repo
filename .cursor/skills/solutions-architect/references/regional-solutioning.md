@@ -97,6 +97,6 @@ Verify availability for [Country] at: https://help.shopify.com/en/manual/payment
 3. Flag regional or tier limitations explicitly in recommendations
 4. Verify in recent Editions if new regional expansion or feature availability was announced
 
-**Reference library is [INTERNAL-ONLY] and [UNVERIFIED]** - treat as helpful context similar to SE-NTRAL, not as source of truth.
+**Reference library is [INTERNAL-ONLY] and [UNVERIFIED]** - treat as helpful context similar to SENTRAL, not as source of truth.
 
 ---

@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This reference library contains curated URLs to key Shopify resources that support solutioning, particularly for regional nuance, product-specific guidance, and feature availability. These resources are **not officially maintained** and should be treated similarly to SE-NTRAL content - helpful context but not source of truth.
+This reference library contains curated URLs to key Shopify resources that support solutioning, particularly for regional nuance, product-specific guidance, and feature availability. These resources are **not officially maintained** and should be treated similarly to SENTRAL content - helpful context but not source of truth.
 
 **Usage Guidelines:**
 - Consult these resources when solutioning involves regional considerations, payments products, or plan-specific features

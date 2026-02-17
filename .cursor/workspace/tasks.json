@@ -51,7 +51,7 @@
         "focus": true,
         "showReuseMessage": false
       },
-      "detail": "Run structural validation (frontmatter, references, versions, routing, SE-NTRAL compatibility)"
+      "detail": "Run structural validation (frontmatter, references, versions, routing, SENTRAL compatibility)"
     },
     {
       "label": "🧹 Normalize Sync History",

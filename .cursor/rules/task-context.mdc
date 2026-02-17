@@ -37,10 +37,10 @@ File-based tasks stored as individual JSON files. One file per task.
 
 If `tasks/` doesn't exist, create `tasks/active/` and `tasks/archive/` on-demand.
 
-## SE-NTRAL Sync
+## SENTRAL Sync
 
-- SE-NTRAL may update `status` and `userAccepted` externally
-- Reconcile SE-NTRAL task updates into local files
+- SENTRAL may update `status` and `userAccepted` externally
+- Reconcile SENTRAL task updates into local files
 - See `.cursor/skills/se-ntral-ops/` for reconciliation protocol
 
 ## Merchant Awareness

@@ -54,7 +54,7 @@ For data-driven merchant analysis, follow the research-methodology rule (Facts �
 
 1. **Native Feature** → dev-mcp
 2. **App Store** → MANDATORY search before custom (`apps.shopify.com/search?q=[term]`)
-3. **SE-NTRAL Precedent** → MANDATORY check for similar merchants
+3. **SENTRAL Precedent** → MANDATORY check for similar merchants
 4. **Primitive Combination** → Metaobjects + Flow + Functions + Liquid
 5. **Roadmap** → vault-mcp projects [INTERNAL-ONLY, no promises]
 6. **Custom Development** → Last resort

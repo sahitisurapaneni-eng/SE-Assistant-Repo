@@ -65,7 +65,7 @@ Categorize improvements:
 | **Template opportunity** | Repeating the same email structure, similar research formats |
 | **Skill enhancement** | A workflow step that could be added to an existing skill |
 | **Reference material** | Knowledge worth documenting in `reference/` for future use |
-| **Merchant pattern** | Insight that applies across merchants (sync to SE-NTRAL?) |
+| **Merchant pattern** | Insight that applies across merchants (sync to SENTRAL?) |
 | **Configuration** | Personal-config or rule adjustment to improve daily workflow |
 
 Present proposed improvements for user approval.
@@ -90,9 +90,9 @@ Append to `CHANGELOG.md` with the learning:
 - **Impact**: [How this improvement helps future work]
 ```
 
-#### Step 9: Prompt for SE-NTRAL Sync
+#### Step 9: Prompt for SENTRAL Sync
 If any merchant patterns or technical insights were captured:
-"Sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html"
+"Sync to SENTRAL: https://se-ntral.quick.shopify.io/sync.html"
 
 ---
 
@@ -114,7 +114,7 @@ If any merchant patterns or technical insights were captured:
 → Skip Phase 1 (no work completion needed) → Phase 2: Review today's work patterns → Identify repeatable insights → Document learnings
 
 **"OODA review after the Seasalt session"**
-→ Phase 1: Complete Seasalt work items → Phase 2: What patterns emerged from Seasalt work? → Any reusable templates or reference material? → Document and optionally sync to SE-NTRAL
+→ Phase 1: Complete Seasalt work items → Phase 2: What patterns emerged from Seasalt work? → Any reusable templates or reference material? → Document and optionally sync to SENTRAL
 
 ---
 

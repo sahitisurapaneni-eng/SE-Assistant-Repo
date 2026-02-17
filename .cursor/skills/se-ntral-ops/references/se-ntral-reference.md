@@ -1,25 +1,25 @@
-# SE-NTRAL Reference Guide
+# SENTRAL Reference Guide
 
-**Purpose:** Detailed reference for SE-NTRAL MCP guardrails, task synchronization, URL patterns, and conflict resolution.
+**Purpose:** Detailed reference for SENTRAL MCP guardrails, task synchronization, URL patterns, and conflict resolution.
 
 ---
 
 ## Search Scope Guardrail (CRITICAL)
 
-**ONLY use `search_site`** with `site_id: "se-ntral"` when querying SE-NTRAL. **NEVER use `search_global`.**
+**ONLY use `search_site`** with `site_id: "se-ntral"` when querying SENTRAL. **NEVER use `search_global`.**
 
 ### Why this matters
-`search_global` searches across **all indexed Quick sites**, not just SE-NTRAL. Results can leak from other Quick sites (dev/playground/sandbox) containing draft, test, or unrelated content. This produces unreliable results and conflates SE-NTRAL collaborative intelligence with unvetted content.
+`search_global` searches across **all indexed Quick sites**, not just SENTRAL. Results can leak from other Quick sites (dev/playground/sandbox) containing draft, test, or unrelated content. This produces unreliable results and conflates SENTRAL collaborative intelligence with unvetted content.
 
 ### Rule
-- **Use:** `search_site` with `site_id: "se-ntral"` — scoped to SE-NTRAL content only
-- **Never use:** `search_global` — returns cross-site results that bypass SE-NTRAL guardrails
+- **Use:** `search_site` with `site_id: "se-ntral"` — scoped to SENTRAL content only
+- **Never use:** `search_global` — returns cross-site results that bypass SENTRAL guardrails
 
 This is a **hard requirement**, not a suggestion.
 
 ---
 
-## SE-NTRAL MCP Guardrails
+## SENTRAL MCP Guardrails
 
 ### Collection Allowlist/Denylist
 
@@ -56,7 +56,7 @@ This is a **hard requirement**, not a suggestion.
 
 ### 2. Merchant Context Only
 
-**Rule:** SE-NTRAL queries must focus on merchant context, solutions, and approaches. No SE performance analysis.
+**Rule:** SENTRAL queries must focus on merchant context, solutions, and approaches. No SE performance analysis.
 
 **Allowed:**
 - "How have SEs solved [merchant challenge]?"
@@ -102,7 +102,7 @@ const userTasks = tasks.filter(task => task.owner === userEmail);
 
 ### 4. No PII Exposure
 
-**Rule:** Don't expose merchant PII or sensitive data in SE-NTRAL queries or responses.
+**Rule:** Don't expose merchant PII or sensitive data in SENTRAL queries or responses.
 
 **PII includes:**
 - Merchant email addresses
@@ -192,17 +192,17 @@ const userTasks = allTasks.filter(task => task.owner === userEmail);
 
 ### Step 5: Reconcile Updates
 
-**Action:** Merge SE-NTRAL updates into local task files.
+**Action:** Merge SENTRAL updates into local task files.
 
-**SE-NTRAL may update:**
+**SENTRAL may update:**
 - `status` - Task status (e.g., "completed", "in_progress")
 - `userAccepted` - Whether user accepted the task
 - `updated` - Last update timestamp
 
 **Reconciliation process:**
 1. Read local task file: `tasks/active/{merchant-slug}-{task-id}.md`
-2. Compare with SE-NTRAL task data
-3. If SE-NTRAL has newer `updated` timestamp:
+2. Compare with SENTRAL task data
+3. If SENTRAL has newer `updated` timestamp:
    - Update local `status` if changed
    - Update local `userAccepted` if changed
    - Preserve local content (notes, context)
@@ -215,7 +215,7 @@ const userTasks = allTasks.filter(task => task.owner === userEmail);
 
 ---
 
-## SE-NTRAL URL Patterns
+## SENTRAL URL Patterns
 
 ### Merchant URLs
 
@@ -229,7 +229,7 @@ https://se-ntral.quick.shopify.io/merchant.html?id={slug}&from=directory
 https://se-ntral.quick.shopify.io/merchant.html?id=acme-corp&from=directory
 ```
 
-**Slug:** Merchant slug from SE-NTRAL (usually merchant name, lowercased, hyphenated).
+**Slug:** Merchant slug from SENTRAL (usually merchant name, lowercased, hyphenated).
 
 ---
 
@@ -265,37 +265,37 @@ https://shopify.enterprise.slack.com/team/U123456
 
 **Slack ID:** User's Slack ID (starts with `U`, `W`, or `B`).
 
-**How to get:** From SE-NTRAL user object → `slackId` field.
+**How to get:** From SENTRAL user object → `slackId` field.
 
 ---
 
 ## Conflict Resolution
 
-### SE-NTRAL is NOT Source of Truth
+### SENTRAL is NOT Source of Truth
 
-**Rule:** When SE-NTRAL conflicts with authoritative sources, flag conflict and let user decide.
+**Rule:** When SENTRAL conflicts with authoritative sources, flag conflict and let user decide.
 
 **Authoritative sources (priority order):**
 1. **Merchant data** - Salesforce, direct merchant communication (highest priority)
 2. **Shopify official docs** - shopify.dev, help center, public documentation
 3. **Internal Shopify resources** - Vault, internal documentation, runbooks
-4. **SE-NTRAL** - Collaborative intelligence (lowest priority)
+4. **SENTRAL** - Collaborative intelligence (lowest priority)
 
 ---
 
 ### Conflict Detection
 
 **When to flag conflict:**
-- SE-NTRAL suggests approach A, but Shopify docs say approach B
-- SE-NTRAL references outdated feature, but current docs show different capability
-- SE-NTRAL merchant data conflicts with Salesforce merchant data
-- SE-NTRAL task status conflicts with local task file
+- SENTRAL suggests approach A, but Shopify docs say approach B
+- SENTRAL references outdated feature, but current docs show different capability
+- SENTRAL merchant data conflicts with Salesforce merchant data
+- SENTRAL task status conflicts with local task file
 
 **Flag format:**
 ```
 ⚠️ **Conflict Detected:**
 
-**SE-NTRAL suggests:** [SE-NTRAL approach/reference]
+**SENTRAL suggests:** [SENTRAL approach/reference]
 **Authoritative source indicates:** [Authoritative approach/reference]
 **Source:** [Salesforce/Shopify docs/Vault/etc.]
 
@@ -306,9 +306,9 @@ https://shopify.enterprise.slack.com/team/U123456
 
 ### Conflict Resolution Process
 
-1. **Detect conflict** - Compare SE-NTRAL with authoritative source
+1. **Detect conflict** - Compare SENTRAL with authoritative source
 2. **Flag conflict** - Use format above
-3. **Present both perspectives** - Show SE-NTRAL reference (with attribution) and authoritative source
+3. **Present both perspectives** - Show SENTRAL reference (with attribution) and authoritative source
 4. **Let user decide** - Don't automatically choose one over the other
 5. **Document decision** - If user chooses, document in merchant context
 
@@ -316,7 +316,7 @@ https://shopify.enterprise.slack.com/team/U123456
 ```
 ⚠️ **Conflict Detected:**
 
-**SE-NTRAL suggests:** Use B2B native checkout for wholesale customers (from Acme Corp example)
+**SENTRAL suggests:** Use B2B native checkout for wholesale customers (from Acme Corp example)
 **Authoritative source indicates:** B2B native checkout requires Plus plan (from shopify.dev)
 **Source:** shopify.dev/docs/api/storefront
 
@@ -327,7 +327,7 @@ https://shopify.enterprise.slack.com/team/U123456
 
 ## Best Practices
 
-### Querying SE-NTRAL
+### Querying SENTRAL
 
 1. **Start broad, narrow down:** Query for patterns first, then specific examples
 2. **Use merchant context:** Frame queries around merchant challenges, not SE performance
@@ -338,15 +338,15 @@ https://shopify.enterprise.slack.com/team/U123456
 ### Task Synchronization
 
 1. **Sync regularly:** Sync tasks after significant merchant context updates
-2. **Reconcile carefully:** Preserve local content when merging SE-NTRAL updates
+2. **Reconcile carefully:** Preserve local content when merging SENTRAL updates
 3. **Handle conflicts:** Flag conflicts, don't auto-resolve
 4. **Respect timestamps:** Use `created` for display, `created_at` for sorting
 
 ### Conflict Resolution
 
-1. **Prioritize authoritative sources:** Merchant data > Shopify docs > Internal > SE-NTRAL
+1. **Prioritize authoritative sources:** Merchant data > Shopify docs > Internal > SENTRAL
 2. **Flag explicitly:** Always flag conflicts, never silently choose
-3. **Present both:** Show SE-NTRAL reference and authoritative source
+3. **Present both:** Show SENTRAL reference and authoritative source
 4. **Document decisions:** Record user's choice in merchant context
 
 ---

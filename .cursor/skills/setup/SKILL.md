@@ -28,7 +28,7 @@ Execute IMMEDIATELY on trigger — no clarification questions.
 | 7 | MCP Aliases | Optional: install `mcp-refresh`, `mcp-full`, `mcp-status` to shell |
 | 8 | Validate | Test Salesforce query, calendar, Drive access. Report pass/fail per MCP |
 | 9 | Gumloop Setup | Optional: Copy flow templates, extract webhook credentials, test SF writes |
-| 9.5 | SE-NTRAL | Confirm SE-NTRAL access (`se-ntral` MCP), confirm SE Coach agent availability |
+| 9.5 | SENTRAL | Confirm SENTRAL access (`se-ntral` MCP), confirm SE Coach agent availability |
 | 10 | Complete | Summary + offer to create merchant folders from Salesforce query |
 
 **Detailed procedures for each step:** See `references/setup-workflow.md`

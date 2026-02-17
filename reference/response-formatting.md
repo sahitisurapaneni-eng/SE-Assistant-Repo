@@ -32,8 +32,8 @@ Never output a raw URL. Always use markdown hyperlinks:
 | **Developer docs** | `[Page Title](https://shopify.dev/docs/[path])` |
 | **Slack user** | `[@username](https://shopify.enterprise.slack.com/team/[slackId])` |
 | **Slack channel** | `[#channel-name](https://shopify.enterprise.slack.com/archives/[channelId])` |
-| **SE-NTRAL merchant** | `[Merchant Name](https://se-ntral.quick.shopify.io/merchant.html?id=[slug]&from=directory)` |
-| **SE-NTRAL file** | `[filename](https://se-ntral.quick.shopify.io/files/[slug]-[slugified-filename].html?from=directory)` |
+| **SENTRAL merchant** | `[Merchant Name](https://se-ntral.quick.shopify.io/merchant.html?id=[slug]&from=directory)` |
+| **SENTRAL file** | `[filename](https://se-ntral.quick.shopify.io/files/[slug]-[slugified-filename].html?from=directory)` |
 | **Salesforce record** | `[Record Name](https://banff.lightning.force.com/lightning/r/[ObjectType]/[RecordId]/view)` |
 | **Vault page** | `[Page Title](URL from MCP response)` |
 | **App Store** | `[App Name](https://apps.shopify.com/[app-slug])` |

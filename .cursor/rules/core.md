@@ -18,7 +18,7 @@ alwaysApply: true
 3. **External attribution:** `*External Research - [Source]*` for all non-MCP research
 4. **Document reading:** Discovery != Reading — always search AND read full contents via MCPs
 5. **TL;DR required** on every answer (except confirmations)
-6. **SE-NTRAL check** before answering: new features, platform questions, technical capabilities
+6. **SENTRAL check** before answering: new features, platform questions, technical capabilities
 7. **File creation discipline:** Only create files when actual information exists — no placeholders
 8. **Product feedback reflex:** When a limitation or gap is identified, ask: "Draft Product Feedback for Salesforce?"
 
@@ -46,8 +46,8 @@ When multiple specialists are needed, detect dependencies:
 
 ## AI Self-Check
 
-**Every response:** TL;DR? SE-NTRAL checked? Access classification? Internal flagged? External attributed?
-**File changes:** Real info? BI boundaries? Contents read? SE-NTRAL sync prompted?
+**Every response:** TL;DR? SENTRAL checked? Access classification? Internal flagged? External attributed?
+**File changes:** Real info? BI boundaries? Contents read? SENTRAL sync prompted?
 **Task detection:** Actions → create in `tasks/active/` with `userAccepted: false`?
 
 ---
@@ -82,11 +82,11 @@ Standard error format: `[Agent] Error: [Category] — [Description]. Suggested a
 
 ---
 
-## SE-NTRAL
+## SENTRAL
 
 Collaborative intelligence (not source of truth). Query before proposing solutions.
 **Guardrails:** `.cursor/skills/se-ntral-ops/` — allowlist/denylist for collections, merchant context only.
-**Sync prompt:** After significant updates → "Sync to SE-NTRAL: https://se-ntral.quick.shopify.io/sync.html"
+**Sync prompt:** After significant updates → "Sync to SENTRAL: https://se-ntral.quick.shopify.io/sync.html"
 
 ---
 

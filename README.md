@@ -16,7 +16,7 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │
 ├── agents/                         # 4 subagents (context-isolated)
 │   ├── platform-researcher.md      # Shopify features, pricing, APIs
-│   ├── competitive-researcher.md   # Klue, Vault, SE-NTRAL research
+│   ├── competitive-researcher.md   # Klue, Vault, SENTRAL research
 │   ├── solution-designer.md        # Technical architecture design
 │   └── call-evaluator.md           # Competency ratings, scorecards
 │
@@ -31,7 +31,7 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── product-feedback/           # Product gap documentation
 │   ├── salesforce-ops/             # SF writes + merchant folder lifecycle
 │   ├── se-coach/                   # Challenger, Demo2Win, Enneagram
-│   ├── se-ntral-ops/               # SE-NTRAL integration
+│   ├── se-ntral-ops/               # SENTRAL integration
 │   ├── setup/                      # Onboarding + configuration
 │   ├── solutions-architect/        # Platform expertise, API research
 │   ├── troubleshooting/            # MCP diagnostics
@@ -108,7 +108,7 @@ MCPs are configured in `~/.cursor/mcp.json`. The setup skill handles installatio
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, PR workflow, and SE-NTRAL impact guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, PR workflow, and SENTRAL impact guidelines.
 
 **Product owners:** Ben Homer ([BenHomerShopify](https://github.com/BenHomerShopify)), William Bedard ([WilliamBedard](https://github.com/WilliamBedard))
 
