@@ -1,4 +1,4 @@
-# SE Assistant v11.1
+# SE Assistant v11.1.2
 
 AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
 
@@ -20,10 +20,11 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── solution-designer.md        # Technical architecture design
 │   └── call-evaluator.md           # Competency ratings, scorecards
 │
-├── skills/                         # 16 skills (progressive-loading workflows)
+├── skills/                         # 17 skills (progressive-loading workflows)
 │   ├── call-prep/                  # Call preparation digests
 │   ├── competitive-intelligence/   # Battle cards, positioning, S.T.A.R.
 │   ├── daily-briefing/             # Morning + EOD + standup briefings
+│   ├── drive-export/               # Export assessments to Google Drive
 │   ├── editor-shoppy/              # Drafting, editing, values guardian
 │   ├── merchant-research/          # BigQuery-powered analysis
 │   ├── merchant-sync/              # Context sync (Gmail/Slack/Drive/SF)
@@ -81,6 +82,7 @@ Just ask naturally — Cursor routes automatically:
 | Review workspace | "Review workspace" |
 | New merchant | "New Opportunity: Acme Corp" |
 | Update Salesforce | "Update next steps for [opportunity]" |
+| Export to Drive | "Export [merchant] to Drive" |
 | Validate setup | "Validate my setup" |
 
 ## What's Shared vs Personal
@@ -88,9 +90,9 @@ Just ask naturally — Cursor routes automatically:
 **Shared via Git (everyone gets updates):**
 - `.cursor/rules/` — 4 rules (core, merchant-context, task-context, research-methodology)
 - `.cursor/agents/` — 4 subagents (platform-researcher, competitive-researcher, solution-designer, call-evaluator)
-- `.cursor/skills/` — 15 skills (each skill owns its own templates in `references/`)
+- `.cursor/skills/` — 17 skills (each skill owns its own templates in `references/`)
 - `queries/` — BigQuery query library
-- `reference/` — shared reference docs and templates not owned by a single skill
+- `reference/` — shared reference docs and templates (technical-assessment-templates/, legacy template)
 - `VERSION`, `CHANGELOG.md`, `CONTRIBUTING.md`, `tasks/schema.json`, `.cursorignore`, `.gitignore`
 
 **Personal (gitignored):**

@@ -1,5 +1,35 @@
 # Shopify Field Assistant Changelog
 
+## v11.1.2 — Drive Export + Regional Assessment Templates (February 17, 2026)
+
+**New skill:** `drive-export` — Export technical assessments to Google Drive as formatted Google Docs. On-demand sync maintaining local markdown as source of truth. Includes rip-and-replace warnings, automatic folder structure management (SE Name/Merchant Name/Technical Assessment.gdoc), Shopify-wide view permissions, and HTML conversion preserving all template formatting.
+
+**Regional assessment templates:** Technical assessment template split into 3 region/segment-specific variants with automatic selection logic:
+- `global-ent-template.md` — Enterprise segment + $10M+ deal size (most comprehensive, executive-focused)
+- `emea-template.md` — EMEA region (regional compliance focus)
+- `amer-apac-template.md` — Americas/Asia Pacific + LA/MM/XS/Retail segments
+
+Solution Designer agent handles automatic template selection based on personal-config.md. Backward compatible — legacy template preserved for existing assessments.
+
+### Changes
+- **Added drive-export skill** — 154 lines, gworkspace-mcp integration, rip-and-replace workflow with mandatory user confirmation
+- **Regional assessment templates** — 3 specialized templates (603 lines total) replacing one-size-fits-all approach
+- **Template selection logic** — Solution Designer auto-selects template based on segment + deal size + region
+- **Setup workflow updates** — Added Drive folder ID configuration to personal-config-template.md
+- **Merchant sync enhancements** — Drive export integration, updated sync protocol
+- **Merchant context updates** — Regional template awareness
+
+### Files Updated
+- Skills: drive-export (new), merchant-sync, setup
+- Agents: solution-designer
+- Rules: merchant-context.mdc
+- References: sync-protocol.md, setup-workflow.md, personal-config-template.md
+- Templates: technical-assessment-templates/ (new directory with 3 variants + README)
+
+**Note:** Legacy technical-assessment-template.md preserved for backward compatibility with existing merchant assessments.
+
+---
+
 ## v11.1.1 — SENTRAL Rebrand + Privacy Advisor (February 17, 2026)
 
 **Product rebranding update:** All references to "SE-NTRAL" (the web application) have been updated to "SENTRAL" across documentation, skills, agents, and references. Technical identifiers (URLs like `se-ntral.quick.shopify.io`, MCP name `se-ntral`, repository references) remain unchanged.
