@@ -14,6 +14,8 @@
 email: [your.email@shopify.com]
 salesforce_user_id: [Get from: @revenue-mcp SELECT Id, Email FROM User WHERE Email = 'your.email@shopify.com']
 role: Solutions Engineer
+region: [AMER, EMEA, or APAC]     # Used for technical assessment template selection
+segment: [enterprise, mid-market, smb, or retail]  # Used for template selection
 ```
 
 **Critical for queries:** Always filter `OpportunityTeamMember` by `UserId = '[YOUR_USER_ID]'`

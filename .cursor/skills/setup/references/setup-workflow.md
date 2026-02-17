@@ -297,6 +297,27 @@ This helps SE Assistant match your writing style when drafting content.
 
 ## Step 5: Collect Preferences
 
+**Region:**
+```
+What region do you work in?
+[AMER] Americas (US, Canada, Latin America)
+[EMEA] Europe, Middle East, Africa
+[APAC] Asia Pacific (Australia, Japan, Singapore, etc.)
+
+Region: [AMER]
+```
+
+**Segment:**
+```
+What merchant segment do you primarily work with?
+[enterprise] $10M+ deals, complex integrations
+[mid-market] $1M-10M deals, moderate complexity
+[smb] <$1M deals, simpler deployments
+[retail] Physical retail focus (POS, omnichannel)
+
+Segment: [mid-market]
+```
+
 **Role:**
 ```
 What's your role? (default: Solutions Engineer)
@@ -325,6 +346,8 @@ Folder ID: [Get from Drive search or leave blank]
 
 **Store in config:**
 ```yaml
+region: AMER
+segment: mid-market
 role: Solutions Engineer
 primary_ae_1: John Doe
 primary_ae_2: Jane Smith
@@ -332,6 +355,11 @@ timezone: EDT
 opportunities_folder: "Your Name SE - Opportunities"
 folder_id: [optional, fetched from Drive]
 ```
+
+**Note:** Region and segment are used for technical assessment template selection:
+- Enterprise + $10M+ → Global ENT template
+- EMEA region → EMEA template
+- Otherwise → AMER/APAC template
 
 ---
 

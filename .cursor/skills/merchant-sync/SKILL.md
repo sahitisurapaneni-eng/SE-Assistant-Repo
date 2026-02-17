@@ -82,6 +82,32 @@ For every merchant where new content is found:
 4. **Archive check:** Query Salesforce post-sync → prompt archive if closed (with visibility warning)
 5. **Sync metadata:** Update `raw-files/config.md` (MANDATORY even if 0 results)
 6. **SENTRAL prompt:** After significant updates
+7. **Drive Export Prompt (NEW):** After sync completion, check for significant milestones
+
+**Trigger conditions (any TWO of):**
+- Meeting notes containing: "demo", "discovery", "workshop", "solution design"
+- Email subjects with: "SOW", "statement of work", "proposal", "technical spec"
+- Slack messages indicating: "moving to next stage", "ready for contract"
+- Salesforce stage change to: Demonstrate, Proposal, Contracting
+
+**Prompt format:**
+```
+[Account Manager] Significant solutioning activity detected.
+
+Export technical assessment to Google Drive for stakeholder collaboration?
+
+[Yes] [No] [Remind me later]
+```
+
+**User response handling:**
+- Yes → delegate to drive-export skill immediately
+- No → skip, don't prompt again this session
+- Remind me later → set flag, prompt at end of day briefing
+
+**Only prompt if:**
+- technical-assessment.md exists for merchant
+- Technical assessment has substantive content (not just template)
+- Not already prompted for this merchant this session
 
 ---
 

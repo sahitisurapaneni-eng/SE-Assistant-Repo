@@ -22,7 +22,7 @@ Execute IMMEDIATELY on trigger — no clarification questions.
 | 3 | Salesforce ID | Auto-fetch via `revenue-mcp` `get_identity_tool`. Fallback: manual entry |
 | 4 | Quarter Dates | Auto-calculate from today's date (Q1: Jan-Mar, Q2: Apr-Jun, Q3: Jul-Sep, Q4: Oct-Dec) |
 | 4.5 | Email Style | Query 20-25 sent emails via Gmail, analyse tone/greeting/closing patterns |
-| 5 | Preferences | Collect: AE/team names, timezone, Drive folder (conversational Q&A) |
+| 5 | Preferences | Collect: Region (AMER/EMEA/APAC), Segment (enterprise/mid-market/smb/retail), AE/team names, timezone, Drive folder (conversational Q&A) |
 | 5.5 | Calendar Rules | Default 9-5 rules or customise (work hours, lunch, prep blocks, thresholds) |
 | 6 | Generate Config | Populate `personal-config.md` from template + collected data |
 | 7 | MCP Aliases | Optional: install `mcp-refresh`, `mcp-full`, `mcp-status` to shell |

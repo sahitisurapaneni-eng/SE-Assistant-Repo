@@ -284,7 +284,7 @@ if match:
 ### Priority Identification
 
 **High Priority:**
-- Files in `Will SE - Opportunities/[merchant]/` folder
+- Files in `[SE Name] SE - Opportunities/[merchant]/` folder
 - Files with "transcript", "notes", "meeting" in name
 - Recently modified (within 7 days)
 
@@ -311,7 +311,7 @@ if match:
 ### Folder Structure
 
 **Primary Location:**
-- `Will SE - Opportunities/[merchant]/`
+- `[SE Name] SE - Opportunities/[merchant]/`
 - Pattern: `[YYYY-MM-DD]-[meeting-name].md`
 
 ### Detection Patterns
@@ -328,7 +328,7 @@ if match:
 
 ### Extraction Workflow
 
-1. **Search Drive** for folder: `Will SE - Opportunities/[merchant]/`
+1. **Search Drive** for folder: `[SE Name] SE - Opportunities/[merchant]/`
 2. **List files** in folder (filter by modification date)
 3. **For each matching file:**
    - Read content via `mcp_gworkspace_read_file`

@@ -26,7 +26,7 @@ Auto-loads merchant context awareness when working with merchant files.
 
 **Key rules:**
 - Core files at ROOT level — never in subfolders
-- ONE technical-assessment.md per merchant
+- ONE technical-assessment.md per merchant (template auto-selected by Solution Designer based on SE region/segment)
 - NO `pre-sales/`, `post-sales/` subfolders
 
 ## Context Freshness

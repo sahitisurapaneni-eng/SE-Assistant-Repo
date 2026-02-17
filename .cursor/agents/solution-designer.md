@@ -39,7 +39,18 @@ Before designing solutions, verify these four dimensions:
 
 ## Technical Assessments
 
-ONE consolidated `technical-assessment.md` at merchant ROOT level. Template: `reference/technical-assessment-template.md`.
+ONE consolidated `technical-assessment.md` at merchant ROOT level.
+
+**Template selection (automatic based on personal-config.md):**
+1. Read personal-config.md → extract region + segment
+2. Check Salesforce opportunity size (if enterprise segment)
+3. Select template:
+   - Enterprise + $10M+ → `reference/technical-assessment-templates/global-ent-template.md`
+   - EMEA region → `reference/technical-assessment-templates/emea-template.md`
+   - Otherwise → `reference/technical-assessment-templates/amer-apac-template.md`
+4. If region/segment missing → prompt user + update personal-config.md
+
+**Validation:** Ensure selected template matches SE's typical merchant profile.
 
 ## Skills Reference
 
