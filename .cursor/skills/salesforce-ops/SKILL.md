@@ -28,13 +28,29 @@ Salesforce write operations and merchant folder lifecycle management.
 
 **When writing:** Use field names from `personal-config.md` (`next_steps_field`, `salesforce_role_field`).
 
+### Gumloop Flow Routing (CRITICAL)
+
+Two separate Gumloop flows exist as webhooks. Each has its own `saved_item_id` in `~/.cursor/mcp.json` under `GUMLOOP_SAVED_ITEM_IDS` (comma-separated). Both IDs must be passed to `configure_gumloop` at session start.
+
+| Record Type | Flow ID | Use For |
+|-------------|---------|---------|
+| **Opportunity** | `6XyrReHhKyXrvLDaaTPNcF` | SE Next Steps field updates |
+| **Case** (Launch) | `qYGRSZ73p35oxfF3jV7tYz` | Launch case notes |
+
+**Decision rule:**
+- Updating an Opportunity → `start_flow` with Opportunity flow ID
+- Updating a Launch Case → `start_flow` with Case flow ID
+- Trust Gumloop to handle field mapping — do NOT try to guess Salesforce field names on Cases
+
+**Do NOT** attempt to find/validate Case note field names via SOQL. Cases and Opportunities have different schemas. Just send the record_id, note content, and object_type to the correct Gumloop flow.
+
 ### Validation Flow
 
 1. **Fetch current** → Query Salesforce for current field value
 2. **Merge** → Combine current + new content (don't overwrite)
 3. **Show diff** → Display before/after for user confirmation
 4. **Confirm** → Get explicit user approval
-5. **Execute** → Write via Gumloop MCP
+5. **Execute** → Write via Gumloop MCP (use correct flow ID per record type)
 6. **Validate** → Wait 10s, re-query to confirm write success
 
 ### Auto-Detection
