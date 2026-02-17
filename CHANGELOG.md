@@ -1,11 +1,14 @@
 # Shopify Field Assistant Changelog
 
-## v11.1.1 — SENTRAL Rebrand (February 17, 2026)
+## v11.1.1 — SENTRAL Rebrand + Privacy Advisor (February 17, 2026)
 
 **Product rebranding update:** All references to "SE-NTRAL" (the web application) have been updated to "SENTRAL" across documentation, skills, agents, and references. Technical identifiers (URLs like `se-ntral.quick.shopify.io`, MCP name `se-ntral`, repository references) remain unchanged.
 
+**New skill:** `privacy-advisor` — Provides contextual privacy guidance for SE merchant conversations. Includes 60-entry knowledge base covering GDPR, DPAs, cross-border transfers, AI privacy, consent management, and data security. Two operational modes: direct Q&A (Mode 1) and batch questionnaire processing (Mode 3). Mode 2 (passive alerts) deferred to future release.
+
 ### Changes
 - **Rebranded SE-NTRAL → SENTRAL** throughout user-facing content
+- **Added privacy-advisor skill** — 60 Q&A entries across 6 categories, anti-hallucination enforcement, escalation paths to #revenue-legal
 - Updated 20+ files: skills, agents, rules, references, README, validation scripts
 - Preserved technical identifiers: URLs, MCP configuration, repository names
 - No architectural changes — v11.1 skills/subagents/rules structure unchanged

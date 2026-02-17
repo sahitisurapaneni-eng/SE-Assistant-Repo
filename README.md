@@ -20,7 +20,7 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── solution-designer.md        # Technical architecture design
 │   └── call-evaluator.md           # Competency ratings, scorecards
 │
-├── skills/                         # 15 skills (progressive-loading workflows)
+├── skills/                         # 16 skills (progressive-loading workflows)
 │   ├── call-prep/                  # Call preparation digests
 │   ├── competitive-intelligence/   # Battle cards, positioning, S.T.A.R.
 │   ├── daily-briefing/             # Morning + EOD + standup briefings
@@ -28,6 +28,7 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── merchant-research/          # BigQuery-powered analysis
 │   ├── merchant-sync/              # Context sync (Gmail/Slack/Drive/SF)
 │   ├── prioritization/             # Work prioritization dashboard
+│   ├── privacy-advisor/            # Privacy guidance (GDPR, DPAs, compliance)
 │   ├── product-feedback/           # Product gap documentation
 │   ├── salesforce-ops/             # SF writes + merchant folder lifecycle
 │   ├── se-coach/                   # Challenger, Demo2Win, Enneagram

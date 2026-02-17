@@ -1,0 +1,138 @@
+{
+  "version": "2.2",
+  "category": "consent_management_data_retention",
+  "title": "Privacy context: Consent management & data retention",
+  "source_spreadsheet_id": "1Qp38NXITtjh7Gu7m4I_3c5GpdopcgNEpBZoIMcwms6w",
+  "source_slides_id": "1OnlSmBdFl4d6Wec8ZL0s95x2PBMeodKi1WtrITp5Ds0",
+  "escalation_paths": ["#revenue-legal", "#support-privacy-legal", "revenue-legal@shopify.com"],
+  "merchant_challenges": [
+    "E-commerce companies may struggle to find out what kinds of consent they need from customers, and how to obtain such consent without impeding the buyer journey.",
+    "Keeping up-to-date and accurate records of customer consents across multiple platforms and touchpoints is a logistical challenge for many organizations.",
+    "Data protection laws are continuously changing, making it difficult for e-commerce businesses to stay compliant, especially when operating across multiple jurisdictions.",
+    "E-commerce companies need to provide personalized experiences while respecting customer privacy preferences.",
+    "Defining what customer data is used for, how long it is retained, and how it can be deleted, is crucial."
+  ],
+  "shopify_positioning": [
+    "Shopify simplifies the consent process by providing merchants with customizable consent management tools that allow them to create clear and concise consent forms. These tools enable merchants to present information in an easily digestible format.",
+    "Shopify offers integrated solutions that automatically track and store customer consent records in a centralized system, a core feature of unified commerce.",
+    "Shopify actively monitors changes in data protection laws and offers built-in compliance features that can be adapted to meet the requirements of different jurisdictions, such as GDPR and CCPA.",
+    "Shopify supports merchants in delivering personalized shopping experiences by offering tools that allow for segmentation and targeted marketing based on aggregated data rather than PII.",
+    "Shopify provides resources to help merchants choose which of our tools - or which third-party tools - they use to work towards compliance with legal requirements and maintain customer trust."
+  ],
+  "entries": [
+    {
+      "id": "cm-001",
+      "question": "What processes does Shopify have in place to obtain explicit consent from merchants and customers for data collection and processing, and how is this consent documented?",
+      "online_context": "Shopify provides tools like cookie banners and privacy policy templates to help merchants obtain explicit consent from customers for data collection and processing. Consent is typically documented through user interactions with these consent mechanisms and stored in Shopify's systems.",
+      "merchant_context": "New businesses must establish clear processes for obtaining consent to build trust with their customers and comply with legal requirements. They may worry that they could face legal repercussions or damage their reputation if customers feel their data is mishandled. At the same time, merchants want to gather as much data as they can to map their customers' behaviors and improve their shopping experience.",
+      "internal_context": "Understanding Shopify's methods for obtaining consent is crucial for merchants to implement these processes effectively. Distinguishing between Shopify's obligations to merchants and merchants' obligations to customers is key. There is also an opportunity here to pivot the conversation towards effective use of Shopify's analytics to make commerce better while keeping consent mechanisms robust.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/understanding-customer-privacy-settings"],
+      "keywords": ["consent", "data collection", "processing", "cookie banner", "privacy policy", "documentation"]
+    },
+    {
+      "id": "cm-002",
+      "question": "How does Shopify ensure that users are fully informed about their privacy rights and the implications of providing consent for data collection, and what resources are available to help them understand these rights?",
+      "online_context": "Shopify offers resources and documentation to inform users about their privacy rights and the implications of providing consent for data collection. Users can access detailed privacy policies and FAQs on Shopify's website, and merchants are encouraged to provide clear information to their customers.",
+      "merchant_context": "Understanding privacy rights is essential for both merchants and customers to maintain trust, enhance sales, and prevent potential backlash. Shopify provides comprehensive and publicly available resources, not least in the Data Processing Addendum to their Plus contract.",
+      "internal_context": "The question assumes that much of the onus for consent provision is on Shopify, which is not the case - even where merchants use Shopify's own privacy tooling, responsibility for how they use it is with them. This may be a good opportunity to pivot to the Customer Privacy API.",
+      "resources": [
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy",
+        "https://shopify.dev/docs/api/customer-privacy"
+      ],
+      "keywords": ["privacy rights", "consent", "data collection", "Customer Privacy API", "DPA"]
+    },
+    {
+      "id": "cm-003",
+      "question": "What options do merchants and customers have to manage their consent preferences, and how can they easily update or withdraw their consent for data collection at any time?",
+      "online_context": "Merchants and customers can manage their consent preferences through Shopify's customer privacy settings and cookie banner options. Users can update or withdraw their consent at any time by accessing their account settings or contacting the merchant directly.",
+      "merchant_context": "Merchants may find themselves in a trilemma: customers finding it difficult to manage consent could abandon their shopping experience; consent preferences need to meet compliance requirements; and merchants also need comprehensive analytics requiring extensive data collection.",
+      "internal_context": "Usage of the privacy suite falls entirely under the merchants' discretion, and it would be legal advice if we gave it. However, use this as an opportunity to discuss the power of customer segmentation and marketing customization based on aggregate data, without using PII.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/understanding-customer-privacy-settings"],
+      "keywords": ["consent preferences", "withdraw consent", "cookie banner", "privacy settings", "analytics"]
+    },
+    {
+      "id": "cm-004",
+      "question": "How does Shopify handle consent management when it comes to sharing data with third-party vendors, and what measures are in place to ensure that users are aware of and can control this sharing?",
+      "online_context": "Shopify allows merchants to integrate third-party consent management platforms to handle data sharing with vendors. These platforms provide users with granular control over their data sharing preferences and ensure transparency in the process.",
+      "merchant_context": "Data sharing with third-party vendors is a common practice, and merchants want to understand Shopify's policies and technical measures to ensure transparency and maintain trust. Consent management in this context is critical not only for merchants' trust with Shopify, but also for customers' trust with merchants.",
+      "internal_context": "Shopify is a controller of merchant data and a processor of customer data, so its third-party vendors are subprocessors. Many of the details however are internal-only and there isn't usually an obligation of disclosure, so check with Privacy when it comes to specifics beyond what is shown on the public-facing subprocessor page.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/subprocessors"],
+      "keywords": ["third-party", "data sharing", "subprocessor", "consent management", "vendor"]
+    },
+    {
+      "id": "cm-005",
+      "question": "How does Shopify ensure that its consent management practices comply with relevant privacy regulations, such as GDPR and CCPA, and what steps are taken to regularly review and update these practices?",
+      "online_context": "Shopify regularly updates its privacy practices to comply with regulations like GDPR and CCPA, offering features such as data portability and deletion options. The platform also provides tools and guidance to help merchants maintain compliance.",
+      "merchant_context": "Compliance with privacy regulations is non-negotiable for any business, and Shopify's commitment to these standards and regular updates is essential for merchants to feel secure in their operations. Beware of assumptions that Shopify compliance ensures merchant compliance.",
+      "internal_context": "Note that Shopify cannot guarantee GDPR/CCPA/PIPEDA/etc compliance, nor guarantee that merchants who use Shopify stores or features are compliant. Thus this question is either a high-level request for trust, or needs further context to find out what the merchant is really asking.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/understanding-customer-privacy-settings"],
+      "keywords": ["GDPR", "CCPA", "compliance", "consent management", "regulations"]
+    },
+    {
+      "id": "cm-006",
+      "question": "Does using Shopify's Privacy Policy template generator make my business compliant? How does Shopify ensure the generator is up to date?",
+      "online_context": "Using Shopify's Privacy Policy template generator does not necessarily make your business compliant, as it may not accurately reflect your specific business practices or comply with all applicable privacy laws.",
+      "merchant_context": "Generators like this one or the Terms and Conditions generator make things easier for merchants especially in the early phases of their launch. But merchants are right to question whether using templates makes their businesses compliant, as this is indeed not automatic.",
+      "internal_context": "Shopify's privacy policy template generator is updated from time to time, for example to address new legal requirements. Still, it is the merchant's obligation to determine whether their privacy policy complies with the laws that apply to the merchant. The Terms and Conditions generator is independent from the Privacy policy generator.",
+      "resources": ["https://help.shopify.com/en/internal/product/privacy-and-security/privacy/gdpr/privacy-faq-for-support"],
+      "keywords": ["privacy policy generator", "compliance", "template", "terms and conditions"]
+    },
+    {
+      "id": "cm-007",
+      "question": "What specific criteria does Shopify use to determine how long customer and merchant data is retained, and what factors influence the retention period for different types of data?",
+      "online_context": "Shopify determines data retention periods based on legal requirements, business needs, and data minimization principles. Factors influencing retention periods include regulatory obligations, contractual requirements, and the purpose for which the data was collected.",
+      "merchant_context": "As merchants launch, they encounter and submit different data types. Understanding Shopify's criteria for data retention helps implementing their own policies and avoiding unnecessary liability.",
+      "internal_context": "Depending on the context of the question, this may be a matter of deletion and erasure procedures, conflicts between usability and privacy (e.g. for disputes), questions about data types (e.g., PII versus aggregate), or it may even reflect broader concerns, such as the usage of private data for Shopify Payments KYC purposes.",
+      "resources": ["https://www.shopify.com/ie/legal/privacy#how-long-do-we-retain-your-information"],
+      "keywords": ["data retention", "retention period", "data minimization", "KYC", "PII"]
+    },
+    {
+      "id": "cm-008",
+      "question": "What procedures does Shopify have in place for securely deleting customer data once it is no longer needed, and how does the company ensure that this deletion is thorough and irreversible?",
+      "online_context": "Shopify has procedures in place for securely deleting customer data once it is no longer needed, including using industry-standard deletion methods. The company ensures thorough and irreversible deletion through regular data purging processes and audits.",
+      "merchant_context": "Merchants might worry that inadequate deletion procedures could lead to unauthorized access or breaches of sensitive customer information, resulting in damage to their reputation and legal penalties.",
+      "internal_context": "Particularly important here is the distinction between data erasure and data deletion. Customer objects remain, in anonymized form, and merchants may be concerned what that means. It is both thorough and irreversible, though, regardless of how it looks. There may also be practical questions about timeframes or how to implement bulk erasure.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/delete-data"],
+      "keywords": ["data deletion", "data erasure", "secure deletion", "anonymization", "purge"]
+    },
+    {
+      "id": "cm-009",
+      "question": "How does Shopify ensure that its data retention policies comply with relevant privacy regulations, such as GDPR and CCPA, particularly regarding the right to be forgotten and data minimization principles?",
+      "online_context": "Shopify ensures its data retention policies comply with relevant privacy regulations by regularly reviewing and updating them to align with GDPR, CCPA, and other applicable laws. The company implements data minimization principles and honors right to be forgotten requests.",
+      "merchant_context": "Merchants may worry about their own liabilities and how to maintain trust with their customers in light of specific terminology that may not be fully understood.",
+      "internal_context": "The 'right to be forgotten' and 'data minimization' each contain several principles, so there may well be a more specific question here, particularly if merchants have already reviewed their DPA.",
+      "resources": ["https://www.shopify.com/ie/legal/privacy#your-rights-over-your-information"],
+      "keywords": ["right to be forgotten", "data minimization", "GDPR", "CCPA", "data retention"]
+    },
+    {
+      "id": "cm-010",
+      "question": "How can merchants and customers access information about the data that Shopify retains about them, and what processes are in place for them to request deletion of their data?",
+      "online_context": "Merchants and customers can access information about the data Shopify retains about them through the platform's privacy settings and data request tools. Shopify has processes in place for users to request deletion of their data in accordance with applicable regulations.",
+      "merchant_context": "This is a very common request and one merchants are likely to receive from customers. Knowing how to access and manage their and their customers' data right at the start empowers both merchants and customers.",
+      "internal_context": "Accessing data and deleting data can both be done through the privacy portal. However, merchant data deletion is store data deletion, so only works once stores are closed. This is a very common request to Support, especially when merchants have stores they don't know about.",
+      "resources": [
+        "https://privacy.shopify.com/en/dsr_submission/subject_types?selected=access",
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy/delete-data"
+      ],
+      "keywords": ["data access", "data deletion", "privacy portal", "data subject request", "DSR"]
+    },
+    {
+      "id": "cm-011",
+      "question": "How often does Shopify review and update its data retention policies to reflect changes in regulations, industry standards, or best practices, and how are these updates communicated to merchants and customers?",
+      "online_context": "Shopify reviews and updates its data retention policies regularly to reflect changes in regulations, industry standards, and best practices. These updates are communicated to merchants and customers through platform notifications, policy updates, and official communications.",
+      "merchant_context": "Regular reviews of data retention policies are vital for staying compliant and relevant in a rapidly changing regulatory landscape. Merchants want to be sure to stay informed and proactive about their own data.",
+      "internal_context": "Shopify does indeed update its own policies regularly, but this does not update merchant policies automatically.",
+      "resources": ["https://help.shopify.com/en/internal/product/privacy-and-security/privacy/gdpr/privacy-faq-for-support"],
+      "keywords": ["policy updates", "data retention", "regulations", "compliance", "communication"]
+    },
+    {
+      "id": "cm-012",
+      "question": "How does Shopify maintain privacy of visitors who are neither merchants nor customers? How can visitors access and delete the data shared with Shopify Support, or when accessing Shopify's Help center pages?",
+      "online_context": "Shopify collects personal information from visitors to its websites or those contacting Shopify support, including details like name, address, email, phone number, payment information, and browsing data, which is used to provide services, maintain business relationships, prevent fraud, and improve products.",
+      "merchant_context": "N/A - this concerns Shopify's own visitors, not merchants' customers.",
+      "internal_context": "N/A - standard Shopify visitor privacy policy applies.",
+      "resources": ["https://www.shopify.com/ie/legal/privacy/visitors"],
+      "keywords": ["visitor privacy", "website visitors", "support data", "help center"]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "version": "2.2",
+  "category": "data_minimization_transparency",
+  "title": "Privacy context: Data minimization & transparency",
+  "source_spreadsheet_id": "1gHUe7NfOU7EeBsnvLfedERrw6x2QorPuRjSYToxAgwE",
+  "source_slides_id": "1QU0hpWCDqzUcuBWbchF_7O1NzjzmNN2Hfu4bqewEr1c",
+  "escalation_paths": ["#revenue-legal", "#support-privacy-legal", "revenue-legal@shopify.com"],
+  "merchant_challenges": [
+    "Companies must collect only data that is directly relevant and necessary for specific purposes, which can be challenging when balancing business needs with privacy requirements.",
+    "Merchants must define clear purposes for data collection, avoiding data repurposing without proper consent, and establishing data retention policies.",
+    "E-commerce businesses need to clearly and understandably communicate their privacy policies and data usage practices to customers.",
+    "Merchants must find a way to offer easily accessible information about data collection, usage, and sharing.",
+    "They must create straightforward consent management protocols for all audiences."
+  ],
+  "shopify_positioning": [
+    "Shopify provides merchants with tools that help them define and limit data collection to what is essential for their business operations, with customizable data collection forms.",
+    "Shopify assists merchants in establishing clear data collection limits by providing features that allow merchants to minimize data collection and implement data erasure.",
+    "Shopify offers a customizable privacy policy template that merchants can easily adapt to their specific business practices, designed to be clear and straightforward.",
+    "Shopify enables merchants to create dedicated sections on their websites for privacy information, with features to display consent options and privacy notices prominently during the customer journey.",
+    "Shopify equips merchants with user-friendly consent management tools that allow them to design and implement straightforward consent protocols."
+  ],
+  "entries": [
+    {
+      "id": "dm-001",
+      "question": "What specific policies does Shopify have in place to ensure that only necessary data is collected from merchants and customers, and how is this data determined to be essential?",
+      "online_context": "Shopify recommends merchants explain what personal information they collect, how they use it, and who they share it with in their privacy policies. The platform collects data necessary for store operations, such as names, email addresses, and billing information.",
+      "merchant_context": "Merchants may worry that without guidance, they could gather excessive data, leading to compliance issues or loss of customer trust. Launching merchants in particular may not fully understand which data points are critical to their business operations.",
+      "internal_context": "Shopify is committed to gathering only necessary data, but this does not entail that merchants aren't responsible for their own data-gathering practices.",
+      "resources": [
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy/processing-customer-data-requests",
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy",
+        "https://shopify.dev/docs/apps/launch/protected-customer-data"
+      ],
+      "keywords": ["data minimization", "data collection", "essential data", "PII", "protected customer data"]
+    },
+    {
+      "id": "dm-002",
+      "question": "How does Shopify minimize the data collected for feature X, and what procedures are in place to maintain minimization as regulations change?",
+      "online_context": "Shopify implements data minimization practices by redacting customer personal data by default in their APIs and requiring developers to apply for necessary access to customer data, ensuring only essential information is collected for app functionality.",
+      "merchant_context": "While many of Shopify's features are directly integrated into the Admin, it may not be clear to merchants how exactly each processes data it needs. Merchants are responsible for this to their customers, so this may contribute hesitation to adopt new features early on.",
+      "internal_context": "Shopify adheres to its own commitment to gather only necessary data, but offers merchants choices where they need to ensure their own data gathering is minimized. Some apps, like Shopify Collabs, process data that is neither the merchants' nor that of customers, and may have their own minimization rules.",
+      "resources": [],
+      "keywords": ["data minimization", "feature data", "API redaction", "privacy by design"]
+    },
+    {
+      "id": "dm-003",
+      "question": "How does Shopify ensure compliance with data minimization requirements contained in regulations such as GDPR or CCPA, and what steps are taken to regularly review and update these practices?",
+      "online_context": "Shopify complies with GDPR and CCPA by providing resources for merchants to handle data deletion requests and recommending transparency in data collection practices.",
+      "merchant_context": "At this level of generality, merchants may be looking either for reassurance that Shopify's own practices are compliant, or that their usage of Shopify guarantees that they in turn are compliant.",
+      "internal_context": "Shopify offers a privacy suite but can never guarantee merchant compliance, nor commit to reviewing merchant's usage of its privacy suite. It may also be worth seeing if there is further context behind this question. Escalate if reference to the DPA isn't sufficient.",
+      "resources": ["https://www.shopify.com/ie/legal/dpa"],
+      "keywords": ["GDPR", "CCPA", "data minimization", "compliance", "DPA"]
+    },
+    {
+      "id": "dm-004",
+      "question": "What are Shopify's data retention policies regarding customer and merchant data, and how does the platform ensure that data is not kept longer than necessary?",
+      "online_context": "Shopify retains store data for the lifetime of the store, with personal data kept for two years after a store becomes inactive. Non-personal data, such as financial records, may be retained longer to comply with legal requirements.",
+      "merchant_context": "Provided that a merchant has reviewed their DPA (which has language about this), this question may reflect deeper concerns about deletion procedures and transparency.",
+      "internal_context": "Here as always, it's important to distinguish between merchant responsibilities to their customers and Shopify's responsibilities to our merchants. Specifics may include erasure and purge processes, as mentioned in the standard DPA.",
+      "resources": ["https://www.shopify.com/ie/legal/privacy#how-long-do-we-retain-your-information"],
+      "keywords": ["data retention", "inactive store", "DPA", "data purge", "erasure"]
+    },
+    {
+      "id": "dm-005",
+      "question": "How can merchants and customers review the data collected about them on Shopify, and what processes are in place for them to request the deletion of unnecessary data?",
+      "online_context": "Merchants and customers can request data deletion through Shopify's privacy portal or by contacting customer support. Shopify provides a process for verifying user identity and reviewing deletion requests, with data typically being deleted within 10-14 days.",
+      "merchant_context": "Transparency is vital for building trust with customers. Understanding the review and deletion process empowers merchants to handle customer data responsibly and ethically.",
+      "internal_context": "Data deletion has parameters (especially with regards to the erasure and purge procedures) and side-effects (particularly dispute handling or store reopening) and these will all want to be considered.",
+      "resources": [
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy/processing-customer-data-requests",
+        "https://privacy.shopify.com/en"
+      ],
+      "keywords": ["data review", "data deletion", "privacy portal", "erasure", "purge"]
+    },
+    {
+      "id": "dm-006",
+      "question": "What training or resources does Shopify provide to its staff and merchants to promote awareness and understanding of data minimization principles and their importance in protecting privacy?",
+      "online_context": "The search results do not provide specific information about Shopify's training or resources for staff and merchants regarding data minimization principles.",
+      "merchant_context": "Being a very specific question, there may be underlying anxieties here that require unpacking. Is there a specific occurrence or background to this question?",
+      "internal_context": "Note an overlap between this and data security principles, as well as a need for deeper reassurance than public resources can provide. Checking whether there had been any incidents or Support debt can make this a win. Macro response: Shopify performs such privacy trainings on a regular basis, both at the onboarding stage for new joiners, and at regular cadences for incumbent staff.",
+      "resources": [],
+      "keywords": ["training", "data minimization", "staff training", "privacy awareness"]
+    },
+    {
+      "id": "dm-007",
+      "question": "How does Shopify communicate to merchants and customers about the specific ways their data is used, and what channels are utilized to ensure this information is easily accessible and understandable?",
+      "online_context": "Shopify communicates data usage through privacy policies, which are recommended to be displayed in accessible places on Shopify websites. The platform offers automated privacy settings and tools for merchants to create and manage their privacy policies.",
+      "merchant_context": "Clear communication about data usage is essential for building trust. Merchants need to understand how their own and their customers' data is handled to ensure compliance and foster customer loyalty.",
+      "internal_context": "Reassuring merchants of Shopify's own commitments and the privacy tools it offers shouldn't come at the expense of emphasizing merchant responsibility to make use of these, and vice versa.",
+      "resources": ["https://www.shopify.com/ie/legal/privacy"],
+      "keywords": ["data usage", "communication", "transparency", "privacy policy", "privacy settings"]
+    },
+    {
+      "id": "dm-008",
+      "question": "How does Shopify handle requests from public authorities / Governments? How does Section 702 of FISA Amendments Act 2008 apply to Shopify? How does Executive Order 12333 apply to Shopify? How does the CLOUD Act apply to Shopify?",
+      "online_context": "Shopify receives legal requests for information from government authorities and only responds to valid, enforceable requests that meet specific criteria, including proper jurisdiction and authority. The company objected to 41% of requests in 2022.",
+      "merchant_context": "Merchants may be concerned that their data may end up being used by certain processes or agencies, or may be concerned about complying with such processes or agencies themselves when using Shopify.",
+      "internal_context": "Shopify does publish a transparency report and is committed to specific ways in which law enforcement and governmental agencies can access merchant or customer data lawfully. There might be a concrete worry behind the merchant's question; proceed with caution.",
+      "resources": [
+        "https://www.shopify.com/ie/security/transparency-report",
+        "https://www.shopify.com/ie/legal/gvtaccesspolicy"
+      ],
+      "keywords": ["government requests", "FISA", "CLOUD Act", "transparency report", "law enforcement", "surveillance"]
+    },
+    {
+      "id": "dm-009",
+      "question": "Can Shopify provide a summary of its privacy policy that outlines key points regarding data usage, and what steps are taken to ensure that this policy is written in clear, non-technical language?",
+      "online_context": "Shopify provides options for users to submit data subject requests through an online portal for accessing or deleting personal information. The platform also offers tools for merchants to set up data sales opt-out pages and cookie banners.",
+      "merchant_context": "Merchants may seek reassurance that they and their customers have options to manage their data preferences, especially in light of considerations about who can access data.",
+      "internal_context": "Access controls do not preclude lawful requests from enforcement agencies. If clarity is at issue, it's even more important than usual to check with the Privacy team.",
+      "resources": ["https://www.shopify.com/ie/security"],
+      "keywords": ["privacy policy", "plain language", "data usage", "access controls"]
+    },
+    {
+      "id": "dm-010",
+      "question": "How does Shopify inform merchants and customers about changes to data usage practices, and what mechanisms are in place to notify users of significant updates to the privacy policy?",
+      "online_context": "Shopify's privacy policy for visitors outlines the types of information collected, how it's used, and when it's shared with others. The policy is written in clear language, using tables to present information concisely.",
+      "merchant_context": "Keeping merchants and customers informed about changes is vital for transparency and compliance. Notifications about changes from Shopify may lead to changes in merchants' policies, or may prompt changes in customer approaches.",
+      "internal_context": "Shopify only provides updates about changes in its own policies and procedures, and does not intend these to serve as templates or otherwise influence merchants' or customers' behaviors. Nonetheless, Shopify's commitments are comprehensive.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/understanding-customer-privacy-settings"],
+      "keywords": ["policy changes", "notifications", "privacy updates", "transparency"]
+    },
+    {
+      "id": "dm-011",
+      "question": "What options do merchants and customers have to manage their data preferences, and how does Shopify ensure that users are aware of these options to control their personal information?",
+      "online_context": "Shopify recommends including a clause in privacy policies detailing how updates will be communicated to users. The platform offers automated privacy settings that update as regulations change, and all updates are recorded in the Store activity log.",
+      "merchant_context": "Keeping merchants and customers informed about changes is vital for transparency and compliance.",
+      "internal_context": "Especially given cascading effects, it is vital to emphasize that Shopify only provides updates about changes in its own policies and procedures.",
+      "resources": [
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/understanding-customer-privacy-settings",
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings"
+      ],
+      "keywords": ["data preferences", "privacy settings", "automated settings", "activity log"]
+    },
+    {
+      "id": "dm-012",
+      "question": "Does Shopify have a process for merchants and customers to provide feedback or ask questions about data usage practices, and how is this feedback incorporated into improving transparency and communication?",
+      "online_context": "Shopify offers multiple communication channels for customers, including business SMS, Instagram Messaging, and website widgets. While there's no specific mention of a feedback process for data usage practices, these channels could potentially be used.",
+      "merchant_context": "An open feedback process encourages dialogue between Shopify, merchants, and customers, which can lead to improved policies and practices.",
+      "internal_context": "This need not involve the DPO but can be handled to a good extent by Support and Revenue, using resources such as these here.",
+      "resources": [],
+      "keywords": ["feedback", "data usage", "transparency", "communication"]
+    }
+  ]
+}
