@@ -499,6 +499,83 @@
 
 ---
 
+### Issue 6b: Gumloop Workflow Configuration
+
+**Symptoms:**
+- Gumloop MCP works but Salesforce writes via workflow fail
+- Webhook payloads rejected or not processed
+- Flow ID not found or invalid
+- Workflow nodes misconfigured
+
+**What SE-ASSISTANT Controls:**
+✅ MCP configuration in `~/.cursor/mcp.json` (API key, user ID, saved item IDs)
+✅ Webhook payload format sent to Gumloop
+✅ Flow ID references in personal-config.md
+
+**What Gumloop Controls (External):**
+❌ Workflow node configuration (Webhook Input, processors, Salesforce Write nodes)
+❌ Workflow connections and data flow
+❌ Salesforce connection credentials within Gumloop
+
+**Troubleshooting Checklist:**
+
+1. **Verify Flow ID in personal-config.md:**
+   ```markdown
+   ## Gumloop Configuration
+   - Next Steps Flow ID: fl_abc123xyz
+   - Case Notes Flow ID: fl_def456uvw
+   ```
+
+2. **Verify Flow ID in mcp.json matches saved items:**
+   - Gumloop → Saved Items → Find your flow → Copy ID
+   - Compare with `GUMLOOP_SAVED_ITEM_IDS` in mcp.json
+   - Format: `fl_abc123xyz,fl_def456uvw` (comma-separated, no spaces)
+
+3. **Verify Webhook Payload Structure:**
+   Expected format for Salesforce writes:
+   ```json
+   {
+     "records": [
+       {
+         "record_id": "0068c00000XyZaBAAV",
+         "se_next_steps_value": "<p><strong>Next Steps:</strong></p><ul><li>Item 1</li><li>Item 2</li></ul>",
+         "object_type": "Opportunity"
+       }
+     ]
+   }
+   ```
+   **Key fields:** `record_id`, `se_next_steps_value`, `object_type`
+
+4. **Verify Webhook Input Node in Gumloop Workflow:**
+   - Open workflow in Gumloop → Check first node is "Webhook Input"
+   - If missing or misconfigured: Delete node → Re-add "Webhook Input" → Reconnect workflow
+   - Node must accept JSON payload (not form data)
+
+5. **Common Node Configuration Issues:**
+   - **Webhook Input missing:** Workflow won't receive MCP calls → Re-add node
+   - **Wrong data format:** Node expects form data but receives JSON → Change to JSON mode
+   - **Salesforce Write node disconnected:** No output despite successful webhook → Reconnect nodes
+   - **Field mapping incorrect:** Updates wrong Salesforce field → Check field name mapping
+
+6. **Test Workflow:**
+   - Use Gumloop's built-in "Test" button with sample payload
+   - Verify Salesforce record updates in Salesforce UI
+   - Check Gumloop execution logs for errors
+
+**External Resources:**
+- **Jordan's Working Template:** (Link if available - team member with successful setup)
+- **Gumloop Docs:** https://docs.gumloop.com/webhooks
+- **SE-ASSISTANT Salesforce Write Protocol:** `.cursor/skills/salesforce-ops/references/salesforce-write.md`
+
+**When to Escalate:**
+- Workflow node configuration issues → Work directly in Gumloop UI (not SE-ASSISTANT problem)
+- Webhook format mismatches → Check both SE-ASSISTANT payload AND Gumloop node expectations
+- Flow ID not found → Verify flow exists in Gumloop and ID matches mcp.json
+
+**Time:** ~10 minutes (workflow troubleshooting is iterative)
+
+---
+
 ### Issue 7: Historical Field Content Lost
 
 **Symptoms:**
