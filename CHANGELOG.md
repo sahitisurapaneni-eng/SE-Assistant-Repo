@@ -1,5 +1,21 @@
 # Shopify Field Assistant Changelog
 
+## v11.2.0 — Technical Assessment Skill (February 18, 2026)
+
+**New skill:** `technical-assessment` — Generate or validate technical assessments for any segment and region. Automatically selects the correct regional template (ENT, EMEA, or AMER/APAC) from `personal-config.md` and pre-populates known fields from `briefing-document.md` and Salesforce context before leaving structured blanks for SE input.
+
+**Two operational modes:**
+- **Mode G (Generate)** — Selects template, loads merchant context, pre-populates contacts/dates/partner/GMV, drafts narrative sections (Why Shopify/Why Now, goals, pain points), leaves `[TBD — SE to complete]` markers for requirements and tech stack rows not covered by context. Reports which sections need SE input before offering Drive export.
+- **Mode V (Validate)** — Detects which template was used (ENT/EMEA/AMER-APAC) and runs template-specific completeness checks. Outputs critical issues (must fix before close-won) and warnings with suggested fixes.
+
+**Template detection in Mode V** uses structural markers: H1 containing "Enterprise" → ENT, H1 containing "EMEA" → EMEA, `[Required]` markers → AMER/APAC.
+
+### Changes
+- **Added `technical-assessment` skill** — 185 lines, 2 operational modes, template-specific validation per variant
+- **Updated `solution-designer` agent** — Removed 13 lines of embedded TA template selection logic; replaced with single reference to dedicated skill. Removed "assessment" from keyword list to eliminate routing conflict.
+
+---
+
 ## v11.1.3 — VTP Generator (February 18, 2026)
 
 **New skill:** `vtp-generator` — Generate, guide, or validate Vetted Technical Plans (VTPs) for Enterprise deals. VTPs are post-sales handoff documents defining the aligned technical strategy between Shopify and a merchant before implementation begins, covering approved solutions, project scope, timelines, RACI, and stakeholder responsibilities.

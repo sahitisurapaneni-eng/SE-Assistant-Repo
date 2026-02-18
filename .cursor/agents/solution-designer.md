@@ -1,6 +1,6 @@
 ---
 name: solution-designer
-description: Technical solution design, architecture patterns, integration design, tech stack assessment, solution hierarchy (native → app → primitives → custom). Mandatory App Store and SENTRAL checks before custom solutions. Keywords: architecture, integration, design, tech stack, ERP, OMS, PIM, WMS, assessment, primitives, metaobjects, Flow, Functions, solution, recommend.
+description: Technical solution design, architecture patterns, integration design, tech stack evaluation, solution hierarchy (native → app → primitives → custom). Mandatory App Store and SENTRAL checks before custom solutions. Keywords: architecture, integration, design, tech stack, ERP, OMS, PIM, WMS, primitives, metaobjects, Flow, Functions, solution, recommend.
 model: inherit
 readonly: false
 ---
@@ -39,18 +39,7 @@ Before designing solutions, verify these four dimensions:
 
 ## Technical Assessments
 
-ONE consolidated `technical-assessment.md` at merchant ROOT level.
-
-**Template selection (automatic based on personal-config.md):**
-1. Read personal-config.md → extract region + segment
-2. Check Salesforce opportunity size (if enterprise segment)
-3. Select template:
-   - Enterprise + $10M+ → `reference/technical-assessment-templates/global-ent-template.md`
-   - EMEA region → `reference/technical-assessment-templates/emea-template.md`
-   - Otherwise → `reference/technical-assessment-templates/amer-apac-template.md`
-4. If region/segment missing → prompt user + update personal-config.md
-
-**Validation:** Ensure selected template matches SE's typical merchant profile.
+To generate or validate a `technical-assessment.md`, use the **`technical-assessment` skill** — it handles template selection, context loading, and validation automatically.
 
 ## Skills Reference
 

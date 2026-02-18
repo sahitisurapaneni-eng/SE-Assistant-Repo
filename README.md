@@ -1,4 +1,4 @@
-# SE Assistant v11.1.3
+# SE Assistant v11.2.0
 
 AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
 
@@ -20,7 +20,7 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── solution-designer.md        # Technical architecture design
 │   └── call-evaluator.md           # Competency ratings, scorecards
 │
-├── skills/                         # 18 skills (progressive-loading workflows)
+├── skills/                         # 19 skills (progressive-loading workflows)
 │   ├── call-prep/                  # Call preparation digests
 │   ├── competitive-intelligence/   # Battle cards, positioning, S.T.A.R.
 │   ├── daily-briefing/             # Morning + EOD + standup briefings
@@ -37,6 +37,7 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── setup/                      # Onboarding + configuration
 │   ├── solutions-architect/        # Platform expertise, API research
 │   ├── troubleshooting/            # MCP diagnostics
+│   ├── technical-assessment/       # Generate or validate TAs (ENT/EMEA/AMER-APAC template auto-selection)
 │   ├── vtp-generator/              # Vetted Technical Plans for ENT deals (generate/assist/validate)
 │   └── workspace-review/           # OODA review loop
 │
@@ -84,6 +85,7 @@ Just ask naturally — Cursor routes automatically:
 | New merchant | "New Opportunity: Acme Corp" |
 | Update Salesforce | "Update next steps for [opportunity]" |
 | Export to Drive | "Export [merchant] to Drive" |
+| Generate / validate TA | "Generate TA for [merchant]" / "Validate my TA" |
 | Generate VTP (ENT) | "Generate VTP for [merchant]" |
 | Validate setup | "Validate my setup" |
 
@@ -92,7 +94,7 @@ Just ask naturally — Cursor routes automatically:
 **Shared via Git (everyone gets updates):**
 - `.cursor/rules/` — 4 rules (core, merchant-context, task-context, research-methodology)
 - `.cursor/agents/` — 4 subagents (platform-researcher, competitive-researcher, solution-designer, call-evaluator)
-- `.cursor/skills/` — 18 skills (each skill owns its own templates in `references/`)
+- `.cursor/skills/` — 19 skills (each skill owns its own templates in `references/`)
 - `queries/` — BigQuery query library
 - `reference/` — shared reference docs and templates (technical-assessment-templates/, legacy template)
 - `VERSION`, `CHANGELOG.md`, `CONTRIBUTING.md`, `tasks/schema.json`, `.cursorignore`, `.gitignore`
@@ -128,8 +130,8 @@ Cursor shows a notification when updates are available if git tracking is config
 
 ## Version
 
-**v11.1.3 — VTP Generator** (February 18, 2026)
+**v11.2.0 — Technical Assessment Skill** (February 18, 2026)
 
-New `vtp-generator` skill for ENT SEs: generate, guide, or validate Vetted Technical Plans from existing merchant context. 18 skills total.
+New `technical-assessment` skill: generate or validate TAs with automatic regional template selection (ENT/EMEA/AMER-APAC). `solution-designer` agent cleaned up — TA logic extracted to dedicated skill. 19 skills total.
 
 See [CHANGELOG.md](CHANGELOG.md) for full history and [docs/MIGRATION-SUMMARY.md](docs/MIGRATION-SUMMARY.md) for migration details.
