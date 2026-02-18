@@ -1,26 +1,39 @@
 ---
 name: drive-export
-description: Export technical assessments to Google Drive as Google Docs. On-demand sync maintaining local markdown as source of truth. Triggered by "export [merchant] to Drive", "create Drive doc for [merchant]", "sync [merchant] assessment to Google Drive".
+description: Export technical assessments or Vetted Technical Plans (VTPs) to Google Drive as Google Docs. On-demand sync maintaining local markdown as source of truth. Triggered by "export [merchant] to Drive", "create Drive doc for [merchant]", "sync [merchant] assessment to Google Drive", "export VTP for [merchant]", "export VTP to Drive", "sync VTP to Drive".
 ---
 
 # Drive Export Skill
 
-Export technical assessments to Google Drive as formatted Google Docs.
+Export technical assessments and Vetted Technical Plans (VTPs) to Google Drive as formatted Google Docs.
 
 **Required MCP:** `gworkspace-mcp`
+
+**Supported documents:**
+
+| Document | Local file | Drive file name |
+|---|---|---|
+| Technical Assessment | `technical-assessment.md` | `Technical Assessment` |
+| Vetted Technical Plan | `vetted-technical-plan.md` | `Vetted Technical Plan` |
+
+**Document type detection:**
+- "export VTP", "export vetted technical plan" → VTP
+- "export assessment", "export technical assessment" → Technical Assessment
+- Ambiguous → ask: `[Drive Export] Which document? (A)ssessment or (V)TP?`
 
 ---
 
 ## Execution Flow
 
-1. **Validate:** Check technical-assessment.md exists for merchant
-2. **Personal Context:** Read personal-config.md → extract Drive folder ID (from `folder_id` field)
-3. **Check Existing:** Search Drive for existing technical assessment doc in `[Merchant Name]/` subfolder
-4. **User Confirmation:** MANDATORY warning before rip-and-replace
-5. **Convert:** Markdown → HTML (preserve all sections, tables, formatting)
-6. **Upload:** Create/replace Google Doc via gworkspace-mcp
-7. **Permissions:** Set Shopify-wide view access
-8. **Return URL:** Report Drive document URL to user
+1. **Detect document type:** Determine whether to export Technical Assessment or VTP (see detection above)
+2. **Validate:** Check that the target markdown file exists for the merchant
+3. **Personal Context:** Read personal-config.md → extract Drive folder ID (from `folder_id` field)
+4. **Check Existing:** Search Drive for existing doc in `[Merchant Name]/` subfolder
+5. **User Confirmation:** MANDATORY warning before rip-and-replace
+6. **Convert:** Markdown → HTML (preserve all sections, tables, formatting)
+7. **Upload:** Create/replace Google Doc via gworkspace-mcp
+8. **Permissions:** Set Shopify-wide view access
+9. **Return URL:** Report Drive document URL to user
 
 ---
 
@@ -54,7 +67,8 @@ Proceed with export? [Yes] [No]
 ```
 [SE Name] SE - Opportunities/          # Root folder (ID from personal-config.md: folder_id)
 └── [Merchant Name]/                   # Merchant subfolder (exact match to merchant folder name)
-    └── Technical Assessment.gdoc      # Google Doc export
+    ├── Technical Assessment.gdoc      # Technical assessment export
+    └── Vetted Technical Plan.gdoc     # VTP export
 ```
 
 **Folder resolution:**
@@ -63,7 +77,9 @@ Proceed with export? [Yes] [No]
 3. If merchant subfolder doesn't exist → create `[Merchant Name]/` subfolder
 4. Place doc in that subfolder
 
-**File naming:** `Technical Assessment` (folder provides merchant context)
+**File naming:** Document type provides the file name; folder provides merchant context
+- Technical Assessment → `Technical Assessment`
+- Vetted Technical Plan → `Vetted Technical Plan`
 
 ---
 
@@ -123,7 +139,7 @@ mcp_gworkspace_share_file({
 After successful export:
 
 ```
-[Drive Export] Technical Assessment Exported
+[Drive Export] [Technical Assessment / Vetted Technical Plan] Exported
 
 Merchant: [Name]
 Drive URL: [https://docs.google.com/document/d/...]

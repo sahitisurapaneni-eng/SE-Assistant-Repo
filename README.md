@@ -1,4 +1,4 @@
-# SE Assistant v11.1.2
+# SE Assistant v11.1.3
 
 AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
 
@@ -20,11 +20,11 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── solution-designer.md        # Technical architecture design
 │   └── call-evaluator.md           # Competency ratings, scorecards
 │
-├── skills/                         # 17 skills (progressive-loading workflows)
+├── skills/                         # 18 skills (progressive-loading workflows)
 │   ├── call-prep/                  # Call preparation digests
 │   ├── competitive-intelligence/   # Battle cards, positioning, S.T.A.R.
 │   ├── daily-briefing/             # Morning + EOD + standup briefings
-│   ├── drive-export/               # Export assessments to Google Drive
+│   ├── drive-export/               # Export assessments + VTPs to Google Drive
 │   ├── editor-shoppy/              # Drafting, editing, values guardian
 │   ├── merchant-research/          # BigQuery-powered analysis
 │   ├── merchant-sync/              # Context sync (Gmail/Slack/Drive/SF)
@@ -37,6 +37,7 @@ v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── setup/                      # Onboarding + configuration
 │   ├── solutions-architect/        # Platform expertise, API research
 │   ├── troubleshooting/            # MCP diagnostics
+│   ├── vtp-generator/              # Vetted Technical Plans for ENT deals (generate/assist/validate)
 │   └── workspace-review/           # OODA review loop
 │
 queries/                            # BigQuery query library (49 SQL files)
@@ -83,6 +84,7 @@ Just ask naturally — Cursor routes automatically:
 | New merchant | "New Opportunity: Acme Corp" |
 | Update Salesforce | "Update next steps for [opportunity]" |
 | Export to Drive | "Export [merchant] to Drive" |
+| Generate VTP (ENT) | "Generate VTP for [merchant]" |
 | Validate setup | "Validate my setup" |
 
 ## What's Shared vs Personal
@@ -90,7 +92,7 @@ Just ask naturally — Cursor routes automatically:
 **Shared via Git (everyone gets updates):**
 - `.cursor/rules/` — 4 rules (core, merchant-context, task-context, research-methodology)
 - `.cursor/agents/` — 4 subagents (platform-researcher, competitive-researcher, solution-designer, call-evaluator)
-- `.cursor/skills/` — 17 skills (each skill owns its own templates in `references/`)
+- `.cursor/skills/` — 18 skills (each skill owns its own templates in `references/`)
 - `queries/` — BigQuery query library
 - `reference/` — shared reference docs and templates (technical-assessment-templates/, legacy template)
 - `VERSION`, `CHANGELOG.md`, `CONTRIBUTING.md`, `tasks/schema.json`, `.cursorignore`, `.gitignore`
@@ -126,8 +128,8 @@ Cursor shows a notification when updates are available if git tracking is config
 
 ## Version
 
-**v11.1.0 — Cursor 2.4 Best Practices Alignment** (February 11, 2026)
+**v11.1.3 — VTP Generator** (February 18, 2026)
 
-Restructured from 18 subagents to 4 rules + 4 subagents + 15 skills, aligned with official Cursor primitives documentation.
+New `vtp-generator` skill for ENT SEs: generate, guide, or validate Vetted Technical Plans from existing merchant context. 18 skills total.
 
 See [CHANGELOG.md](CHANGELOG.md) for full history and [docs/MIGRATION-SUMMARY.md](docs/MIGRATION-SUMMARY.md) for migration details.

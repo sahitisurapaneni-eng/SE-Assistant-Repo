@@ -1,5 +1,25 @@
 # Shopify Field Assistant Changelog
 
+## v11.1.3 — VTP Generator (February 18, 2026)
+
+**New skill:** `vtp-generator` — Generate, guide, or validate Vetted Technical Plans (VTPs) for Enterprise deals. VTPs are post-sales handoff documents defining the aligned technical strategy between Shopify and a merchant before implementation begins, covering approved solutions, project scope, timelines, RACI, and stakeholder responsibilities.
+
+**Three operational modes:**
+- **Mode G (Generate)** — Drafts a full VTP from existing merchant context (`briefing-document.md` + `technical-assessment.md` + Salesforce data). Detects applicable sections automatically (B2B, POS, Subscriptions, etc.), uses vetted Shopify example language from the reference template, and saves to `merchants/[Name]/vetted-technical-plan.md`.
+- **Mode A (Guided Assist)** — Section-by-section interactive Q&A with targeted questions per section and a progress indicator. Saves incrementally.
+- **Mode V (Validate)** — Audits an existing VTP against a comprehensive checklist (missing contacts, empty scope exclusions, vague custom solution references, incomplete RACI, plan tier mismatch) and outputs annotated critical/warning findings.
+
+**ENT Guard:** Warns and requires confirmation if `personal-config.md` segment ≠ enterprise.
+
+**Drive export:** VTPs can be exported to Google Drive as `Vetted Technical Plan.gdoc` (same folder structure as technical assessments).
+
+### Changes
+- **Added `vtp-generator` skill** — 447 lines, 3 operational modes, ENT guard, Drive export offer
+- **Added `reference/Shopify VTP [TEMPLATE] V2.1 - DRAFT.md`** — Source template (pre-vetted Shopify example language for all 9 Solution Outline sections)
+- **Updated `drive-export` skill** — Added VTP as second supported document type (`vetted-technical-plan.md` → `Vetted Technical Plan.gdoc`); document type auto-detection from trigger phrases
+
+---
+
 ## v11.1.2 — Drive Export + Regional Assessment Templates (February 17, 2026)
 
 **New skill:** `drive-export` — Export technical assessments to Google Drive as formatted Google Docs. On-demand sync maintaining local markdown as source of truth. Includes rip-and-replace warnings, automatic folder structure management (SE Name/Merchant Name/Technical Assessment.gdoc), Shopify-wide view permissions, and HTML conversion preserving all template formatting.
