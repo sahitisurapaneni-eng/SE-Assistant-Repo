@@ -18,6 +18,26 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 
 ---
 
+## Deep Reset (When Back to Basics Fails)
+
+If MCPs are still red after the basic restart, run this full token rotation sequence. Each step must run in a **fresh macOS Terminal window** (not Cursor terminal):
+
+```bash
+# Step 1 — In a new Terminal window:
+tec-up.sh
+# Close terminal when done
+
+# Step 2 — In another new Terminal window:
+dev rotate-cloudsmith-tokens
+# Complete all browser auth windows that open, then close terminal
+```
+
+Then restart Cursor. This rotates all underlying authentication tokens that `shopify-mcp-bridge` and `uvx` depend on.
+
+**Credit:** Brandon Anderson ([#model-context-protocol](https://shopify.slack.com/archives/C066807A7/p1771630417315649))
+
+---
+
 ## Anti-Rabbit-Hole Rules
 
 **DO NOT:** Create repos, install global packages, modify system files, build custom MCP servers, or bypass auth.

@@ -388,7 +388,7 @@
 - Tool calls fail with "not connected" errors
 - MCP processes not running
 
-**Solution:**
+**Solution (Quick):**
 1. Kill all MCP processes: `pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"`
 2. Quit Cursor completely (Cmd+Q)
 3. Reopen Cursor
@@ -397,6 +397,25 @@
 **Why:** Stale processes or incomplete initialization. Clean restart resolves.
 
 **Time:** ~30 seconds
+
+**Solution (Deep Reset — if quick restart doesn't work):**
+
+Run each step in a **fresh macOS Terminal window** (not inside Cursor):
+
+1. Open a new Terminal window
+2. Run `tec-up.sh`
+3. Close terminal window when done
+4. Open another new Terminal window
+5. Run `dev rotate-cloudsmith-tokens`
+6. Complete all browser authentication windows that open
+7. Close terminal window when done
+8. Restart Cursor
+
+**Why:** Underlying authentication tokens used by `shopify-mcp-bridge` and `uvx` can expire or become stale. `tec-up.sh` refreshes the development environment, and `dev rotate-cloudsmith-tokens` rotates the package registry tokens that MCPs depend on for installation and updates. Fresh terminal windows ensure no stale environment variables interfere.
+
+**Credit:** Brandon Anderson ([thread](https://shopify.slack.com/archives/C066807A7/p1771630417315649))
+
+**Time:** ~3 minutes
 
 ---
 
@@ -770,7 +789,7 @@ update_field("SE_Next_Steps__c", merged)
 | Issue | Solution | Time |
 |-------|----------|------|
 | PII permission errors | Claim permit → wait 5min → kill → restart | 5 min |
-| Not connected / Red dot | Kill processes → quit → reopen | 30 sec |
+| Not connected / Red dot | Kill processes → quit → reopen (or deep reset: tec-up.sh + dev rotate-cloudsmith-tokens) | 30s / 3min |
 | OAuth failures | Kill → quit → clear cache → reopen → auth | 2 min |
 | Stale cached tokens | Remove lock files → kill → restart | 1 min |
 | No tools available | Check Agent mode → network → config → restart | 1 min |
@@ -827,4 +846,4 @@ mcp.json excerpt: [relevant section]
 
 ---
 
-**Last Updated:** 2026-02-09
+**Last Updated:** 2026-02-23
