@@ -1,10 +1,10 @@
-# SE Assistant v11.2.0
+# SE Assistant v10.0
 
 AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
 
 ## Architecture
 
-v11.1 uses **Cursor 2.4 primitives** — rules (always-on context), skills (workflows), and subagents (context-isolated execution):
+v10.0 uses **Cursor 2.4 primitives** — rules (always-on context), skills (workflows), and subagents (context-isolated execution):
 
 ```
 .cursor/
@@ -130,8 +130,8 @@ Cursor shows a notification when updates are available if git tracking is config
 
 ## Version
 
-**v11.2.0 — Technical Assessment Skill** (February 18, 2026)
+**v10.0.0 — Constellation Architecture + Cursor 2.4 Best Practices** (February 2026)
 
-New `technical-assessment` skill: generate or validate TAs with automatic regional template selection (ENT/EMEA/AMER-APAC). `solution-designer` agent cleaned up — TA logic extracted to dedicated skill. 19 skills total.
+Complete architectural overhaul: monolithic rules replaced with composable Cursor 2.4 primitives. 4 rules, 4 subagents, 19 skills. ~80% context reduction per interaction. Zero capability loss from v9.5.
 
 See [CHANGELOG.md](CHANGELOG.md) for full history and [docs/MIGRATION-SUMMARY.md](docs/MIGRATION-SUMMARY.md) for migration details.

@@ -444,4 +444,4 @@ Reviewed: [date]
 
 ---
 
-**Version:** v1.0 (SE-ASSISTANT v11.2 — ENT VTP integration)
+**Version:** v1.0 (SE-ASSISTANT v10.0 — ENT VTP integration)

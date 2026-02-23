@@ -286,4 +286,4 @@ Each JSON file also contains:
 
 ---
 
-**Version:** v1.2 (Modes 1 & 3 integrated into SE-ASSISTANT v11.1)
+**Version:** v1.2 (Modes 1 & 3 integrated into SE-ASSISTANT v10.0)

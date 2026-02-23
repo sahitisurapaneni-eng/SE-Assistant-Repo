@@ -185,4 +185,4 @@ Reviewed: [date]
 
 ---
 
-**Version:** v1.0 (SE-ASSISTANT v11.2 — Technical Assessment skill)
+**Version:** v1.0 (SE-ASSISTANT v10.0 — Technical Assessment skill)
