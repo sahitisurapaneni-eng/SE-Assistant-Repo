@@ -29,7 +29,7 @@
       "type": "array", 
       "items": { "type": "string", "enum": ["Urgent", "Waiting", "Follow-up", "Meeting"] },
       "default": [],
-      "description": "SE-NTRAL predefined labels only: Urgent, Waiting, Follow-up, Meeting"
+      "description": "SENTRAL predefined labels only: Urgent, Waiting, Follow-up, Meeting"
     },
     "links": { "type": "array", "items": { "type": "string" }, "default": [] },
 

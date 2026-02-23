@@ -1,0 +1,183 @@
+{
+  "version": "2.2",
+  "category": "data_sharing_crossborder",
+  "title": "Privacy context: Data sharing & cross-border compliance",
+  "source_spreadsheet_id": "13Cu7Fr7TFbfbHLKdv3Fw52HpRKgiYqDEdqDRLVk59Mg",
+  "source_slides_id": "1cUjU4FGhcKS-fCAVz-fwuAfPw2iVCdX_V_EEZxZ8FxA",
+  "escalation_paths": ["#revenue-legal", "#support-privacy-legal", "revenue-legal@shopify.com"],
+  "merchant_challenges": [
+    "E-commerce businesses must navigate varying international privacy laws while enabling cross-border data flows essential for their operations.",
+    "Merchants need to understand the implications of transferring customer data across borders, including the legal frameworks that govern these transfers.",
+    "Data localization requirements in some jurisdictions create operational challenges for global commerce.",
+    "Merchants must ensure that third-party partners and apps also comply with cross-border data transfer regulations.",
+    "The evolving landscape of international data transfer mechanisms (e.g., SCCs, adequacy decisions) requires constant monitoring."
+  ],
+  "shopify_positioning": [
+    "Shopify provides a global platform designed to facilitate cross-border commerce while maintaining compliance with international data transfer regulations through Standard Contractual Clauses (SCCs) and appropriate safeguards.",
+    "Shopify's DPA includes provisions for international data transfers, incorporating the latest EU-approved Standard Contractual Clauses and supplementary measures as needed.",
+    "Shopify monitors changes in international data transfer frameworks and updates its practices accordingly, providing merchants with a platform that adapts to regulatory changes.",
+    "Shopify's subprocessor management includes oversight of cross-border data flows, ensuring that third-party processors meet appropriate data protection standards.",
+    "Shopify supports merchants in understanding and navigating data localization requirements through documentation and compliance tools."
+  ],
+  "entries": [
+    {
+      "id": "dscb-001",
+      "question": "How does Shopify handle the transfer of personal data across international borders, and what safeguards are in place to ensure compliance with varying data protection laws?",
+      "online_context": "Shopify handles international data transfers by incorporating Standard Contractual Clauses (SCCs) into its Data Processing Addendum (DPA) and implementing supplementary technical and organizational measures to ensure compliance.",
+      "merchant_context": "Cross-border data transfers are a significant concern for merchants operating internationally. They need assurance that their customers' data is protected regardless of where it is processed.",
+      "internal_context": "Shopify's approach to international data transfers is documented in the DPA and TIA. For specific jurisdictions or complex scenarios, involve the Privacy team. The key mechanisms are SCCs, the DPA, and the supplementary measures outlined in the TIA.",
+      "resources": [
+        "https://www.shopify.com/ie/legal/dpa",
+        "https://www.shopify.com/ie/legal/privacy#transfers-of-information"
+      ],
+      "keywords": ["cross-border", "data transfer", "SCCs", "Standard Contractual Clauses", "international", "DPA"]
+    },
+    {
+      "id": "dscb-002",
+      "question": "Where does Shopify store merchant and customer data, and in which countries are Shopify's data centers located?",
+      "online_context": "Shopify uses data centers primarily in North America (US and Canada), with CDN and edge infrastructure distributed globally. Specific data center locations may vary based on the merchant's plan and configuration.",
+      "merchant_context": "Data residency is a significant concern, particularly for European merchants who may have regulatory obligations regarding where data is stored. Understanding where data physically resides is important for compliance assessments.",
+      "internal_context": "Shopify's infrastructure includes multiple data centers and cloud providers. For specific questions about data residency for Plus or enterprise merchants, involve the relevant teams. The subprocessor page provides details about infrastructure providers.",
+      "resources": [
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy/subprocessors",
+        "https://www.shopify.com/ie/legal/privacy#transfers-of-information"
+      ],
+      "keywords": ["data residency", "data center", "data location", "infrastructure", "data storage"]
+    },
+    {
+      "id": "dscb-003",
+      "question": "What mechanisms does Shopify use to ensure that data shared with third-party vendors complies with international data protection regulations?",
+      "online_context": "Shopify ensures compliance through Data Processing Addenda with third-party vendors, regular assessments of vendor compliance, and incorporation of Standard Contractual Clauses where international data transfers are involved.",
+      "merchant_context": "Merchants want to know that the entire chain of data processing is compliant, not just their direct relationship with Shopify. Third-party vendors represent potential points of vulnerability.",
+      "internal_context": "Shopify maintains a public subprocessor list and has DPAs in place with its subprocessors. For specific vendor questions, the subprocessor page is the primary resource. For detailed compliance questions, involve Privacy.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/subprocessors"],
+      "keywords": ["third-party vendors", "subprocessor", "DPA", "vendor compliance", "data sharing"]
+    },
+    {
+      "id": "dscb-004",
+      "question": "How does Shopify address data localization requirements in jurisdictions that mandate data be stored within the country?",
+      "online_context": "Shopify addresses data localization requirements on a case-by-case basis, working with local infrastructure providers where necessary to meet specific jurisdictional requirements.",
+      "merchant_context": "Some jurisdictions (e.g., Russia, China, certain sectors in the EU) have data localization requirements. Merchants operating in these jurisdictions need clarity on whether Shopify can meet these requirements.",
+      "internal_context": "Data localization is an evolving area. Shopify's standard infrastructure may not meet all data localization requirements. For specific jurisdictional questions, involve the Privacy and Legal teams.",
+      "resources": [],
+      "keywords": ["data localization", "data sovereignty", "data residency", "local storage"]
+    },
+    {
+      "id": "dscb-005",
+      "question": "What information does Shopify share with its subprocessors, and how can merchants monitor which subprocessors have access to their data?",
+      "online_context": "Shopify shares data with subprocessors as necessary for providing its services. The subprocessor list is publicly available and includes details about the type of service provided and the location of data processing.",
+      "merchant_context": "Transparency about subprocessors is critical for merchants, especially those subject to GDPR or other regulations that require oversight of the full data processing chain.",
+      "internal_context": "The public subprocessor page is regularly updated. Merchants can subscribe to notifications about changes. For detailed questions about specific subprocessors, involve Privacy.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/subprocessors"],
+      "keywords": ["subprocessor", "data sharing", "subprocessor list", "data processing chain"]
+    },
+    {
+      "id": "dscb-006",
+      "question": "How do the Standard Contractual Clauses (SCCs) in Shopify's DPA protect merchants and their customers when data is transferred outside the EEA?",
+      "online_context": "The SCCs in Shopify's DPA provide a legal framework for transferring personal data outside the EEA, ensuring that data receives an adequate level of protection through contractual obligations on both parties.",
+      "merchant_context": "European merchants need to demonstrate that they have appropriate safeguards for international data transfers. Understanding the role and protections of SCCs is essential for their compliance documentation.",
+      "internal_context": "The SCCs in Shopify's DPA follow the EU-approved modules. The DPA also includes supplementary measures as recommended by the EDPB. For specific SCC questions, refer to the DPA text and involve Privacy if needed.",
+      "resources": ["https://www.shopify.com/ie/legal/dpa"],
+      "keywords": ["SCCs", "Standard Contractual Clauses", "EEA", "data transfer", "adequacy", "EDPB"]
+    },
+    {
+      "id": "dscb-007",
+      "question": "What happens to merchant and customer data if Shopify is subject to a government access request from a non-EU country?",
+      "online_context": "Shopify publishes a transparency report detailing the number and types of government requests it receives. The company has policies in place to challenge overbroad or unlawful requests.",
+      "merchant_context": "Post-Schrems II, European merchants are particularly concerned about US government access to their data. This is a recurring concern in enterprise sales cycles.",
+      "internal_context": "Shopify's TIA and transparency report address this directly. The company's approach includes challenging requests, notifying affected parties where legally permitted, and implementing supplementary measures. This is a sensitive topic - ensure responses align with published materials.",
+      "resources": [
+        "https://www.shopify.com/ie/security/transparency-report",
+        "https://www.shopify.com/ie/legal/gvtaccesspolicy"
+      ],
+      "keywords": ["government access", "Schrems II", "surveillance", "transparency report", "FISA", "CLOUD Act"]
+    },
+    {
+      "id": "dscb-008",
+      "question": "How does Shopify ensure that apps in the Shopify App Store comply with data sharing and cross-border transfer requirements?",
+      "online_context": "Shopify requires apps in the App Store to comply with its partner program agreement, which includes data protection obligations. Apps accessing customer data must go through an approval process.",
+      "merchant_context": "Merchants are responsible for the apps they install and the data those apps access. Understanding Shopify's oversight of the app ecosystem helps merchants make informed decisions about app selection.",
+      "internal_context": "The app review process includes privacy and security assessments. However, ultimate responsibility for app compliance rests with the app developer and the merchant installing the app. Protected customer data access requires explicit approval.",
+      "resources": [
+        "https://shopify.dev/docs/apps/launch/protected-customer-data",
+        "https://help.shopify.com/en/manual/privacy-and-security/privacy/subprocessors"
+      ],
+      "keywords": ["app store", "third-party apps", "protected customer data", "app compliance", "data sharing"]
+    },
+    {
+      "id": "dscb-009",
+      "question": "What is Shopify's position on the EU-US Data Privacy Framework, and how does this affect data transfers for European merchants?",
+      "online_context": "The EU-US Data Privacy Framework provides a mechanism for lawful data transfers between the EU and the US. Shopify's participation or position regarding this framework affects how European merchants' data is transferred.",
+      "merchant_context": "European merchants need to understand the legal basis for their data transfers to Shopify. The status of the Data Privacy Framework directly affects their compliance obligations.",
+      "internal_context": "Shopify's position on the Data Privacy Framework is documented in the DPA and related legal pages. This is an evolving area - check with Privacy for the most current position. The SCCs in the DPA provide an independent legal basis regardless of the framework's status.",
+      "resources": ["https://www.shopify.com/ie/legal/dpa"],
+      "keywords": ["EU-US Data Privacy Framework", "Privacy Shield", "adequacy decision", "data transfer", "legal basis"]
+    },
+    {
+      "id": "dscb-010",
+      "question": "How should merchants handle the privacy implications of selling through Shopify Markets to different countries with different privacy laws?",
+      "online_context": "Selling internationally through Shopify Markets involves processing customer data from multiple jurisdictions, each with potentially different privacy requirements. Shopify provides tools to help merchants manage multi-jurisdictional compliance.",
+      "merchant_context": "International selling creates complex privacy compliance scenarios. Merchants need guidance on how to handle varying requirements across different markets without creating excessive operational burden.",
+      "internal_context": "Shopify Markets provides some compliance support (e.g., cookie banners, privacy policy localization), but merchants are ultimately responsible for ensuring their practices comply with each jurisdiction's requirements. This is a common enterprise concern.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-settings/understanding-customer-privacy-settings"],
+      "keywords": ["Shopify Markets", "international selling", "multi-jurisdictional", "privacy compliance", "localization"]
+    },
+    {
+      "id": "dscb-011",
+      "question": "What data does Shopify collect and process for Shop Pay, and how does cross-border compliance apply to payment data?",
+      "online_context": "Shop Pay processes payment and customer data as part of its accelerated checkout service. Payment data is subject to additional requirements including PCI DSS compliance.",
+      "merchant_context": "Payment data is among the most sensitive data types. Merchants want to understand how Shop Pay handles this data, especially when transactions involve cross-border elements.",
+      "internal_context": "Shop Pay data processing is covered by Shopify's overall DPA and privacy policy. Payment data is handled separately under PCI DSS requirements. For specific Shop Pay privacy questions, involve the Payments team.",
+      "resources": [
+        "https://www.shopify.com/ie/legal/privacy/app-users",
+        "https://www.shopify.com/ie/security/pci-compliant"
+      ],
+      "keywords": ["Shop Pay", "payment data", "PCI DSS", "cross-border payments", "payment processing"]
+    },
+    {
+      "id": "dscb-012",
+      "question": "How does Shopify handle data sharing for Shopify Audiences, and what privacy safeguards exist?",
+      "online_context": "Shopify Audiences uses aggregated and anonymized data from the Shopify network to help merchants find new customers. The product is designed with privacy safeguards including data aggregation and limited data sharing.",
+      "merchant_context": "Shopify Audiences involves sharing data across the merchant network, which raises privacy questions. Merchants want to understand what data is shared, how it's protected, and whether it complies with their privacy obligations.",
+      "internal_context": "Shopify Audiences is designed with privacy-by-design principles. Data is aggregated and anonymized before being used for audience creation. Merchants opt in to the program. For specific compliance questions, involve the Privacy team.",
+      "resources": [],
+      "keywords": ["Shopify Audiences", "aggregated data", "anonymization", "data sharing", "audience targeting"]
+    },
+    {
+      "id": "dscb-013",
+      "question": "What are Shopify's practices regarding data sharing with Shopify Capital, and how is financial data protected?",
+      "online_context": "Shopify Capital uses merchant transaction data to assess eligibility for funding. Financial data is processed under strict security measures and is subject to financial regulations in addition to privacy laws.",
+      "merchant_context": "Merchants considering Shopify Capital want to know how their financial data is used and shared, and whether this creates additional privacy or security risks.",
+      "internal_context": "Shopify Capital data processing is covered by specific terms of service and is subject to both privacy regulations and financial services regulations. For detailed questions, involve the relevant legal and compliance teams.",
+      "resources": [],
+      "keywords": ["Shopify Capital", "financial data", "lending data", "merchant data", "financial services"]
+    },
+    {
+      "id": "dscb-014",
+      "question": "How does PIPEDA apply to Shopify's data practices, and what does this mean for merchants?",
+      "online_context": "As a Canadian company, Shopify is subject to PIPEDA (Personal Information Protection and Electronic Documents Act). This affects how Shopify handles personal information and provides certain rights to individuals.",
+      "merchant_context": "Non-Canadian merchants may not be familiar with PIPEDA and want to understand how Canadian privacy law affects their data on Shopify's platform, especially in comparison with regulations they know better like GDPR.",
+      "internal_context": "PIPEDA applies to Shopify as a Canadian company. The DPA and privacy policy address PIPEDA compliance alongside GDPR and other regulations. For specific PIPEDA questions, the Privacy team can assist.",
+      "resources": ["https://www.shopify.com/ie/legal/privacy"],
+      "keywords": ["PIPEDA", "Canadian privacy law", "personal information", "privacy legislation"]
+    },
+    {
+      "id": "dscb-015",
+      "question": "How does Shopify handle data sharing requirements for tax compliance across different jurisdictions?",
+      "online_context": "Shopify may share transaction data with tax authorities as required by local tax laws. The platform provides tax reporting tools and may share data with third-party tax calculation services.",
+      "merchant_context": "Tax compliance often requires sharing transaction data with authorities or third-party services. Merchants want to understand what data is shared, with whom, and under what legal basis.",
+      "internal_context": "Tax data sharing varies by jurisdiction and is subject to local tax laws. Shopify Tax and third-party tax services have their own data processing terms. For specific jurisdictional questions, involve the relevant teams.",
+      "resources": [],
+      "keywords": ["tax compliance", "tax data", "transaction data", "tax reporting", "Shopify Tax"]
+    },
+    {
+      "id": "dscb-016",
+      "question": "What privacy considerations should merchants be aware of when using Shopify Flow or other automation tools that process customer data?",
+      "online_context": "Shopify Flow and other automation tools process customer data as part of automated workflows. Merchants should ensure their workflows comply with privacy regulations, particularly regarding data processing purposes and consent.",
+      "merchant_context": "Automation tools are powerful but can create complex data processing scenarios. Merchants want to ensure that their automated workflows don't inadvertently violate privacy regulations.",
+      "internal_context": "Shopify Flow operates within the merchant's data processing context. The merchant remains the controller and is responsible for ensuring workflows comply with applicable regulations. For complex automation scenarios involving sensitive data, Privacy can advise.",
+      "resources": [],
+      "keywords": ["Shopify Flow", "automation", "workflow", "data processing", "customer data"]
+    }
+  ]
+}

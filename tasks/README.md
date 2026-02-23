@@ -1,9 +1,9 @@
-## Tasks (Cursor ↔ SE-NTRAL)
+## Tasks (Cursor ↔ SENTRAL)
 
 This folder stores **SE Assistant tasks as files** so they can be:
 - Created by the assistant (during sync, transcript review, etc.)
 - Created explicitly by you (“create a task …”)
-- Synced to/from SE-NTRAL via the SE‑NTRAL sync workflow
+- Synced to/from SENTRAL via the SE‑NTRAL sync workflow
 
 ### Storage choice (recommended)
 
@@ -28,7 +28,7 @@ This folder stores **SE Assistant tasks as files** so they can be:
 - **File name**: `{task_id}.json` (task id must be globally unique)
 - **Schema**: `tasks/schema.json`
 
-### Field mapping (mirrors SE-NTRAL)
+### Field mapping (mirrors SENTRAL)
 
 Required / expected fields (some may be null or absent depending on origin):
 
@@ -49,7 +49,7 @@ Required / expected fields (some may be null or absent depending on origin):
   - `updated` (number|null) — epoch ms
 - Metadata (Kanban)
   - `priority` (string) — `P1` | `P2` | `P3` | `P4`
-  - `labels` (string[]) — **SE-NTRAL predefined only:** `Urgent` | `Waiting` | `Follow-up` | `Meeting`
+  - `labels` (string[]) — **SENTRAL predefined only:** `Urgent` | `Waiting` | `Follow-up` | `Meeting`
   - `links` (string[])
 - Cursor-only / sync-required
   - `userAccepted` (boolean)
@@ -66,9 +66,9 @@ Required / expected fields (some may be null or absent depending on origin):
 | Task accepted/updated in SE‑NTRAL | `true` (via sync) |
 
 **SE‑NTRAL actions that update this:**
-- Accepting a task in SE-NTRAL UI → `userAccepted: true`
-- Moving a task's status in SE-NTRAL → may update `userAccepted`
-- Sync pulls the latest `userAccepted` state from SE-NTRAL
+- Accepting a task in SENTRAL UI → `userAccepted: true`
+- Moving a task's status in SENTRAL → may update `userAccepted`
+- Sync pulls the latest `userAccepted` state from SENTRAL
 
 ### Title conventions (Task creation)
 

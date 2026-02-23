@@ -1,0 +1,11 @@
+# Exclude archived merchants from indexing
+merchants/archive/
+
+# Exclude archived tasks
+tasks/archive/
+
+# OS and temp files
+.DS_Store
+*.tmp
+*.bak
+*.log

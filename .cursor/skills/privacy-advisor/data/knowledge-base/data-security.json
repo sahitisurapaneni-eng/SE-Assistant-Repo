@@ -1,0 +1,76 @@
+{
+  "version": "2.2",
+  "category": "data_security",
+  "title": "Privacy context: Data security",
+  "source_spreadsheet_id": "1toHNIh_Eg-BGqOFlj131xCiNtBsMbUPlD05avQqI1C4",
+  "source_slides_id": "1MeFLgjqhedlqtC3GHDneiG7QWhQv29e-2eOxhU1v4Og",
+  "escalation_paths": ["#revenue-legal", "#support-privacy-legal", "revenue-legal@shopify.com", "#help-plus-security"],
+  "merchant_challenges": [
+    "E-commerce systems contain valuable personal information, requiring robust defenses against advanced attempts aimed at stealing sensitive customer data.",
+    "With increasing customer expectations for transparency and control over their data, managing data integrity has become more complex.",
+    "Merchants must track data movements and establish protocols to satisfy regulations in all countries their business is active.",
+    "Merchants need to develop AI strategies that prioritize data security while still providing personalized experiences.",
+    "Merchants must adopt integrated approaches to assess and monitor third-party compliance to prevent data breaches originating from external sources."
+  ],
+  "shopify_positioning": [
+    "Shopify prioritizes security by implementing advanced security measures, including end-to-end encryption, secure payment gateways, and regular security audits, plus machine learning algorithms to detect and prevent fraudulent activities.",
+    "Shopify empowers merchants to maintain data integrity by offering tools that facilitate transparent data practices, including privacy policy management and customer data access/modify/delete features.",
+    "Shopify simplifies compliance with international regulations by providing built-in tools that help merchants track data movements and manage compliance across different jurisdictions.",
+    "Shopify supports merchants in developing AI strategies that balance data security with personalization, using aggregated data to deliver personalized shopping experiences without compromising individual customer privacy.",
+    "Shopify encourages merchants to adopt a comprehensive approach to third-party compliance by providing resources and tools to evaluate the security practices of integrated apps and services."
+  ],
+  "entries": [
+    {
+      "id": "ds-001",
+      "question": "What specific security measures does Shopify implement to protect merchant and customer data from breaches and unauthorized access, and how often are these measures updated?",
+      "online_context": "Shopify implements multiple security measures including PCI DSS compliance, SSL encryption, and advanced fraud detection tools to protect merchant and customer data from breaches and unauthorized access.",
+      "merchant_context": "Merchants may feel overwhelmed by the complexity of security measures and may not fully understand what protections are in place. Clear communication can help ease concerns.",
+      "internal_context": "The internal context for this conversation can be found in the compliance reports and DPA Appendix B.",
+      "resources": [
+        "https://help.shopify.com/en/manual/privacy-and-security/account-security/compliance-reports",
+        "https://www.shopify.com/ie/security/pci-compliant",
+        "https://www.shopify.com/ie/legal/dpa#appendix-b-data-security"
+      ],
+      "keywords": ["PCI DSS", "SSL", "encryption", "security measures", "data breach", "fraud detection", "SOC2"]
+    },
+    {
+      "id": "ds-002",
+      "question": "In the event of a data breach, what is Shopify's incident response plan, and how does the company communicate with affected merchants and customers regarding the breach and its implications?",
+      "online_context": "Shopify maintains incident response plans designed to detect, mitigate, investigate, and respond to potential security threats to its services.",
+      "merchant_context": "Merchants need assurance that there is a structured plan in place for handling data breaches. Knowing how Shopify will respond can provide peace of mind. At the same time, we don't want to compromise security by disclosing too much.",
+      "internal_context": "It's imperative to check with #help-plus-security first. These procedures vary from instance to instance, particularly as regards a distinction between an incident and a confirmed breach. Ensure nothing is disclosed that shouldn't be.",
+      "resources": ["https://www.shopify.com/ie/legal/dpa"],
+      "keywords": ["data breach", "incident response", "security incident", "breach notification"]
+    },
+    {
+      "id": "ds-003",
+      "question": "Does Shopify utilize encryption for sensitive data both in transit and at rest, and what encryption standards are followed to ensure the highest level of security?",
+      "online_context": "Yes, Shopify utilizes encryption for sensitive data both in transit and at rest, following industry-standard encryption protocols such as SSL/TLS for data in transit and AES for data at rest.",
+      "merchant_context": "Merchants may lack technical knowledge about encryption and its importance, and might fear that sensitive information such as payment details is at risk.",
+      "internal_context": "Much of this is publicly available at some high level, and can't readily be disclosed beyond. There is a balance between being comprehensive and not discussing too much, and our security team can help.",
+      "resources": ["https://shopify.dev/docs/apps/launch/protected-customer-data"],
+      "keywords": ["encryption", "SSL", "TLS", "AES", "data in transit", "data at rest"]
+    },
+    {
+      "id": "ds-004",
+      "question": "What access control measures are in place to limit who can view or manage sensitive data within the Shopify platform, and how does Shopify ensure that only authorized personnel have access?",
+      "online_context": "Shopify implements role-based access controls and multi-factor authentication to limit who can view or manage sensitive data within the platform.",
+      "merchant_context": "Merchants may be concerned about who has access to their data and how that access is controlled. Clear communication about access control options can help alleviate concerns.",
+      "internal_context": "Much of the implementation of data security is not down to Shopify but to the merchants, who can use measures such as 2FA, role-based access limitations, and their own security audits to minimize exposure.",
+      "resources": [
+        "https://help.shopify.com/en/manual/your-account/staff-accounts/staff-roles/permissions/permissions-descriptions",
+        "https://help.shopify.com/en/manual/privacy-and-security/account-security/account-security-best-practices"
+      ],
+      "keywords": ["access control", "RBAC", "2FA", "multi-factor authentication", "staff permissions"]
+    },
+    {
+      "id": "ds-005",
+      "question": "How frequently does Shopify conduct security audits and assessments to identify potential vulnerabilities, and what steps are taken to address any issues that are discovered?",
+      "online_context": "Shopify conducts regular security audits and assessments, including vulnerability assessments, third-party security reviews, and leadership assessments to identify potential vulnerabilities.",
+      "merchant_context": "Regular security audits are crucial for maintaining a secure platform, but merchants may not be aware of how often these are conducted. If this question comes up, there is likely more context.",
+      "internal_context": "Data breaches always draw outsize attention. #help-plus-security can assist, as can the SOC2 report which contains details on security measures and adjacent practices like the Bug Hunt program.",
+      "resources": ["https://help.shopify.com/en/manual/privacy-and-security/account-security/compliance-reports"],
+      "keywords": ["security audit", "vulnerability assessment", "SOC2", "penetration testing", "Bug Hunt"]
+    }
+  ]
+}
