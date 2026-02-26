@@ -1,5 +1,11 @@
 # Shopify Field Assistant Changelog
 
+## v10.0.1 — Demo Follow-up Skill (February 2026)
+
+Adds the **`demo-followup`** skill (20th skill). Generates a branded, Gmail copy-paste ready HTML follow-up email after a demo call — reads the meeting transcript, researches open questions with shareable links, identifies relevant apps, references latest Shopify Editions, and compiles next steps.
+
+---
+
 ## v10.0.0 — Constellation Architecture + Cursor 2.4 Best Practices (February 2026)
 
 **Major architectural overhaul.** Complete rewrite from monolithic rules to a composable stack using Cursor 2.4 primitives: lean rules, progressive-loading skills, subagents, and glob-based context. ~80% context reduction per interaction, 19 skills, 4 subagents, 4 rules.
