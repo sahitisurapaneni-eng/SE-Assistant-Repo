@@ -61,7 +61,7 @@ Reusable HTML structure for demo follow-up emails. Gmail copy-paste safe (no fle
   <div class="container">
     <div class="header">
       <h1>Demo Follow-up</h1>
-      <p>[Merchant] &times; Shopify</p>
+      <p>[Merchant] × Shopify</p>
     </div>
     <div class="body">
 
