@@ -7,13 +7,7 @@ description: "Generate a branded HTML follow-up email after a demo call. Reads m
 
 Generate a branded, Gmail copy-paste ready HTML follow-up email after a demo call.
 
----
-
-## When to Use
-
-- After a demo or discovery call where you committed to follow-up items
-- When you have a meeting transcript (Gemini notes) to work from
-- Trigger phrases: "demo follow-up for [merchant]", "write demo follow-up", "follow-up email after demo"
+> **Not an email editor.** For drafting or editing standalone emails, use `editor-shoppy`. This skill is for post-demo follow-ups specifically — it reads the transcript, researches open questions, and assembles the full email automatically.
 
 ---
 
@@ -24,7 +18,7 @@ Ask if not provided:
 2. **Meeting transcript URL** (Google Docs link to Gemini notes)
 3. **Additional topics** to cover beyond what's in the transcript
 
-Read `personal-config.md` for tone, language, and email preferences.
+Read `personal-config.md` for tone, language, and email preferences. If not found, default to neutral professional tone, British English.
 
 ---
 
@@ -87,7 +81,7 @@ Save to `merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.html`
 **Sections (in order):**
 1. Header (dark background, centred, title + subtitle)
 2. Greeting + intro
-3. Table of contents ("In this email:" with anchor links)
+3. Table of contents ("In this email:" with anchor links — visual only, not interactive in Gmail)
 4. Open questions (one `<h2>` per topic, `.topic` blocks, "Useful links" per section)
 5. Key topics (only those relevant)
 6. Apps worth exploring (stacked `.app-card` blocks, single column)
@@ -101,6 +95,7 @@ Save to `merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.html`
 - Single-column layout only
 - Links use full URLs
 - Use `.topic` / `.app-card` blocks with border-left styling
+- ToC anchor links are visual only — in-page navigation doesn't work in Gmail
 
 ### Step 8: Open in Browser
 
@@ -110,9 +105,22 @@ open "merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.html"
 
 Remind: `Cmd+A → Cmd+C in the browser, then paste into Gmail.`
 
-### Step 9: Save MD Copy for SE-NTRAL
+---
 
-Create `merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.md` with the HTML inside a code block so SE-NTRAL can index it.
+## Error Handling
+
+- Transcript fails to load → ask SE to paste transcript text directly
+- Research step fails (MCP unavailable) → note the gap inline ("Research for this section was unavailable"), proceed with partial content
+- `personal-config.md` not found → proceed with neutral professional tone, British English defaults
+
+---
+
+## Collaboration
+
+- **Reads:** `merchants/[Merchant]/briefing-document.md` (if available, for merchant context)
+- **Reads:** `personal-config.md` (tone, language, email preferences)
+- **Reads:** Meeting transcript via `mcp_gworkspace_read_file`
+- **Writes:** `merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.html`
 
 ---
 

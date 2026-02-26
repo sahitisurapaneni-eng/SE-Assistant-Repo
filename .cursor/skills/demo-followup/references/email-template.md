@@ -54,7 +54,7 @@ Reusable HTML structure for demo follow-up emails. Gmail copy-paste safe (no fle
     .note-box p { margin: 0 0 6px; font-size: 14px; color: #555; }
     .note-box strong { color: #7a5c00; }
     .footer { border-top: 1px solid #e8e8e8; padding: 20px 36px; font-size: 13px; color: #888; }
-    @media (max-width: 580px) { .body { padding: 24px 20px; } .header { padding: 20px 20px; } }
+    @media (max-width: 580px) { .body { padding: 24px 20px; } .header { padding: 20px 20px; } } /* browser preview only — stripped by Gmail on copy-paste */
   </style>
 </head>
 <body>
@@ -68,7 +68,7 @@ Reusable HTML structure for demo follow-up emails. Gmail copy-paste safe (no fle
       <p>Hi [Name],</p>
       <p>[Intro paragraph referencing the call]</p>
 
-      <!-- Table of contents -->
+      <!-- Table of contents — anchor links are visual only, in-page navigation doesn't work in Gmail -->
       <div class="info-box">
         <p><strong>In this email:</strong></p>
         <ul>
