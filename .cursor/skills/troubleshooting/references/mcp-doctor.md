@@ -72,8 +72,8 @@ launchctl blame gui/$(id -u)/dev.up.backend-dev
 # 2. Accept Xcode terms (required after Tahoe — upgrades Xcode CLI silently)
 sudo xcodebuild -license accept
 
-# 3. Install Node.js if shadowenv complains
-nvm install v22.13.1
+# 3. Install Node.js (use project-required major/LTS; default to latest LTS if unsure)
+nvm install --lts
 
 # 4. Retry
 dev up
@@ -337,8 +337,8 @@ xcode-select --install  # Click Install in popup, then restart Mac
 **Step 1: Clone World repo (exact location required)**
 ```bash
 mkdir -p ~/world && cd ~/world
-git clone git@github.com:shop/world.git git
-# ~/world/git is the ONLY location tec/dev tools recognize
+git clone git@github.com:Shopify/world.git git
+# ~/world/git is where tec/windex tooling looks; ~/src/github.com/Shopify/world is the standard dev workspace — both are valid
 ```
 
 **Step 2: Run tec-up.sh**

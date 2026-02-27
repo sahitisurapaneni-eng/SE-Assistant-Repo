@@ -38,7 +38,7 @@ Then restart Cursor. This rotates all underlying authentication tokens that `sho
 
 ---
 
-## Triage (when Back to Basics fails)
+## Triage (After Deep Reset)
 
 | Frequency | Category | Quick check |
 |-----------|----------|-------------|
