@@ -38,6 +38,19 @@ Then restart Cursor. This rotates all underlying authentication tokens that `sho
 
 ---
 
+## Triage (After Deep Reset)
+
+| Frequency | Category | Quick check |
+|-----------|----------|-------------|
+| 60% | pkgs.shopify.io auth | `curl -s -I https://pkgs.shopify.io/basic/data/python/simple/ \| head -1` |
+| 15% | Missing deps | `node --version`, `python3.11 --version` |
+| 12% | npm.shopify.io auth | `npm whoami --registry=https://npm.shopify.io/node/` |
+| 10% | Santa blocking | uvx exits with code 137 |
+
+**Advanced diagnostics:** See `references/mcp-doctor.md`
+
+---
+
 ## Anti-Rabbit-Hole Rules
 
 **DO NOT:** Create repos, install global packages, modify system files, build custom MCP servers, or bypass auth.
