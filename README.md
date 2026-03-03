@@ -4,7 +4,7 @@ AI-powered assistant for Shopify Solutions Engineering (SE) teams. Works with bo
 
 ## Architecture
 
-SE Assistant uses a dual-IDE architecture — the same 21 skills available in both Cursor and Claude Code:
+SE Assistant uses a dual-IDE architecture — the same 20 skills available in both Cursor and Claude Code:
 
 ```
 .cursor/                            # Cursor IDE
@@ -20,11 +20,11 @@ SE Assistant uses a dual-IDE architecture — the same 21 skills available in bo
 │   ├── solution-designer.md        # Technical architecture design
 │   └── call-evaluator.md           # Competency ratings, scorecards
 │
-└── skills/                         # 21 skills (progressive-loading workflows)
+└── skills/                         # 20 skills (progressive-loading workflows)
     └── [see list below]
 
 .claude/                            # Claude Code
-└── skills/                         # 21 skills (mirrors .cursor/skills/)
+└── skills/                         # 20 skills (mirrors .cursor/skills/)
     └── [same skill list]
 
 CLAUDE.md                           # Root config (Universal Principles, inlined agents)
@@ -35,7 +35,7 @@ tasks/CLAUDE.md                     # Task system (auto-loads in tasks/ context)
 queries/                            # BigQuery query library (49 SQL files)
 ```
 
-### Skills (21 total, available in both IDEs)
+### Skills (20 total, available in both IDEs)
 
 | Skill | Purpose |
 |-------|---------|
@@ -45,7 +45,6 @@ queries/                            # BigQuery query library (49 SQL files)
 | demo-followup | Branded HTML follow-up email after pre-sales demo |
 | drive-export | Export TAs and VTPs to Google Drive as Docs |
 | editor-shoppy | Draft/edit emails, proposals, post-call follow-ups |
-| gmail-cli | Gmail via gog CLI — all email operations |
 | merchant-research | BigQuery merchant analysis (conversion, apps, catalog) |
 | merchant-sync | Sync merchant context from Gmail, Slack, Drive, Salesforce |
 | prioritization | Priority dashboard from Salesforce Opportunities + Cases |
@@ -118,7 +117,7 @@ Just ask naturally — Cursor routes automatically:
 **Shared via Git (everyone gets updates):**
 - `.cursor/rules/` — 4 rules (core, merchant-context, task-context, research-methodology)
 - `.cursor/agents/` — 4 subagents (platform-researcher, competitive-researcher, solution-designer, call-evaluator)
-- `.cursor/skills/` — 19 skills (each skill owns its own templates in `references/`)
+- `.cursor/skills/` — 20 skills (each skill owns its own templates in `references/`)
 - `queries/` — BigQuery query library
 - `reference/` — shared reference docs and templates (technical-assessment-templates/, legacy template)
 - `VERSION`, `CHANGELOG.md`, `CONTRIBUTING.md`, `tasks/schema.json`, `.cursorignore`, `.gitignore`
@@ -135,7 +134,7 @@ Just ask naturally — Cursor routes automatically:
 **Core (required):** `gworkspace-mcp`, `revenue-mcp`, `playground-slack-mcp`, `se-ntral`
 **Advanced:** `gumloop-mcp-tools`, `support-core`, `vault-mcp`, `data-portal-mcp`, `scout`, `dev-mcp`
 
-MCPs are configured in `~/.cursor/mcp.json`. The setup skill handles installation.
+MCPs are configured in `.mcp.json` (repo root, Claude Code) or `~/.cursor/mcp.json` (Cursor). The setup skill handles installation.
 
 ## Contributing
 
@@ -156,6 +155,6 @@ Cursor shows a notification when updates are available if git tracking is config
 
 **v10.0.0 — Constellation Architecture + Cursor 2.4 Best Practices** (February 2026)
 
-Complete architectural overhaul: monolithic rules replaced with composable Cursor 2.4 primitives. 4 rules, 4 subagents, 19 skills. ~80% context reduction per interaction. Zero capability loss from v9.5.
+Complete architectural overhaul: monolithic rules replaced with composable Cursor 2.4 primitives. 4 rules, 4 subagents, 20 skills. ~80% context reduction per interaction. Zero capability loss from v9.5.
 
 See [CHANGELOG.md](CHANGELOG.md) for full history and [docs/MIGRATION-SUMMARY.md](docs/MIGRATION-SUMMARY.md) for migration details.
