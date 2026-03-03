@@ -16,8 +16,8 @@ Execute IMMEDIATELY on trigger — no clarification questions.
 | Step | Action | Details |
 |------|--------|---------|
 | 1 | Welcome | Explain what the SE Assistant does, estimated 15-20 min |
-| 1.2 | Cursor Settings | Verify optimal Cursor configuration (see below) |
-| 1.5 | MCP Setup | Backup `~/.cursor/mcp.json`, validate/repair all 12 MCPs against templates |
+| 1.2 | IDE Settings | Verify optimal IDE configuration (see below) |
+| 1.5 | MCP Setup | Backup `.mcp.json` (repo root), validate/repair all 13 MCPs against templates |
 | 2 | Network Preflight | Verify Cloudflare WARP connected, test MCP connectivity |
 | 3 | Salesforce ID | Auto-fetch via `revenue-mcp` `get_identity_tool`. Fallback: manual entry |
 | 4 | Quarter Dates | Auto-calculate from today's date (Q1: Jan-Mar, Q2: Apr-Jun, Q3: Jul-Sep, Q4: Oct-Dec) |
@@ -46,18 +46,19 @@ Verify before starting: Homebrew, uv/uvx, Node/npx, gcloud CLI, Quick CLI. Boots
 
 ---
 
-## Step 1.2: Cursor Settings Check
+## Step 1.2: IDE Settings Check
 
-Guide the user to verify these Cursor settings for optimal SE Assistant performance:
+**Claude Code users:**
+- **Model:** Confirm using `claude-sonnet-4-6` or latest Claude model (check with `/model` command or status bar)
+- **MCP config:** `.mcp.json` lives at the repo root — fill in your Vault key and Gumloop credentials
+- **Permissions:** Auto-approve MCP tool calls to avoid repeated prompts (Settings → Permissions)
 
+**Cursor users:**
 - **Model:** `claude-4.6-opus-high` (or latest recommended high-capability model)
 - **Mode:** MAX mode (expanded context and tool access)
 - **Interface:** Agent mode (enables MCP tools and multi-step workflows)
 - **Layout:** Editor layout (optimal for the SE workflow)
-
-**How to verify:** Cursor settings are accessible via the model selector dropdown (bottom of chat) and Cursor Settings (gear icon). Walk the user through checking each setting.
-
-**If settings are wrong:** Explain why each setting matters and guide the user to change it. MAX mode enables longer context and more tool calls. Agent mode is required for MCP access. Editor layout provides the best UX for file-heavy SE work.
+- **MCP config:** `~/.cursor/mcp.json` — validate via Cursor Settings (gear icon)
 
 ---
 
@@ -65,10 +66,10 @@ Guide the user to verify these Cursor settings for optimal SE Assistant performa
 
 | Symptom | Action |
 |---------|--------|
-| MCP not connected | Check `~/.cursor/mcp.json`, reference troubleshooting skill |
+| MCP not connected | Check `.mcp.json` (Claude Code) or `~/.cursor/mcp.json` (Cursor), reference troubleshooting skill |
 | PII permission error | Claim `sdp-pii` CloudDo permit, wait 5 min, restart |
 | GitHub Error 128 | Run `gh auth login` + `gh auth setup-git` |
-| MCPs all red | Run prerequisites bootstrap, restart Cursor |
+| MCPs all red | Run prerequisites bootstrap, restart your IDE |
 | Shell alias fails | Skip, provide manual instructions |
 
 ---
@@ -77,4 +78,4 @@ Guide the user to verify these Cursor settings for optimal SE Assistant performa
 
 **"Update my personal config":** Read existing → validate fields → test MCPs → update only missing/invalid → save.
 **"Update the assistant":** Git pull → validate workspace → auto-fix → report.
-**"Validate my setup":** Check Cursor settings (model, mode, layout) + test all MCPs + validate personal-config.md + report status.
+**"Validate my setup":** Check IDE settings (model, MCP config) + test all MCPs + validate personal-config.md + report status.
