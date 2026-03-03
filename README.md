@@ -134,7 +134,11 @@ Just ask naturally — Cursor routes automatically:
 **Core (required):** `gworkspace-mcp`, `revenue-mcp`, `playground-slack-mcp`, `se-ntral`
 **Advanced:** `gumloop-mcp-tools`, `support-core`, `vault-mcp`, `data-portal-mcp`, `scout`, `dev-mcp`
 
-MCPs are configured in `.mcp.json` (repo root, Claude Code) or `~/.cursor/mcp.json` (Cursor). The setup skill handles installation.
+MCPs are configured in:
+- `.mcp.json` (repo root) — Claude Code users
+- `~/.cursor/mcp.json` (home directory) — Cursor users
+
+The setup skill handles installation.
 
 ## Contributing
 
