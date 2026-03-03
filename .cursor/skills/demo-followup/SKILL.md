@@ -1,13 +1,15 @@
 ---
 name: demo-followup
-description: "Generate a branded HTML follow-up email after a demo call. Reads meeting transcript, answers open questions with researched links, covers key topics (marketing, analytics, apps, Editions), and saves to merchant folder. Triggered by 'demo follow-up for [merchant]', 'write demo follow-up', 'follow-up email after demo'."
+description: "Generate a branded HTML follow-up email after a PRE-SALES demo call to a prospect. Reads meeting transcript, answers open questions with researched links, covers key topics (marketing, analytics, apps, Editions), and saves to merchant folder. Triggered by 'demo follow-up for [merchant]', 'write demo follow-up', 'follow-up email after demo'. NOT for post-contract/implementation follow-ups - use editor-shoppy for those."
 ---
 
 # Demo Follow-up Email
 
-Generate a branded, Gmail copy-paste ready HTML follow-up email after a demo call.
+Generate a branded, Gmail copy-paste ready HTML follow-up email after a **pre-sales demo call**.
 
-> **Not an email editor.** For drafting or editing standalone emails, use `editor-shoppy`. This skill is for post-demo follow-ups specifically — it reads the transcript, researches open questions, and assembles the full email automatically.
+> **Scope: pre-sales demos only.** This skill generates branded HTML emails for prospect-facing follow-ups where presentation matters (RFP demos, discovery sessions, platform presentations). For post-contract working sessions, implementation calls, or technical follow-ups with active merchants and SIs, use `editor-shoppy` instead — it outputs plain text in a copy-paste code block, which is the right format for operational emails.
+>
+> **Not an email editor.** For drafting or editing standalone emails, use `editor-shoppy`.
 
 ---
 
