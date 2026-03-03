@@ -35,6 +35,8 @@ Draft, write, and edit all written communications. Values guardian for all field
 
 ## Email Protocol (Copy-Paste Ready)
 
+**Plain text in a code block is always the default.** Never generate HTML emails, open files in browser, or save email drafts to disk unless the user explicitly asks for it. All email output goes in a code block for one-click copy.
+
 - Subject OUTSIDE code block. Body INSIDE code block (triple backticks, NO language tag) — enables Cursor's one-click copy button.
 - 15-20 lines max. Direct answer → details → next steps.
 - End at closing ("Best,") — nothing after. No name/signature.
