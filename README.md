@@ -82,14 +82,15 @@ git clone git@github.com:shopify-playground/se-assistant.git "SE Assistant"
 cd "SE Assistant"
 
 # Run setup
-# In Cursor, ask: "Set up the assistant"
+# Cursor: ask "Set up the assistant"
+# Claude Code: run /setup
 ```
 
 The setup skill walks you through personal-config.md creation, MCP installation, and Salesforce identity auto-fetch.
 
 ## Quick Start
 
-Just ask naturally — Cursor routes automatically:
+Just ask naturally — both IDEs route automatically:
 
 | What you want | What to say |
 |---------------|-------------|
@@ -111,23 +112,6 @@ Just ask naturally — Cursor routes automatically:
 | Generate / validate TA | "Generate TA for [merchant]" / "Validate my TA" |
 | Generate VTP (ENT) | "Generate VTP for [merchant]" |
 | Validate setup | "Validate my setup" |
-
-## What's Shared vs Personal
-
-**Shared via Git (everyone gets updates):**
-- `.cursor/rules/` — 4 rules (core, merchant-context, task-context, research-methodology)
-- `.cursor/agents/` — 4 subagents (platform-researcher, competitive-researcher, solution-designer, call-evaluator)
-- `.cursor/skills/` — 20 skills (each skill owns its own templates in `references/`)
-- `queries/` — BigQuery query library
-- `reference/` — shared reference docs and templates (technical-assessment-templates/, legacy template)
-- `VERSION`, `CHANGELOG.md`, `CONTRIBUTING.md`, `tasks/schema.json`, `.cursorignore`, `.gitignore`
-
-**Personal (gitignored):**
-- `personal-config.md` — your role, Salesforce ID, calendar rules, preferences
-- `merchants/` — your merchant folders and context
-- `tasks/active/*.json` — your task instances
-- `tasks/time-records.jsonl` — your time tracking data (PS only)
-- `current-q-priorities.md` — your priority dashboard
 
 ## MCP Requirements
 
@@ -153,7 +137,7 @@ cd "SE Assistant"
 git pull origin main
 ```
 
-Cursor shows a notification when updates are available if git tracking is configured.
+Both IDEs pick up changes automatically after `git pull`. Cursor also shows a notification when updates are available if git tracking is configured.
 
 ## Version
 
