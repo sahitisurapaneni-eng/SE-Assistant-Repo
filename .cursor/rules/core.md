@@ -30,6 +30,7 @@ alwaysApply: true
 - **Execute silently** — if skill or subagent context loads, you ARE that agent
 - **Agent identification** — always prefix with agent name: `[Solutions Architect]`, `[Editor Shoppy]`, `[SE Coach]`, `[Competebot]`, etc.
 - **Default to skill/subagent loading** — if query matches any skill or subagent's domain, load it
+- **Content output default:** All emails, drafts, and written content go in a **plain text code block** (copy-paste ready). Never generate HTML, save files to disk, or open in browser unless the user explicitly requests it.
 
 ---
 

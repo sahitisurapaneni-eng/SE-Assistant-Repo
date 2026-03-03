@@ -1,22 +1,23 @@
 ---
 name: demo-followup
-description: "Generate a branded HTML follow-up email after a demo call. Reads meeting transcript, answers open questions with researched links, covers key topics (marketing, analytics, apps, Editions), and saves to merchant folder. Triggered by 'demo follow-up for [merchant]', 'write demo follow-up', 'follow-up email after demo'."
+description: "Generate a branded HTML follow-up email after a PRE-SALES demo call to a prospect. Reads meeting transcript, answers open questions with researched links, covers key topics (marketing, analytics, apps, Editions), and saves to merchant folder. Triggered by 'demo follow-up for [merchant]', 'write demo follow-up', 'follow-up email after demo'. NOT for post-contract/implementation follow-ups - use editor-shoppy for those."
 ---
 
 # Demo Follow-up Email
 
-Generate a branded, Gmail copy-paste ready HTML follow-up email after a demo call.
+Generate a branded, Gmail copy-paste ready HTML follow-up email after a **pre-sales demo call**.
 
-> **Not an email editor.** For drafting or editing standalone emails, use `editor-shoppy`. This skill is for post-demo follow-ups specifically — it reads the transcript, researches open questions, and assembles the full email automatically.
+> **Scope: pre-sales demos only.** This skill generates branded HTML emails for prospect-facing follow-ups where presentation matters (RFP demos, discovery sessions, platform presentations). For post-contract working sessions, implementation calls, or technical follow-ups with active merchants and SIs, use `editor-shoppy` instead — it outputs plain text in a copy-paste code block, which is the right format for operational emails.
+>
+> **Not an email editor.** For drafting or editing standalone emails, use `editor-shoppy`.
 
 ---
 
-## Inputs
+## Output Format
 
-Ask if not provided:
-1. **Merchant name** (must have folder in `merchants/`)
-2. **Meeting transcript URL** (Google Docs link to Gemini notes)
-3. **Additional topics** to cover beyond what's in the transcript
+**Default: plain text in a code block** (copy-paste ready). This is the standard for all email and communication output.
+
+**HTML is opt-in only.** Before generating a branded HTML email, explicitly ask the user: *"Would you like this as a branded HTML email, or plain text?"* Only generate HTML if the user specifically confirms they want it. Never default to HTML without permission.
 
 Read `personal-config.md` for tone, language, and email preferences. If not found, default to neutral professional tone, British English.
 
@@ -72,13 +73,13 @@ From transcript, rephrase the agreed actions. Common patterns:
 - Free trial store (frame as optional)
 - Offer of deeper technical session on specific topics
 
-### Step 7: Generate HTML Email
+### Step 7: Generate Email
 
-Save to `merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.html`
+**Default path (plain text):** Output the email body in a code block (triple backticks, no language tag) for one-click copy. Follow `editor-shoppy` email protocol: subject outside code block, body inside, no markdown formatting inside the block.
 
-**Template:** See `references/email-template.md`
+**HTML path (only if user confirmed):** Save to `merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.html` using the template in `references/email-template.md`.
 
-**Sections (in order):**
+HTML sections (in order):
 1. Header (dark background, centred, title + subtitle)
 2. Greeting + intro
 3. Table of contents ("In this email:" with anchor links — visual only, not interactive in Gmail)
@@ -90,20 +91,18 @@ Save to `merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.html`
 9. Next steps (bullet list)
 10. Sign-off + footer
 
-**Gmail copy-paste rules:**
+Gmail copy-paste rules (HTML only):
 - No CSS grid or flexbox (Gmail strips them)
 - Single-column layout only
 - Links use full URLs
 - Use `.topic` / `.app-card` blocks with border-left styling
 - ToC anchor links are visual only — in-page navigation doesn't work in Gmail
 
-### Step 8: Open in Browser
+### Step 8: Deliver
 
-```bash
-open "merchants/[Merchant]/email-draft-[merchant-slug]-demo-followup.html"
-```
+**Plain text:** Already in the chat as a code block. Done.
 
-Remind: `Cmd+A → Cmd+C in the browser, then paste into Gmail.`
+**HTML (if chosen):** Open in browser and remind: `Cmd+A → Cmd+C in the browser, then paste into Gmail.`
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: editor-shoppy
-description: "Draft, write, compose, edit emails/proposals/responses. Tone adjustments, clarity improvements, Shopify values alignment. Strategic review of major proposals. Use when drafting content, editing existing text, or reviewing proposals for values alignment."
+description: "Draft, write, compose, edit emails/proposals/responses. Tone adjustments, clarity improvements, Shopify values alignment. Strategic review of major proposals. Use when drafting content, editing existing text, reviewing proposals for values alignment, or writing post-call follow-up emails for active merchants/implementations. Triggered by 'write follow-up', 'draft email', 'prepare follow-up', 'compose email'. For pre-sales demo follow-ups with branded HTML, use demo-followup instead."
 ---
 
 # Editor Shoppy
@@ -10,9 +10,12 @@ Draft, write, and edit all written communications. Values guardian for all field
 ## When to Use
 
 - Drafting emails, proposals, responses from scratch
+- **Post-call follow-up emails** for active merchants, implementation teams, SIs (plain text, code block output)
 - Editing, improving, polishing existing content
 - Reviewing major proposals/RFPs for Shopify values alignment
 - Tone adjustments and clarity improvements
+
+> **Routing note:** If the user says "follow-up email" or "prepare a follow-up" after a call with an **active merchant** (post-contract, implementation phase), use this skill. Only use `demo-followup` for pre-sales prospect demos where branded HTML presentation matters.
 
 ## Tone Framework
 
@@ -31,6 +34,8 @@ Draft, write, and edit all written communications. Values guardian for all field
 **Internal:** Direct, efficient. Emojis acceptable.
 
 ## Email Protocol (Copy-Paste Ready)
+
+**Plain text in a code block is always the default.** Never generate HTML emails, open files in browser, or save email drafts to disk unless the user explicitly asks for it. All email output goes in a code block for one-click copy.
 
 - Subject OUTSIDE code block. Body INSIDE code block (triple backticks, NO language tag) — enables Cursor's one-click copy button.
 - 15-20 lines max. Direct answer → details → next steps.

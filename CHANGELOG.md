@@ -1,5 +1,25 @@
 # Shopify Field Assistant Changelog
 
+## v10.1.0 — Claude Code Parity (March 2026)
+
+Full Claude Code support alongside Cursor Chat. SEs can now use either IDE without losing functionality.
+
+### What's New
+
+- **`.claude/skills/`** — 20 skills mirroring the Cursor skill set (all workflows available in Claude Code)
+- **Root `CLAUDE.md`** — Universal principles, inlined agent personas (Solution Designer, Platform Researcher, Competitive Researcher, Call Evaluator), multi-agent sequencing rules
+- **Cascading context** — `queries/CLAUDE.md`, `tasks/CLAUDE.md`, `merchants/CLAUDE.md` auto-load when working in subdirectories
+- **`.mcp.json` template** — 13 MCP servers pre-configured with clear placeholder values for Claude Code users
+- **Plain-text output default** — All emails, drafts, and written content rendered in copy-paste-ready code blocks (no HTML unless requested)
+
+### Fixes
+
+- Removed advertised `gmail-cli` skill (was gitignored and uncommitted)
+- `/setup` skill now gives Claude Code-specific IDE guidance (model check, `.mcp.json` path, auto-approve permissions)
+- `/troubleshooting` skill now references `.mcp.json` (repo root) for Claude Code users and `~/.cursor/mcp.json` for Cursor users
+
+---
+
 ## v10.0.1 — Demo Follow-up Skill (February 2026)
 
 Adds the **`demo-followup`** skill (20th skill). Generates a branded, Gmail copy-paste ready HTML follow-up email after a demo call — reads the meeting transcript, researches open questions with shareable links, identifies relevant apps, references latest Shopify Editions, and compiles next steps.
