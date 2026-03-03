@@ -1,0 +1,112 @@
+{
+  "mcpServers": {
+    "revenue-mcp": {
+      "type": "stdio",
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "shopify-mcp-bridge"
+      ],
+      "env": {
+        "MCP_TARGET_URL": "https://revenue-funnel.shopify.io/mcp",
+        "MCP_MINERVA_CLIENT_ID": ""
+      }
+    },
+    "gworkspace-mcp": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "gworkspace-mcp"
+      ]
+    },
+    "vault-mcp": {
+      "type": "stdio",
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "shopify-mcp-bridge"
+      ],
+      "env": {
+        "MCP_API_TOKEN": "YOUR-VAULT-KEY",
+        "MCP_TARGET_URL": "https://vault.shopify.io/mcp"
+      }
+    },
+    "vault-set-search": {
+      "type": "stdio",
+      "command": "/opt/homebrew/bin/npx",
+      "args": [
+        "--registry=https://npm.shopify.io/node/",
+        "-y",
+        "vault-set-mcp-ts"
+      ]
+    },
+    "observe-mcp": {
+      "type": "stdio",
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "shopify-mcp-bridge"
+      ],
+      "env": {
+        "MCP_TARGET_URL": "https://observe-ai.shopifycloud.com/mcp",
+        "MCP_MINERVA_CLIENT_ID": ""
+      }
+    },
+    "data-portal-mcp": {
+      "type": "stdio",
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "data-portal-mcp"
+      ]
+    },
+    "shopify-dev": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@shopify/dev-mcp@1.4.1"
+      ],
+      "env": {
+        "npm_config_registry": "https://registry.npmjs.org/"
+      }
+    },
+    "playground-slack-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@shopify-internal/slack-mcp@latest"
+      ],
+      "env": {}
+    },
+    "gumloop-mcp-tools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "gumloop-mcp-tools"
+      ],
+      "env": {
+        "GUMLOOP_API_KEY": "YOUR-API-KEY",
+        "GUMLOOP_USER_ID": "YOUR-USER-ID",
+        "GUMLOOP_SAVED_ITEM_IDS": "ITEM-IDS",
+        "GUMLOOP_USE_WEBHOOK_AUTH": "false"
+      }
+    },
+    "se-ntral": {
+      "command": "quick",
+      "args": ["mcp", "se-ntral"],
+      "env": {}
+    },
+    "support-core": {
+      "command": "shopify-mcp-bridge",
+      "args": ["support-core"],
+      "env": {}
+    },
+    "scout": {
+      "command": "shopify-mcp-bridge",
+      "args": ["scout"],
+      "env": {}
+    },
+    "fellow-mcp": {
+      "type": "streamable-http",
+      "url": "https://fellow.app/mcp"
+    }
+  }
+}

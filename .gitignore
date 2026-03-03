@@ -67,5 +67,11 @@ yarn.lock
 # Environment files
 .env
 .env.local
-.claude/
+
+# Claude Code — track skills and config, ignore personal settings
+.claude/settings.local.json
+.claude/hooks/*.local.md
+
+# .mcp.json contains personal credentials after setup — do not commit personalized version
+# The committed .mcp.json is a template with placeholder values only
 

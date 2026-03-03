@@ -1,13 +1,13 @@
-# SE Assistant v10.0
+# SE Assistant
 
-AI-powered assistant for Shopify Solutions Engineering (SE) teams, shared across teams via GitHub.
+AI-powered assistant for Shopify Solutions Engineering (SE) teams. Works with both **Cursor** and **Claude Code** — full feature parity between IDEs.
 
 ## Architecture
 
-v10.0 uses **Cursor 2.4 primitives** — rules (always-on context), skills (workflows), and subagents (context-isolated execution):
+SE Assistant uses a dual-IDE architecture — the same 21 skills available in both Cursor and Claude Code:
 
 ```
-.cursor/
+.cursor/                            # Cursor IDE
 ├── rules/                          # 4 rules (always-on context)
 │   ├── core.md                     # Universal principles (alwaysApply: true)
 │   ├── merchant-context.mdc        # Auto-loads on merchants/**/*.md
@@ -20,36 +20,60 @@ v10.0 uses **Cursor 2.4 primitives** — rules (always-on context), skills (work
 │   ├── solution-designer.md        # Technical architecture design
 │   └── call-evaluator.md           # Competency ratings, scorecards
 │
-├── skills/                         # 19 skills (progressive-loading workflows)
-│   ├── call-prep/                  # Call preparation digests
-│   ├── competitive-intelligence/   # Battle cards, positioning, S.T.A.R.
-│   ├── daily-briefing/             # Morning + EOD + standup briefings
-│   ├── drive-export/               # Export assessments + VTPs to Google Drive
-│   ├── editor-shoppy/              # Drafting, editing, values guardian
-│   ├── merchant-research/          # BigQuery-powered analysis
-│   ├── merchant-sync/              # Context sync (Gmail/Slack/Drive/SF)
-│   ├── prioritization/             # Work prioritization dashboard
-│   ├── privacy-advisor/            # Privacy guidance (GDPR, DPAs, compliance)
-│   ├── product-feedback/           # Product gap documentation
-│   ├── salesforce-ops/             # SF writes + merchant folder lifecycle
-│   ├── se-coach/                   # Challenger, Demo2Win, Enneagram
-│   ├── se-ntral-ops/               # SENTRAL integration
-│   ├── setup/                      # Onboarding + configuration
-│   ├── solutions-architect/        # Platform expertise, API research
-│   ├── troubleshooting/            # MCP diagnostics
-│   ├── technical-assessment/       # Generate or validate TAs (ENT/EMEA/AMER-APAC template auto-selection)
-│   ├── vtp-generator/              # Vetted Technical Plans for ENT deals (generate/assist/validate)
-│   └── workspace-review/           # OODA review loop
-│
+└── skills/                         # 21 skills (progressive-loading workflows)
+    └── [see list below]
+
+.claude/                            # Claude Code
+└── skills/                         # 21 skills (mirrors .cursor/skills/)
+    └── [same skill list]
+
+CLAUDE.md                           # Root config (Universal Principles, inlined agents)
+queries/CLAUDE.md                   # Research methodology (auto-loads in queries/ context)
+tasks/CLAUDE.md                     # Task system (auto-loads in tasks/ context)
+.mcp.json                           # MCP server config template
+
 queries/                            # BigQuery query library (49 SQL files)
 ```
 
-**How it works:**
+### Skills (21 total, available in both IDEs)
+
+| Skill | Purpose |
+|-------|---------|
+| call-prep | Call preparation briefings from calendar + merchant context |
+| competitive-intelligence | Battle cards, S.T.A.R. objection handling, positioning |
+| daily-briefing | Morning/EOD briefings, standup, geekbot |
+| demo-followup | Branded HTML follow-up email after pre-sales demo |
+| drive-export | Export TAs and VTPs to Google Drive as Docs |
+| editor-shoppy | Draft/edit emails, proposals, post-call follow-ups |
+| gmail-cli | Gmail via gog CLI — all email operations |
+| merchant-research | BigQuery merchant analysis (conversion, apps, catalog) |
+| merchant-sync | Sync merchant context from Gmail, Slack, Drive, Salesforce |
+| prioritization | Priority dashboard from Salesforce Opportunities + Cases |
+| privacy-advisor | GDPR, CCPA, DPA guidance for merchant conversations |
+| product-feedback | Draft Salesforce product feedback for gaps/limitations |
+| salesforce-ops | Salesforce write operations + merchant folder lifecycle |
+| se-coach | Discovery/demo coaching (Challenger + Demo2Win) |
+| se-ntral-ops | SENTRAL queries, attribution, task sync |
+| setup | SE Assistant onboarding and MCP configuration |
+| solutions-architect | Platform expertise, API research, solution design |
+| technical-assessment | Generate/validate TAs (ENT, EMEA, AMER/APAC templates) |
+| troubleshooting | Diagnose MCP connection issues |
+| vtp-generator | Generate/validate Vetted Technical Plans (ENT only) |
+| workspace-review | OODA-loop workspace review |
+
+**How it works (Cursor):**
 - `rules/core.md` loads universal principles on every chat (alwaysApply: true)
 - `rules/merchant-context.mdc` and `task-context.mdc` auto-attach via `globs` patterns
 - Subagents are used for context-heavy parallel research (4 focused specialists)
 - Skills load progressively: SKILL.md first, then references/ on demand
 - Cursor's main agent routes automatically based on skill/subagent descriptions
+
+**How it works (Claude Code):**
+- `CLAUDE.md` loads universal principles and inlined agent personas
+- `queries/CLAUDE.md` auto-loads when working in the `queries/` subdirectory
+- `tasks/CLAUDE.md` auto-loads when working in the `tasks/` subdirectory
+- Skills in `.claude/skills/` route automatically based on descriptions
+- `.mcp.json` configures all 13 MCP servers (requires personalization — see Setup)
 
 ## Setup
 
