@@ -20,7 +20,7 @@ pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
 
 ## Deep Reset (When Back to Basics Fails)
 
-If MCPs are still red after the basic restart, run this full token rotation sequence. Each step must run in a **fresh macOS Terminal window** (not Cursor terminal):
+If MCPs are still red after the basic restart, run this full token rotation sequence. Each step must run in a **fresh macOS Terminal window** (not the integrated IDE terminal):
 
 ```bash
 # Step 1 — In a new Terminal window:
