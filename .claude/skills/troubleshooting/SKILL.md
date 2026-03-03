@@ -11,7 +11,7 @@ description: Diagnose and resolve MCP connection issues, authentication failures
 
 ```bash
 pkill -9 -f "shopify-mcp-bridge|uvx|node.*mcp|quick.*mcp"
-# Quit Cursor (Cmd+Q) → Reopen → Authenticate when prompted
+# Quit your IDE (Cmd+Q) → Reopen → Authenticate when prompted
 ```
 
 **Resolves 70%+ of issues.** Check status indicator — should turn green within 15 seconds.
@@ -32,7 +32,7 @@ dev rotate-cloudsmith-tokens
 # Complete all browser auth windows that open, then close terminal
 ```
 
-Then restart Cursor. This rotates all underlying authentication tokens that `shopify-mcp-bridge` and `uvx` depend on.
+Then restart your IDE. This rotates all underlying authentication tokens that `shopify-mcp-bridge` and `uvx` depend on.
 
 **Credit:** Brandon Anderson ([#model-context-protocol](https://shopify.slack.com/archives/C066807A7/p1771630417315649))
 
@@ -60,7 +60,7 @@ Then restart Cursor. This rotates all underlying authentication tokens that `sho
 
 ## Validation Hierarchy (stop at first failure)
 
-**Level 1 — JSON Syntax:** `cat ~/.cursor/mcp.json | python3 -m json.tool`. Auto-fix if broken.
+**Level 1 — JSON Syntax:** `cat .mcp.json | python3 -m json.tool` (Claude Code) or `cat ~/.cursor/mcp.json | python3 -m json.tool` (Cursor). Auto-fix if broken.
 **Level 2 — Required Fields:** Compare each MCP against templates in `.cursor/skills/troubleshooting/references/mcp-templates.md`. Auto-fix if missing.
 **Level 3 — Authentication:** Test with simple tool call. Show issue, guide user through auth. DO NOT auto-fix.
 **Level 4 — Prerequisites:** Check node, uvx, gcloud, WARP. Show missing + install instructions. DO NOT auto-fix.
@@ -74,7 +74,7 @@ Then restart Cursor. This rotates all underlying authentication tokens that `sho
 | 🟢 Green | Connected | None |
 | 🟡 Yellow | Partial | Check specific MCP in templates |
 | 🔴 Red | Failed | Back to Basics first |
-| ⚪ Gray | Not initialized | Enable Agent mode, restart |
+| ⚪ Gray | Not initialized | Enable Agent mode (Cursor) or check MCP config (Claude Code), restart |
 
 ---
 
