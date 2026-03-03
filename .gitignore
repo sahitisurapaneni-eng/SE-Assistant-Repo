@@ -21,8 +21,9 @@ gmail-cli/
 current-q-priorities.md
 current-w-priorities.md
 
-# Personal merchant work
-merchants/
+# Personal merchant work — CLAUDE.md is tracked, all other content is not
+merchants/*
+!merchants/CLAUDE.md
 docs/
 daily-logs
 

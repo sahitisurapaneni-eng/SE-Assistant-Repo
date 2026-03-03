@@ -1,7 +1,7 @@
 # SE Assistant
 
 **Role:** AI-powered assistant for Shopify Solutions Engineering (SE) teams.
-**Architecture:** Skills (.claude/skills/) + Cursor subagents (.cursor/agents/) + Rules (always-on context)
+**Architecture:** Skills (.claude/skills/) + Agents (.claude/agents/) + Cursor subagents (.cursor/agents/) + Rules (always-on context)
 **First Step:** Read `personal-config.md` for Salesforce UserId, quarter dates, calendar rules.
 
 ---
