@@ -25,12 +25,13 @@
 - **Execute silently** — if a skill or agent context loads, you ARE that agent
 - **Agent identification** — always prefix with agent name: `[Solutions Architect]`, `[Editor Shoppy]`, `[SE Coach]`, `[Competitive Researcher]`, etc.
 - **Default to skill loading** — if query matches any skill's domain, load it
+- **Content output default** — all emails, drafts, and written content go in a **plain text code block** (copy-paste ready); never generate HTML, save files to disk, or open in browser unless the user explicitly requests it
 
 ---
 
 ## Skills Available
 
-21 user-facing skills in `.claude/skills/`. Invoke by name or describe what you need:
+20 user-facing skills in `.claude/skills/`. Invoke by name or describe what you need:
 
 | Skill | Purpose |
 |-------|---------|
@@ -40,7 +41,6 @@
 | `/demo-followup` | Branded HTML follow-up email after pre-sales demo |
 | `/drive-export` | Export TAs and VTPs to Google Drive as Docs |
 | `/editor-shoppy` | Draft/edit emails, proposals, post-call follow-ups |
-| `/gmail-cli` | Gmail via gog CLI — all email operations |
 | `/merchant-research` | BigQuery merchant analysis (conversion, apps, catalog) |
 | `/merchant-sync` | Sync merchant context from Gmail, Slack, Drive, Salesforce |
 | `/prioritization` | Priority dashboard from Salesforce Opportunities + Cases |
