@@ -157,8 +157,8 @@ Cursor shows a notification when updates are available if git tracking is config
 
 ## Version
 
-**v10.0.0 — Constellation Architecture + Cursor 2.4 Best Practices** (February 2026)
+**v10.1.0 — Claude Code Parity** (March 2026)
 
-Complete architectural overhaul: monolithic rules replaced with composable Cursor 2.4 primitives. 4 rules, 4 subagents, 20 skills. ~80% context reduction per interaction. Zero capability loss from v9.5.
+Full Claude Code support: 20 skills in `.claude/skills/`, root `CLAUDE.md` with cascading context, `.mcp.json` MCP template, and inlined agent personas. SEs can now use either Cursor Chat or Claude Code without losing functionality.
 
 See [CHANGELOG.md](CHANGELOG.md) for full history and [docs/MIGRATION-SUMMARY.md](docs/MIGRATION-SUMMARY.md) for migration details.
