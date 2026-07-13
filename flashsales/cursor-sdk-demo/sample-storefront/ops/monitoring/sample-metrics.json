@@ -1,0 +1,30 @@
+{
+  "windowMinutes": 90,
+  "capturedAt": "2026-07-27T18:45:00Z",
+  "metrics": {
+    "checkoutQueueDepth": 8200,
+    "cartApi429RatePercent": 3.2,
+    "ordersPerMinute": 420,
+    "baselineOrdersPerMinute": 45,
+    "addressClusters": [
+      { "addressHash": "a1b2c3", "orderCount": 12, "timeWindowSec": 60 },
+      { "addressHash": "d4e5f6", "orderCount": 8, "timeWindowSec": 60 }
+    ]
+  },
+  "alerts": [
+    {
+      "severity": "warning",
+      "signal": "cartApi429RatePercent",
+      "value": 3.2,
+      "threshold": 2.0,
+      "message": "Cart API 429 rate above warning threshold"
+    },
+    {
+      "severity": "warning",
+      "signal": "addressClusters",
+      "value": 12,
+      "threshold": 5,
+      "message": "Possible bot/scalper clustering detected"
+    }
+  ]
+}

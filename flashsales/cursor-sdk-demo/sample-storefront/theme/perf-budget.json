@@ -1,0 +1,7 @@
+{
+  "lcpMs": 2500,
+  "cls": 0.1,
+  "inpMs": 200,
+  "enforceInCi": false,
+  "notes": "Enable enforceInCi before drop — current theme bundle is 420KB over budget."
+}

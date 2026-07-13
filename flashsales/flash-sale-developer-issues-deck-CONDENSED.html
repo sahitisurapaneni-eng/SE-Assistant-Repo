@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Sales — 5-min Overview (Condensed)</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121722; --panel-2:#171e2b; --ink:#e8ecf3; --muted:#9aa7bd;
+    --line:#26304a; --accent:#5b8cff; --accent-2:#22d3a8; --warn:#ffb454; --danger:#ff6b6b;
+    --cursor:#8a7cff; --shop:#22d3a8;
+    --mono:'SF Mono',ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+  .deck{height:100vh;width:100vw;position:relative}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+    padding:6vh 7vw 7vh;opacity:0;transition:opacity .35s ease;overflow:auto;}
+  .slide.active{display:flex;opacity:1}
+  .kicker{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.9rem}
+  h1{font-size:clamp(2rem,4.6vw,4rem);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(1.5rem,3.1vw,2.6rem);line-height:1.1;font-weight:750;letter-spacing:-.015em;margin-bottom:.3rem}
+  h3{font-size:1.05rem;font-weight:700;color:var(--ink)}
+  p{color:var(--muted);font-size:clamp(.95rem,1.25vw,1.15rem);line-height:1.55}
+  .lede{color:#c7d1e4;font-size:clamp(1.05rem,1.6vw,1.4rem);max-width:62ch;margin-top:1rem}
+  .sub{color:var(--muted);font-size:clamp(1rem,1.4vw,1.25rem);margin-top:1.1rem;max-width:70ch}
+  .grid{display:grid;gap:1.1rem;margin-top:1.8rem}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.25rem}
+  .card h3{margin-bottom:.45rem;display:flex;align-items:center;gap:.5rem}
+  .card p{font-size:.92rem;line-height:1.45}
+  ul{list-style:none;margin-top:.5rem}
+  li{color:var(--muted);font-size:.95rem;line-height:1.5;padding-left:1.25rem;position:relative;margin-bottom:.45rem}
+  li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  li.ok::before{background:var(--accent-2)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.6rem;align-items:start}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.5rem}
+  .col.shop{border-color:rgba(34,211,168,.35)}
+  .col.cursor{border-color:rgba(138,124,255,.4)}
+  .col h3{font-size:1.15rem;margin-bottom:.8rem}
+  .flow{display:flex;align-items:stretch;gap:.6rem;margin-top:1.8rem;flex-wrap:wrap}
+  .step{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+  .step .k{font-size:.7rem;color:var(--cursor);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .step h3{font-size:.98rem;margin:.35rem 0}
+  .step p{font-size:.82rem;line-height:1.4}
+  .arrow{align-self:center;color:var(--line);font-size:1.4rem}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.9rem}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.3rem}
+  .stat .n{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+  .stat .n.a{color:var(--accent)} .stat .n.b{color:var(--accent-2)} .stat .n.c{color:var(--cursor)}
+  .stat .l{color:var(--muted);font-size:.85rem;margin-top:.35rem;line-height:1.4}
+  .callout{background:linear-gradient(180deg,rgba(91,140,255,.09),rgba(34,211,168,.05));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:1rem 1.2rem;margin-top:1.4rem}
+  .callout p{color:#c7d1e4;font-size:1rem}
+  .mini{font-size:.78rem;color:#5a677f;margin-top:.9rem}
+  .brand{display:flex;gap:.7rem;align-items:center;margin-top:2.2rem}
+  .brand .b{padding:.4rem .8rem;border-radius:8px;font-weight:700;font-size:.85rem}
+  .b-shop{background:rgba(34,211,168,.14);color:#5ff0cd;border:1px solid rgba(34,211,168,.35)}
+  .b-cursor{background:rgba(138,124,255,.16);color:#b7adff;border:1px solid rgba(138,124,255,.35)}
+  .plus{color:var(--muted);font-weight:700}
+  .pill{display:inline-flex;gap:.4rem;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.82rem;color:var(--muted);margin-right:.5rem;margin-top:.6rem}
+  .dot{width:8px;height:8px;border-radius:50%}
+  footer{position:fixed;bottom:1.1rem;right:1.6rem;font-size:.8rem;color:var(--muted);z-index:30}
+  .bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:30;transition:width .35s}
+  .hint{position:fixed;bottom:1.1rem;left:1.6rem;font-size:.72rem;color:#5a677f;z-index:30}
+  .demo-cta{margin-top:1.8rem;display:inline-flex;align-items:center;gap:.6rem;background:rgba(138,124,255,.14);border:1px solid rgba(138,124,255,.4);color:#c9c1ff;font-weight:700;padding:.7rem 1.2rem;border-radius:12px;font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 TITLE -->
+  <section class="slide active">
+    <div class="kicker">Executive Overview · ~5 min, then live demo</div>
+    <h1>Flash Sales:<br>The Developer Problem —<br>Solved the Cursor-Native Way</h1>
+    <p class="lede">The four hard engineering problems every high-demand drop creates, the platform that already solves them, and how your Cursor agents own the rest.</p>
+    <div class="brand">
+      <span class="b b-shop">Shopify</span>
+      <span class="plus">×</span>
+      <span class="b b-cursor">Cursor SDK</span>
+    </div>
+  </section>
+
+  <!-- 2 THE PROBLEM -->
+  <section class="slide">
+    <div class="kicker">The Problem</div>
+    <h2>A flash sale is a self-inflicted DDoS you scheduled on purpose</h2>
+    <p class="sub">You spend months making demand spike into a 60-second window — the most hostile load pattern in commerce. It exposes four weak seams at once.</p>
+    <div class="grid g4">
+      <div class="card"><h3>💥 Scale</h3><p>10–100× traffic in seconds. Reactive autoscaling loses to a spike that peaks before it can react.</p></div>
+      <div class="card"><h3>📦 Oversell</h3><p>Thousands of concurrent writes to one hot SKU. Naive logic sells the same unit twice.</p></div>
+      <div class="card"><h3>🤖 Bots</h3><p>Scalpers pre-farm sessions and clear scarce stock the instant the gate opens.</p></div>
+      <div class="card"><h3>🔌 APIs</h3><p>Your storefront, apps and integrations hit rate limits and 429s exactly when it matters.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 MENTAL MODEL -->
+  <section class="slide">
+    <div class="kicker">The Reframe</div>
+    <h2>The platform owns the crisis. Your team owns the readiness.</h2>
+    <div class="split">
+      <div class="col shop">
+        <h3>🟢 Shopify owns — the platform layer</h3>
+        <ul>
+          <li class="ok">Adaptive checkout queue &amp; throttle</li>
+          <li class="ok">Atomic, oversell-proof inventory commits</li>
+          <li class="ok">Bot protection at the checkout gate</li>
+          <li class="ok">Isolated infra + free auto pre-scaling</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.9rem">No servers to provision, no queue to build. It's already engineered for this.</p>
+      </div>
+      <div class="col cursor">
+        <h3>🟣 Your team owns — the readiness layer</h3>
+        <ul>
+          <li>Registering &amp; pre-scaling each drop on time</li>
+          <li>Storefront / theme / app performance</li>
+          <li>Rate-limit-aware API &amp; webhook clients</li>
+          <li>Inventory reconciliation, load tests, post-mortems</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.9rem">Repetitive, high-stakes, checklist-driven — <strong>exactly what agents are for.</strong></p>
+      </div>
+    </div>
+    <div class="callout"><p><strong>The idea:</strong> wrap the readiness layer in Cursor SDK agents so drop prep, monitoring, and recovery become deployed automation — not a Slack thread and a prayer.</p></div>
+  </section>
+
+  <!-- 4 THE CURSOR SOLUTION -->
+  <section class="slide">
+    <div class="kicker">The Solution</div>
+    <h2>One readiness agent loop — in the Cursor SDK you already run</h2>
+    <div class="flow">
+      <div class="step"><div class="k">T-14d</div><h3>Register</h3><p>Files pre-scale + Bot Protection on the right lead time.</p></div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="k">T-3d</div><h3>Harden</h3><p>Perf, rate-limit &amp; webhook audit → fix PRs.</p></div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="k">T-1d</div><h3>Verify</h3><p>Inventory reconcile + load test → go/no-go.</p></div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="k">Live</div><h3>Watch</h3><p>Durable agent monitors queue, 429s, abuse.</p></div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="k">T+1d</div><h3>Review</h3><p>Reconciles orders; drafts the post-mortem.</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:1.6rem">
+      <div class="card"><h3>🏗️ CI/CD-native</h3><p>The pre-drop checklist runs itself — on a schedule and on every merge.</p></div>
+      <div class="card"><h3>☁️ Durable cloud VMs</h3><p>Sandboxed, repo-cloned, survives laptop sleep, opens PRs when done.</p></div>
+      <div class="card"><h3>🧠 Any frontier model</h3><p>Runs against your data — local, Cursor cloud, or self-hosted workers.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 MODERNIZE -->
+  <section class="slide">
+    <div class="kicker">The Bigger Picture</div>
+    <h2>Modernize the business-critical legacy app — without turning the lights off</h2>
+    <p class="sub" style="max-width:88ch">The revenue engine can't pause to migrate. One Cursor SDK agent fleet runs both tracks in parallel.</p>
+    <div class="split">
+      <div class="col shop">
+        <h3 style="color:var(--accent-2)">🟢 Keep the lights on</h3>
+        <ul>
+          <li class="ok">Bug triage &amp; reviewed fix PRs</li>
+          <li class="ok">Security &amp; vulnerability remediation</li>
+          <li class="ok">Live-incident triage, mitigation &amp; post-mortems</li>
+        </ul>
+      </div>
+      <div class="col cursor">
+        <h3 style="color:#b7adff">🟣 Modernize to Shopify</h3>
+        <ul>
+          <li>Strangler-fig cutover, one surface at a time</li>
+          <li>Parallel run with old-vs-new reconciliation</li>
+          <li>Continuous validation behind tests &amp; perf budgets</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><p><strong>The unlock:</strong> keeping the lights on stops competing with modernization for the team's attention — the migration lands <em>while</em> bugs, vulnerabilities and incidents keep getting cleared.</p></div>
+  </section>
+
+  <!-- 6 TAKEAWAY + DEMO -->
+  <section class="slide">
+    <div class="kicker">Takeaway</div>
+    <h2>Shopify removes the crisis. Cursor agents remove the toil.</h2>
+    <div class="stat-row">
+      <div class="stat"><div class="n a">4</div><div class="l">hard flash-sale problems — each with a platform-owned answer</div></div>
+      <div class="stat"><div class="n b">0</div><div class="l">servers, queues or DB tuning your team has to build</div></div>
+      <div class="stat"><div class="n c">1</div><div class="l">agent loop that owns register → harden → verify → watch → review</div></div>
+    </div>
+    <div class="demo-cta">▶ Next: 20-minute live demo</div>
+    <div style="margin-top:1.2rem">
+      <span class="pill"><span class="dot" style="background:var(--shop)"></span> Platform resilience: Shopify</span>
+      <span class="pill"><span class="dot" style="background:var(--cursor)"></span> Readiness automation: your Cursor agents</span>
+    </div>
+  </section>
+
+</div>
+
+<footer><span id="counter">1 / 6</span></footer>
+<div class="hint">← → navigate · F fullscreen</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const counter=document.getElementById('counter');
+  const bar=document.getElementById('bar');
+  let i=0;
+  function render(){
+    slides.forEach((s,n)=>s.classList.toggle('active',n===i));
+    counter.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    slides[i].scrollTop=0;
+  }
+  function go(n){ i=Math.max(0,Math.min(slides.length-1,n)); render(); }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+    else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(slides.length-1);}
+    else if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  });
+  let sx=0;
+  document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));},{passive:true});
+  render();
+</script>
+</body>
+</html>

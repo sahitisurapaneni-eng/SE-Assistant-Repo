@@ -1,0 +1,7 @@
+{
+  "baseDelayMs": 200,
+  "maxDelayMs": 8000,
+  "maxRetries": 5,
+  "jitter": "full",
+  "maxConcurrentCartMutations": 25
+}

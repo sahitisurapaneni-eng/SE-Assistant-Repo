@@ -1,0 +1,16 @@
+{
+  "dropId": "drop-2026-07-27-limited-edition",
+  "reconciledAt": "2026-07-28T10:00:00Z",
+  "orders": [
+    { "orderId": "1001", "sku": "GTR-LE-001", "qty": 1, "status": "fulfilled" },
+    { "orderId": "1002", "sku": "GTR-LE-001", "qty": 1, "status": "fulfilled" },
+    { "orderId": "1003", "sku": "GTR-LE-002", "qty": 1, "status": "fulfilled" },
+    { "orderId": "1004", "sku": "GTR-LE-003", "qty": 2, "status": "pending_deferred" },
+    { "orderId": "1005", "sku": "GTR-LE-003", "qty": 1, "status": "fulfilled" }
+  ],
+  "summary": {
+    "totalOrders": 5,
+    "deferredPending": 1,
+    "suspiciousVelocityClusters": 2
+  }
+}

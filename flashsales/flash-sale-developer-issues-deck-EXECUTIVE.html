@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Sales: Key Developer Issues &amp; the Cursor-Native Solution</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121722; --panel-2:#171e2b; --ink:#e8ecf3; --muted:#9aa7bd;
+    --line:#26304a; --accent:#5b8cff; --accent-2:#22d3a8; --warn:#ffb454; --danger:#ff6b6b;
+    --cursor:#8a7cff; --shop:#22d3a8;
+    --mono:'SF Mono',ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+  .deck{height:100vh;width:100vw;position:relative}
+  .slide{
+    position:absolute;inset:0;display:none;flex-direction:column;
+    padding:5.5vh 6.5vw 7vh;opacity:0;transition:opacity .35s ease;overflow:auto;
+  }
+  .slide.active{display:flex;opacity:1}
+  .kicker{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.9rem}
+  h1{font-size:clamp(2rem,4.6vw,4rem);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(1.5rem,3.1vw,2.6rem);line-height:1.1;font-weight:750;letter-spacing:-.015em;margin-bottom:.3rem}
+  h3{font-size:1.05rem;font-weight:700;color:var(--ink)}
+  p{color:var(--muted);font-size:clamp(.95rem,1.25vw,1.15rem);line-height:1.55}
+  .lede{color:#c7d1e4;font-size:clamp(1.05rem,1.6vw,1.4rem);max-width:60ch;margin-top:1rem}
+  .sub{color:var(--muted);font-size:clamp(1rem,1.4vw,1.25rem);margin-top:1.1rem;max-width:64ch}
+  .grid{display:grid;gap:1.1rem;margin-top:1.8rem}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.25rem}
+  .card h3{margin-bottom:.45rem;display:flex;align-items:center;gap:.5rem}
+  .card p{font-size:.92rem;line-height:1.45}
+  .tag{display:inline-block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:.2rem .5rem;border-radius:999px;margin-bottom:.6rem}
+  .t-prob{background:rgba(255,107,107,.14);color:#ff9a9a;border:1px solid rgba(255,107,107,.3)}
+  .t-shop{background:rgba(34,211,168,.13);color:#5ff0cd;border:1px solid rgba(34,211,168,.3)}
+  .t-cursor{background:rgba(138,124,255,.15);color:#b7adff;border:1px solid rgba(138,124,255,.35)}
+  ul{list-style:none;margin-top:.5rem}
+  li{color:var(--muted);font-size:.93rem;line-height:1.5;padding-left:1.25rem;position:relative;margin-bottom:.4rem}
+  li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  li.ok::before{background:var(--accent-2)}
+  li.warn::before{background:var(--warn)}
+  li.bad::before{background:var(--danger)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.6rem;align-items:start}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.5rem}
+  .col.shop{border-color:rgba(34,211,168,.35)}
+  .col.cursor{border-color:rgba(138,124,255,.4)}
+  .col h3{font-size:1.15rem;margin-bottom:.8rem}
+  pre{background:#0a0d15;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;overflow:auto;margin-top:1rem}
+  code{font-family:var(--mono);font-size:.82rem;line-height:1.55;color:#cdd8ef}
+  .cm{color:#6b7994}     /* comment */
+  .kw{color:#8a7cff}     /* keyword */
+  .st{color:#5ff0cd}     /* string */
+  .fn{color:#7fa9ff}     /* fn */
+  .num{color:#ffb454}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.9rem}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.3rem}
+  .stat .n{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+  .stat .n.a{color:var(--accent)} .stat .n.b{color:var(--accent-2)} .stat .n.c{color:var(--cursor)}
+  .stat .l{color:var(--muted);font-size:.85rem;margin-top:.35rem;line-height:1.4}
+  .flow{display:flex;align-items:stretch;gap:.6rem;margin-top:1.8rem;flex-wrap:wrap}
+  .step{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;position:relative}
+  .step .k{font-size:.7rem;color:var(--cursor);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .step h3{font-size:.98rem;margin:.35rem 0 .35rem}
+  .step p{font-size:.82rem;line-height:1.4}
+  .arrow{align-self:center;color:var(--line);font-size:1.4rem}
+  .notes{position:fixed;bottom:0;left:0;right:0;background:#08131a;border-top:2px solid var(--accent-2);
+    padding:1rem 6.5vw 1.2rem;max-height:38vh;overflow:auto;display:none;z-index:40}
+  .notes.show{display:block}
+  .notes .lbl{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:.5rem}
+  .notes p,.notes li{font-size:.85rem;color:#b6c6d8}
+  .internal{color:var(--warn);font-weight:700}
+  footer{position:fixed;bottom:1.1rem;right:1.6rem;font-size:.8rem;color:var(--muted);z-index:30;display:flex;gap:1rem;align-items:center}
+  .bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:30;transition:width .35s}
+  .hint{position:fixed;bottom:1.1rem;left:1.6rem;font-size:.72rem;color:#5a677f;z-index:30}
+  .pill{display:inline-flex;gap:.4rem;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.82rem;color:var(--muted);margin-right:.5rem;margin-top:.6rem}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .dc{background:var(--cursor)} .ds{background:var(--shop)} .dp{background:var(--danger)}
+  .brand{display:flex;gap:.7rem;align-items:center;margin-top:2.4rem}
+  .brand .b{padding:.4rem .8rem;border-radius:8px;font-weight:700;font-size:.85rem}
+  .b-shop{background:rgba(34,211,168,.14);color:#5ff0cd;border:1px solid rgba(34,211,168,.35)}
+  .b-cursor{background:rgba(138,124,255,.16);color:#b7adff;border:1px solid rgba(138,124,255,.35)}
+  .plus{color:var(--muted);font-weight:700}
+  svg .curve{fill:none;stroke:var(--danger);stroke-width:2.5}
+  svg .cap{stroke:var(--accent-2);stroke-width:1.5;stroke-dasharray:5 5;fill:none}
+  .callout{background:linear-gradient(180deg,rgba(91,140,255,.09),rgba(34,211,168,.05));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:1rem 1.2rem;margin-top:1.4rem}
+  .callout p{color:#c7d1e4;font-size:.95rem}
+  .mini{font-size:.78rem;color:#5a677f;margin-top:.8rem}
+  .num-badge{display:inline-flex;align-items:center;justify-content:center;width:1.9rem;height:1.9rem;border-radius:8px;background:rgba(91,140,255,.15);color:var(--accent);font-weight:800;font-size:.95rem;border:1px solid rgba(91,140,255,.3)}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 TITLE -->
+  <section class="slide active">
+    <div class="kicker">Engineering Briefing · Shopify Solutions Engineering</div>
+    <h1>Flash Sales:<br>The Developer Problems<br>Nobody Warns You About</h1>
+    <p class="lede">The four hard engineering problems every high-demand drop creates — and how your team solves them the Cursor-native way, using agents and the Cursor SDK you already run.</p>
+    <div class="brand">
+      <span class="b b-shop">Shopify</span>
+      <span class="plus">×</span>
+      <span class="b b-cursor">Cursor SDK</span>
+    </div>
+    <p class="mini">Prepared for your engineering team · Focus areas: Traffic &amp; Scale · Inventory &amp; Oversell · Bots &amp; Fairness · APIs &amp; Customization</p>
+  </section>
+
+  <!-- 2 WHY IT BREAKS -->
+  <section class="slide">
+    <div class="kicker">The Setup</div>
+    <h2>A flash sale is a self-inflicted DDoS you scheduled on purpose</h2>
+    <p class="sub">You spend months making demand spike into a 60-second window. The traffic curve that results is the single most hostile load pattern in commerce — and it exposes every weak seam in the stack at once.</p>
+    <svg viewBox="0 0 900 240" style="margin-top:1.6rem;max-width:760px">
+      <line x1="60" y1="200" x2="860" y2="200" stroke="#26304a" stroke-width="1.5"/>
+      <line x1="60" y1="30" x2="60" y2="200" stroke="#26304a" stroke-width="1.5"/>
+      <path class="cap" d="M60,150 L860,150"/>
+      <text x="70" y="143" fill="#5ff0cd" font-size="12">typical daily capacity</text>
+      <path class="curve" d="M60,198 L360,196 L420,190 L455,120 L470,40 L485,120 L540,185 L720,195 L860,197"/>
+      <text x="430" y="30" fill="#ff9a9a" font-size="12" text-anchor="middle">10–100× spike in &lt;60s</text>
+      <text x="450" y="222" fill="#9aa7bd" font-size="11" text-anchor="middle">drop time →</text>
+    </svg>
+    <div class="grid g4">
+      <div class="card"><h3>💥 Scale</h3><p>Traffic arrives all at once, not on a ramp. Autoscalers that react in minutes lose to a spike that peaks in seconds.</p></div>
+      <div class="card"><h3>📦 Oversell</h3><p>Thousands of concurrent writes to the same SKU. Naive inventory logic sells the same unit twice.</p></div>
+      <div class="card"><h3>🤖 Bots</h3><p>Scalpers pre-farm sessions and hammer checkout the instant the gate opens, starving real buyers.</p></div>
+      <div class="card"><h3>🔌 APIs</h3><p>Your storefront, apps and integrations hit rate limits and 429s exactly when they matter most.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 MENTAL MODEL -->
+  <section class="slide">
+    <div class="kicker">The Mental Model</div>
+    <h2>The platform owns the crisis. Your team owns the readiness.</h2>
+    <p class="sub">On Shopify, the infrastructure that historically broke your site is not your problem to build. That frees your engineers to work one layer up — where flash sales are actually won or lost.</p>
+    <div class="split">
+      <div class="col shop">
+        <h3>🟢 Shopify owns (the platform layer)</h3>
+        <ul>
+          <li class="ok">Adaptive checkout queue &amp; throttle</li>
+          <li class="ok">Atomic, oversell-proof inventory commits</li>
+          <li class="ok">Bot protection at the checkout gate</li>
+          <li class="ok">Isolated infrastructure &amp; auto pre-scaling</li>
+          <li class="ok">24/7 engineering monitoring on registered drops</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.85rem">You don't provision servers, tune databases, or write a queue. It's already engineered for this.</p>
+      </div>
+      <div class="col cursor">
+        <h3>🟣 Your team owns (the readiness layer)</h3>
+        <ul>
+          <li>Registering &amp; pre-scaling each drop on time</li>
+          <li>Storefront / theme / app performance under load</li>
+          <li>Rate-limit-aware API &amp; webhook clients</li>
+          <li>Inventory reconciliation with your ERP/WMS</li>
+          <li>Load testing, monitoring, and post-mortems</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.85rem">This is repetitive, checklist-driven, high-stakes work — <strong>exactly what agents are for.</strong></p>
+      </div>
+    </div>
+    <div class="callout"><p><strong>The thesis of this deck:</strong> wrap the readiness layer in Cursor SDK agents so drop preparation, monitoring, and recovery become programmatic infrastructure — not a Slack thread and a prayer.</p></div>
+  </section>
+
+  <!-- 4 ISSUE 1 TRAFFIC -->
+  <section class="slide">
+    <div class="kicker">Issue 01 — Traffic &amp; Scale</div>
+    <h2>Surviving a 10–100× spike that peaks in seconds</h2>
+    <div class="split">
+      <div class="col">
+        <span class="tag t-prob">The developer problem</span>
+        <ul>
+          <li class="bad">Reactive autoscaling can't catch a sub-minute peak</li>
+          <li class="bad">Every request forced through at once = cascade failure &amp; crashes</li>
+          <li class="bad">One noisy event can take down unrelated services</li>
+        </ul>
+        <span class="tag t-shop" style="margin-top:1rem">How Shopify handles it</span>
+        <ul>
+          <li class="ok"><strong>Adaptive checkout queue:</strong> buyers are admitted at a controlled, inventory-safe rate instead of overwhelming the backend — it degrades into an orderly line rather than failing</li>
+          <li class="ok">Throttle watches real-time DB utilization and dials admit-rate up/down automatically</li>
+          <li class="ok"><strong>Isolated pods:</strong> your sale's blast radius is contained; it can't take down neighbours</li>
+          <li class="ok"><strong>Pre-scaling:</strong> register a drop 2–4 weeks out → infra is scaled &amp; monitored, no extra cost</li>
+        </ul>
+      </div>
+      <div class="col cursor">
+        <span class="tag t-cursor">Your Cursor agent's job</span>
+        <h3 style="margin-bottom:.5rem">A "Drop Registration &amp; Pre-Scale" agent</h3>
+        <ul>
+          <li>Watches your merchandising calendar / PIM for upcoming drops</li>
+          <li>Auto-files the pre-scale / Bot-Protection registration on the correct lead time — the #1 preventable failure</li>
+          <li>Runs a pre-drop load test against staging and posts a go/no-go to Slack</li>
+          <li>Opens a PR with theme/CDN cache-header fixes it finds</li>
+        </ul>
+        <p style="margin-top:.6rem;font-size:.85rem">Runs in CI on a schedule — the readiness checklist executes itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ISSUE 2 INVENTORY -->
+  <section class="slide">
+    <div class="kicker">Issue 02 — Inventory &amp; Oversell</div>
+    <h2>Selling exactly N units when 10×N people click "Pay" at once</h2>
+    <div class="split">
+      <div class="col">
+        <span class="tag t-prob">The developer problem</span>
+        <ul>
+          <li class="bad">Concurrent writes to one hot SKU create race conditions</li>
+          <li class="bad">Overselling → cancelled orders, refunds, angry buyers, chargebacks</li>
+          <li class="bad">ERP/WMS syncing "3–4× a day via spreadsheet" guarantees drift</li>
+        </ul>
+        <span class="tag t-shop" style="margin-top:1rem">How Shopify handles it</span>
+        <ul>
+          <li class="ok"><strong>Atomic commit at checkout:</strong> if a unit exists, the order is created; if not, the buyer gets an instant "out of stock" — no false charge, no cancel-after-the-fact</li>
+          <li class="ok">10,000 buyers, 5,000 units → exactly 5,000 orders. No race, no oversell.</li>
+          <li class="ok"><strong>Inventory API states</strong> (on-hand / committed / available / incoming / reserved) per location &amp; variant</li>
+          <li class="ok"><strong>Deferred order creation</strong> under extreme load keeps checkout fast; orders land in admin minutes later</li>
+        </ul>
+      </div>
+      <div class="col cursor">
+        <span class="tag t-cursor">Your Cursor agent's job</span>
+        <h3 style="margin-bottom:.5rem">An "Inventory Reconciliation" agent</h3>
+        <ul>
+          <li>Continuously diffs Shopify <code>available</code> vs your ERP/WMS system of record</li>
+          <li>Flags drift <em>before</em> the drop, not after the post-mortem</li>
+          <li>Generates the correcting <code>inventorySetQuantities</code> mutations and opens them for review</li>
+          <li>Reconciles committed vs on-hand once deferred orders settle post-drop</li>
+        </ul>
+        <p style="margin-top:.6rem;font-size:.85rem">Turns a manual spreadsheet ritual into a reviewed, auditable code change.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b ARCHITECTURE DIAGRAM: ATOMIC CHECKOUT + RESERVATION -->
+  <section class="slide">
+    <div class="kicker">Under the Hood · Onsite Checkout</div>
+    <h2 style="margin-bottom:.2rem">How the platform prevents oversell — the reservation flow</h2>
+    <p class="sub" style="margin-top:.5rem;max-width:88ch">Onsite (Shopify Payments / Stripe / Adyen) checkout. Inventory is checked synchronously against the source of truth, held on a short reservation for the unique checkout, then committed atomically at order creation — so N units create exactly N orders.</p>
+    <div style="margin-top:1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1rem 1rem .6rem">
+      <svg viewBox="0 0 1660 800" style="width:100%;height:auto;display:block" role="img" aria-label="Atomic checkout and inventory reservation swimlane diagram">
+        <defs>
+          <marker id="ah" markerWidth="9" markerHeight="9" refX="7.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5a6a86"/></marker>
+        </defs>
+        <style>
+          .band{opacity:.5}
+          .lane{fill:#8593ad;font:700 11px 'Inter',sans-serif;letter-spacing:.14em}
+          .phase{fill:#c7d1e4;font:700 12px 'Inter',sans-serif;letter-spacing:.16em}
+          .div{stroke:#26304a;stroke-width:1;stroke-dasharray:3 6}
+          .node{rx:11}
+          .buyer{fill:#22345c;stroke:#5b8cff;stroke-width:1.4}
+          .sys{fill:#141b28;stroke:#31405e;stroke-width:1.4}
+          .rej{fill:rgba(255,107,107,.10);stroke:#ff6b6b;stroke-width:1.4}
+          .db{fill:none;stroke:#6b7994;stroke-width:1.4;stroke-dasharray:6 5}
+          .t{fill:#e8ecf3;font:700 12.5px 'Inter',sans-serif;text-anchor:middle}
+          .tb{fill:#dbe6ff}
+          .tr{fill:#ffc9c9}
+          .tdb{fill:#aeb9cd;font-weight:700}
+          .s{fill:#93a1ba;font:500 10px 'Inter',sans-serif;text-anchor:middle}
+          .sa{fill:#ffb454}
+          .edge{stroke:#4a5772;stroke-width:1.6;fill:none}
+          .edge-d{stroke:#4a5772;stroke-width:1.5;fill:none;stroke-dasharray:5 5}
+          .lbl{fill:#8593ad;font:600 9.5px 'Inter',sans-serif}
+          .pill{font:800 9.5px 'Inter',sans-serif;text-anchor:middle}
+          .py{fill:#5ff0cd} .pn{fill:#ff9a9a}
+        </style>
+
+        <!-- lane bands -->
+        <rect class="band" x="150" y="52"  width="1500" height="196" fill="rgba(91,140,255,.05)"/>
+        <rect class="band" x="150" y="248" width="1500" height="312" fill="rgba(255,255,255,.02)"/>
+        <rect class="band" x="150" y="560" width="1500" height="196" fill="rgba(34,211,168,.04)"/>
+
+        <!-- lane labels -->
+        <text class="lane" x="28" y="154">BUYER</text>
+        <text class="lane" x="28" y="404">SHOPIFY</text>
+        <text class="lane" x="28" y="654">INTERNAL DB</text>
+
+        <!-- phase headers + dividers -->
+        <text class="phase" x="355"  y="34" text-anchor="middle">STOREFRONT</text>
+        <text class="phase" x="930"  y="34" text-anchor="middle">CHECKOUT</text>
+        <text class="phase" x="1475" y="34" text-anchor="middle">POST-PURCHASE</text>
+        <line class="div" x1="560"  y1="46" x2="560"  y2="758"/>
+        <line class="div" x1="1300" y1="46" x2="1300" y2="758"/>
+
+        <!-- ===== EDGES (drawn first, under nodes) ===== -->
+        <!-- buyer spine -->
+        <path class="edge" d="M325,150 H371" marker-end="url(#ah)"/>
+        <path class="edge" d="M525,150 H681" marker-end="url(#ah)"/>
+        <path class="edge" d="M835,150 H921" marker-end="url(#ah)"/>
+        <path class="edge" d="M1075,150 H1121" marker-end="url(#ah)"/>
+        <path class="edge" d="M1275,150 H1371" marker-end="url(#ah)"/>
+        <text class="pill py" x="603" y="132">✓ in stock</text>
+        <text class="pill py" x="1098" y="132">✓ paid</text>
+        <text class="lbl" x="1300" y="138" text-anchor="middle">post-sale</text>
+
+        <!-- buyer -> sys verticals -->
+        <path class="edge" d="M250,178 V320" marker-end="url(#ah)"/>
+        <path class="edge" d="M450,178 V320" marker-end="url(#ah)"/>
+        <path class="edge" d="M760,178 V320" marker-end="url(#ah)"/>
+        <path class="edge" d="M1000,178 V320" marker-end="url(#ah)"/>
+        <path class="edge" d="M1200,178 V320" marker-end="url(#ah)"/>
+
+        <!-- checkpoint reads DB (source of truth) -->
+        <path class="edge-d" d="M450,378 V622" marker-end="url(#ah)"/>
+        <text class="lbl" x="462" y="505">synchronous read</text>
+
+        <!-- checkpoint NO -> stock unavailable -->
+        <path class="edge" d="M530,350 H620 V443" marker-end="url(#ah)"/>
+        <text class="pill pn" x="575" y="340">NO</text>
+        <!-- stock unavailable loops back to continue-checkout -->
+        <path class="edge-d" d="M620,443 V96 H450 V120" marker-end="url(#ah)"/>
+        <text class="lbl" x="535" y="88">resolve cart &amp; retry</text>
+
+        <!-- payment fail -> release reservation -->
+        <path class="edge" d="M1075,150 H1100 V443" marker-end="url(#ah)"/>
+        <text class="pill pn" x="1100" y="250">payment fails / expires</text>
+        <path class="edge" d="M1100,501 V560 H1200 V622" marker-end="url(#ah)"/>
+
+        <!-- allocate -> DB updated -->
+        <path class="edge" d="M1200,378 V622" marker-end="url(#ah)"/>
+        <text class="lbl" x="1215" y="505">allocate</text>
+
+        <!-- return -> DB back to available -->
+        <path class="edge" d="M1450,178 V622" marker-end="url(#ah)"/>
+        <text class="lbl" x="1465" y="400">returned</text>
+
+        <!-- ===== NODES ===== -->
+        <!-- buyer -->
+        <g><rect class="node buyer" x="175"  y="122" width="150" height="56"/><text class="t tb" x="250"  y="155">Add items to cart</text></g>
+        <g><rect class="node buyer" x="375"  y="122" width="150" height="56"/><text class="t tb" x="450"  y="155">Continue to checkout</text></g>
+        <g><rect class="node buyer" x="685"  y="122" width="150" height="56"/><text class="t tb" x="760"  y="149">Checkout process</text><text class="t tb" x="760" y="165" style="font-size:12.5px">continues</text></g>
+        <g><rect class="node buyer" x="925"  y="122" width="150" height="56"/><text class="t tb" x="1000" y="155">Proceed to payment</text></g>
+        <g><rect class="node buyer" x="1125" y="122" width="150" height="56"/><text class="t tb" x="1200" y="149">Order creation /</text><text class="t tb" x="1200" y="165" style="font-size:12.5px">Thank-you page</text></g>
+        <g><rect class="node buyer" x="1375" y="122" width="150" height="56"/><text class="t tb" x="1450" y="149">Return /</text><text class="t tb" x="1450" y="165" style="font-size:12.5px">cancellation</text></g>
+
+        <!-- shopify system -->
+        <g><rect class="node sys" x="170"  y="322" width="160" height="56"/><text class="t" x="250"  y="348">Cart object / session</text><text class="s" x="250" y="366">local qty snapshot</text></g>
+        <g><rect class="node sys" x="370"  y="322" width="160" height="56"/><text class="t" x="450"  y="348">Inventory checkpoint</text><text class="s sa" x="450" y="366">available ≥ cart qty?</text></g>
+        <g><rect class="node sys" x="680"  y="322" width="160" height="56"/><text class="t" x="760"  y="348">Inventory checkpoint #2</text><text class="s sa" x="760" y="366">line items still valid?</text></g>
+        <g><rect class="node sys" x="920"  y="322" width="160" height="56"/><text class="t" x="1000" y="348">Reserve inventory</text><text class="s" x="1000" y="366">5-min hold for this checkout</text></g>
+        <g><rect class="node sys" x="1120" y="322" width="160" height="56"/><text class="t" x="1200" y="348">Allocate to order</text><text class="s" x="1200" y="366">reserved → committed</text></g>
+
+        <!-- reject / aux -->
+        <g><rect class="node rej" x="545"  y="443" width="150" height="58"/><text class="t tr" x="620"  y="468">‘Stock unavailable’</text><text class="s" x="620" y="486">fix cart &amp; retry</text></g>
+        <g><rect class="node rej" x="1025" y="443" width="150" height="58"/><text class="t tr" x="1100" y="468">Release reservation</text><text class="s" x="1100" y="486">→ back to available</text></g>
+
+        <!-- internal DB -->
+        <g><rect class="node db" x="360"  y="624" width="180" height="58"/><text class="t tdb" x="450"  y="649">‘Available’ inventory</text><text class="s" x="450" y="667">source of truth</text></g>
+        <g><rect class="node db" x="1110" y="624" width="180" height="58"/><text class="t tdb" x="1200" y="649">‘Available’ updated</text><text class="s" x="1200" y="667">allocated → committed</text></g>
+        <g><rect class="node db" x="1360" y="624" width="180" height="58"/><text class="t tdb" x="1450" y="649">Returned to pool</text><text class="s" x="1450" y="667">available immediately</text></g>
+      </svg>
+      <div style="display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:center;padding:.4rem 0 .2rem;margin-top:.2rem">
+        <span class="pill" style="margin:0"><span class="dot" style="background:#5b8cff"></span> Buyer action</span>
+        <span class="pill" style="margin:0"><span class="dot" style="background:#31405e;border:1px solid #5a6a86"></span> Shopify system step</span>
+        <span class="pill" style="margin:0"><span class="dot" style="background:#ff6b6b"></span> Reject / recovery</span>
+        <span class="pill" style="margin:0"><span class="dot" style="background:transparent;border:1px dashed #6b7994"></span> Internal inventory DB</span>
+      </div>
+    </div>
+    <p class="mini">Assumes an onsite credit-card gateway (buyer stays in Shopify Checkout). Offsite gateways (e.g. Klarna) redirect the buyer away — inventory isn't held during the redirect, so oversell risk returns unless the gateway allocates on the payment-success signal.</p>
+  </section>
+
+  <!-- 6 ISSUE 3 BOTS -->
+  <section class="slide">
+    <div class="kicker">Issue 03 — Bots &amp; Fairness</div>
+    <h2>Making sure humans — not scripts — get the inventory</h2>
+    <div class="split">
+      <div class="col">
+        <span class="tag t-prob">The developer problem</span>
+        <ul>
+          <li class="bad">Bots pre-farm checkout tokens, then all hit submit at t=0, bypassing normal flow</li>
+          <li class="bad">Scalpers clear scarce inventory in seconds → resale market, brand damage</li>
+          <li class="bad">Queue looks "full" but real checkout volume is low — the worst customer experience</li>
+        </ul>
+        <span class="tag t-shop" style="margin-top:1rem">How Shopify handles it</span>
+        <ul>
+          <li class="ok"><strong>Checkout Bot Protection</strong> at the gate + adaptive queue that forces fairness on the admit rate</li>
+          <li class="ok">Scheduling Bot Protection <em>also</em> signals a flash sale → infra auto-scales for the load</li>
+          <li class="ok">The queue itself blunts stampedes: every buyer gets a fair, orderly shot at scarce stock</li>
+        </ul>
+        <div class="callout" style="margin-top:1rem"><p>⚠️ <strong>Timing rule:</strong> schedule Bot Protection <em>early</em>. Turned on after a queue has already formed, it won't flush bots already in line.</p></div>
+      </div>
+      <div class="col cursor">
+        <span class="tag t-cursor">Your Cursor agent's job</span>
+        <h3 style="margin-bottom:.5rem">An "Abuse Watch &amp; Fairness" agent</h3>
+        <ul>
+          <li>Schedules Bot Protection with correct lead time — never late</li>
+          <li>Monitors order-velocity, address clustering, and token-farming signatures live during the drop</li>
+          <li>Cross-checks 3P fraud-app output (which can itself get throttled) and escalates anomalies</li>
+          <li>Compiles the abuse report for the post-drop review automatically</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ISSUE 4 APIS -->
+  <section class="slide">
+    <div class="kicker">Issue 04 — APIs &amp; Customization</div>
+    <h2>Your own code is the failure mode you actually control</h2>
+    <div class="split">
+      <div class="col">
+        <span class="tag t-prob">The developer problem</span>
+        <ul>
+          <li class="bad"><strong>Cart API 429s</strong> — custom storefronts &amp; apps hammer endpoints and get rate-limited mid-sale</li>
+          <li class="bad">Webhook backpressure: order/inventory webhooks flood downstream systems that can't keep up</li>
+          <li class="bad">A heavy theme, unbounded app, or slow Function adds latency to every single queued buyer</li>
+          <li class="bad">Publishing to new sales channels mid-sale can disrupt in-flight queue tokens</li>
+        </ul>
+        <span class="tag t-shop" style="margin-top:1rem">How Shopify handles it</span>
+        <ul>
+          <li class="ok">Documented, predictable rate limits (cost-based GraphQL, leaky-bucket REST) you can design against</li>
+          <li class="ok">Checkout extensibility &amp; Functions run inside the managed, scaled checkout — not your servers</li>
+          <li class="ok">Webhooks with delivery guarantees + <code>eventBridge</code>/queue fan-out patterns</li>
+        </ul>
+      </div>
+      <div class="col cursor">
+        <span class="tag t-cursor">Your Cursor agent's job</span>
+        <h3 style="margin-bottom:.5rem">A "Resilience Hardening" agent</h3>
+        <ul>
+          <li>Audits your codebase for un-backed-off API calls, missing retry/jitter, and 429 handling — opens fix PRs</li>
+          <li>Adds a webhook queue/buffer where you're consuming synchronously</li>
+          <li>Runs Lighthouse/theme perf budgets in CI and blocks regressions before a drop</li>
+          <li>Flags risky mid-sale operations (channel publishes, theme deploys) in your runbook</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 CURSOR SDK BRIDGE -->
+  <section class="slide">
+    <div class="kicker">The Solution Pattern</div>
+    <h2>Why the Cursor SDK, specifically</h2>
+    <p class="sub">You already live in Cursor. The SDK turns the same runtime, harness, and models into programmatic infrastructure — so flash-sale readiness stops being interactive prompting and becomes deployed automation.</p>
+    <div class="grid g3">
+      <div class="card"><h3>🏗️ CI/CD-native</h3><p>Invoke agents directly from your pipelines. The pre-drop checklist runs on a schedule and on every merge — no human has to remember it.</p></div>
+      <div class="card"><h3>☁️ Cloud VMs</h3><p>Each agent gets a sandboxed VM with a repo clone. It keeps running when a laptop sleeps, then opens a PR, pushes a branch, or attaches evidence.</p></div>
+      <div class="card"><h3>🔁 Durable &amp; recoverable</h3><p>Stream a run, disconnect, and reconnect later. Perfect for a monitor that has to watch a 60-minute drop window end-to-end.</p></div>
+      <div class="card"><h3>🧠 Any frontier model</h3><p>Swap models (<code>composer-2</code>, <code>gpt-5.5</code>, Claude) without rewriting your agent loop as new models ship.</p></div>
+      <div class="card"><h3>🔒 Runs against your data</h3><p>Local <code>cwd</code>, Cursor cloud, or self-hosted workers — keep code and secrets where your security team needs them.</p></div>
+      <div class="card"><h3>🧩 Embeddable</h3><p>Drop the same agents into internal tools and dashboards, not just the editor. One readiness brain, many surfaces.</p></div>
+    </div>
+    <p class="mini">Source: Cursor SDK public beta announcement — <code>npm install @cursor/sdk</code></p>
+  </section>
+
+  <!-- 9 REFERENCE ARCHITECTURE -->
+  <section class="slide">
+    <div class="kicker">Reference Architecture</div>
+    <h2>The Flash-Sale Readiness Agent — one loop, four jobs</h2>
+    <div class="flow">
+      <div class="step"><div class="k">T-14 days</div><h3>Register</h3><p>Files pre-scale + Bot Protection on correct lead time.</p></div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="k">T-3 days</div><h3>Harden</h3><p>Perf audit, rate-limit &amp; webhook checks → fix PRs.</p></div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="k">T-1 day</div><h3>Verify</h3><p>Inventory reconciliation + load test → go/no-go.</p></div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="k">T-0 · live</div><h3>Watch</h3><p>Monitors queue, 429s, abuse; alerts + auto-mitigates.</p></div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="k">T+1 day</div><h3>Review</h3><p>Reconciles orders; drafts the post-mortem.</p></div>
+    </div>
+    <pre><code><span class="cm">// pre-drop-readiness.ts — runs in CI on a cron before every registered drop</span>
+<span class="kw">import</span> { Agent } <span class="kw">from</span> <span class="st">"@cursor/sdk"</span>;
+
+<span class="kw">const</span> agent = <span class="kw">await</span> Agent.<span class="fn">create</span>({
+  apiKey: process.env.CURSOR_API_KEY!,
+  model: { id: <span class="st">"composer-2"</span> },
+  cloud: {                                  <span class="cm">// dedicated sandboxed VM, repo cloned</span>
+    repos: [{ url: <span class="st">"github.com/acme/storefront"</span>, startingRef: <span class="st">"main"</span> }],
+    autoCreatePR: <span class="kw">true</span>,                      <span class="cm">// fixes come back as reviewable PRs</span>
+  },
+});
+
+<span class="kw">const</span> run = <span class="kw">await</span> agent.<span class="fn">send</span>(<span class="st">`</span>
+<span class="st">  Drop "${drop.name}" is in ${drop.leadDays} days.</span>
+<span class="st">  1. Confirm pre-scale + Bot Protection are registered; if not, prepare the filing.</span>
+<span class="st">  2. Audit Cart/Checkout API calls for missing retry+backoff on 429; open fix PRs.</span>
+<span class="st">  3. Diff Shopify 'available' vs the ERP export in /data; flag any SKU drift.</span>
+<span class="st">  4. Run the theme perf budget; fail the build if LCP regresses.</span>
+<span class="st">  Post a go/no-go summary to #drops.</span><span class="st">`</span>);
+
+<span class="kw">for await</span> (<span class="kw">const</span> event <span class="kw">of</span> run.<span class="fn">stream</span>()) <span class="fn">report</span>(event);  <span class="cm">// stream → dashboard/Slack</span></code></pre>
+  </section>
+
+  <!-- 10 LIVE MONITOR -->
+  <section class="slide">
+    <div class="kicker">Reference Architecture · Live</div>
+    <h2>The drop-day monitor: a durable agent that outlives the laptop</h2>
+    <p class="sub">Because Cloud Agent runs are durable and reconnectable, one agent can own the entire live window — watching, alerting, and mitigating — then hand you a report when it's done.</p>
+    <pre><code><span class="cm">// live-monitor.ts — kicked off at T-0, watches the whole drop window</span>
+<span class="kw">const</span> monitor = <span class="kw">await</span> Agent.<span class="fn">create</span>({
+  apiKey: process.env.CURSOR_API_KEY!,
+  model: { id: <span class="st">"gpt-5.5"</span> },
+  cloud: { repos: [{ url: <span class="st">"github.com/acme/ops-runbooks"</span>, startingRef: <span class="st">"main"</span> }] },
+});
+
+<span class="kw">const</span> run = <span class="kw">await</span> monitor.<span class="fn">send</span>(<span class="st">`</span>
+<span class="st">  Watch the live drop for 90 min. Poll checkout-queue depth, Cart API 429 rate,</span>
+<span class="st">  order velocity, and address-clustering. If 429s exceed threshold, apply the</span>
+<span class="st">  documented backoff config change. If abuse signature detected, page on-call.</span>
+<span class="st">  Do NOT publish new sales channels mid-sale (invalidates queue tokens).</span><span class="st">`</span>);
+
+<span class="cm">// ...operator closes their laptop — the run keeps going on the VM.</span>
+<span class="cm">// Reconnect from anywhere and collect the result:</span>
+<span class="kw">const</span> result = <span class="kw">await</span> (
+  <span class="kw">await</span> Agent.<span class="fn">getRun</span>(run.id, { runtime: <span class="st">"cloud"</span>, agentId: run.agentId })
+).<span class="fn">wait</span>();
+
+console.<span class="fn">log</span>(result.git?.branches[<span class="num">0</span>]?.prUrl);  <span class="cm">// → auto-drafted post-mortem PR</span></code></pre>
+  </section>
+
+  <!-- 10b MODERNIZATION / KEEP THE LIGHTS ON -->
+  <section class="slide">
+    <div class="kicker">The Bigger Picture</div>
+    <h2>Modernize the business-critical legacy app — without ever turning the lights off</h2>
+    <p class="sub" style="max-width:92ch">A flash-sale platform is not a greenfield project — it's the revenue engine you can't pause. The mandate is to re-platform to Shopify <em>and</em> keep today's system healthy at the same time. Cursor SDK agents let one team run both tracks in parallel instead of choosing between building the future and fighting today's fires.</p>
+
+    <div style="margin-top:1.8rem;display:grid;gap:1.1rem">
+      <!-- Track 1 -->
+      <div style="background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent-2);border-radius:14px;padding:1.1rem 1.3rem">
+        <h3 style="color:var(--accent-2);display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem">🟢 Keep the lights on <span style="color:var(--muted);font-weight:500;font-size:.85rem">— the legacy system stays healthy, zero downtime</span></h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem">
+          <div class="card" style="padding:.9rem 1rem"><h3 style="font-size:.95rem">🐞 Bug triage &amp; fix</h3><p style="font-size:.85rem">Agents reproduce, root-cause, and open reviewed fix PRs — clearing the backlog that always spikes around drops.</p></div>
+          <div class="card" style="padding:.9rem 1rem"><h3 style="font-size:.95rem">🛡️ Security &amp; vulns</h3><p style="font-size:.85rem">Continuous scan of the legacy codebase for CVEs and risky patterns; remediation PRs with the patch and the test.</p></div>
+          <div class="card" style="padding:.9rem 1rem"><h3 style="font-size:.95rem">🚨 Live incidents</h3><p style="font-size:.85rem">A durable on-call agent watches the drop window, triages the page, applies the documented mitigation, and writes the post-mortem.</p></div>
+        </div>
+      </div>
+      <!-- Track 2 -->
+      <div style="background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cursor);border-radius:14px;padding:1.1rem 1.3rem">
+        <h3 style="color:#b7adff;display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem">🟣 Modernize to Shopify <span style="color:var(--muted);font-weight:500;font-size:.85rem">— incremental, reversible, validated</span></h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem">
+          <div class="card" style="padding:.9rem 1rem"><h3 style="font-size:.95rem">🪢 Strangler-fig cutover</h3><p style="font-size:.85rem">Move capabilities to Shopify one surface at a time — checkout first — while the legacy app keeps serving everything else.</p></div>
+          <div class="card" style="padding:.9rem 1rem"><h3 style="font-size:.95rem">🔀 Parallel run</h3><p style="font-size:.85rem">Agents port modules, generate the migration + reconciliation scripts, and diff old vs new so cutover is provable, not hopeful.</p></div>
+          <div class="card" style="padding:.9rem 1rem"><h3 style="font-size:.95rem">✅ Continuous validation</h3><p style="font-size:.85rem">Every migrated slice ships behind tests and perf budgets the agents author and enforce in CI.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:1.4rem">
+      <p><strong>The unlock:</strong> the same Cursor SDK agent fleet runs both tracks at once. Keeping the lights on stops competing with modernization for the team's attention — so the migration lands <em>while</em> bugs, vulnerabilities, and incidents keep getting cleared, not after.</p>
+    </div>
+  </section>
+
+  <!-- 10c ROI + PLATFORM CHOICE -->
+  <section class="slide">
+    <div class="kicker">The Business Case · ROI &amp; Platform Choice</div>
+    <h2>Why Cursor is the right platform for your SDLC transformation</h2>
+    <p class="sub" style="max-width:94ch">You're already Cursor-heavy. The transformation is promoting agents from an individual-productivity tool to <strong>org-wide programmatic infrastructure</strong> — and Cursor is the only option that spans both without a rebuild.</p>
+    <div class="split" style="grid-template-columns:1.05fr 1fr">
+      <!-- ROI -->
+      <div class="col">
+        <h3 style="color:var(--accent-2)">Where the ROI comes from</h3>
+        <ul>
+          <li class="ok"><strong>Developer throughput</strong> — agentic IDE + SDK compress the build → fix → review loop; fewer cycles per shipped change</li>
+          <li class="ok"><strong>Automation leverage</strong> — readiness, triage &amp; migration agents run in CI; work scales without adding headcount</li>
+          <li class="ok"><strong>Platform consolidation</strong> — one runtime from editor → CLI → SDK → embedded, instead of stitching point tools</li>
+          <li class="ok"><strong>Avoided build cost</strong> — the SDK removes building/maintaining the agent stack: sandboxing, state, context, model upgrades</li>
+        </ul>
+        <div class="callout" style="margin-top:1.1rem">
+          <p style="font-family:var(--mono);font-size:.9rem;color:#cfe0ff"># devs × hrs saved/wk × loaded rate − platform cost = payback</p>
+          <p style="font-size:.8rem;margin-top:.4rem;color:var(--muted)">Illustrative model — plug in your team's actual numbers. The dominant term is engineering time reclaimed, not tool price.</p>
+        </div>
+      </div>
+      <!-- POSITIONING -->
+      <div class="col">
+        <h3 style="color:#b7adff">Why Cursor — and not the alternatives</h3>
+        <div style="background:rgba(34,211,168,.07);border:1px solid rgba(34,211,168,.3);border-left:3px solid var(--accent-2);border-radius:10px;padding:.75rem .95rem;margin-bottom:.7rem">
+          <h3 style="font-size:.95rem;color:#5ff0cd">✅ Cursor</h3>
+          <p style="font-size:.85rem;margin-top:.25rem">Agent-native across the <em>whole</em> SDLC + a programmatic SDK. Model-agnostic (Claude, GPT, Composer — swap without rewriting your loop). Enterprise sandboxing &amp; self-hosted workers.</p>
+        </div>
+        <div style="background:rgba(255,180,84,.06);border:1px solid rgba(255,180,84,.28);border-left:3px solid var(--warn);border-radius:10px;padding:.75rem .95rem;margin-bottom:.7rem">
+          <h3 style="font-size:.95rem;color:#ffd08a">⚠️ GitHub Copilot</h3>
+          <p style="font-size:.85rem;margin-top:.25rem">Assistant / autocomplete-first; the agent story is narrower and bound to the GitHub–Microsoft ecosystem. Not a general programmatic platform for embedding agents across your own products &amp; pipelines.</p>
+        </div>
+        <div style="background:rgba(255,180,84,.06);border:1px solid rgba(255,180,84,.28);border-left:3px solid var(--warn);border-radius:10px;padding:.75rem .95rem">
+          <h3 style="font-size:.95rem;color:#ffd08a">⚠️ Direct to Anthropic / OpenAI</h3>
+          <p style="font-size:.85rem;margin-top:.25rem">Raw model APIs, <em>not</em> a platform. You build &amp; maintain the entire agent stack yourself — sandboxing, sessions, context, harness — and rework loops on every model release. Single-lab lock-in.</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout"><p><strong>The frame:</strong> going direct to a lab means betting your SDLC on one vendor's models <em>and</em> rebuilding the infrastructure Cursor already runs. Copilot keeps you in autocomplete. Cursor keeps the frontier models — and gives you the platform to deploy them everywhere.</p></div>
+  </section>
+
+  <!-- 10d COMPANY-WIDE ROLLOUT -->
+  <section class="slide">
+    <div class="kicker">Company-Wide Rollout</div>
+    <h2>Cursor isn't just for developers — it's an org-wide operating surface</h2>
+    <p class="sub" style="max-width:94ch">The biggest return doesn't come from the engineering team alone. When product, ecommerce, and business stakeholders work in the same platform — against the same repos, docs, and data — Cursor stops being a dev tool and becomes how the company operates.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>🧭 Product Owners &amp; PMs</h3>
+        <p>Query the codebase in plain English to see what <em>actually</em> shipped vs. the spec. Draft PRDs, acceptance criteria and release notes grounded in the real repo. Turn feature requests into scoped, accurate tickets.</p>
+      </div>
+      <div class="card">
+        <h3>🛒 Head of Ecommerce</h3>
+        <p>Own the drop-readiness runbook and <strong>trigger the readiness agent without waiting on engineering</strong>. Pull live merchandising &amp; performance reads into exec-ready summaries. Check promo/campaign plans against store config.</p>
+      </div>
+      <div class="card">
+        <h3>📣 Marketing &amp; GTM</h3>
+        <p>Draft GTM strategy, campaign briefs and content in a shared repo — versioned alongside the product it describes. (Shopify PMMs already run GTM work this way in Cursor today.)</p>
+      </div>
+      <div class="card">
+        <h3>📊 Ops, Merchandising &amp; Analysts</h3>
+        <p>Bulk catalog audits and content edits, natural-language data queries that generate the SQL, and self-serve reports — without sitting in the BI or engineering queue.</p>
+      </div>
+    </div>
+    <div class="callout"><p><strong>The multiplier:</strong> agents are shared infrastructure. The readiness, triage and reporting agents your developers build become <strong>self-serve tools the whole org runs</strong> — business users get outcomes in natural language, and engineering stops being the bottleneck for routine work.</p></div>
+  </section>
+
+  <!-- 11 CHECKLIST -->
+  <section class="slide">
+    <div class="kicker">Operator Playbook</div>
+    <h2>The pre-drop checklist your agents should enforce</h2>
+    <div class="grid g2">
+      <div class="card"><h3><span class="num-badge">1</span> Register early</h3><p>Schedule pre-scale / Bot Protection <strong>2–4 weeks out</strong>. Registering is what triggers auto-scaling and 24/7 monitoring. Late registration after a queue forms won't flush bots already in line.</p></div>
+      <div class="card"><h3><span class="num-badge">2</span> Reconcile inventory</h3><p>Diff Shopify <code>available</code> against your ERP system of record before the drop. Fix drift with reviewed mutations, not a same-day spreadsheet.</p></div>
+      <div class="card"><h3><span class="num-badge">3</span> Harden your code</h3><p>Every Cart/Checkout API call needs retry + backoff + jitter for 429s. Buffer webhook consumers. Enforce a theme perf budget in CI.</p></div>
+      <div class="card"><h3><span class="num-badge">4</span> Freeze risky changes</h3><p>No mid-sale channel publishes or theme deploys — they can invalidate in-flight queue tokens and reset buyer wait times.</p></div>
+      <div class="card"><h3><span class="num-badge">5</span> Load test staging</h3><p>Model the sub-minute peak, not the hourly average. First 60 seconds is typically 30–60% of total demand.</p></div>
+      <div class="card"><h3><span class="num-badge">6</span> Monitor &amp; review</h3><p>Watch queue depth, 429s, and abuse live. Auto-draft the post-mortem so learnings feed the next drop's agent run.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 SUMMARY -->
+  <section class="slide">
+    <div class="kicker">The Takeaway</div>
+    <h2>Shopify removes the crisis. Cursor agents remove the toil.</h2>
+    <div class="stat-row">
+      <div class="stat"><div class="n a">4</div><div class="l">hard flash-sale problems — traffic, oversell, bots, APIs — all with a platform-owned answer</div></div>
+      <div class="stat"><div class="n b">0</div><div class="l">servers, queues, or database tuning your team has to build to survive a drop</div></div>
+      <div class="stat"><div class="n c">1</div><div class="l">readiness agent loop, in the Cursor SDK you already run, that owns register → harden → verify → watch → review</div></div>
+    </div>
+    <div class="callout" style="margin-top:1.9rem">
+      <p><strong>Net:</strong> your engineers stop firefighting infrastructure they don't own and start shipping the readiness automation that actually differentiates a flawless drop from a brand-damaging one — as reviewable, versioned, CI-run code.</p>
+    </div>
+    <div style="margin-top:1.4rem">
+      <span class="pill"><span class="dot ds"></span> Platform resilience: Shopify</span>
+      <span class="pill"><span class="dot dc"></span> Readiness automation: your Cursor agents</span>
+    </div>
+  </section>
+
+  <!-- 13 NEXT STEPS / SOURCES -->
+  <section class="slide">
+    <div class="kicker">Next Steps</div>
+    <h2>Where we'd start together</h2>
+    <div class="grid g3">
+      <div class="card"><h3>① Workshop</h3><p>90-min session: map your current drop runbook to the five-stage readiness loop and find the manual steps to automate first.</p></div>
+      <div class="card"><h3>② Pilot agent</h3><p>Build the "pre-drop readiness" agent against a staging repo before your next real drop — smallest useful slice.</p></div>
+      <div class="card"><h3>③ Pre-scale plan</h3><p>Establish a standing pre-registration cadence with your Shopify account team so major drops are always scaled ahead.</p></div>
+    </div>
+    <div class="callout">
+      <p><strong>Sources &amp; attribution</strong> — External: Shopify Help Center (flash sales, bot protection), shopify.dev (Inventory &amp; Cart APIs), Cursor SDK public-beta announcement. Internal engineering standards, capacity figures, and specific incident/precedent details are drawn from Shopify internal runbooks and should be confirmed with the account team before sharing externally — see presenter notes (press <strong>N</strong>).</p>
+    </div>
+    <p class="mini">Press <strong>N</strong> for SE-only presenter notes on every slide · Arrow keys / Space to navigate.</p>
+  </section>
+
+</div>
+
+<!-- PRESENTER NOTES -->
+<div class="notes" id="notes">
+  <div class="lbl">🔒 SE-only presenter notes</div>
+  <div id="notesBody"></div>
+</div>
+
+<footer><span id="counter">1 / 13</span></footer>
+<div class="bar" id="bar"></div>
+<div class="hint">← → navigate · N notes · F fullscreen</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const notesBody=document.getElementById('notesBody');
+  const notesEl=document.getElementById('notes');
+  const counter=document.getElementById('counter');
+  const bar=document.getElementById('bar');
+  let i=0, notesOn=false;
+
+  const notes=[
+    "Title. Audience = merchant engineering team that lives in Cursor and uses the Cursor SDK. Goal: reframe flash sales from 'scary infra risk' to 'a readiness-automation opportunity they own.' Keep it peer-to-peer technical, not salesy.",
+    "Anchor the pain in their reality. The DDoS-you-scheduled framing lands with engineers. <span class='internal'>[INTERNAL-ONLY]</span> The spike shape (first 60s = 30–60% of hourly demand) comes from the FKP Scorpio SA verdict — safe to describe the shape, don't quote internal CSPM tiers as commitments.",
+    "The core reframe. Do NOT over-claim. River's evidence pack is explicit: describe capability, avoid SLA-style promises. 'The platform owns the crisis' is the message; the four bullets on the left are all publicly supportable at a high level.",
+    "Traffic. <span class='internal'>[INTERNAL-ONLY]</span> Hard numbers — 100K CSPM inventory-tracked floor, 1M CSPM untracked, adaptive throttle watching DB utilization, pods + Sorting Hat — come from Codex RFC 22 (Checkout One) via River's pack. Externally: say 'architected for tens of thousands of checkouts/min,' 'isolated infrastructure,' 'free pre-scaling on registration.' Precedents (Funko, Bandai 10–20K/min, YETI, Supreme, Palace) are from SENTRAL/internal — confirm before naming specific brands to the merchant.",
+    "Inventory. The 10,000-buyers/5,000-units atomic example is from the Funko infrastructure takeaway (SENTRAL) and is a clean, safe way to explain oversell prevention. Deferred order creation is buyer-visible (banner on Orders page) so safe to mention. The '3–4× a day via spreadsheet' drift pain is the Bandai/Premium Bandai reality — great empathy hook, generalize it.",
+    "Atomic checkout diagram. This is the onsite-gateway reservation flow the merchant shared, redrawn clean. Walk it left-to-right: check availability against source-of-truth → hold on a short reservation for the unique checkout → commit atomically at order creation. The oversell-proof story lives here. <span class='internal'>[INTERNAL-ONLY]</span> the exact reservation window and shard-level commit internals come from the Funko takeaway / internal architecture — describe the behaviour (atomic commit, reservation, no double-sell), don't quote internal DB mechanics as a spec. The offsite-gateway (Klarna redirect) caveat at the bottom is the honest nuance that builds credibility with engineers.",
+    "Bots. The timing caveat (schedule Bot Protection early or it won't flush an existing queue) and 'scheduling Bot Protection auto-creates a flash sale + auto-scales' come from Mingding Han in #ad-hoc-flashsale-operations. <span class='internal'>[INTERNAL-ONLY]</span> The token-farming → submitForCompletion stampede detail is from an internal incident thread (#inc-21750) — describe the behavior, not the internal endpoint names, externally.",
+    "APIs. Cart API 429s are real and current — see #es-swarm and the Parke incident (queue tokens reset on mid-sale channel publish, #inc-24379). These are the developer-owned failure modes the Cursor angle maps to perfectly. Rate limits and Functions/checkout extensibility are all publicly documented — safe.",
+    "Cursor SDK bridge. All six cards are paraphrased directly from the Cursor SDK public-beta announcement (shared by Jeremy Ward, #jeremy-river, 2026-05-28). This is public product marketing from Cursor — safe to show. Note internally: Shopify caps Cursor spend at $700/wk/user and it's ~3x AI Proxy cost (#cursor) — do NOT raise cost with the merchant; irrelevant to their environment.",
+    "Reference architecture. Code uses the real SDK shape from the announcement: Agent.create({apiKey, model, cloud:{repos, autoCreatePR}}), run.stream(). Present this as a starting pattern, not a shipped product. The five-stage loop is the spine of the whole pitch — land it.",
+    "Live monitor. Emphasizes the SDK's genuinely differentiated features from the announcement: durable cloud runs that survive laptop sleep, reconnect via Agent.getRun, auto-PR on completion. The 'no mid-sale channel publish' guardrail is grounded in the real Parke incident — a credible, specific detail that shows we know their world.",
+    "Modernization / keep-the-lights-on. This is the strategic heart of the pitch for a Cursor-heavy merchant re-platforming a business-critical legacy app. Land the tension: they cannot pause the revenue engine to migrate. The two-track visual says they don't have to — one Cursor SDK agent fleet runs 'keep the lights on' (bug triage, security/vuln remediation, live-incident response) IN PARALLEL with 'modernize to Shopify' (strangler-fig cutover, parallel run, continuous validation). Tie the incident-response track back to the durable live-monitor agent two slides earlier — same capability, broader mandate. This is where the merchant should see themselves.",
+    "ROI &amp; platform choice — the money slide. Lead with reclaimed engineering time and platform consolidation, NOT price. <span class='internal'>[INTERNAL-ONLY]</span> Shopify's own data (Nell Thomas, #cursor) shows Cursor runs ~3x per-request cost vs AI Proxy (Claude Code / Codex) — so do NOT anchor ROI on per-token/per-request price; it loses. The illustrative formula deliberately makes 'engineering time reclaimed' the dominant term. Competitive framing is strength-led and defensible: Copilot = assistant/autocomplete-first, agent story narrower + GitHub/Microsoft-bound; direct-to-lab (Anthropic/OpenAI) = raw APIs, not a platform — you rebuild the whole agent stack and take single-lab lock-in. Key nuance to land: Cursor is model-agnostic, so choosing Cursor does NOT mean giving up Claude/GPT — you keep the frontier models and gain the platform. Keep all specific competitor claims high-level; if pushed on hard pricing, defer to a follow-up rather than quoting numbers.",
+    "Company-wide rollout. This is the seat-expansion / land-and-expand story — the ROI compounds when non-devs adopt Cursor too. Lead with the three named personas (product owners, head of ecommerce, business stakeholders). <span class='internal'>[INTERNAL-ONLY]</span> Real proof point: Madie Cyr, a Shopify PMM (#madie-river), uses Cursor as her MAIN workspace for a product-marketing repo — drafting strategy &amp; GTM artifacts, not product code. Use as a credible 'non-devs already live here' anecdote; it's internal, so keep it generalized on the slide ('Shopify PMMs already run GTM work this way'). The killer line is the multiplier: the agents developers build become self-serve tools business users run — tie it straight back to the ROI slide's 'automation leverage' driver. This reframes the buy from a dev-team license to an org-wide platform.",
+    "Checklist. This is the leave-behind. Every item maps to a real failure we've seen: (1) late registration, (2) ERP drift, (3) 429 handling, (4) mid-sale token invalidation, (5) averaging-hides-the-peak, (6) post-mortem feedback loop. Offer it as a doc.",
+    "Summary. Keep the '4 / 0 / 1' tiles tight. The one-liner — 'Shopify removes the crisis, Cursor agents remove the toil' — is the takeaway you want them repeating internally.",
+    "Next steps + sources. Lead with the workshop as the low-commitment yes. <span class='internal'>[INTERNAL-ONLY]</span> reminder: capacity numbers, incident references, Codex RFC, and named precedents are internal — the sources slide deliberately keeps the external-facing citation list to Help Center / shopify.dev / Cursor's own announcement. Consider drafting Product Feedback on merchant-controllable queue messaging (a recurring Topps/Scout gap)."
+  ];
+
+  function render(){
+    slides.forEach((s,n)=>s.classList.toggle('active',n===i));
+    counter.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    notesBody.innerHTML='<p>'+notes[i]+'</p>';
+    slides[i].scrollTop=0;
+  }
+  function go(n){ i=Math.max(0,Math.min(slides.length-1,n)); render(); }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+    else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(slides.length-1);}
+    else if(e.key.toLowerCase()==='n'){notesOn=!notesOn;notesEl.classList.toggle('show',notesOn);}
+    else if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  });
+  let sx=0;
+  document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));},{passive:true});
+  render();
+</script>
+</body>
+</html>

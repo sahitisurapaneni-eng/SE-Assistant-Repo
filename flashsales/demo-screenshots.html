@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Screenshots — Plain-English Cheat Sheet</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --line: #26304a;
+    --ink: #e8ecf3;
+    --muted: #9aa7bd;
+    --accent: #5b8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+    padding: 2rem 1.5rem 4rem;
+  }
+  header { max-width: 960px; margin: 0 auto 2rem; }
+  h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { color: var(--muted); margin-top: 0.4rem; font-size: 0.95rem; }
+  main { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+  section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .label {
+    padding: 0.85rem 1.1rem 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  h2 {
+    padding: 0 1.1rem 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  img {
+    width: 100%;
+    display: block;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: #000;
+  }
+  .show {
+    padding: 0.9rem 1.1rem 1.1rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .show strong { color: var(--ink); }
+  nav {
+    max-width: 960px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  nav a {
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  nav a:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Demo Screenshots — Plain English</h1>
+  <p>Look at the picture. Say the “Show this” line. You don’t need to understand the code.</p>
+</header>
+<nav>
+  <a href="#s1">1 Title</a>
+  <a href="#s2">2 Problem</a>
+  <a href="#s3">3 Reframe</a>
+  <a href="#s4">4 Solution</a>
+  <a href="#s5">5 Modernize</a>
+  <a href="#s6">6 Takeaway</a>
+</nav>
+<main>
+
+<section id="s1">
+  <div class="label">Slide 1</div>
+  <h2>Title</h2>
+  <img src="presenter-screenshots/slide-01-title.png" alt="Title slide">
+  <p class="show"><strong>Show this:</strong> This is the whole story in one slide: Shopify handles the hard flash-sale infrastructure, and Cursor agents handle the checklist work your team still has to do.</p>
+</section>
+
+<section id="s2">
+  <div class="label">Slide 2</div>
+  <h2>The Problem</h2>
+  <img src="presenter-screenshots/slide-02-problem.png" alt="Problem slide">
+  <p class="show"><strong>Show this:</strong> A flash sale is basically a planned stampede. These four boxes are what usually breaks — too much traffic, selling out stock twice, bots winning the inventory, and your own apps choking under pressure.</p>
+</section>
+
+<section>
+  <div class="label">Slide 2 · companion</div>
+  <h2>Missing paperwork for the sale</h2>
+  <img src="presenter-screenshots/demo-02-missing-registrations.png" alt="Missing registrations">
+  <p class="show"><strong>Show this:</strong> This folder is empty on purpose — nobody submitted the “hey Shopify, big sale coming, please scale us up” paperwork. That’s often the most preventable miss, and an agent can create that paperwork for you weeks ahead.</p>
+</section>
+
+<section>
+  <div class="label">Slide 2 · companion</div>
+  <h2>Wrong inventory numbers</h2>
+  <img src="presenter-screenshots/demo-02-inventory-drift.png" alt="Inventory drift">
+  <p class="show"><strong>Show this:</strong> Your warehouse system says you have 120 units, but Shopify thinks you only have 118. If you don’t catch that before the sale, you’ve already got a messy day. An agent can spot the mismatch for you.</p>
+</section>
+
+<section>
+  <div class="label">Slide 2 · companion</div>
+  <h2>Fragile checkout code</h2>
+  <img src="presenter-screenshots/demo-02-cart-api-no-retry.png" alt="Cart API no retry">
+  <p class="show"><strong>Show this:</strong> This is storefront code that gives up the first time Shopify says “slow down.” During a flash sale that happens a lot — so buyers fail for a dumb reason. An agent can find this and fix it.</p>
+</section>
+
+<section>
+  <div class="label">Slide 2 · companion</div>
+  <h2>Orders with no waiting line</h2>
+  <img src="presenter-screenshots/demo-02-webhook-backpressure.png" alt="Webhook backpressure">
+  <p class="show"><strong>Show this:</strong> When orders flood in, this system tries to process everything immediately with no waiting line. It’ll choke. An agent flags that and suggests putting a buffer in front so nothing gets lost.</p>
+</section>
+
+<section id="s3">
+  <div class="label">Slide 3</div>
+  <h2>The Reframe</h2>
+  <img src="presenter-screenshots/slide-03-mental-model.png" alt="Mental model slide">
+  <p class="show"><strong>Show this:</strong> Left side (green): Shopify already solved the scary infrastructure. Right side (purple): your team still owns prep, monitoring, and cleanup — the checklist work. That’s what we wrap in Cursor agents.</p>
+</section>
+
+<section id="s4">
+  <div class="label">Slide 4</div>
+  <h2>The Solution</h2>
+  <img src="presenter-screenshots/slide-04-solution.png" alt="Solution slide">
+  <p class="show"><strong>Show this:</strong> One repeatable playbook: book the sale early → strengthen the code → double-check inventory &amp; go/no-go → watch live → write the post-mortem. Agents run that playbook for you so humans don’t have to remember it under pressure.</p>
+</section>
+
+<section>
+  <div class="label">Slide 4 · companion</div>
+  <h2>Each step is runnable</h2>
+  <img src="presenter-screenshots/demo-04-agent-loop-tree.png" alt="Agent CLI map">
+  <p class="show"><strong>Show this:</strong> Each step of that playbook is just a button/command we can run — Register, Harden, Verify, Watch, Review. You’re not asking engineers to “remember the runbook”; you run the step and it does the work.</p>
+</section>
+
+<section>
+  <div class="label">Slide 4 · companion</div>
+  <h2>The wiring (don’t read the code)</h2>
+  <img src="presenter-screenshots/demo-04-agent-client.png" alt="Agent client SDK">
+  <p class="show"><strong>Show this:</strong> This is the real “wiring” — a short recipe that starts an agent, gives it the job, and watches the result. You don’t need to read the code; just know this is how the playbook becomes automation, not a Slack thread.</p>
+</section>
+
+<section id="s5">
+  <div class="label">Slide 5</div>
+  <h2>Modernize without lights off</h2>
+  <img src="presenter-screenshots/slide-05-modernize.png" alt="Modernize slide">
+  <p class="show"><strong>Show this:</strong> Merchants can’t pause the business to rebuild. Same agent approach helps keep today’s site healthy <em>and</em> move to Shopify bit by bit — in parallel, not “after the fires stop.”</p>
+</section>
+
+<section id="s6">
+  <div class="label">Slide 6</div>
+  <h2>Takeaway → live demo</h2>
+  <img src="presenter-screenshots/slide-06-takeaway.png" alt="Takeaway slide">
+  <p class="show"><strong>Show this:</strong> Punchline: Shopify removes the crisis, Cursor agents remove the busywork. Next we actually run one of those agents live.</p>
+</section>
+
+<section>
+  <div class="label">Slide 6 · companion</div>
+  <h2>Practice store folder</h2>
+  <img src="presenter-screenshots/demo-01-sdk-demo-tree.png" alt="SDK demo tree">
+  <p class="show"><strong>Show this:</strong> This folder is our practice store. Left side = the automated helpers. Right side = a fake merchant site with the gaps we just talked about, so you can see the agents do real work.</p>
+</section>
+
+<section>
+  <div class="label">Slide 6 · companion</div>
+  <h2>Start the live part</h2>
+  <img src="presenter-screenshots/demo-06-transition-terminal.png" alt="Terminal transition">
+  <p class="show"><strong>Show this:</strong> We leave the slides and start the first step — “Register.” In the room you can say: “Now watch it create the missing sale-prep paperwork we just showed was empty.”</p>
+</section>
+
+</main>
+</body>
+</html>

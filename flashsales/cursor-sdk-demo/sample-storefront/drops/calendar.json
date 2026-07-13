@@ -1,0 +1,14 @@
+{
+  "drops": [
+    {
+      "id": "drop-2026-07-27-limited-edition",
+      "name": "Limited Edition Guitar Drop",
+      "scheduledAt": "2026-07-27T18:00:00Z",
+      "expectedTrafficMultiplier": 50,
+      "hotSkus": ["GTR-LE-001", "GTR-LE-002", "GTR-LE-003"],
+      "registrationLeadDays": 14,
+      "botProtectionLeadDays": 14,
+      "notes": "Register pre-scale and Bot Protection by 2026-07-13 — late registration won't flush bots already in queue."
+    }
+  ]
+}

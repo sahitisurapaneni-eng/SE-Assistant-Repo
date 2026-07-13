@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Condensed Deck — Step-by-Step Presenter Guide (6 slides)</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121722; --line:#26304a; --ink:#e8ecf3; --muted:#9aa7bd;
+    --accent:#5b8cff; --accent-2:#22d3a8; --cursor:#8a7cff; --warn:#ffb454;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:'SF Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  header{padding:2rem 2.5rem 1.5rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.95);backdrop-filter:blur(8px);z-index:10}
+  header h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+  header p{color:var(--muted);margin-top:.4rem;font-size:.95rem}
+  nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+  nav a{font-size:.8rem;color:var(--accent);text-decoration:none;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px}
+  nav a:hover{border-color:var(--accent)}
+  main{max-width:1100px;margin:0 auto;padding:2rem 2.5rem 4rem}
+  section{margin-bottom:3.5rem;padding-bottom:3rem;border-bottom:1px solid var(--line)}
+  section:last-child{border-bottom:none}
+  .step-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(91,140,255,.12);border:1px solid rgba(91,140,255,.3);color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px;margin-bottom:.75rem}
+  h2{font-size:1.45rem;font-weight:750;margin-bottom:.35rem}
+  .timing{color:var(--warn);font-size:.85rem;font-weight:600;margin-bottom:1rem}
+  .goal{background:var(--panel);border-left:3px solid var(--accent-2);padding:1rem 1.2rem;border-radius:0 10px 10px 0;margin:1rem 0;color:#c7d1e4;font-size:.95rem}
+  .shots{display:grid;gap:1.2rem;margin:1.4rem 0}
+  .shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .shot img{width:100%;display:block;border-bottom:1px solid var(--line)}
+  .shot figcaption{padding:.85rem 1.1rem;font-size:.88rem;color:var(--muted)}
+  .shot figcaption strong{color:var(--ink);display:block;margin-bottom:.25rem}
+  ol.steps{margin:1rem 0 0 1.2rem;color:var(--muted);font-size:.93rem}
+  ol.steps li{margin-bottom:.5rem;padding-left:.3rem}
+  ol.steps li strong{color:var(--ink)}
+  .say{background:linear-gradient(180deg,rgba(138,124,255,.08),transparent);border:1px solid rgba(138,124,255,.25);border-radius:12px;padding:1rem 1.2rem;margin-top:1rem}
+  .say .lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cursor);font-weight:700;margin-bottom:.4rem}
+  .say p{color:#c9c1ff;font-size:.95rem;font-style:italic}
+  .pillrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .pill{font-size:.78rem;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .pill.live{border-color:rgba(34,211,168,.4);color:#5ff0cd}
+  .pill.slide{border-color:rgba(91,140,255,.4);color:#9ab8ff}
+  footer{text-align:center;padding:2rem;color:#5a677f;font-size:.8rem}
+  code{font-family:var(--mono);font-size:.85em;background:rgba(255,255,255,.06);padding:.15rem .4rem;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Condensed Deck Presenter Guide</h1>
+  <p>6-slide pre-meeting walkthrough · <code>flash-sale-developer-issues-deck-CONDENSED.html</code> · ~5 min + live demo handoff</p>
+  <nav>
+    <a href="#slide1">1 Title</a>
+    <a href="#slide2">2 Problem</a>
+    <a href="#slide3">3 Reframe</a>
+    <a href="#slide4">4 Solution</a>
+    <a href="#slide5">5 Modernize</a>
+    <a href="#slide6">6 Takeaway</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- SLIDE 1 -->
+<section id="slide1">
+  <div class="step-badge">Slide 1 / 6</div>
+  <h2>Flash Sales: The Developer Problem — Solved the Cursor-Native Way</h2>
+  <div class="timing">⏱ ~45 seconds</div>
+  <div class="goal"><strong>Goal:</strong> Set expectations — 5 min overview, then live demo. Frame Shopify × Cursor SDK partnership.</div>
+  <div class="shots">
+    <figure class="shot">
+      <img src="presenter-screenshots/slide-01-title.png" alt="Slide 1 — Title">
+      <figcaption><strong>Show this slide</strong> Fullscreen the deck (<code>F</code>). Read the lede once — don't linger.</figcaption>
+    </figure>
+  </div>
+  <ol class="steps">
+    <li><strong>Open</strong> <code>flash-sale-developer-issues-deck-CONDENSED.html</code> in browser, fullscreen</li>
+    <li><strong>Point at</strong> Shopify × Cursor SDK badges — "platform resilience + readiness automation"</li>
+    <li><strong>Do not</strong> open code yet — save the mock repo for slide 3</li>
+  </ol>
+  <div class="say"><div class="lbl">Say</div><p>"Four hard engineering problems every drop creates. Shopify already solved the crisis layer. Your team owns readiness — and that's what Cursor agents automate."</p></div>
+  <div class="pillrow"><span class="pill slide">Deck only</span></div>
+</section>
+
+<!-- SLIDE 2 -->
+<section id="slide2">
+  <div class="step-badge">Slide 2 / 6</div>
+  <h2>A flash sale is a self-inflicted DDoS you scheduled on purpose</h2>
+  <div class="timing">⏱ ~60 seconds</div>
+  <div class="goal"><strong>Goal:</strong> Land four pain points, then briefly flash the mock merchant repo — one file per card.</div>
+  <div class="shots">
+    <figure class="shot">
+      <img src="presenter-screenshots/slide-02-problem.png" alt="Slide 2 — The Problem">
+      <figcaption><strong>Show this slide first</strong> Walk the four cards left → right: Scale · Oversell · Bots · APIs.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-02-cart-api-no-retry.png" alt="APIs — cart-api.ts">
+      <figcaption><strong>Then show — 🔌 APIs</strong> <code>sample-storefront/src/cart-api.ts</code> — no 429 retry/backoff.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-02-inventory-drift.png" alt="Oversell — inventory drift">
+      <figcaption><strong>Then show — 📦 Oversell</strong> ERP vs Shopify drift on hot SKU GTR-LE-001 (120 vs 118).</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-02-missing-registrations.png" alt="Scale — missing registrations">
+      <figcaption><strong>Then show — 💥 Scale prep</strong> Empty <code>ops/registrations/</code> — #1 preventable failure is registering late.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-02-webhook-backpressure.png" alt="APIs — webhook consumer">
+      <figcaption><strong>Optional — 🔌 APIs</strong> Sync webhook consumer — backpressure under order flood.</figcaption>
+    </figure>
+  </div>
+  <ol class="steps">
+    <li>Advance deck to slide 2 (<code>→</code>)</li>
+    <li>Quickly name each card — 10 sec each max</li>
+    <li>Alt-tab to Cursor / IDE — flash 2–3 files above (don't fix anything yet)</li>
+    <li>Return to deck before slide 3</li>
+  </ol>
+  <div class="say"><div class="lbl">Say</div><p>"These aren't hypothetical — here's a mock merchant repo with the exact gaps your team owns. Naive API clients, inventory drift, missing registrations."</p></div>
+  <div class="pillrow"><span class="pill slide">Deck</span><span class="pill live">sample-storefront/ (2–3 files)</span></div>
+</section>
+
+<!-- SLIDE 3 -->
+<section id="slide3">
+  <div class="step-badge">Slide 3 / 6</div>
+  <h2>The platform owns the crisis. Your team owns the readiness.</h2>
+  <div class="timing">⏱ ~60 seconds</div>
+  <div class="goal"><strong>Goal:</strong> This is the reframe. Split screen: deck on left, readiness repo on right.</div>
+  <div class="shots">
+    <figure class="shot">
+      <img src="presenter-screenshots/slide-03-mental-model.png" alt="Slide 3 — Mental Model">
+      <figcaption><strong>Show this slide</strong> Green column = Shopify. Purple column = your team's checklist.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-03-readiness-split.png" alt="Readiness split — what to open in IDE">
+      <figcaption><strong>Companion view</strong> Open <code>sample-storefront/</code> in the file tree while narrating the purple column.</figcaption>
+    </figure>
+  </div>
+  <ol class="steps">
+    <li>Advance to slide 3</li>
+    <li><strong>Left (green):</strong> "You don't build the queue, atomic inventory, or bot gate — Shopify does"</li>
+    <li><strong>Right (purple):</strong> Expand <code>sample-storefront/</code> — drops/, data/, src/, ops/, webhooks/</li>
+    <li>Read the callout: "wrap readiness in Cursor SDK agents — not a Slack thread and a prayer"</li>
+  </ol>
+  <div class="say"><div class="lbl">Say</div><p>"Repetitive, high-stakes, checklist-driven work — exactly what agents are for. Everything in this repo is the readiness layer."</p></div>
+  <div class="pillrow"><span class="pill slide">Deck</span><span class="pill live">sample-storefront/ tree</span></div>
+</section>
+
+<!-- SLIDE 4 -->
+<section id="slide4">
+  <div class="step-badge">Slide 4 / 6</div>
+  <h2>One readiness agent loop — in the Cursor SDK you already run</h2>
+  <div class="timing">⏱ ~90 seconds — most important slide before live demo</div>
+  <div class="goal"><strong>Goal:</strong> Map Register → Harden → Verify → Watch → Review to runnable code in <code>cursor-sdk-demo/</code>.</div>
+  <div class="shots">
+    <figure class="shot">
+      <img src="presenter-screenshots/slide-04-solution.png" alt="Slide 4 — The Solution">
+      <figcaption><strong>Show this slide</strong> Walk the five-step flow T-14d → T+1d. Point at CI/CD-native + Durable cloud VMs cards.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-04-agent-loop-tree.png" alt="Agent loop CLI commands">
+      <figcaption><strong>Then show</strong> Each phase = one CLI command: <code>pnpm demo register</code>, <code>harden</code>, <code>verify</code>, <code>watch</code>, <code>review</code>.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-04-agent-client.png" alt="agent-client.ts SDK code">
+      <figcaption><strong>Then show</strong> <code>src/lib/agent-client.ts</code> — real <code>Agent.create</code> → <code>send</code> → <code>stream</code> → <code>wait</code> pattern from the deck.</figcaption>
+    </figure>
+  </div>
+  <ol class="steps">
+    <li>Advance to slide 4 — spend the most time here</li>
+    <li>Open <code>cursor-sdk-demo/src/agents/</code> — five files, one per phase</li>
+    <li>Optional: <code>pnpm demo register --dry-run</code> in terminal to preview prompt without API call</li>
+    <li>Highlight <strong>Watch</strong> uses cloud runtime — "survives laptop sleep, reconnect later"</li>
+  </ol>
+  <div class="say"><div class="lbl">Say</div><p>"Same agent runtime as your IDE — now invoked from CI on a cron. Fixes come back as reviewable PRs, not Slack messages."</p></div>
+  <div class="pillrow"><span class="pill slide">Deck</span><span class="pill live">cursor-sdk-demo/src/agents/</span><span class="pill live">terminal dry-run</span></div>
+</section>
+
+<!-- SLIDE 5 -->
+<section id="slide5">
+  <div class="step-badge">Slide 5 / 6</div>
+  <h2>Modernize the business-critical legacy app — without turning the lights off</h2>
+  <div class="timing">⏱ ~45 seconds</div>
+  <div class="goal"><strong>Goal:</strong> Strategic slide for re-platforming merchants — same agent fleet, two tracks.</div>
+  <div class="shots">
+    <figure class="shot">
+      <img src="presenter-screenshots/slide-05-modernize.png" alt="Slide 5 — Modernize">
+      <figcaption><strong>Show this slide</strong> Keep the lights on (green) vs Modernize to Shopify (purple).</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-05-dual-track.png" alt="Dual track companion">
+      <figcaption><strong>Companion</strong> Tie back: Watch agent on slide 4 = same capability as live-incident track here.</figcaption>
+    </figure>
+  </div>
+  <ol class="steps">
+    <li>Advance to slide 5 — don't get lost in migration details</li>
+    <li>Land the unlock callout: migration lands <em>while</em> bugs and incidents keep getting cleared</li>
+    <li>Only go deeper if audience is actively re-platforming</li>
+  </ol>
+  <div class="say"><div class="lbl">Say</div><p>"You can't pause the revenue engine to migrate. One Cursor SDK agent fleet runs both tracks — the same Watch agent that monitors your drop also triages live incidents."</p></div>
+  <div class="pillrow"><span class="pill slide">Deck only (mostly)</span></div>
+</section>
+
+<!-- SLIDE 6 -->
+<section id="slide6">
+  <div class="step-badge">Slide 6 / 6</div>
+  <h2>Shopify removes the crisis. Cursor agents remove the toil.</h2>
+  <div class="timing">⏱ ~30 seconds → hand off to 20-min live demo</div>
+  <div class="goal"><strong>Goal:</strong> Close with stats, click "Next: 20-minute live demo", transition to terminal.</div>
+  <div class="shots">
+    <figure class="shot">
+      <img src="presenter-screenshots/slide-06-takeaway.png" alt="Slide 6 — Takeaway">
+      <figcaption><strong>Show this slide</strong> 4 problems · 0 servers to build · 1 agent loop. Click the purple CTA mentally — "let's run it."</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-06-transition-terminal.png" alt="Terminal transition">
+      <figcaption><strong>Transition screen</strong> Exit fullscreen. Run <code>cd cursor-sdk-demo && pnpm demo register --local</code>.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="presenter-screenshots/demo-01-sdk-demo-tree.png" alt="SDK demo folder tree">
+      <figcaption><strong>Have this ready</strong> <code>cursor-sdk-demo/</code> folder open before the meeting starts.</figcaption>
+    </figure>
+  </div>
+  <ol class="steps">
+    <li>Advance to slide 6 — read headline once</li>
+    <li>Point at "▶ Next: 20-minute live demo" CTA</li>
+    <li>Exit deck fullscreen → terminal → <code>pnpm demo register --local</code></li>
+    <li>Live demo order: Register → Harden → Verify → Watch (cloud) → Review</li>
+  </ol>
+  <div class="say"><div class="lbl">Say</div><p>"Shopify removes the crisis. Cursor agents remove the toil. Let me show you the loop running against a real mock storefront."</p></div>
+  <div class="pillrow"><span class="pill slide">Deck</span><span class="pill live">terminal → live demo</span></div>
+</section>
+
+</main>
+
+<footer>
+  Regenerate screenshots: <code>cd presenter-guide && pnpm install && pnpm capture</code><br>
+  Deck: <code>flash-sale-developer-issues-deck-CONDENSED.html</code> · Demo: <code>cursor-sdk-demo/</code>
+</footer>
+</body>
+</html>
