@@ -414,7 +414,7 @@
       </div>
       <div class="col cursor">
         <span class="tag t-cursor">Your Cursor agent's job</span>
-        <h3 style="margin-bottom:.5rem">A "Resilience Hardening" agent</h3>
+        <h3 style="margin-bottom:.5rem">A "Prep" agent</h3>
         <ul>
           <li>Audits your codebase for un-backed-off API calls, missing retry/jitter, and 429 handling — opens fix PRs</li>
           <li>Adds a webhook queue/buffer where you're consuming synchronously</li>
@@ -448,7 +448,7 @@
     <div class="flow">
       <div class="step"><div class="k">T-14 days</div><h3>Register</h3><p>Files pre-scale + Bot Protection on correct lead time.</p></div>
       <span class="arrow">→</span>
-      <div class="step"><div class="k">T-3 days</div><h3>Harden</h3><p>Perf audit, rate-limit &amp; webhook checks → fix PRs.</p></div>
+      <div class="step"><div class="k">T-3 days</div><h3>Prep</h3><p>Perf audit, rate-limit &amp; webhook checks → fix PRs.</p></div>
       <span class="arrow">→</span>
       <div class="step"><div class="k">T-1 day</div><h3>Verify</h3><p>Inventory reconciliation + load test → go/no-go.</p></div>
       <span class="arrow">→</span>
@@ -611,7 +611,7 @@ console.<span class="fn">log</span>(result.git?.branches[<span class="num">0</sp
     <div class="grid g2">
       <div class="card"><h3><span class="num-badge">1</span> Register early</h3><p>Schedule pre-scale / Bot Protection <strong>2–4 weeks out</strong>. Registering is what triggers auto-scaling and 24/7 monitoring. Late registration after a queue forms won't flush bots already in line.</p></div>
       <div class="card"><h3><span class="num-badge">2</span> Reconcile inventory</h3><p>Diff Shopify <code>available</code> against your ERP system of record before the drop. Fix drift with reviewed mutations, not a same-day spreadsheet.</p></div>
-      <div class="card"><h3><span class="num-badge">3</span> Harden your code</h3><p>Every Cart/Checkout API call needs retry + backoff + jitter for 429s. Buffer webhook consumers. Enforce a theme perf budget in CI.</p></div>
+      <div class="card"><h3><span class="num-badge">3</span> Prep your storefront</h3><p>Every Cart/Checkout API call needs retry + backoff + jitter for 429s. Buffer webhook consumers. Enforce a theme perf budget in CI.</p></div>
       <div class="card"><h3><span class="num-badge">4</span> Freeze risky changes</h3><p>No mid-sale channel publishes or theme deploys — they can invalidate in-flight queue tokens and reset buyer wait times.</p></div>
       <div class="card"><h3><span class="num-badge">5</span> Load test staging</h3><p>Model the sub-minute peak, not the hourly average. First 60 seconds is typically 30–60% of total demand.</p></div>
       <div class="card"><h3><span class="num-badge">6</span> Monitor &amp; review</h3><p>Watch queue depth, 429s, and abuse live. Auto-draft the post-mortem so learnings feed the next drop's agent run.</p></div>
@@ -625,7 +625,7 @@ console.<span class="fn">log</span>(result.git?.branches[<span class="num">0</sp
     <div class="stat-row">
       <div class="stat"><div class="n a">4</div><div class="l">hard flash-sale problems — traffic, oversell, bots, APIs — all with a platform-owned answer</div></div>
       <div class="stat"><div class="n b">0</div><div class="l">servers, queues, or database tuning your team has to build to survive a drop</div></div>
-      <div class="stat"><div class="n c">1</div><div class="l">readiness agent loop, in the Cursor SDK you already run, that owns register → harden → verify → watch → review</div></div>
+      <div class="stat"><div class="n c">1</div><div class="l">readiness agent loop, in the Cursor SDK you already run, that owns register → prep → verify → monitor → review</div></div>
     </div>
     <div class="callout" style="margin-top:1.9rem">
       <p><strong>Net:</strong> your engineers stop firefighting infrastructure they don't own and start shipping the readiness automation that actually differentiates a flawless drop from a brand-damaging one — as reviewable, versioned, CI-run code.</p>

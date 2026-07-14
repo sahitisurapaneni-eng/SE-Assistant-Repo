@@ -1,14 +1,14 @@
 {
   "drops": [
     {
-      "id": "drop-2026-07-27-limited-edition",
-      "name": "Limited Edition Guitar Drop",
+      "id": "drop-2026-07-27-sneaker-city-pack",
+      "name": "Limited Edition Sneaker Drop",
       "scheduledAt": "2026-07-27T18:00:00Z",
       "expectedTrafficMultiplier": 50,
-      "hotSkus": ["GTR-LE-001", "GTR-LE-002", "GTR-LE-003"],
+      "hotSkus": ["SNK-LE-001", "SNK-LE-002", "SNK-LE-003"],
       "registrationLeadDays": 14,
       "botProtectionLeadDays": 14,
-      "notes": "Register pre-scale and Bot Protection by 2026-07-13 — late registration won't flush bots already in queue."
+      "notes": "Register pre-scale and Bot Protection by 2026-07-13 — late registration won't flush bots already in queue. SNKRS-style timed drop; size runs on SNK-LE-001 sell through fastest."
     }
   ]
 }

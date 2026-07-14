@@ -1,6 +1,6 @@
 /**
  * Synchronous webhook consumer — will backpressure under order flood.
- * Hardening agent should propose queue/buffer pattern.
+ * Prep agent should propose queue/buffer pattern.
  */
 import fs from "node:fs";
 

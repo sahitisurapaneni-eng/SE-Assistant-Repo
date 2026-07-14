@@ -3,21 +3,21 @@
   "locationId": "gid://shopify/Location/1",
   "variants": [
     {
-      "sku": "GTR-LE-001",
+      "sku": "SNK-LE-001",
       "inventoryItemId": "gid://shopify/InventoryItem/1001",
       "available": 118,
       "committed": 2,
       "onHand": 120
     },
     {
-      "sku": "GTR-LE-002",
+      "sku": "SNK-LE-002",
       "inventoryItemId": "gid://shopify/InventoryItem/1002",
       "available": 85,
       "committed": 0,
       "onHand": 85
     },
     {
-      "sku": "GTR-LE-003",
+      "sku": "SNK-LE-003",
       "inventoryItemId": "gid://shopify/InventoryItem/1003",
       "available": 195,
       "committed": 5,

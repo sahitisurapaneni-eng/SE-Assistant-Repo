@@ -1,0 +1,119 @@
+# Live status — Limited Edition Sneaker Drop
+
+**Drop ID:** `drop-2026-07-27-sneaker-city-pack`  
+**Scheduled:** 2026-07-27T18:00:00Z  
+**Monitoring window:** 90 minutes (T+0 → T+90, simulated)  
+**Agent:** Live Drop Monitor & Abuse Watch  
+**Last poll:** 2026-07-27T19:30:00Z (T+90)  
+**Channel:** #drops
+
+---
+
+## Overall health: ⚠️ YELLOW — warnings resolved; post-drop review required
+
+The drop completed its 90-minute monitoring window with elevated but sub-critical load. Two warning-tier alerts fired mid-window (429 rate, address clustering). Neither reached critical thresholds. Queue and velocity are trending down at window close.
+
+| Signal | Current (T+90) | Warning | Critical | Status |
+|--------|----------------|---------|----------|--------|
+| Checkout queue depth | 2,800 | > 5,000 | > 15,000 | ✅ OK |
+| Cart API 429 rate | 1.1% | > 2% | > 5% | ✅ OK |
+| Order velocity | 120/min (2.7×) | > 135/min (3×) | > 450/min (10×) | ✅ OK |
+| Address clustering | none active | > 5/addr | > 20/addr | ✅ OK |
+| Webhook queue depth | ~180 (est.) | > 500 | > 2,000 | ✅ OK |
+
+---
+
+## Hot SKU pulse
+
+| SKU | Status (T+90 est.) | Notes |
+|-----|-------------------|-------|
+| SNK-LE-001 | High demand — likely first sell-through | Primary abuse cluster target |
+| SNK-LE-002 | Strong velocity through T+45 | Normal drop pattern |
+| SNK-LE-003 | Moderate — inventory holding | No anomalies |
+
+---
+
+## Window narrative
+
+### T+0 → T+10 — Ramp (18:00–18:10 UTC)
+
+Drop opened on schedule. Traffic ramped quickly: queue 1.2k → 5.8k, velocity crossed 3× baseline by T+5. No abuse signatures. All signals within normal flash-sale envelope.
+
+### T+10 → T+45 — Peak load & alerts (18:10–18:45 UTC)
+
+- **T+10:** Checkout queue crossed 5,000 (warning).
+- **T+15:** Cart API 429 rate exceeded 2% warning threshold; first address cluster detected (`a1b2c3`, 6 orders/min).
+- **T+20–T+45:** Sustained warning state. Peak snapshot at **T+45** (from `ops/monitoring/sample-metrics.json`):
+  - Queue: **8,200**
+  - 429 rate: **3.2%**
+  - Orders/min: **420** (9.3× baseline of 45/min)
+  - Clusters: `a1b2c3` = 12, `d4e5f6` = 8
+- Agent documented runbook backoff config change (`baseDelayMs` 200→500, `maxConcurrentCartMutations` 25→10) — **not applied** (demo).
+- Escalation note drafted → `reports/live-incident.md`.
+
+### T+45 → T+90 — Cooldown (18:45–19:30 UTC)
+
+429 rate declined from 3.2% → 1.1%. Queue drained 8.2k → 2.8k. Address clusters dissipated by T+60. Velocity normalized to 2.7× baseline. No critical thresholds breached at any point.
+
+---
+
+## Active alerts
+
+**None at T+90.** Mid-window warnings cleared:
+
+| Alert | Peak | Cleared |
+|-------|------|---------|
+| Cart API 429 rate | 3.2% @ T+45 | ~T+60 (< 2%) |
+| Address clustering | 12 orders @ `a1b2c3` | ~T+55 |
+| Checkout queue depth | 8,200 @ T+25 | T+90 (2,800) |
+| Order velocity | 9.3× @ T+45 | T+90 (2.7×) |
+
+---
+
+## Mitigations & freeze compliance
+
+### Documented (pending IC approval)
+
+429 storm backoff per runbook — see `reports/live-incident.md` for proposed `config/api-backoff.json` diff.
+
+### Freeze window — no violations
+
+Agent did **not** recommend or perform:
+
+- ❌ Sales channel publish/unpublish (queue token invalidation)
+- ❌ Theme deploy or CDN asset push
+- ❌ Bot Protection mid-queue toggle
+- ❌ Webhook endpoint or API credential changes
+
+---
+
+## Agent polling log (summary)
+
+Simulated 5-minute polls across 90 minutes (18 polls). Source baseline: `ops/runbooks/live-drop-playbook.md` thresholds + `ops/monitoring/sample-metrics.json` peak snapshot.
+
+```
+18:00 ✅ GREEN   | queue 1.2k  | 429 0.8%  | vel 1.9×  | clusters —
+18:05 ⚠️ YELLOW  | queue 3.5k  | 429 1.4%  | vel 4.0×  | clusters —
+18:10 ⚠️ YELLOW  | queue 5.8k  | 429 1.9%  | vel 6.2×  | clusters —
+18:15 ⚠️ YELLOW  | queue 7.2k  | 429 2.4%  | vel 7.8×  | clusters a1b2c3:6
+18:20 ⚠️ YELLOW  | queue 8.1k  | 429 2.8%  | vel 8.6×  | clusters a1b2c3:9
+18:25 ⚠️ YELLOW  | queue 8.6k  | 429 3.0%  | vel 9.0×  | clusters a1b2c3:11
+18:30 ⚠️ YELLOW  | queue 8.4k  | 429 3.1%  | vel 9.2×  | clusters a1b2c3:12,d4e5f6:5
+18:45 ⚠️ YELLOW  | queue 8.2k  | 429 3.2%  | vel 9.3×  | clusters a1b2c3:12,d4e5f6:8  ← sample-metrics.json
+18:55 ⚠️ YELLOW  | queue 7.4k  | 429 2.9%  | vel 8.4×  | clusters cooling
+19:00 ⚠️ YELLOW  | queue 6.1k  | 429 2.3%  | vel 6.9×  | clusters d4e5f6:4
+19:30 ✅ GREEN   | queue 2.8k  | 429 1.1%  | vel 2.7×  | clusters —
+```
+
+---
+
+## Next steps
+
+1. **On-call:** Review abuse escalation in `reports/live-incident.md`; hold/flag orders for hashes `a1b2c3`, `d4e5f6`.
+2. **Engineering:** Evaluate applying documented backoff config before next drop (Prep agent should confirm all clients honor it).
+3. **T+1 Review agent:** Reconcile `data/post-drop-orders.json`, compile post-mortem, feed learnings into register → prep → verify → watch loop.
+4. **Product / #drops:** Drop completed without critical incident. Yellow window was manageable; no customer-facing channel changes required.
+
+---
+
+*Generated by Live Drop Monitor & Abuse Watch agent — demo simulation using sample metrics.*

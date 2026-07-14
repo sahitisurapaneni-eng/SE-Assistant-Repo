@@ -195,7 +195,7 @@ async function captureCompanions() {
         "Live demo lives here",
         "Open this folder when you transition from slide 6 to the 20-min demo",
         `<span class="dir">cursor-sdk-demo/</span>
-├── <span class="dir">src/agents/</span>     <span class="comment">← Register · Harden · Verify · Watch · Review</span>
+├── <span class="dir">src/agents/</span>     <span class="comment">← Register · Prep · Verify · Monitor · Review</span>
 ├── <span class="dir">src/lib/</span>        <span class="comment">← Agent.create · stream · reconnect</span>
 ├── <span class="file">src/cli.ts</span>      <span class="comment">← pnpm demo register --local</span>
 └── <span class="dir">sample-storefront/</span> <span class="comment">← mock merchant repo (intentional gaps)</span>`,
@@ -205,7 +205,7 @@ async function captureCompanions() {
       file: "demo-02-cart-api-no-retry.png",
       html: codePage(
         "Issue 04 — APIs: your code is the failure mode",
-        "Cart API client with no 429 retry/backoff — Harden agent finds this",
+        "Cart API client with no 429 retry/backoff — Prep agent finds this",
         "src/cart-api.ts",
         [33, 34, 35, 36],
       ),
@@ -243,7 +243,7 @@ async function captureCompanions() {
         "Slide 4 — map the loop to code",
         "Each step is a runnable agent: pnpm demo <phase> --local",
         `<span class="comment">T-14d</span>  <span class="file">pnpm demo register</span>  → ops/registrations/
-<span class="comment">T-3d</span>   <span class="file">pnpm demo harden</span>    → src/ + webhooks/ fixes
+<span class="comment">T-3d</span>   <span class="file">pnpm demo prep</span>    → src/ + webhooks/ fixes
 <span class="comment">T-1d</span>   <span class="file">pnpm demo verify</span>    → reports/go-no-go.md
 <span class="comment">T-0</span>    <span class="file">pnpm demo watch</span>     → cloud VM, reconnect later
 <span class="comment">T+1d</span>   <span class="file">pnpm demo review</span>    → reports/post-mortem.md`,

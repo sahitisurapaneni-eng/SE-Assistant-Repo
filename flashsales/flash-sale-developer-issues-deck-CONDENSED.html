@@ -75,7 +75,7 @@
 
   <!-- 1 TITLE -->
   <section class="slide active">
-    <div class="kicker">Executive Overview · ~5 min, then live demo</div>
+    <div class="kicker">Executive Overview · ~5 min · deeper prototype walkthrough → PROTOTYPE deck</div>
     <h1>Flash Sales:<br>The Developer Problem —<br>Solved the Cursor-Native Way</h1>
     <p class="lede">The four hard engineering problems every high-demand drop creates, the platform that already solves them, and how your Cursor agents own the rest.</p>
     <div class="brand">
@@ -89,13 +89,19 @@
   <section class="slide">
     <div class="kicker">The Problem</div>
     <h2>A flash sale is a self-inflicted DDoS you scheduled on purpose</h2>
-    <p class="sub">You spend months making demand spike into a 60-second window — the most hostile load pattern in commerce. It exposes four weak seams at once.</p>
-    <div class="grid g4">
+    <p class="sub">And brands like Supreme, Nike SNKRS, and Kith proved it’s not a side promo — it’s how modern consumer brands create heat, sell scarce product, and train customers to show up at drop time.</p>
+    <div class="grid g3" style="margin-top:1.3rem">
+      <div class="card"><h3>Supreme</h3><p>Weekly drop culture so valuable VF paid <strong style="color:#e8ecf3">$2.1B</strong> for the brand (later sold for $1.5B). Digital-led scarcity was the machine.</p></div>
+      <div class="card"><h3>Nike SNKRS</h3><p>A dedicated release app — because limited sneakers are a product line of events, not an afterthought cart on nike.com.</p></div>
+      <div class="card"><h3>Kith &amp; peers</h3><p>Year-round calendars of capsules and collabs. Drop day = marketing + sell-through + brand story in one window.</p></div>
+    </div>
+    <div class="grid g4" style="margin-top:1rem">
       <div class="card"><h3>💥 Scale</h3><p>10–100× traffic in seconds. Reactive autoscaling loses to a spike that peaks before it can react.</p></div>
       <div class="card"><h3>📦 Oversell</h3><p>Thousands of concurrent writes to one hot SKU. Naive logic sells the same unit twice.</p></div>
       <div class="card"><h3>🤖 Bots</h3><p>Scalpers pre-farm sessions and clear scarce stock the instant the gate opens.</p></div>
       <div class="card"><h3>🔌 APIs</h3><p>Your storefront, apps and integrations hit rate limits and 429s exactly when it matters.</p></div>
     </div>
+    <p class="mini">Enterprise latch-on: scarcity + urgency is the value prop — you’re betting launch GMV and reputation on surviving that window. *External Research — VF Corp / WWD / BoF (Supreme deal values); public SNKRS &amp; Kith drop models.*</p>
   </section>
 
   <!-- 3 MENTAL MODEL -->
@@ -127,26 +133,34 @@
     <div class="callout"><p><strong>The idea:</strong> wrap the readiness layer in Cursor SDK agents so drop prep, monitoring, and recovery become deployed automation — not a Slack thread and a prayer.</p></div>
   </section>
 
-  <!-- 4 THE CURSOR SOLUTION -->
+  <!-- 4 THE CURSOR SOLUTION — live demo heroes -->
   <section class="slide">
-    <div class="kicker">The Solution</div>
-    <h2>One readiness agent loop — in the Cursor SDK you already run</h2>
-    <div class="flow">
-      <div class="step"><div class="k">T-14d</div><h3>Register</h3><p>Files pre-scale + Bot Protection on the right lead time.</p></div>
-      <span class="arrow">→</span>
-      <div class="step"><div class="k">T-3d</div><h3>Harden</h3><p>Perf, rate-limit &amp; webhook audit → fix PRs.</p></div>
-      <span class="arrow">→</span>
-      <div class="step"><div class="k">T-1d</div><h3>Verify</h3><p>Inventory reconcile + load test → go/no-go.</p></div>
-      <span class="arrow">→</span>
-      <div class="step"><div class="k">Live</div><h3>Watch</h3><p>Durable agent monitors queue, 429s, abuse.</p></div>
-      <span class="arrow">→</span>
-      <div class="step"><div class="k">T+1d</div><h3>Review</h3><p>Reconciles orders; drafts the post-mortem.</p></div>
+    <div class="kicker">The Solution · Live Demo Focus</div>
+    <h2>Two Cursor-native moments that sell themselves</h2>
+    <p class="sub">Today we show the two use cases where Cursor agents (not slides) do the work.</p>
+    <div class="split">
+      <div class="col cursor">
+        <div class="k" style="font-size:.7rem;color:var(--cursor);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem">① Prep agent · T-3 days</div>
+        <h3 style="color:#b7adff">Fix fragile storefront code before the drop</h3>
+        <ul>
+          <li>Audits cart / checkout / webhook code for “give up on errors”</li>
+          <li>Finds missing retry logic and order backlog risks</li>
+          <li>Opens a reviewable fix — not a Slack thread</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.9rem">Why Cursor: it reads <em>your</em> codebase and proposes the change.</p>
+      </div>
+      <div class="col cursor">
+        <div class="k" style="font-size:.7rem;color:var(--cursor);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem">② Monitor agent · Live drop</div>
+        <h3 style="color:#b7adff">Babysit the sale and draft the status report</h3>
+        <ul>
+          <li>Checks queue depth, errors, and weird order patterns during the sale</li>
+          <li>Writes a live status summary and incident note for the team</li>
+          <li>Follows the runbook — no risky mid-sale channel publishes</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.9rem">Why Cursor: monitoring toil becomes an agent output, not a person glued to dashboards.</p>
+      </div>
     </div>
-    <div class="grid g3" style="margin-top:1.6rem">
-      <div class="card"><h3>🏗️ CI/CD-native</h3><p>The pre-drop checklist runs itself — on a schedule and on every merge.</p></div>
-      <div class="card"><h3>☁️ Durable cloud VMs</h3><p>Sandboxed, repo-cloned, survives laptop sleep, opens PRs when done.</p></div>
-      <div class="card"><h3>🧠 Any frontier model</h3><p>Runs against your data — local, Cursor cloud, or self-hosted workers.</p></div>
-    </div>
+    <div class="callout"><p><strong>Live next:</strong> Prep → Monitor. Register, Verify, and Review are real too — we cover those as “what else Cursor can do” on the close.</p></div>
   </section>
 
   <!-- 5 MODERNIZE -->
@@ -175,20 +189,30 @@
     <div class="callout"><p><strong>The unlock:</strong> keeping the lights on stops competing with modernization for the team's attention — the migration lands <em>while</em> bugs, vulnerabilities and incidents keep getting cleared.</p></div>
   </section>
 
-  <!-- 6 TAKEAWAY + DEMO -->
+  <!-- 6 TAKEAWAY + MORE CURSOR CAN DO -->
   <section class="slide">
-    <div class="kicker">Takeaway</div>
-    <h2>Shopify removes the crisis. Cursor agents remove the toil.</h2>
-    <div class="stat-row">
-      <div class="stat"><div class="n a">4</div><div class="l">hard flash-sale problems — each with a platform-owned answer</div></div>
-      <div class="stat"><div class="n b">0</div><div class="l">servers, queues or DB tuning your team has to build</div></div>
-      <div class="stat"><div class="n c">1</div><div class="l">agent loop that owns register → harden → verify → watch → review</div></div>
+    <div class="kicker">Follow-up · How Cursor can do more for you</div>
+    <h2>Today: Prep + Monitor. Next: the rest of the readiness loop.</h2>
+    <p class="sub">Same agents, same SDK — expand when you’re ready. No new platform to buy.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="k" style="font-size:.7rem;color:var(--cursor);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem">③ Register · T-14d</div>
+        <h3>Sale-prep paperwork, on time</h3>
+        <p>Auto-files pre-scale + Bot Protection weeks out — the #1 preventable miss.</p>
+      </div>
+      <div class="card">
+        <div class="k" style="font-size:.7rem;color:var(--cursor);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem">④ Verify · T-1d</div>
+        <h3>Inventory go / no-go</h3>
+        <p>Diffs warehouse vs Shopify counts and writes a clear go/no-go before launch.</p>
+      </div>
+      <div class="card">
+        <div class="k" style="font-size:.7rem;color:var(--cursor);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem">⑤ Review · T+1d</div>
+        <h3>Post-mortem drafts itself</h3>
+        <p>Reconciles orders and abuse notes into a write-up your team can reuse next drop.</p>
+      </div>
     </div>
-    <div class="demo-cta">▶ Next: 20-minute live demo</div>
-    <div style="margin-top:1.2rem">
-      <span class="pill"><span class="dot" style="background:var(--shop)"></span> Platform resilience: Shopify</span>
-      <span class="pill"><span class="dot" style="background:var(--cursor)"></span> Readiness automation: your Cursor agents</span>
-    </div>
+    <div class="callout"><p><strong>Punchline:</strong> Shopify removes the crisis. Cursor agents remove the toil — starting with Prep + Monitor today, then Register → Verify → Review as you grow the loop.</p></div>
+    <div class="demo-cta">▶ Live demo: Prep → Monitor</div>
   </section>
 
 </div>

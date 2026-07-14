@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Short launcher for the flash-sale Cursor SDK demo.
+#   ./start-demo prep
+#   ./start-demo monitor
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+DEMO="$ROOT/cursor-sdk-demo"
+
+if [[ ! -d "$DEMO" ]]; then
+  echo "Could not find cursor-sdk-demo at: $DEMO"
+  exit 1
+fi
+
+cd "$DEMO"
+
+cmd="${1:-}"
+
+case "$cmd" in
+  prep)
+    echo "→ Prep agent (strengthen before the sale)"
+    pnpm demo prep --local
+    ;;
+  monitor)
+    echo "→ Monitor agent (babysit during the sale)"
+    pnpm demo monitor --local
+    ;;
+  both|all)
+    echo "→ Prep agent"
+    pnpm demo prep --local
+    echo ""
+    echo "→ Monitor agent"
+    pnpm demo monitor --local
+    ;;
+  "")
+    echo "Flash-sale demo launcher"
+    echo ""
+    echo "  ./start-demo prep      # Prep agent + PM PRD"
+    echo "  ./start-demo monitor   # Monitor agent + live reports"
+    echo "  ./start-demo both      # Prep then Monitor"
+    exit 0
+    ;;
+  *)
+    echo "Unknown command: $cmd"
+    echo "Use: prep | monitor | both"
+    exit 1
+    ;;
+esac

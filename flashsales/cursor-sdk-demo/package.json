@@ -2,14 +2,14 @@
   "name": "flashsale-readiness-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "Cursor SDK demo — flash-sale readiness agent loop (register → harden → verify → watch → review)",
+  "description": "Cursor SDK demo \u2014 flash-sale readiness agent loop (register \u2192 prep \u2192 verify \u2192 monitor \u2192 review)",
   "type": "module",
   "scripts": {
     "demo": "tsx src/cli.ts",
+    "prep": "tsx src/cli.ts prep --local",
+    "monitor": "tsx src/cli.ts monitor --local",
     "register": "tsx src/cli.ts register",
-    "harden": "tsx src/cli.ts harden",
     "verify": "tsx src/cli.ts verify",
-    "watch": "tsx src/cli.ts watch",
     "review": "tsx src/cli.ts review",
     "loop": "tsx src/cli.ts loop",
     "build": "tsc --noEmit"

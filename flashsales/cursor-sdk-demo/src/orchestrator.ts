@@ -1,5 +1,5 @@
 import { agentLabels, demoDrop } from "./config.js";
-import { runHardenAgent } from "./agents/harden.js";
+import { runPrepAgent } from "./agents/prep.js";
 import { runRegisterAgent } from "./agents/register.js";
 import { runReviewAgent } from "./agents/review.js";
 import { runVerifyAgent } from "./agents/verify.js";
@@ -8,7 +8,7 @@ import type { AgentRunSummary, DemoOptions, ReadinessPhase } from "./types.js";
 
 const phases: ReadinessPhase[] = [
   "register",
-  "harden",
+  "prep",
   "verify",
   "watch",
   "review",
@@ -16,7 +16,7 @@ const phases: ReadinessPhase[] = [
 
 const runners = {
   register: runRegisterAgent,
-  harden: runHardenAgent,
+  prep: runPrepAgent,
   verify: runVerifyAgent,
   watch: runWatchAgent,
   review: runReviewAgent,

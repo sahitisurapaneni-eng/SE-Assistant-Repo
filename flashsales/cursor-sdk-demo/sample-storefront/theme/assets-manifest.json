@@ -1,0 +1,16 @@
+{
+  "measuredAt": "2026-07-24T12:00:00Z",
+  "bundleBudgetKb": 350,
+  "assets": {
+    "theme.js": { "sizeKb": 512, "gzipKb": 168 },
+    "theme.css": { "sizeKb": 98, "gzipKb": 22 },
+    "hero-sneaker-drop.webp": { "sizeKb": 284, "lcpCandidate": true },
+    "product-card.js": { "sizeKb": 76, "gzipKb": 28 }
+  },
+  "webVitals": {
+    "lcpMs": 3120,
+    "cls": 0.14,
+    "inpMs": 245
+  },
+  "notes": "theme.js exceeds bundle budget; hero image oversized for LCP. Demo start state — over budget."
+}

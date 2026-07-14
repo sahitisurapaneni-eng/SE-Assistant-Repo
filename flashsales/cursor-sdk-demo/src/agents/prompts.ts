@@ -28,22 +28,36 @@ Constraints:
 - Prefer concrete file changes over generic advice.`;
 }
 
-/** T-3d — Resilience Hardening agent */
-export function hardenPrompt(drop: DropConfig): string {
+/** T-3d — Prep agent (strengthen before the sale) */
+export function prepPrompt(drop: DropConfig): string {
   return `${dropHeader(drop)}
 
-You are the **Resilience Hardening** readiness agent for a Shopify flash sale.
+You are the **Prep agent** — strengthen the storefront before a Shopify flash sale.
 
 Your job (T-3 days before drop):
 1. Audit \`src/\` for Cart/Checkout/Storefront API calls missing retry + exponential backoff + jitter on HTTP 429 responses. Fix issues and document changes.
 2. Audit \`webhooks/\` — if consumers process order/inventory webhooks synchronously without buffering, add or propose a queue/buffer pattern.
 3. Check \`theme/perf-budget.json\` against theme assets; flag LCP/CLS regressions and suggest CI enforcement.
 4. Scan for risky mid-sale operations (channel publishes, theme deploys) and add guardrails to \`ops/runbooks/live-drop-playbook.md\`.
-5. Write findings to \`reports/harden-summary.md\`.
+5. Write a technical summary to \`reports/prep-summary.md\` (for engineers).
+6. **Also write a non-technical PRD** for an internal Product Manager at \`reports/prep-prd.md\`. Audience: PM who is not an engineer. Plain English only — no jargon without a one-line explanation. Structure:
+
+# Prep PRD — [Drop name]
+## Why this matters (business)
+## Problem (what buyers / the brand experience if we do nothing)
+## What we fixed / proposed (outcomes, not file paths)
+## Agent offer — can update theme/page-experience code on Product approval
+## Open decisions for Product (prioritize, approve, or defer)
+## Success metrics for the drop
+## Ask of Product / stakeholders
+## Out of scope / assumptions (demo vs production)
 
 Constraints:
 - Every API client must handle 429s gracefully under flash-sale load.
-- Webhook backpressure is a common failure mode — prioritize it.`;
+- Webhook backpressure is a common failure mode — prioritize it.
+- The PRD must be copy-paste ready into Slack or a ticket for a PM.
+- Prefer plain language in the PRD (Prep agent, not jargon).
+- Always include a clear **Agent offer** section: if theme/page experience is over budget, state that the Prep agent can update the code (JS split, hero image, CLS fixes, CI gate) once Product approves — so the demo shows the agent continuing past the PRD into implementation.`;
 }
 
 /** T-1d — Inventory Reconciliation & Go/No-Go agent */
@@ -56,7 +70,7 @@ Your job (T-1 day before drop):
 1. Diff Shopify inventory in \`data/shopify-inventory.json\` against the ERP export \`data/erp-export.csv\` for SKUs: ${drop.skus.join(", ")}.
 2. Flag any \`available\` quantity drift before the drop — this prevents oversell embarrassment.
 3. Generate correcting \`inventorySetQuantities\` GraphQL mutations in \`scripts/inventory-corrections.graphql\` for human review (do not assume live API access).
-4. Review \`ops/registrations/\` and \`reports/harden-summary.md\` if present — produce a go/no-go checklist in \`reports/go-no-go.md\`.
+4. Review \`ops/registrations/\` and \`reports/prep-summary.md\` if present — produce a go/no-go checklist in \`reports/go-no-go.md\`.
 5. Note deferred-order reconciliation steps for post-drop in the report.
 
 Constraints:
@@ -96,5 +110,5 @@ Your job (T+1 day after drop):
 
 Constraints:
 - Post-mortem must be suitable for #drops channel and engineering review.
-- Tie learnings back to the register → harden → verify → watch → review loop.`;
+- Tie learnings back to the register → prep → verify → watch → review loop.`;
 }

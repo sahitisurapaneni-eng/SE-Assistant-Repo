@@ -1,5 +1,5 @@
 /**
- * Cart API client — intentionally missing 429 retry/backoff for demo hardening agent.
+ * Cart API client — intentionally missing 429 retry/backoff for demo Prep agent.
  */
 const STOREFRONT_TOKEN = process.env.SHOPIFY_STOREFRONT_TOKEN;
 const SHOP_DOMAIN = process.env.SHOPIFY_SHOP_DOMAIN;

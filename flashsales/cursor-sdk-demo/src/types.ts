@@ -2,7 +2,7 @@ export type RuntimeMode = "local" | "cloud";
 
 export type ReadinessPhase =
   | "register"
-  | "harden"
+  | "prep"
   | "verify"
   | "watch"
   | "review";

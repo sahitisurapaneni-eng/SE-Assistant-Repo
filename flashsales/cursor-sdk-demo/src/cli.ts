@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+import "./config.js"; // loads .env before anything else
 import { reconnectToRun } from "./lib/agent-client.js";
-import { runHardenAgent } from "./agents/harden.js";
+import { runPrepAgent } from "./agents/prep.js";
 import { runRegisterAgent } from "./agents/register.js";
 import { runReviewAgent } from "./agents/review.js";
 import { runVerifyAgent } from "./agents/verify.js";
@@ -16,9 +17,9 @@ Usage:
 
 Commands:
   register   T-14d  Drop Registration & Pre-Scale agent
-  harden     T-3d   Resilience Hardening agent
+  prep       T-3d   Prep agent — strengthen before the sale
   verify     T-1d   Inventory Reconciliation & Go/No-Go agent
-  watch      T-0    Live Drop Monitor (defaults to cloud runtime)
+  monitor    T-0    Monitor agent — babysit during the sale
   review     T+1d   Post-Drop Review & Post-Mortem agent
   loop       Run all five phases in sequence
   reconnect  Reconnect to a durable run: reconnect <runId> <agentId>
@@ -36,10 +37,14 @@ Environment:
 
 Examples:
   pnpm demo register --dry-run
-  pnpm demo harden --local
-  RUNTIME=cloud pnpm demo watch
+  pnpm demo prep --local
+  pnpm demo monitor --local
   pnpm demo loop
   pnpm demo reconnect run_abc bc-xyz123
+
+Or from flashsales/:
+  ./start-demo prep
+  ./start-demo monitor
 `.trim();
 
 function parseOptions(args: string[]): DemoOptions {
@@ -58,11 +63,17 @@ const runners: Record<
   (options: DemoOptions) => Promise<unknown>
 > = {
   register: runRegisterAgent,
-  harden: runHardenAgent,
+  prep: runPrepAgent,
   verify: runVerifyAgent,
   watch: runWatchAgent,
   review: runReviewAgent,
 };
+
+/** Friendly aliases → canonical phase */
+function resolveCommand(command: string): string {
+  if (command === "monitor") return "watch";
+  return command;
+}
 
 async function main(): Promise<void> {
   const [, , command, ...rest] = process.argv;
@@ -89,7 +100,8 @@ async function main(): Promise<void> {
     return;
   }
 
-  const runner = runners[command as ReadinessPhase];
+  const phase = resolveCommand(command) as ReadinessPhase;
+  const runner = runners[phase];
   if (!runner) {
     console.error(`Unknown command: ${command}\n`);
     console.log(HELP);
